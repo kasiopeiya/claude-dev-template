@@ -16,6 +16,8 @@
 //   時間切れで SIGTERM が効かない子が居ると exit が来ず待ちが終わらないので、猶予の後に SIGKILL へ切り替える。
 //   POSIX では子を別のプロセスグループで起動するので、端末のシグナルは子に届かず、stopSignals.mjs のリスナが中継する。
 //   中継できない SIGKILL で親を止めると子は残る。Ctrl+Z（SIGTSTP）も中継しないので、止まるのは親だけで子は動き続ける。
+// - runStreamingAsync の打ち切りの時計は、呼び出し側が止めた時間の分だけ遅らせる。claude が使用制限のリセットを待つ間を、
+//   固まったと取り違えて打ち切らないため（#2026）。どれだけ止めるかを決めるのは呼び出し側で、ここはイベントの中身を読まない。
 
 import { spawn, spawnSync } from 'node:child_process'
 import { constants } from 'node:os'
@@ -104,14 +106,14 @@ export function runStreaming(command, args, options = {}) {
  *
  * @param {string} command 実行するコマンド
  * @param {string[]} args 引数
- * @param {{ cwd: string, extraEnv?: Record<string, string>, timeoutMs: number, abortSignal: AbortSignal, onTick: (elapsedMs: number) => void, onOutput: (streamName: 'stdout' | 'stderr', chunk: Buffer) => void }} options 実行ディレクトリ・親の環境変数に足す環境変数・打ち切るまでの時間・中止の合図・1秒ごとに経過時間を受け取る関数・子の出力の中継先
+ * @param {{ cwd: string, extraEnv?: Record<string, string>, timeoutMs: number, readPausedMs: () => number, abortSignal: AbortSignal, onTick: (elapsedMs: number) => void, onOutput: (streamName: 'stdout' | 'stderr', chunk: Buffer) => void }} options 実行ディレクトリ・親の環境変数に足す環境変数・打ち切るまでの時間・打ち切りの時計を止めた時間の合計（ミリ秒。止めた分だけ打ち切りが遅れる）を返す関数・中止の合図・1秒ごとに経過時間を受け取る関数・子の出力の中継先
  * @returns {Promise<{ exitCode: number, signal: string | null }>} 終了状態（打ち切られたときは signal が入る）
  * @throws {Error} コマンドを起動できなかったとき（PATH に無い・.cmd に渡せない引数がある など）
  */
 export async function runStreamingAsync(
   command,
   args,
-  { cwd, extraEnv, timeoutMs, abortSignal, onTick, onOutput }
+  { cwd, extraEnv, timeoutMs, readPausedMs, abortSignal, onTick, onOutput }
 ) {
   const startedAt = Date.now()
   const tickTimer = setInterval(() => onTick(Date.now() - startedAt), ELAPSED_TIME_TICK_INTERVAL_MS)
@@ -124,6 +126,7 @@ export async function runStreamingAsync(
           extraEnv,
           ...extraOptions,
           timeoutMs,
+          readPausedMs,
           abortSignal,
           onOutput
         }),
@@ -255,23 +258,33 @@ export function sendSignalToWatchedChildren(stopController, signalName) {
 /**
  * 子への打ち切り（時間切れ・呼び出し側からの中止）を見張り、子孫ごと止める。見張りは子が終わると自分で片付ける。
  *
- * 時間切れでは SIGTERM を送り、FORCE_KILL_GRACE_MS を過ぎても子が終わらなければ SIGKILL を送る。
+ * 時間切れでは SIGTERM を送り、FORCE_KILL_GRACE_MS を過ぎても子が終わらなければ SIGKILL を送る。打ち切りの時刻が来たとき、
+ * 時計を止めた時間（readPausedMs）が前に見たときより増えていれば、増えた分だけ打ち切りを後ろへずらす。
  * 中止の合図は AbortSignal で受け、reason に入ったシグナルをそのまま子のグループへ送る。中止の後に来たシグナルは
  * sendSignalToWatchedChildren のイベントで受けて送る。親が受けたシグナルをどう扱うか（中継するか・親も終わるか）は
  * stopSignals.mjs のリスナが決め、ここはプロセス全体のシグナルに触れない。
  *
  * @param {{ child: import('node:child_process').ChildProcess, killTree: (signal: NodeJS.Signals) => void }} processTree 見張る子プロセスと、子孫ごと止める関数
- * @param {{ timeoutMs: number, abortSignal: AbortSignal }} triggers 打ち切るまでの時間と、中止の合図（reason に送るシグナル名。シグナル名でなければ SIGTERM）
+ * @param {{ timeoutMs: number, readPausedMs: () => number, abortSignal: AbortSignal }} triggers 打ち切るまでの時間・打ち切りの時計を止めた時間の合計（ミリ秒）を返す関数・中止の合図（reason に送るシグナル名。シグナル名でなければ SIGTERM）
  * @returns {{ wasTimedOut: () => boolean }} 時間切れで止めたかを返す関数
  */
-function watchForTermination({ child, killTree }, { timeoutMs, abortSignal }) {
+function watchForTermination({ child, killTree }, { timeoutMs, readPausedMs, abortSignal }) {
   let isTimedOut = false
   let forceKillTimer
-  const timeoutTimer = setTimeout(() => {
+  let timeoutTimer
+  let pausedMsAlreadyExtended = 0
+  const killOnTimeout = () => {
+    const pausedMs = readPausedMs()
+    if (pausedMs > pausedMsAlreadyExtended) {
+      timeoutTimer = setTimeout(killOnTimeout, pausedMs - pausedMsAlreadyExtended)
+      pausedMsAlreadyExtended = pausedMs
+      return
+    }
     isTimedOut = true
     killTree('SIGTERM')
     forceKillTimer = setTimeout(() => killTree('SIGKILL'), FORCE_KILL_GRACE_MS)
-  }, timeoutMs)
+  }
+  timeoutTimer = setTimeout(killOnTimeout, timeoutMs)
   const killOnAbort = () => {
     const reason = abortSignal.reason
     // 理由なしの abort() では reason が DOMException になる。シグナル名でなければ SIGTERM で止める
@@ -301,18 +314,18 @@ function watchForTermination({ child, killTree }, { timeoutMs, abortSignal }) {
  *
  * @param {string} command 実行するコマンド
  * @param {string[]} args 引数
- * @param {{ cwd: string, shell?: boolean, extraEnv?: Record<string, string>, timeoutMs: number, abortSignal: AbortSignal, onOutput: (streamName: 'stdout' | 'stderr', chunk: Buffer) => void }} params 実行ディレクトリ・シェルを介すか・親の環境変数に足す環境変数・打ち切るまでの時間・中止の合図・子の出力の中継先
+ * @param {{ cwd: string, shell?: boolean, extraEnv?: Record<string, string>, timeoutMs: number, readPausedMs: () => number, abortSignal: AbortSignal, onOutput: (streamName: 'stdout' | 'stderr', chunk: Buffer) => void }} params 実行ディレクトリ・シェルを介すか・親の環境変数に足す環境変数・打ち切るまでの時間・打ち切りの時計を止めた時間の合計を返す関数（watchForTermination を参照）・中止の合図・子の出力の中継先
  * @returns {Promise<{ error: Error | null, status: number | null, signal: string | null }>} 終了状態（打ち切ったときは signal が入る）
  */
 function spawnAndWaitForExit(
   command,
   args,
-  { cwd, shell, extraEnv, timeoutMs, abortSignal, onOutput }
+  { cwd, shell, extraEnv, timeoutMs, readPausedMs, abortSignal, onOutput }
 ) {
   return new Promise((resolve) => {
     const processTree = spawnProcessTree(command, args, { cwd, shell, extraEnv })
     const { child } = processTree
-    const watcher = watchForTermination(processTree, { timeoutMs, abortSignal })
+    const watcher = watchForTermination(processTree, { timeoutMs, readPausedMs, abortSignal })
     child.stdout.on('data', (chunk) => onOutput('stdout', chunk))
     child.stderr.on('data', (chunk) => onOutput('stderr', chunk))
     // 起動に失敗すると error の後に exit も来うる。先に来た方だけを採る（Promise は2回目の resolve を無視する）

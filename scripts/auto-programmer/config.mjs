@@ -52,6 +52,12 @@ export const config = {
   // claude セッション1回（Skill 1つぶん）を打ち切るまでの時間。無人で固まったまま止まらない事態を防ぐ
   sessionTimeoutMinutes: 60,
 
+  // claude セッションが使用制限（プランのセッション上限・週次上限）に当たったとき、リセットを待つ上限（分）。
+  // リセットがこれより先なら、待たずにセッションが失敗する。360 はセッション上限（5時間枠）は待ち、リセットまで6時間を超える待ち（週次上限のほとんど）は待たない値で、
+  // 週次上限まで待つと Issue のロックと clone を何日も握る。待っている間は sessionTimeoutMinutes の時計を止める（最長この分数まで）。
+  // キーが無い config.mjs（同期した利用先の古いもの）では待たせず、使用制限に当たったセッションは失敗する
+  usageLimitWaitMaxMinutes: 360,
+
   // 環境変数 AUTO_PROGRAMMER_ENABLE_SPEECH の値をそのまま載せる（未設定なら undefined）。Issue 1件を終えたときの読み上げは、
   // これが '1' のときだけ鳴る。ここでは検査も例外もしない。このファイルは CI 待ちの hook（.claude/hooks/wake-on-ci-failure.mjs）と
   // scripts/move-issue-card.mjs・scripts/decide-issue-start.mjs も読み込むので、読み込みで例外が出ると hook が何も言わずに止まる。値の検査は

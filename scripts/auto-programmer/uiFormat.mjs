@@ -29,7 +29,8 @@ export const CHILD_OUTPUT_GUTTER = `${' '.repeat(CLOCK_TIME_WIDTH + LINE_PART_SE
 const LINE_FEED_BYTE = 0x0a
 
 // 進み具合のバーのマス数。1マスの長さは上限÷マス数（上限60分なら3分）で、少ないと塗られるまで動かなく見える。
-// 曖昧幅の文字が2桁で描かれても、ステータス行が80桁に収まる上限は20（1行が約77桁。30だと約97桁で折り返す）
+// claude セッションの行は先頭に段の名前が付くので、曖昧幅の文字を2桁で描く端末では80桁を超えうる（最長の段の名前で約98桁）。
+// 端末より長い分は右端で切れる（ui.mjs）ので折り返しはしない。マスを増やすほど、右端の経過と上限が切れやすくなる
 const PROGRESS_BAR_CELLS = 20
 
 // 待っている間に回すスピナーの絵柄。点字のスピナーは WGL4 に無いので ASCII にする
@@ -175,15 +176,52 @@ function joinLineParts({ clockTime, symbol, text }) {
 
 /**
  * claude セッション中の、その場更新するステータス行の本文を作る（TTY 専用）。
- * 経過は上限と同じ桁数に揃え、行の幅が揺れないようにする。
+ * 段の名前とその段の経過を先頭に置き、セッション全体の経過は上限と同じ桁数に揃えて、行の幅が揺れないようにする。
  *
- * @param {{ elapsedMs: number, limitMs: number }} params 経過時間と打ち切るまでの上限（どちらもミリ秒）
- * @returns {string} 例: `実行中  [████████░░░░░░░░░░░░]  24:31 / 60:00`
+ * @param {{ stageName: string, stageElapsedMs: number, elapsedMs: number, limitMs: number }} params いまの段の名前・その段の経過・セッション全体の経過・打ち切るまでの上限（時間はどれもミリ秒）
+ * @returns {string} 例: `実装後のテスト中 3:12  [████████░░░░░░░░░░░░]  24:31 / 60:00`
  */
-export function buildSessionProgressText({ elapsedMs, limitMs }) {
+export function buildSessionProgressText({ stageName, stageElapsedMs, elapsedMs, limitMs }) {
   const limitText = formatMinutesSeconds(limitMs)
   const elapsedText = formatMinutesSeconds(elapsedMs).padStart(limitText.length)
-  return `実行中  ${buildProgressBar(limitMs > 0 ? elapsedMs / limitMs : 0)}  ${elapsedText} / ${limitText}`
+  return `${stageName} ${formatMinutesSeconds(stageElapsedMs)}  ${buildProgressBar(limitMs > 0 ? elapsedMs / limitMs : 0)}  ${elapsedText} / ${limitText}`
+}
+
+/**
+ * claude セッション中に、非TTY へ追記する経過の行の本文を作る。
+ *
+ * @param {{ stageName: string, stageElapsedMs: number, elapsedMs: number, limitMs: number }} params いまの段の名前・その段の経過・セッション全体の経過・打ち切るまでの上限（時間はどれもミリ秒。buildSessionProgressText と同じ形）
+ * @returns {string} 例: `実装後のテスト中（この段 3分12秒）… 経過 24分31秒 / 上限60分`
+ */
+export function buildSessionProgressAppendText({ stageName, stageElapsedMs, elapsedMs, limitMs }) {
+  const limitMinutes = Math.round(limitMs / (MILLISECONDS_PER_SECOND * SECONDS_PER_MINUTE))
+  return `${stageName}（この段 ${formatElapsedTime(stageElapsedMs)}）… 経過 ${formatElapsedTime(elapsedMs)} / 上限${limitMinutes}分`
+}
+
+/**
+ * claude が使用制限のリセットを待っている間、ステータス行で段の名前の代わりに出す文を作る。
+ *
+ * @param {Date | null} resetsAt 使用制限がリセットされる時刻（イベントに無ければ null）
+ * @returns {string} 例: `使用制限の解除待ち（15:00:00 に解除）`・`使用制限の解除待ち（解除の時刻は不明）`
+ */
+export function buildUsageLimitWaitText(resetsAt) {
+  const resetText = resetsAt === null ? '解除の時刻は不明' : `${formatClockTime(resetsAt)} に解除`
+  return `使用制限の解除待ち（${resetText}）`
+}
+
+/**
+ * セッションの終わりに出す、段ごとの合計時間の1行を作る。
+ *
+ * @param {{ stageDurations: { stageName: string, totalMs: number }[], usageLimitWaitMs: number }} params 段の名前ごとの合計時間（並べたい順）と、そのうち使用制限のリセットを待った時間（どちらもミリ秒）
+ * @returns {string} 例: `段ごとの時間: 実装中 12分3秒 / 実装後のテスト中 5分2秒`（待った時間があれば末尾に `（うち使用制限の解除待ち 40分0秒）`）
+ */
+export function buildStageDurationsText({ stageDurations, usageLimitWaitMs }) {
+  const stageDurationTexts = stageDurations.map(
+    ({ stageName, totalMs }) => `${stageName} ${formatElapsedTime(totalMs)}`
+  )
+  const usageLimitWaitText =
+    usageLimitWaitMs > 0 ? `（うち使用制限の解除待ち ${formatElapsedTime(usageLimitWaitMs)}）` : ''
+  return `段ごとの時間: ${stageDurationTexts.join(' / ')}${usageLimitWaitText}`
 }
 
 /**
@@ -249,6 +287,32 @@ export function buildIssueBannerText({ issueNumber, title, branchName, workspace
     `${BANNER_INDENT}ブランチ: ${branchName}`,
     `${BANNER_INDENT}clone: ${workspaceDir}`
   ].join('\n')
+}
+
+/**
+ * 止まった Issue の続きを対話で開くコマンドを作る。clone は次の Issue のために別のブランチへ戻されうるので、
+ * ブランチへ切り替えてから会話を開く。
+ *
+ * @param {{ workspaceDir: string, branchName: string, sessionId: string }} target 作業した AI 専用 clone・トピックブランチ名・最後に走らせたセッションの ID
+ * @returns {string} 例: `cd /home/me/dev/auto-programmer/repo && git switch feat/issue-12 && claude --resume <セッション ID>`
+ */
+export function buildResumeSessionCommand({ workspaceDir, branchName, sessionId }) {
+  return [
+    `cd ${quoteShellArgument(workspaceDir)}`,
+    `git switch ${quoteShellArgument(branchName)}`,
+    `claude --resume ${quoteShellArgument(sessionId)}`
+  ].join(' && ')
+}
+
+/**
+ * シェルに貼ってそのまま1語として読まれるよう、要るときだけ単一引用符で囲む。
+ *
+ * @param {string} shellArgument コマンドに埋める値
+ * @returns {string} ASCII の英数字と `_ . / : @ -` だけならそのまま、それ以外を含めば `'…'`（中の `'` は `'\''` にする）
+ */
+function quoteShellArgument(shellArgument) {
+  if (/^[\w./:@-]+$/.test(shellArgument)) return shellArgument
+  return `'${shellArgument.replaceAll("'", "'\\''")}'`
 }
 
 /**

@@ -228,6 +228,7 @@ async function fixFailedCi({ issueNumber, workspaceDir, runState, attemptNumber,
   })
   record.ciFixExitCode = fixStatus.exitCode
   record.ciFixSignal = fixStatus.signal
+  record.ciFixSessionId = fixStatus.sessionId
   if (hasSessionSucceeded(fixStatus)) return true
   record.ciOutcome = '/auto-fix-ci のセッションが失敗しました'
   return false

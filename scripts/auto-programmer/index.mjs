@@ -79,7 +79,8 @@ import {
   hasSessionSucceeded,
   runAutoDevSession,
   runIssueCheckSession,
-  validateSessionEventLogDir
+  validateSessionEventLogDir,
+  validateUsageLimitWaitMaxMinutes
 } from './claudeSession.mjs'
 import { config } from './config.mjs'
 import { claimFirstConflictedPullRequest } from './conflictedPullRequestClaim.mjs'
@@ -142,6 +143,7 @@ async function main() {
   // 欠けたまま動かすと settings.json を継ぎ、対話の /model に引きずられる。Issue を拾う前に止める
   validateSessionModelSettings(config)
   validateSessionEventLogDir(config.sessionEventLogDir)
+  validateUsageLimitWaitMaxMinutes(config.usageLimitWaitMaxMinutes)
   // config.mjs は例外を投げられない（キーのコメントを見る）ので、使えない値の検査はここで、Issue を拾う前に行う
   const shouldSpeakIssueResult = isSpeechEnabled(config.enableSpeechEnvValue)
   // OS のアイドルスリープで sessionTimeoutMinutes の壁時計タイムアウトが実際の経過時間より早く
@@ -370,6 +372,7 @@ async function handOverOrImplement(issueNumber, workspaceDir, record) {
     })
     record.issueCheckExitCode = issueCheckStatus.exitCode
     record.issueCheckSignal = issueCheckStatus.signal
+    record.issueCheckSessionId = issueCheckStatus.sessionId
     if (!hasSessionSucceeded(issueCheckStatus)) {
       // 監査の結果が書き戻されたか分からないまま実装へ進むと、止めるべき Issue を実装しうる
       record.reasonNotToImplement = '/issue-check のセッションが失敗しました'
@@ -398,6 +401,7 @@ async function handOverOrImplement(issueNumber, workspaceDir, record) {
   })
   record.autoDevExitCode = autoDevStatus.exitCode
   record.autoDevSignal = autoDevStatus.signal
+  record.autoDevSessionId = autoDevStatus.sessionId
   if (!hasSessionSucceeded(autoDevStatus)) return 'session-failed'
   // /auto-dev が /issue-split で割った親は、差分も commit も無いまま終わる。ここで拾わないと、作られた子が誰にも載せられない。
   // commit した回は PR の CI を待たせる。引き継ぐと 'handed-over' になって CI を待たず、落ちた PR が直されずに残る

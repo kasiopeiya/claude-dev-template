@@ -77,6 +77,7 @@ async function resolveConflictAndWatchCi(
   })
   record.conflictResolutionExitCode = resolveStatus.exitCode
   record.conflictResolutionSignal = resolveStatus.signal
+  record.conflictResolutionSessionId = resolveStatus.sessionId
   if (!hasSessionSucceeded(resolveStatus)) return false
   return watchCiAndFix(
     {
