@@ -252,6 +252,32 @@ export function buildIssueBannerText({ issueNumber, title, branchName, workspace
 }
 
 /**
+ * 止まった Issue の続きを対話で開くコマンドを作る。clone は次の Issue のために別のブランチへ戻されうるので、
+ * ブランチへ切り替えてから会話を開く。
+ *
+ * @param {{ workspaceDir: string, branchName: string, sessionId: string }} target 作業した AI 専用 clone・トピックブランチ名・最後に走らせたセッションの ID
+ * @returns {string} 例: `cd /home/me/dev/auto-programmer/repo && git switch feat/issue-12 && claude --resume <セッション ID>`
+ */
+export function buildResumeSessionCommand({ workspaceDir, branchName, sessionId }) {
+  return [
+    `cd ${quoteShellArgument(workspaceDir)}`,
+    `git switch ${quoteShellArgument(branchName)}`,
+    `claude --resume ${quoteShellArgument(sessionId)}`
+  ].join(' && ')
+}
+
+/**
+ * シェルに貼ってそのまま1語として読まれるよう、要るときだけ単一引用符で囲む。
+ *
+ * @param {string} shellArgument コマンドに埋める値
+ * @returns {string} ASCII の英数字と `_ . / : @ -` だけならそのまま、それ以外を含めば `'…'`（中の `'` は `'\''` にする）
+ */
+function quoteShellArgument(shellArgument) {
+  if (/^[\w./:@-]+$/.test(shellArgument)) return shellArgument
+  return `'${shellArgument.replaceAll("'", "'\\''")}'`
+}
+
+/**
  * 端末での表示幅を数える。CJK・ハングル・全角英数など主な全角の文字は2桁、それ以外は1桁とみなす。
  * 絵文字など、この範囲に無い全角の文字と曖昧幅の文字も1桁に数えるので、揃える対象に使わない。
  *

@@ -14,6 +14,7 @@
 //   遅い理由や使用制限の状態は、イベントの中にしか無い（#2023）。CLI の JSON 出力形式は黙って変わりうるので、
 //   その形式への依存を小さく保つ手立ては sessionEventRelay.mjs が持つ。
 // - セッション ID はこちらで決めて `--session-id` で渡す。最初のイベントを待たずに、記録のファイル名が決まる。
+//   その ID を終了状態と一緒に返す。止まった Issue の続きを、人間が `claude --resume` で開けるようにするため（#2027）。
 
 import { mkdirSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
@@ -36,12 +37,14 @@ const MILLISECONDS_PER_MINUTE = 60 * 1000
 // 非TTY で経過時間を追記する間隔。1秒ごとの経過表示をそのまま追記すると、1セッションで数千行に膨らむ
 const ELAPSED_TIME_APPEND_INTERVAL_MS = 5 * MILLISECONDS_PER_MINUTE
 
+/** @typedef {{ exitCode: number, signal: string | null, sessionId: string }} FinishedSession 終えた claude セッションの終了状態（打ち切られたときは signal が入る）と、`--session-id` に渡したセッション ID */
+
 /**
  * `/issue-check #<Issue番号>` を無人セッションとして実行する。判定を Issue へ書き戻す手順は Skill が持ち、
  * 終了コード 0 は書き戻しが済んだことを保証しない。
  *
  * @param {{ issueNumber: number, workspaceDir: string, abortSignal: AbortSignal }} params 監査させる Issue の番号・セッションを動かす AI 専用 clone・中止の合図（runUnattendedSession を参照）
- * @returns {Promise<{ exitCode: number, signal: string | null }>} claude プロセスの終了状態（打ち切られたときは signal が入る）
+ * @returns {Promise<FinishedSession>} 終えたセッションの終了状態と ID
  * @throws {Error} claude を起動できなかったとき
  */
 export function runIssueCheckSession({ issueNumber, workspaceDir, abortSignal }) {
@@ -57,7 +60,7 @@ export function runIssueCheckSession({ issueNumber, workspaceDir, abortSignal })
  * `/auto-dev <Issue番号>` を無人セッションとして実行する。
  *
  * @param {{ issueNumber: number, workspaceDir: string, abortSignal: AbortSignal }} params 実装させる Issue の番号・セッションを動かす AI 専用 clone・中止の合図（runUnattendedSession を参照）
- * @returns {Promise<{ exitCode: number, signal: string | null }>} claude プロセスの終了状態（打ち切られたときは signal が入る）
+ * @returns {Promise<FinishedSession>} 終えたセッションの終了状態と ID
  * @throws {Error} claude を起動できなかったとき
  */
 export function runAutoDevSession({ issueNumber, workspaceDir, abortSignal }) {
@@ -72,7 +75,7 @@ export function runAutoDevSession({ issueNumber, workspaceDir, abortSignal }) {
  * `/auto-fix-ci <Issue番号> <run ID>` を無人セッションとして実行する。
  *
  * @param {{ issueNumber: number, runId: number, workspaceDir: string, abortSignal: AbortSignal }} params 直させる Issue の番号と、落ちた CI の run ID（どちらも数値なので、取り違えないよう名前で渡す）、セッションを動かす AI 専用 clone、中止の合図（runUnattendedSession を参照）
- * @returns {Promise<{ exitCode: number, signal: string | null }>} claude プロセスの終了状態（打ち切られたときは signal が入る）
+ * @returns {Promise<FinishedSession>} 終えたセッションの終了状態と ID
  * @throws {Error} claude を起動できなかったとき
  */
 export function runAutoFixCiSession({ issueNumber, runId, workspaceDir, abortSignal }) {
@@ -87,7 +90,7 @@ export function runAutoFixCiSession({ issueNumber, runId, workspaceDir, abortSig
  * `/auto-resolve-conflict <Issue番号>` を無人セッションとして実行する。clone は、衝突した PR のブランチへ切り替えてから渡す。
  *
  * @param {{ issueNumber: number, workspaceDir: string, abortSignal: AbortSignal }} params 衝突した PR の Issue の番号・セッションを動かす AI 専用 clone・中止の合図（runUnattendedSession を参照）
- * @returns {Promise<{ exitCode: number, signal: string | null }>} claude プロセスの終了状態（打ち切られたときは signal が入る）
+ * @returns {Promise<FinishedSession>} 終えたセッションの終了状態と ID
  * @throws {Error} claude を起動できなかったとき
  */
 export function runAutoResolveConflictSession({ issueNumber, workspaceDir, abortSignal }) {
@@ -128,7 +131,7 @@ export function hasSessionSucceeded({ exitCode, signal }) {
  * スラッシュコマンド1つを無人セッションとして実行する。
  *
  * @param {{ slashCommand: string, workspaceDir: string, abortSignal: AbortSignal }} params 実行するスラッシュコマンド（引数を含む）・セッションを動かす AI 専用 clone・中止の合図（中止されると reason のシグナルを claude へ子孫ごと送る）
- * @returns {Promise<{ exitCode: number, signal: string | null }>} claude プロセスの終了状態（打ち切られたときは signal が入る）
+ * @returns {Promise<FinishedSession>} 終えたセッションの終了状態と ID
  * @throws {Error} claude を起動できなかったとき
  */
 async function runUnattendedSession({ slashCommand, workspaceDir, abortSignal }) {
@@ -169,7 +172,7 @@ async function runUnattendedSession({ slashCommand, workspaceDir, abortSignal })
   // runStreamingAsync は出力を読み切ってから返るので、改行で終わらない最後の行はここで処理する
   sessionEventRelay.flush()
   showSessionOutcome(slashCommand, exitStatus, Date.now() - startedAt)
-  return exitStatus
+  return { ...exitStatus, sessionId }
 }
 
 /**

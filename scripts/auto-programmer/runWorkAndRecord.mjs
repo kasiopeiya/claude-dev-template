@@ -15,6 +15,7 @@ import { clearInFlightIssueNumber, setInFlightIssueNumber } from './stopSignals.
 import { showError, showInfo, showSuccess, showWarning } from './ui.mjs'
 import {
   alignLabeledValues,
+  buildResumeSessionCommand,
   collapseToSingleLine,
   formatElapsedTime,
   formatErrorMessage,
@@ -25,7 +26,7 @@ import {
  * Issue 1件ぶんの作業を走らせ、途中で落ちても結果を記録する。予定した終わり方以外で終えたら、記録の前に `needs-human-check` を付ける
  * （付けられなくても投げない）。
  *
- * @param {{ record: Record<string, unknown> & { issueNumber: number }, runWork: (record: Record<string, unknown>, workStartedAt: string) => Promise<boolean>, readPullRequestUrl: () => string | null, speakRunOutcome?: (runOutcome: 'failed' | 'needs-human-attention' | 'handed-over-to-sub-issues' | 'completed') => void }} params 記録の初期値・作業（受け取った記録へ結果を書き足し、作業を始めた時刻（ISO 8601。記録の `sessionStartedAt` と同じ値）を受け取り、走らせた claude セッションがすべて正常終了したら true を返す）・記録に残す PR の URL を引く関数（作業の後に呼ぶ）・締めの結果の分類を読み上げる関数（画面の締めの後に呼ぶ。省けば読み上げない）
+ * @param {{ record: Record<string, unknown> & { issueNumber: number, branchName: string, workspaceDir: string }, runWork: (record: Record<string, unknown>, workStartedAt: string) => Promise<boolean>, readPullRequestUrl: () => string | null, speakRunOutcome?: (runOutcome: 'failed' | 'needs-human-attention' | 'handed-over-to-sub-issues' | 'completed') => void }} params 記録の初期値・作業（受け取った記録へ結果を書き足し、作業を始めた時刻（ISO 8601。記録の `sessionStartedAt` と同じ値）を受け取り、走らせた claude セッションがすべて正常終了したら true を返す）・記録に残す PR の URL を引く関数（作業の後に呼ぶ）・締めの結果の分類を読み上げる関数（画面の締めの後に呼ぶ。省けば読み上げない）
  * @returns {Promise<boolean>} 走らせた claude セッションがすべて正常終了したら true（起動できなかった・打ち切られた・0 以外で終わった・途中で例外が出たら false）
  * @throws {Error} 記録ファイルへ書けなかったとき
  */
@@ -60,8 +61,9 @@ export async function runWorkAndRecord({ record, runWork, readPullRequestUrl, sp
  * Issue 1件の締めとして、所要時間・CI の結果・PR・記録先をまとめて表示する。
  *
  * 締めの記号は、結果の分類（decideRunOutcome）で決める。✗ は失敗、⚠ は人間の手当てが要る回、それ以外は ✓ である。
+ * 人間の手当てが要る回は、最後に走らせたセッションの続きを開くコマンドも出す（#2027）。
  *
- * @param {{ issueNumber: number, sessionStartedAt: string, finishedAt: string, pullRequestUrl: string | null, ciOutcome?: string, isCiPassed?: boolean, isClosedWithoutChanges?: boolean }} record 記録した内容
+ * @param {{ issueNumber: number, sessionStartedAt: string, finishedAt: string, pullRequestUrl: string | null, ciOutcome?: string, isCiPassed?: boolean, isClosedWithoutChanges?: boolean, workspaceDir: string, branchName: string }} record 記録した内容（セッション ID は pickLastSessionId を参照）
  * @param {'failed' | 'needs-human-attention' | 'handed-over-to-sub-issues' | 'completed'} runOutcome decideRunOutcome が決めた結果の分類
  * @returns {void}
  */
@@ -94,7 +96,36 @@ function showRunSummary(record, runOutcome) {
     })
   }
   details.push({ label: '記録', value: config.runLogPath, show: showInfo })
+  const lastSessionId = pickLastSessionId(record)
+  // 続きを人間が引き取るのは手当てが要る回だけなので、そのときだけ出す
+  if (runOutcome === 'needs-human-attention' && lastSessionId) {
+    details.push({
+      label: '続き',
+      value: buildResumeSessionCommand({
+        workspaceDir: record.workspaceDir,
+        branchName: record.branchName,
+        sessionId: lastSessionId
+      }),
+      show: showInfo
+    })
+  }
   /* eslint-enable id-denylist */
   const lines = alignLabeledValues(details)
   details.forEach(({ show }, index) => show(lines[index]))
+}
+
+/**
+ * 最後に走らせた claude セッションの ID を記録から引く。セッションは監査（または衝突の解消）→ 実装 → CI の修正の順に走り、
+ * 後の回ほど続きに近いので、後に走る種類から先に見る。実装と衝突の解消は同じ記録に並ばない。
+ *
+ * @param {{ issueCheckSessionId?: string, autoDevSessionId?: string, ciFixSessionId?: string, conflictResolutionSessionId?: string }} record 記録した内容
+ * @returns {string | undefined} セッション ID（1つも走らせていなければ undefined）
+ */
+function pickLastSessionId(record) {
+  return (
+    record.ciFixSessionId ??
+    record.autoDevSessionId ??
+    record.conflictResolutionSessionId ??
+    record.issueCheckSessionId
+  )
 }
