@@ -99,8 +99,8 @@ export const config = {
   // Issue 1件につき1行を追記する記録。clone の外に置く（clone は毎回デフォルトブランチまで戻されるため）
   runLogPath: resolve(autoProgrammerHomeDir, 'runs.jsonl'),
 
-  // claude セッション1つにつき1ファイル、セッション中のイベント（stream-json の全行）を残すディレクトリ。
-  // runLogPath と同じ理由で clone の外に置く。キーが無い config.mjs（同期した利用先の古いもの）では、Issue を拾う前に止まる
+  // claude セッション1つにつき1ファイル、セッション中のイベント（先頭の見出しの行・stream-json の全行・最後の終わりの行）を残すディレクトリ。
+  // runLogPath と同じ理由で clone の外に置く。キーが無い config.mjs（同期した利用先の古いもの）では、Issue を拾う前に止まり、画面も起動しない
   sessionEventLogDir: resolve(autoProgrammerHomeDir, 'session-events'),
 
   dashboard: {

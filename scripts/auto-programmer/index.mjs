@@ -367,6 +367,7 @@ async function handOverOrImplement(issueNumber, workspaceDir, record) {
   } else {
     const issueCheckStatus = await runIssueCheckSession({
       issueNumber,
+      issueTitle: record.issueTitle,
       workspaceDir,
       abortSignal: stopSignal
     })
@@ -396,6 +397,7 @@ async function handOverOrImplement(issueNumber, workspaceDir, record) {
   const headShaBeforeAutoDev = readLocalHeadSha(workspaceDir)
   const autoDevStatus = await runAutoDevSession({
     issueNumber,
+    issueTitle: record.issueTitle,
     workspaceDir,
     abortSignal: stopSignal
   })
