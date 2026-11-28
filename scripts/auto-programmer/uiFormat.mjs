@@ -117,7 +117,7 @@ function toWholeSeconds(milliseconds) {
  * @param {number} milliseconds 経過時間（ミリ秒）
  * @returns {string} `M:SS`（例: `2:31`・`60:00`。60分を超えても時間に繰り上げない）
  */
-function formatMinutesSeconds(milliseconds) {
+export function formatMinutesSeconds(milliseconds) {
   const totalSeconds = toWholeSeconds(milliseconds)
   const minutes = Math.floor(totalSeconds / SECONDS_PER_MINUTE)
   const seconds = totalSeconds % SECONDS_PER_MINUTE

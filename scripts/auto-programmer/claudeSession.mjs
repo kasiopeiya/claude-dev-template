@@ -23,12 +23,17 @@
 // - セッション ID はこちらで決めて `--session-id` で渡す。最初のイベントを待たずに、記録のファイル名が決まる。
 //   その ID を終了状態と一緒に返す。止まった Issue の続きを、人間が `claude --resume` で開けるようにするため（#2027）。
 
-import { mkdirSync } from 'node:fs'
+import { appendFileSync, mkdirSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { isAbsolute, resolve } from 'node:path'
 
 import { TechnicalError } from '../lib/errors.mjs'
 import { config } from './config.mjs'
+import {
+  buildSessionEndLine,
+  buildSessionEventLogFileName,
+  buildSessionStartHeaderLine
+} from './sessionEventLog.mjs'
 import { createSessionEventRelay } from './sessionEventRelay.mjs'
 import { buildSessionModelArgs } from './sessionModel.mjs'
 import { createSessionStageTimeline, sumStageDurations } from './sessionStage.mjs'
@@ -40,6 +45,7 @@ import {
   buildStageDurationsText,
   buildUsageLimitWaitText,
   formatElapsedTime,
+  formatErrorMessage,
   pickSpinnerFrame
 } from './uiFormat.mjs'
 import {
@@ -65,14 +71,16 @@ const RATE_LIMIT_REJECTED_STATUS = 'rejected'
  * `/issue-check #<Issue番号>` を無人セッションとして実行する。判定を Issue へ書き戻す手順は Skill が持ち、
  * 終了コード 0 は書き戻しが済んだことを保証しない。
  *
- * @param {{ issueNumber: number, workspaceDir: string, abortSignal: AbortSignal }} params 監査させる Issue の番号・セッションを動かす AI 専用 clone・中止の合図（runUnattendedSession を参照）
+ * @param {{ issueNumber: number, issueTitle?: string, workspaceDir: string, abortSignal: AbortSignal }} params 監査させる Issue の番号・タイトル（イベントの記録の見出しの行に残す。省いてよい）・セッションを動かす AI 専用 clone・中止の合図（runUnattendedSession を参照）
  * @returns {Promise<FinishedSession>} 終えたセッションの終了状態と ID
  * @throws {Error} claude を起動できなかったとき
  */
-export function runIssueCheckSession({ issueNumber, workspaceDir, abortSignal }) {
+export function runIssueCheckSession({ issueNumber, issueTitle, workspaceDir, abortSignal }) {
   // `#` を付ける。素の数字は /issue-check が件数として読む
   return runUnattendedSession({
     slashCommand: `/issue-check #${issueNumber}`,
+    issueNumber,
+    issueTitle,
     workspaceDir,
     abortSignal
   })
@@ -81,13 +89,15 @@ export function runIssueCheckSession({ issueNumber, workspaceDir, abortSignal })
 /**
  * `/auto-dev <Issue番号>` を無人セッションとして実行する。
  *
- * @param {{ issueNumber: number, workspaceDir: string, abortSignal: AbortSignal }} params 実装させる Issue の番号・セッションを動かす AI 専用 clone・中止の合図（runUnattendedSession を参照）
+ * @param {{ issueNumber: number, issueTitle?: string, workspaceDir: string, abortSignal: AbortSignal }} params 実装させる Issue の番号・タイトル（イベントの記録の見出しの行に残す。省いてよい）・セッションを動かす AI 専用 clone・中止の合図（runUnattendedSession を参照）
  * @returns {Promise<FinishedSession>} 終えたセッションの終了状態と ID
  * @throws {Error} claude を起動できなかったとき
  */
-export function runAutoDevSession({ issueNumber, workspaceDir, abortSignal }) {
+export function runAutoDevSession({ issueNumber, issueTitle, workspaceDir, abortSignal }) {
   return runUnattendedSession({
     slashCommand: `/auto-dev ${issueNumber}`,
+    issueNumber,
+    issueTitle,
     workspaceDir,
     abortSignal
   })
@@ -96,13 +106,15 @@ export function runAutoDevSession({ issueNumber, workspaceDir, abortSignal }) {
 /**
  * `/auto-fix-ci <Issue番号> <run ID>` を無人セッションとして実行する。
  *
- * @param {{ issueNumber: number, runId: number, workspaceDir: string, abortSignal: AbortSignal }} params 直させる Issue の番号と、落ちた CI の run ID（どちらも数値なので、取り違えないよう名前で渡す）、セッションを動かす AI 専用 clone、中止の合図（runUnattendedSession を参照）
+ * @param {{ issueNumber: number, issueTitle?: string, runId: number, workspaceDir: string, abortSignal: AbortSignal }} params 直させる Issue の番号とタイトル（イベントの記録の見出しの行に残す。省いてよい）、落ちた CI の run ID（番号と run ID はどちらも数値なので、取り違えないよう名前で渡す）、セッションを動かす AI 専用 clone、中止の合図（runUnattendedSession を参照）
  * @returns {Promise<FinishedSession>} 終えたセッションの終了状態と ID
  * @throws {Error} claude を起動できなかったとき
  */
-export function runAutoFixCiSession({ issueNumber, runId, workspaceDir, abortSignal }) {
+export function runAutoFixCiSession({ issueNumber, issueTitle, runId, workspaceDir, abortSignal }) {
   return runUnattendedSession({
     slashCommand: `/auto-fix-ci ${issueNumber} ${runId}`,
+    issueNumber,
+    issueTitle,
     workspaceDir,
     abortSignal
   })
@@ -111,13 +123,20 @@ export function runAutoFixCiSession({ issueNumber, runId, workspaceDir, abortSig
 /**
  * `/auto-resolve-conflict <Issue番号>` を無人セッションとして実行する。clone は、衝突した PR のブランチへ切り替えてから渡す。
  *
- * @param {{ issueNumber: number, workspaceDir: string, abortSignal: AbortSignal }} params 衝突した PR の Issue の番号・セッションを動かす AI 専用 clone・中止の合図（runUnattendedSession を参照）
+ * @param {{ issueNumber: number, issueTitle?: string, workspaceDir: string, abortSignal: AbortSignal }} params 衝突した PR の Issue の番号・タイトル（イベントの記録の見出しの行に残す。省いてよい）・セッションを動かす AI 専用 clone・中止の合図（runUnattendedSession を参照）
  * @returns {Promise<FinishedSession>} 終えたセッションの終了状態と ID
  * @throws {Error} claude を起動できなかったとき
  */
-export function runAutoResolveConflictSession({ issueNumber, workspaceDir, abortSignal }) {
+export function runAutoResolveConflictSession({
+  issueNumber,
+  issueTitle,
+  workspaceDir,
+  abortSignal
+}) {
   return runUnattendedSession({
     slashCommand: `/auto-resolve-conflict ${issueNumber}`,
+    issueNumber,
+    issueTitle,
     workspaceDir,
     abortSignal
   })
@@ -152,11 +171,17 @@ export function hasSessionSucceeded({ exitCode, signal }) {
 /**
  * スラッシュコマンド1つを無人セッションとして実行する。
  *
- * @param {{ slashCommand: string, workspaceDir: string, abortSignal: AbortSignal }} params 実行するスラッシュコマンド（引数を含む）・セッションを動かす AI 専用 clone・中止の合図（中止されると reason のシグナルを claude へ子孫ごと送る）
+ * @param {{ slashCommand: string, issueNumber: number, issueTitle?: string, workspaceDir: string, abortSignal: AbortSignal }} params 実行するスラッシュコマンド（引数を含む）・対象の Issue の番号とタイトル（イベントの記録の見出しの行に残す。タイトルは省いてよい）・セッションを動かす AI 専用 clone・中止の合図（中止されると reason のシグナルを claude へ子孫ごと送る）
  * @returns {Promise<FinishedSession>} 終えたセッションの終了状態と ID
  * @throws {Error} claude を起動できなかったとき
  */
-async function runUnattendedSession({ slashCommand, workspaceDir, abortSignal }) {
+async function runUnattendedSession({
+  slashCommand,
+  issueNumber,
+  issueTitle,
+  workspaceDir,
+  abortSignal
+}) {
   showInfo(`▶ ${slashCommand} を実行`)
   const timeoutMs = config.sessionTimeoutMinutes * MILLISECONDS_PER_MINUTE
   const startedAtMs = Date.now()
@@ -165,33 +190,35 @@ async function runUnattendedSession({ slashCommand, workspaceDir, abortSignal })
   // 待たせるか（環境変数）と時計を止めるかを、同じ1つの値で決める。片方だけ効くと、待つ間に打ち切られる
   const usageLimitWaitMaxMs = readUsageLimitWaitMaxMs()
   const usageLimitClockPause = createUsageLimitClockPause({ maxWaitMs: usageLimitWaitMaxMs })
-  const sessionEventRelay = createSessionEventRelay({
-    eventLogFilePath: prepareSessionEventLogFilePath({
-      startedAt: new Date(startedAtMs),
-      slashCommand,
-      sessionId
-    }),
-    onSessionEvent: (sessionEvent) => {
-      const receivedAtMs = Date.now()
-      stageTimeline.recordSessionEvent(sessionEvent, receivedAtMs)
-      usageLimitClockPause.recordSessionEvent(sessionEvent, receivedAtMs)
-    }
+  const eventLogFilePath = prepareSessionEventLogFile({
+    startedAt: new Date(startedAtMs),
+    slashCommand,
+    sessionId,
+    issueNumber,
+    issueTitle
   })
-  const exitStatus = await runStreamingAsync(
-    'claude',
-    buildClaudeSessionArgs({ slashCommand, sessionId }),
-    {
-      cwd: workspaceDir,
-      extraEnv: buildUnattendedSessionEnv(usageLimitWaitMaxMs),
-      timeoutMs,
-      readPausedMs: () => usageLimitClockPause.readPausedMs(Date.now()),
-      abortSignal,
-      onTick: createSessionProgressReporter({ stageTimeline, usageLimitClockPause, timeoutMs }),
-      onOutput: sessionEventRelay.onOutput
-    }
-  )
-  // runStreamingAsync は出力を読み切ってから返るので、改行で終わらない最後の行はここで処理する
-  sessionEventRelay.flush()
+  const sessionEventRelay = createSessionEventRelay({
+    eventLogFilePath,
+    onSessionEvent: createSessionEventRecorder({ stageTimeline, usageLimitClockPause })
+  })
+  const exitStatus = await runMarkingSessionEnd(eventLogFilePath, async () => {
+    const claudeExitStatus = await runStreamingAsync(
+      'claude',
+      buildClaudeSessionArgs({ slashCommand, sessionId }),
+      {
+        cwd: workspaceDir,
+        extraEnv: buildUnattendedSessionEnv(usageLimitWaitMaxMs),
+        timeoutMs,
+        readPausedMs: () => usageLimitClockPause.readPausedMs(Date.now()),
+        abortSignal,
+        onTick: createSessionProgressReporter({ stageTimeline, usageLimitClockPause, timeoutMs }),
+        onOutput: sessionEventRelay.onOutput
+      }
+    )
+    // runStreamingAsync は出力を読み切ってから返るので、改行で終わらない最後の行はここで処理する
+    sessionEventRelay.flush()
+    return claudeExitStatus
+  })
   const finishedAtMs = Date.now()
   showSessionOutcome(slashCommand, exitStatus, finishedAtMs - startedAtMs)
   showStageDurations({ stageTimeline, usageLimitClockPause, finishedAtMs })
@@ -439,32 +466,81 @@ function buildClaudeSessionArgs({ slashCommand, sessionId }) {
 }
 
 /**
- * セッション1つぶんのイベントを残すファイルのパスを決め、置き場のディレクトリを作る。
+ * セッション1つぶんのイベントを残すファイルを作り、パスを返す。置き場のディレクトリを作り、最初の行に見出しの行
+ * （sessionEventLog.mjs の buildSessionStartHeaderLine）を書く。
  * ディレクトリは起動前に作る。出力の中継中に作れず例外になると、捕まえる場所が無く、このツールごと落ちて claude だけが残る。
  *
- * @param {{ startedAt: Date, slashCommand: string, sessionId: string }} sessionIdentity セッションの開始時刻・実行するスラッシュコマンド・セッション ID
+ * @param {{ startedAt: Date, slashCommand: string, sessionId: string, issueNumber: number, issueTitle?: string }} sessionIdentity セッションの開始時刻・実行するスラッシュコマンド・セッション ID・対象の Issue の番号とタイトル（省いてよい）
  * @returns {string} イベントを追記するファイルの絶対パス
+ * @throws {Error} ディレクトリを作れなかったとき
  */
-function prepareSessionEventLogFilePath({ startedAt, slashCommand, sessionId }) {
+function prepareSessionEventLogFile({
+  startedAt,
+  slashCommand,
+  sessionId,
+  issueNumber,
+  issueTitle
+}) {
   mkdirSync(config.sessionEventLogDir, { recursive: true })
-  return resolve(
+  const eventLogFilePath = resolve(
     config.sessionEventLogDir,
     buildSessionEventLogFileName({ startedAt, slashCommand, sessionId })
   )
+  appendSessionEventLogLine(
+    eventLogFilePath,
+    buildSessionStartHeaderLine({ issueNumber, issueTitle, slashCommand, startedAt })
+  )
+  return eventLogFilePath
 }
 
 /**
- * セッション1つぶんのイベントを残すファイルの名前を作る。開始時刻・スラッシュコマンド・セッション ID の順に並べる。
- * 開始時刻を先頭に置くのは、名前の順に並べれば古い順になり、実行記録（runs.jsonl）の時刻から引けるため。
- * 時刻の `:` は Windows のファイル名に使えないので `-` に置き換える。
+ * 受け取ったイベントを、段の区切りと使用制限の時計の両方へ、同じ受け取り時刻で渡す関数を作る。
  *
- * @param {{ startedAt: Date, slashCommand: string, sessionId: string }} sessionIdentity セッションの開始時刻・実行するスラッシュコマンド（引数を含む）・`claude --session-id` に渡したセッション ID
- * @returns {string} ファイル名（例：`2026-11-28T01-35-37-123Z-auto-dev-2023-<セッション ID>.jsonl`）
+ * @param {{ stageTimeline: ReturnType<typeof createSessionStageTimeline>, usageLimitClockPause: ReturnType<typeof createUsageLimitClockPause> }} params 段の区切り・使用制限の時計
+ * @returns {(sessionEvent: Record<string, any>) => void} イベントを受ける関数
  */
-function buildSessionEventLogFileName({ startedAt, slashCommand, sessionId }) {
-  const sortableTimestamp = startedAt.toISOString().replaceAll(/[:.]/g, '-')
-  const slashCommandPart = slashCommand.replaceAll(/[^A-Za-z0-9]+/g, '-').replaceAll(/^-|-$/g, '')
-  return `${sortableTimestamp}-${slashCommandPart}-${sessionId}.jsonl`
+function createSessionEventRecorder({ stageTimeline, usageLimitClockPause }) {
+  return (sessionEvent) => {
+    const receivedAtMs = Date.now()
+    stageTimeline.recordSessionEvent(sessionEvent, receivedAtMs)
+    usageLimitClockPause.recordSessionEvent(sessionEvent, receivedAtMs)
+  }
+}
+
+/**
+ * セッションを動かし、終わり方によらず、イベントの記録の最後に終わりの行を書く。
+ * 打ち切り・中止・起動の失敗では、claude が終わりのイベント（`result`）を残さない。終わったことを知っているこちらが書き、
+ * ダッシュボードが終わったセッションを動いていると見誤らないようにする。
+ *
+ * @template T
+ * @param {string} eventLogFilePath イベントを追記するファイルの絶対パス
+ * @param {() => Promise<T>} runSession セッションを動かす関数
+ * @returns {Promise<T>} runSession の結果
+ */
+async function runMarkingSessionEnd(eventLogFilePath, runSession) {
+  try {
+    return await runSession()
+  } finally {
+    appendSessionEventLogLine(eventLogFilePath, buildSessionEndLine(new Date()))
+  }
+}
+
+/**
+ * イベントの記録に、Auto Programmer が書く行（見出しの行・終わりの行）を足す。書けなければ警告を出して続ける。
+ * 記録は診断のためのもので、書けないことで Issue の処理を止めない（sessionEventRelay.mjs と同じ扱い）。
+ *
+ * @param {string} eventLogFilePath イベントを追記するファイルの絶対パス
+ * @param {string} line 足す行（改行で終わる）
+ * @returns {void}
+ */
+function appendSessionEventLogLine(eventLogFilePath, line) {
+  try {
+    appendFileSync(eventLogFilePath, line)
+  } catch (error) {
+    showWarning(
+      `イベントの記録に書けませんでした（${eventLogFilePath}）: ${formatErrorMessage(error)}`
+    )
+  }
 }
 
 /**

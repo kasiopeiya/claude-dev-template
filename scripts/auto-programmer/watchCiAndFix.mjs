@@ -222,6 +222,7 @@ async function fixFailedCi({ issueNumber, workspaceDir, runState, attemptNumber,
   )
   const fixStatus = await runAutoFixCiSession({
     issueNumber,
+    issueTitle: record.issueTitle,
     runId: runState.runId,
     workspaceDir,
     abortSignal: stopSignal

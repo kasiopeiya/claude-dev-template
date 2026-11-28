@@ -53,7 +53,7 @@ function lookUpSessionStageName(commandOrSkillName) {
  * @param {Record<string, unknown>} sessionEvent stream-json の1行を読んだイベント
  * @returns {string | null} `Skill` の `tool_use` の `input.skill`（1つのイベントに複数あれば最後のもの）。無ければ null
  */
-function pickInvokedSkillName(sessionEvent) {
+export function pickInvokedSkillName(sessionEvent) {
   if (sessionEvent.type !== 'assistant' || typeof sessionEvent.parent_tool_use_id === 'string')
     return null
   const messageContent = /** @type {{ content?: unknown } | undefined} */ (sessionEvent.message)
@@ -70,7 +70,7 @@ function pickInvokedSkillName(sessionEvent) {
  * セッション1つぶんの段の移り変わりを記録する入れ物を作る。最初の段はセッションのコマンドで決まる。
  *
  * @param {{ slashCommand: string, startedAtMs: number }} params セッションのスラッシュコマンド（引数を含む）・セッションを始めた時刻（ミリ秒）
- * @returns {{ recordSessionEvent: (sessionEvent: Record<string, unknown>, atMs: number) => void, readCurrentStage: () => { stageName: string, startedAtMs: number }, finish: (atMs: number) => SessionStage[] }} イベントを受けて段を切り替える関数・いまの段を返す関数・いまの段を閉じて、終わった段を古い順に返す関数
+ * @returns {{ recordSessionEvent: (sessionEvent: Record<string, unknown>, atMs: number) => void, recordInvokedSkillName: (skillName: string, atMs: number) => void, readCurrentStage: () => { stageName: string, startedAtMs: number }, finish: (atMs: number) => SessionStage[] }} イベントを受けて段を切り替える関数・起動された Skill の名前（pickInvokedSkillName で取り出したもの）を受けて段を切り替える関数・いまの段を返す関数・いまの段を閉じて、終わった段を古い順に返す関数
  */
 export function createSessionStageTimeline({ slashCommand, startedAtMs }) {
   /** @type {SessionStage[]} */
@@ -80,17 +80,21 @@ export function createSessionStageTimeline({ slashCommand, startedAtMs }) {
   const closeCurrentStage = (atMs) => {
     finishedStages.push({ ...currentStage, finishedAtMs: atMs })
   }
+  const recordInvokedSkillName = (skillName, atMs) => {
+    const stageName = lookUpSessionStageName(skillName)
+    // 同じ Skill を続けて起動しても、段は1つのまま伸ばす
+    if (stageName === currentStage.stageName) return
+    closeCurrentStage(atMs)
+    currentStage = { stageName, startedAtMs: atMs }
+  }
 
   return {
     recordSessionEvent: (sessionEvent, atMs) => {
       const skillName = pickInvokedSkillName(sessionEvent)
-      if (skillName === null) return
-      const stageName = lookUpSessionStageName(skillName)
-      // 同じ Skill を続けて起動しても、段は1つのまま伸ばす
-      if (stageName === currentStage.stageName) return
-      closeCurrentStage(atMs)
-      currentStage = { stageName, startedAtMs: atMs }
+      if (skillName !== null) recordInvokedSkillName(skillName, atMs)
     },
+    // 記録を読み直す側（sessionEventLog.mjs）は、イベントを全部持たずに Skill の名前と時刻だけを持つので、名前で受ける入口を分ける
+    recordInvokedSkillName,
     readCurrentStage: () => ({ ...currentStage }),
     finish: (atMs) => {
       closeCurrentStage(atMs)
