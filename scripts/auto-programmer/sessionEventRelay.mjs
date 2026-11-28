@@ -6,7 +6,8 @@
 //   画面に出すのは文章だけにする。イベントをそのまま流すと、人間が読めない JSON で埋まる。
 // - claude の JSON 出力形式は Anthropic が決め、黙って変わりうる。
 //   形式が変わっても壊れ方を小さくするため、JSON として読めない行は捨てずに画面へそのまま流し、読めた行は
-//   加工せずに残す。中身の名前に頼るのは、画面へ出す文章を選ぶところだけにする。
+//   加工せずに残す。ここが中身の名前に頼るのは、画面へ出す文章を選ぶところだけにする。読めたイベントは
+//   呼び出し側へそのまま渡し、段の切り替えなど中身の読み方はそれぞれの持ち主（sessionStage.mjs など）が決める。
 // - 失敗したセッションの理由（is_error の result）も画面に出す。無人実行で人間が最初に見るのは画面である。
 // - 行の区切りはバイト列のまま探す。チャンクは行の途中でも、日本語の1文字の途中でも切れて届くので、
 //   チャンクごとに文字列へ直すと文字が化ける。改行のバイトは UTF-8 の多バイト文字の中に現れない。
@@ -22,10 +23,10 @@ const LINE_FEED_BYTE = 0x0a
 /**
  * claude セッションの出力の中継先を作る。標準出力は行ごとにイベントとして読み、標準エラー出力はそのまま画面へ流す。
  *
- * @param {{ eventLogFilePath: string }} params イベントを追記する JSONL のパス（置き場のディレクトリは呼び出し側が作っておく）
+ * @param {{ eventLogFilePath: string, onSessionEvent: (sessionEvent: Record<string, unknown>) => void }} params イベントを追記する JSONL のパス（置き場のディレクトリは呼び出し側が作っておく）と、JSON のオブジェクトとして読めたイベントを1件ずつ受け取る関数
  * @returns {{ onOutput: (streamName: 'stdout' | 'stderr', chunk: Buffer) => void, flush: () => void }} 子の出力の中継先と、プロセスが終わった後に改行で終わっていない最後の行を処理する関数
  */
-export function createSessionEventRelay({ eventLogFilePath }) {
+export function createSessionEventRelay({ eventLogFilePath, onSessionEvent }) {
   let pendingStdoutBytes = Buffer.alloc(0)
   let isEventLogWritable = true
 
@@ -49,6 +50,7 @@ export function createSessionEventRelay({ eventLogFilePath }) {
       return
     }
     appendEventLine(line)
+    onSessionEvent(sessionEvent)
     if (screenText !== null)
       relayChildProcessOutput('stdout', Buffer.from(endWithLineFeed(screenText)))
   }

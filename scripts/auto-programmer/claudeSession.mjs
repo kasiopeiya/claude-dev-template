@@ -10,6 +10,8 @@
 //   無音のままだと、人間は固まったのか動いているのかを見分けられない（Issue #782）。TTY では上限までの
 //   残りが一目で分かるよう、スピナーとプログレスバーで出す。
 // - セッションの終わりに、終了状態と所要時間の行を出す。無いと、何分かかったかを時刻の引き算でしか知れない。
+// - ステータス行とセッションの終わりに、いま何の段か（どの Skill を進めているか）と段ごとの時間を出す。全体の経過だけでは、
+//   実装中なのか実装後のテスト中なのかを見分けられず、遅い回の原因を直せない（#2025）。段の区切りの規則は sessionStage.mjs が持つ。
 // - stream-json（イベントを1行1件の JSON で流す出力形式）で起動し、イベントをセッションごとのファイルに残す。
 //   遅い理由や使用制限の状態は、イベントの中にしか無い（#2023）。CLI の JSON 出力形式は黙って変わりうるので、
 //   その形式への依存を小さく保つ手立ては sessionEventRelay.mjs が持つ。
@@ -24,9 +26,16 @@ import { TechnicalError } from '../lib/errors.mjs'
 import { config } from './config.mjs'
 import { createSessionEventRelay } from './sessionEventRelay.mjs'
 import { buildSessionModelArgs } from './sessionModel.mjs'
+import { createSessionStageTimeline, sumStageDurations } from './sessionStage.mjs'
 import { runStreamingAsync } from './shell.mjs'
 import { createThrottledStatusLine, showInfo, showSuccess, showWarning } from './ui.mjs'
-import { buildSessionProgressText, formatElapsedTime, pickSpinnerFrame } from './uiFormat.mjs'
+import {
+  buildSessionProgressAppendText,
+  buildSessionProgressText,
+  buildStageDurationsText,
+  formatElapsedTime,
+  pickSpinnerFrame
+} from './uiFormat.mjs'
 import {
   UNATTENDED_SESSION_ENV_NAME,
   UNATTENDED_SESSION_ENV_VALUE
@@ -137,17 +146,16 @@ export function hasSessionSucceeded({ exitCode, signal }) {
 async function runUnattendedSession({ slashCommand, workspaceDir, abortSignal }) {
   showInfo(`▶ ${slashCommand} を実行`)
   const timeoutMs = config.sessionTimeoutMinutes * MILLISECONDS_PER_MINUTE
-  const showSessionProgress = createThrottledStatusLine({
-    minAppendIntervalMs: ELAPSED_TIME_APPEND_INTERVAL_MS
-  })
-  const startedAt = Date.now()
+  const startedAtMs = Date.now()
   const sessionId = randomUUID()
+  const stageTimeline = createSessionStageTimeline({ slashCommand, startedAtMs })
   const sessionEventRelay = createSessionEventRelay({
     eventLogFilePath: prepareSessionEventLogFilePath({
-      startedAt: new Date(startedAt),
+      startedAt: new Date(startedAtMs),
       slashCommand,
       sessionId
-    })
+    }),
+    onSessionEvent: (sessionEvent) => stageTimeline.recordSessionEvent(sessionEvent, Date.now())
   })
   const exitStatus = await runStreamingAsync(
     'claude',
@@ -158,21 +166,55 @@ async function runUnattendedSession({ slashCommand, workspaceDir, abortSignal })
       extraEnv: { [UNATTENDED_SESSION_ENV_NAME]: UNATTENDED_SESSION_ENV_VALUE },
       timeoutMs,
       abortSignal,
-      onTick: (elapsedMs) =>
-        showSessionProgress(
-          `実行中… 経過 ${formatElapsedTime(elapsedMs)} / 上限${config.sessionTimeoutMinutes}分`,
-          {
-            liveMessage: buildSessionProgressText({ elapsedMs, limitMs: timeoutMs }),
-            symbol: pickSpinnerFrame(elapsedMs)
-          }
-        ),
+      onTick: createSessionProgressReporter({ stageTimeline, timeoutMs }),
       onOutput: sessionEventRelay.onOutput
     }
   )
   // runStreamingAsync は出力を読み切ってから返るので、改行で終わらない最後の行はここで処理する
   sessionEventRelay.flush()
-  showSessionOutcome(slashCommand, exitStatus, Date.now() - startedAt)
+  const finishedAtMs = Date.now()
+  showSessionOutcome(slashCommand, exitStatus, finishedAtMs - startedAtMs)
+  showStageDurations(stageTimeline, finishedAtMs)
   return { ...exitStatus, sessionId }
+}
+
+/**
+ * セッション中に1秒ごとに呼ばれ、いまの段とその段の経過・セッション全体の経過をステータス行に出す関数を作る。
+ *
+ * @param {{ stageTimeline: { readCurrentStage: () => { stageName: string, startedAtMs: number } }, timeoutMs: number }} params 段の移り変わりの記録（sessionStage.mjs の createSessionStageTimeline）と、打ち切るまでの上限（ミリ秒）
+ * @returns {(elapsedMs: number) => void} セッション全体の経過（ミリ秒）を受け取って表示する関数
+ */
+function createSessionProgressReporter({ stageTimeline, timeoutMs }) {
+  const showSessionProgress = createThrottledStatusLine({
+    minAppendIntervalMs: ELAPSED_TIME_APPEND_INTERVAL_MS
+  })
+  return (elapsedMs) => {
+    const { stageName, startedAtMs } = stageTimeline.readCurrentStage()
+    const stageElapsedMs = Date.now() - startedAtMs
+    showSessionProgress(
+      buildSessionProgressAppendText({ stageName, stageElapsedMs, elapsedMs, limitMs: timeoutMs }),
+      {
+        liveMessage: buildSessionProgressText({
+          stageName,
+          stageElapsedMs,
+          elapsedMs,
+          limitMs: timeoutMs
+        }),
+        symbol: pickSpinnerFrame(elapsedMs)
+      }
+    )
+  }
+}
+
+/**
+ * セッションの終わりに、段ごとの合計時間を1行で出す。
+ *
+ * @param {{ finish: (atMs: number) => import('./sessionStage.mjs').SessionStage[] }} stageTimeline 段の移り変わりの記録（sessionStage.mjs の createSessionStageTimeline。ここで閉じる）
+ * @param {number} finishedAtMs セッションが終わった時刻（ミリ秒）
+ * @returns {void}
+ */
+function showStageDurations(stageTimeline, finishedAtMs) {
+  showInfo(buildStageDurationsText(sumStageDurations(stageTimeline.finish(finishedAtMs))))
 }
 
 /**
