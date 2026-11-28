@@ -199,16 +199,29 @@ export function buildSessionProgressAppendText({ stageName, stageElapsedMs, elap
 }
 
 /**
+ * claude が使用制限のリセットを待っている間、ステータス行で段の名前の代わりに出す文を作る。
+ *
+ * @param {Date | null} resetsAt 使用制限がリセットされる時刻（イベントに無ければ null）
+ * @returns {string} 例: `使用制限の解除待ち（15:00:00 に解除）`・`使用制限の解除待ち（解除の時刻は不明）`
+ */
+export function buildUsageLimitWaitText(resetsAt) {
+  const resetText = resetsAt === null ? '解除の時刻は不明' : `${formatClockTime(resetsAt)} に解除`
+  return `使用制限の解除待ち（${resetText}）`
+}
+
+/**
  * セッションの終わりに出す、段ごとの合計時間の1行を作る。
  *
- * @param {{ stageName: string, totalMs: number }[]} stageDurations 段の名前ごとの合計時間（ミリ秒。並べたい順）
- * @returns {string} 例: `段ごとの時間: 実装中 12分3秒 / 実装後のテスト中 5分2秒`
+ * @param {{ stageDurations: { stageName: string, totalMs: number }[], usageLimitWaitMs: number }} params 段の名前ごとの合計時間（並べたい順）と、そのうち使用制限のリセットを待った時間（どちらもミリ秒）
+ * @returns {string} 例: `段ごとの時間: 実装中 12分3秒 / 実装後のテスト中 5分2秒`（待った時間があれば末尾に `（うち使用制限の解除待ち 40分0秒）`）
  */
-export function buildStageDurationsText(stageDurations) {
+export function buildStageDurationsText({ stageDurations, usageLimitWaitMs }) {
   const stageDurationTexts = stageDurations.map(
     ({ stageName, totalMs }) => `${stageName} ${formatElapsedTime(totalMs)}`
   )
-  return `段ごとの時間: ${stageDurationTexts.join(' / ')}`
+  const usageLimitWaitText =
+    usageLimitWaitMs > 0 ? `（うち使用制限の解除待ち ${formatElapsedTime(usageLimitWaitMs)}）` : ''
+  return `段ごとの時間: ${stageDurationTexts.join(' / ')}${usageLimitWaitText}`
 }
 
 /**

@@ -79,7 +79,8 @@ import {
   hasSessionSucceeded,
   runAutoDevSession,
   runIssueCheckSession,
-  validateSessionEventLogDir
+  validateSessionEventLogDir,
+  validateUsageLimitWaitMaxMinutes
 } from './claudeSession.mjs'
 import { config } from './config.mjs'
 import { claimFirstConflictedPullRequest } from './conflictedPullRequestClaim.mjs'
@@ -142,6 +143,7 @@ async function main() {
   // 欠けたまま動かすと settings.json を継ぎ、対話の /model に引きずられる。Issue を拾う前に止める
   validateSessionModelSettings(config)
   validateSessionEventLogDir(config.sessionEventLogDir)
+  validateUsageLimitWaitMaxMinutes(config.usageLimitWaitMaxMinutes)
   // config.mjs は例外を投げられない（キーのコメントを見る）ので、使えない値の検査はここで、Issue を拾う前に行う
   const shouldSpeakIssueResult = isSpeechEnabled(config.enableSpeechEnvValue)
   // OS のアイドルスリープで sessionTimeoutMinutes の壁時計タイムアウトが実際の経過時間より早く

@@ -12,6 +12,11 @@
 // - セッションの終わりに、終了状態と所要時間の行を出す。無いと、何分かかったかを時刻の引き算でしか知れない。
 // - ステータス行とセッションの終わりに、いま何の段か（どの Skill を進めているか）と段ごとの時間を出す。全体の経過だけでは、
 //   実装中なのか実装後のテスト中なのかを見分けられず、遅い回の原因を直せない（#2025）。段の区切りの規則は sessionStage.mjs が持つ。
+// - 使用制限（プランのセッション上限・週次上限）に当たったら、リセットが待つ上限より近ければ、claude に同じプロセスの中で待たせる（#2026）。プロセスが
+//   終わらなければ、会話も作業中のファイルもそのまま続く。待つ間は打ち切りの時計を止めるが、止める長さは待つ上限
+//   （config.usageLimitWaitMaxMinutes。1回の待ちごとに数える）までにする。上限が無いと、待ちが明けたことを知らせるイベントが来なかったとき時計が
+//   戻らず、固まったセッションを打ち切れなくなる。時計を止める合図は `rate_limit_event` の `status` が `rejected` になった
+//   ときだけで、このイベントが出ない環境（Amazon Bedrock 経由など）では時計を止めない。
 // - stream-json（イベントを1行1件の JSON で流す出力形式）で起動し、イベントをセッションごとのファイルに残す。
 //   遅い理由や使用制限の状態は、イベントの中にしか無い（#2023）。CLI の JSON 出力形式は黙って変わりうるので、
 //   その形式への依存を小さく保つ手立ては sessionEventRelay.mjs が持つ。
@@ -33,6 +38,7 @@ import {
   buildSessionProgressAppendText,
   buildSessionProgressText,
   buildStageDurationsText,
+  buildUsageLimitWaitText,
   formatElapsedTime,
   pickSpinnerFrame
 } from './uiFormat.mjs'
@@ -45,6 +51,13 @@ const MILLISECONDS_PER_MINUTE = 60 * 1000
 
 // 非TTY で経過時間を追記する間隔。1秒ごとの経過表示をそのまま追記すると、1セッションで数千行に膨らむ
 const ELAPSED_TIME_APPEND_INTERVAL_MS = 5 * MILLISECONDS_PER_MINUTE
+
+const MILLISECONDS_PER_SECOND = 1000
+
+// 使用制限の状態を伝えるイベントの type と、上限に当たって待っていることを表す status。rejected 以外（allowed_warning など、
+// 上限が近いという知らせ）では、セッションは動いている
+const RATE_LIMIT_EVENT_TYPE = 'rate_limit_event'
+const RATE_LIMIT_REJECTED_STATUS = 'rejected'
 
 /** @typedef {{ exitCode: number, signal: string | null, sessionId: string }} FinishedSession 終えた claude セッションの終了状態（打ち切られたときは signal が入る）と、`--session-id` に渡したセッション ID */
 
@@ -149,24 +162,31 @@ async function runUnattendedSession({ slashCommand, workspaceDir, abortSignal })
   const startedAtMs = Date.now()
   const sessionId = randomUUID()
   const stageTimeline = createSessionStageTimeline({ slashCommand, startedAtMs })
+  // 待たせるか（環境変数）と時計を止めるかを、同じ1つの値で決める。片方だけ効くと、待つ間に打ち切られる
+  const usageLimitWaitMaxMs = readUsageLimitWaitMaxMs()
+  const usageLimitClockPause = createUsageLimitClockPause({ maxWaitMs: usageLimitWaitMaxMs })
   const sessionEventRelay = createSessionEventRelay({
     eventLogFilePath: prepareSessionEventLogFilePath({
       startedAt: new Date(startedAtMs),
       slashCommand,
       sessionId
     }),
-    onSessionEvent: (sessionEvent) => stageTimeline.recordSessionEvent(sessionEvent, Date.now())
+    onSessionEvent: (sessionEvent) => {
+      const receivedAtMs = Date.now()
+      stageTimeline.recordSessionEvent(sessionEvent, receivedAtMs)
+      usageLimitClockPause.recordSessionEvent(sessionEvent, receivedAtMs)
+    }
   })
   const exitStatus = await runStreamingAsync(
     'claude',
     buildClaudeSessionArgs({ slashCommand, sessionId }),
     {
       cwd: workspaceDir,
-      // 中で動く hook と Skill が無人だと見分けるため（読み手と理由は unattendedSessionEnv.mjs）
-      extraEnv: { [UNATTENDED_SESSION_ENV_NAME]: UNATTENDED_SESSION_ENV_VALUE },
+      extraEnv: buildUnattendedSessionEnv(usageLimitWaitMaxMs),
       timeoutMs,
+      readPausedMs: () => usageLimitClockPause.readPausedMs(Date.now()),
       abortSignal,
-      onTick: createSessionProgressReporter({ stageTimeline, timeoutMs }),
+      onTick: createSessionProgressReporter({ stageTimeline, usageLimitClockPause, timeoutMs }),
       onOutput: sessionEventRelay.onOutput
     }
   )
@@ -174,47 +194,215 @@ async function runUnattendedSession({ slashCommand, workspaceDir, abortSignal })
   sessionEventRelay.flush()
   const finishedAtMs = Date.now()
   showSessionOutcome(slashCommand, exitStatus, finishedAtMs - startedAtMs)
-  showStageDurations(stageTimeline, finishedAtMs)
+  showStageDurations({ stageTimeline, usageLimitClockPause, finishedAtMs })
   return { ...exitStatus, sessionId }
 }
 
 /**
- * セッション中に1秒ごとに呼ばれ、いまの段とその段の経過・セッション全体の経過をステータス行に出す関数を作る。
+ * 無人セッションの claude に足す環境変数を組み立てる。
  *
- * @param {{ stageTimeline: { readCurrentStage: () => { stageName: string, startedAtMs: number } }, timeoutMs: number }} params 段の移り変わりの記録（sessionStage.mjs の createSessionStageTimeline）と、打ち切るまでの上限（ミリ秒）
- * @returns {(elapsedMs: number) => void} セッション全体の経過（ミリ秒）を受け取って表示する関数
+ * 無人の印は、中で動く hook と Skill が無人だと見分けるため（読み手と理由は unattendedSessionEnv.mjs）。
+ * 使用制限のリセットを待たせる2つの変数は、両方そろえて渡すか、どちらも渡さない。待つ上限が無いまま待たせると、
+ * 週次上限のリセットまで何日も待ち続ける。
+ *
+ * @param {number | null} usageLimitWaitMaxMs 使用制限のリセットを待つ上限（ミリ秒。readUsageLimitWaitMaxMs。null なら待たせない）
+ * @returns {Record<string, string>} 親の環境変数に足す環境変数（値はすべて文字列）
  */
-function createSessionProgressReporter({ stageTimeline, timeoutMs }) {
+function buildUnattendedSessionEnv(usageLimitWaitMaxMs) {
+  const unattendedSessionEnv = { [UNATTENDED_SESSION_ENV_NAME]: UNATTENDED_SESSION_ENV_VALUE }
+  if (usageLimitWaitMaxMs === null) return unattendedSessionEnv
+  return {
+    ...unattendedSessionEnv,
+    CLAUDE_CODE_RETRY_WATCHDOG: '1',
+    CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS: String(usageLimitWaitMaxMs)
+  }
+}
+
+/**
+ * 使用制限のリセットを待つ上限の設定が、有限の正の数であることを確かめる。キーが無いのは、待たせない指定として受け付ける
+ * （config.mjs はテンプレート同期の対象外で、同期した利用先では欠けうる）。書き間違いのまま動かすと、使用制限に当たった
+ * セッションが待たずに失敗し、原因が設定にあることがどこにも出ないので、Issue を拾う前に止める。
+ *
+ * @param {unknown} usageLimitWaitMaxMinutes config.mjs の `usageLimitWaitMaxMinutes`
+ * @returns {void}
+ * @throws {TechnicalError} 欠けておらず、有限の正の数でないとき
+ */
+export function validateUsageLimitWaitMaxMinutes(usageLimitWaitMaxMinutes) {
+  if (usageLimitWaitMaxMinutes === undefined) return
+  if (Number.isFinite(usageLimitWaitMaxMinutes) && usageLimitWaitMaxMinutes > 0) return
+  throw new TechnicalError(
+    `scripts/auto-programmer/config.mjs の usageLimitWaitMaxMinutes は正の数（分）で指定してください（いまの値: ${String(usageLimitWaitMaxMinutes)}）。待たせないなら、キーごと消してください`
+  )
+}
+
+/**
+ * 使用制限のリセットを待つ上限を、config.mjs から読む（値は validateUsageLimitWaitMaxMinutes で確かめてある）。
+ *
+ * @returns {number | null} 待つ上限（ミリ秒）。キーが無い config.mjs なら null で、待たせない
+ */
+function readUsageLimitWaitMaxMs() {
+  const { usageLimitWaitMaxMinutes } = config
+  if (usageLimitWaitMaxMinutes === undefined) return null
+  return usageLimitWaitMaxMinutes * MILLISECONDS_PER_MINUTE
+}
+
+/**
+ * claude が使用制限のリセットを待っていると告げるイベントか。
+ *
+ * @param {Record<string, unknown>} sessionEvent イベント
+ * @returns {boolean} `rate_limit_event` で、`rate_limit_info.status` が `rejected` なら true（ほかの種類のイベントは false）
+ */
+function isUsageLimitRejectedEvent(sessionEvent) {
+  return readRateLimitInfo(sessionEvent)?.status === RATE_LIMIT_REJECTED_STATUS
+}
+
+/**
+ * 止めた打ち切りの時計を戻す時刻を決める。リセットの時刻と、止めてから待つ上限が経つ時刻のうち、早いほうを取る。
+ * 次のときは止めた時刻を返し、時計をすぐ戻す。リセットが待つ上限より先のとき（claude は待たずに失敗する）と、
+ * リセットの時刻が止めた時刻より前のとき（手元の時計が進んでいる・古い値が届いた）である。
+ *
+ * @param {{ resetsAtMs: number | null, pausedAtMs: number, maxWaitMs: number }} params 時計を止めた `rejected` の `rate_limit_event` が告げるリセットの時刻（readResetsAtMs。無ければ null）・止めた時刻・待つ上限（時刻と時間はどれもミリ秒）
+ * @returns {number} 時計を戻す時刻（ミリ秒）。リセットの時刻が無ければ「止めた時刻＋待つ上限」
+ */
+function decideUsageLimitClockResumeAtMs({ resetsAtMs, pausedAtMs, maxWaitMs }) {
+  const maxWaitEndsAtMs = pausedAtMs + maxWaitMs
+  if (resetsAtMs === null) return maxWaitEndsAtMs
+  if (resetsAtMs > maxWaitEndsAtMs) return pausedAtMs
+  return Math.max(pausedAtMs, resetsAtMs)
+}
+
+/**
+ * イベントから `rate_limit_info` を取り出す。
+ *
+ * @param {Record<string, unknown>} sessionEvent イベント
+ * @returns {{ status?: unknown, resetsAt?: unknown } | null} `rate_limit_event` の `rate_limit_info`（無い・オブジェクトでなければ null）
+ */
+function readRateLimitInfo(sessionEvent) {
+  if (sessionEvent.type !== RATE_LIMIT_EVENT_TYPE) return null
+  const rateLimitInfo = sessionEvent.rate_limit_info
+  return rateLimitInfo !== null && typeof rateLimitInfo === 'object' ? rateLimitInfo : null
+}
+
+/**
+ * `rate_limit_event` から、使用制限がリセットされる時刻を取り出す。
+ *
+ * @param {Record<string, unknown>} rateLimitEvent `rate_limit_event`
+ * @returns {number | null} リセットの時刻（ミリ秒。イベントの `resetsAt` は UNIX 秒）。無ければ null
+ */
+function readResetsAtMs(rateLimitEvent) {
+  const resetsAtUnixSeconds = readRateLimitInfo(rateLimitEvent)?.resetsAt
+  return Number.isFinite(resetsAtUnixSeconds) ? resetsAtUnixSeconds * MILLISECONDS_PER_SECOND : null
+}
+
+/**
+ * 使用制限のリセットを待つ間、打ち切りの時計を止めた時間を数える入れ物を作る。
+ *
+ * `rejected` の `rate_limit_event` で止め、`rejected` 以外の `rate_limit_event` が来たとき・時計を戻す時刻
+ * （decideUsageLimitClockResumeAtMs）が来たときのうち早いほうで戻す。止めている間に `rejected` がまた届いたら、
+ * 止めた時刻はそのままで戻す時刻だけを決め直す。戻す時刻は、そのイベントが届いた時刻より前にしない。
+ * 届いた時点では待っていたので、それより前に戻すと、数え終えた止めた時間が後から減る。
+ *
+ * @param {{ maxWaitMs: number | null }} params 待つ上限（ミリ秒。null なら時計を止めない）
+ * @returns {{ recordSessionEvent: (sessionEvent: Record<string, unknown>, atMs: number) => void, readPausedMs: (atMs: number) => number, readWaitState: (atMs: number) => { pausedAtMs: number, resetsAtMs: number | null } | null }} イベントを受けて時計を止め・戻す関数・止めた時間の合計（ミリ秒）を返す関数・待っている間なら止めた時刻とリセットの時刻を返す関数（待っていなければ null）
+ */
+function createUsageLimitClockPause({ maxWaitMs }) {
+  let finishedPausesMs = 0
+  /** @type {{ pausedAtMs: number, resumeAtMs: number, resetsAtMs: number | null } | null} */
+  let currentPause = null
+
+  const endPause = (endedAtMs) => {
+    finishedPausesMs += Math.max(0, endedAtMs - currentPause.pausedAtMs)
+    currentPause = null
+  }
+  const endPauseIfDue = (atMs) => {
+    if (currentPause !== null && atMs >= currentPause.resumeAtMs) endPause(currentPause.resumeAtMs)
+  }
+
+  return {
+    recordSessionEvent: (sessionEvent, atMs) => {
+      if (sessionEvent.type !== RATE_LIMIT_EVENT_TYPE) return
+      endPauseIfDue(atMs)
+      if (!isUsageLimitRejectedEvent(sessionEvent)) {
+        if (currentPause !== null) endPause(atMs)
+        return
+      }
+      if (maxWaitMs === null) return
+      const pausedAtMs = currentPause?.pausedAtMs ?? atMs
+      const resetsAtMs = readResetsAtMs(sessionEvent)
+      const resumeAtMs = decideUsageLimitClockResumeAtMs({ resetsAtMs, pausedAtMs, maxWaitMs })
+      currentPause = { pausedAtMs, resumeAtMs: Math.max(atMs, resumeAtMs), resetsAtMs }
+    },
+    readPausedMs: (atMs) => {
+      endPauseIfDue(atMs)
+      return finishedPausesMs + (currentPause === null ? 0 : atMs - currentPause.pausedAtMs)
+    },
+    readWaitState: (atMs) => {
+      endPauseIfDue(atMs)
+      return currentPause === null
+        ? null
+        : { pausedAtMs: currentPause.pausedAtMs, resetsAtMs: currentPause.resetsAtMs }
+    }
+  }
+}
+
+/**
+ * セッション中に1秒ごとに呼ばれ、いまの段とその段の経過・セッション全体の経過をステータス行に出す関数を作る。
+ * 使用制限のリセットを待っている間は、段の名前の代わりに待ちとリセットの時刻を出す。全体の経過は、時計を止めた時間を除いて
+ * 上限と比べる。
+ *
+ * @param {{ stageTimeline: { readCurrentStage: () => { stageName: string, startedAtMs: number } }, usageLimitClockPause: { readPausedMs: (atMs: number) => number, readWaitState: (atMs: number) => { pausedAtMs: number, resetsAtMs: number | null } | null }, timeoutMs: number }} params 段の移り変わりの記録（sessionStage.mjs の createSessionStageTimeline）・時計を止めた時間の記録（createUsageLimitClockPause）・打ち切るまでの上限（ミリ秒）
+ * @returns {(sessionElapsedMs: number) => void} 止めた時間を含むセッション全体の経過（ミリ秒）を受け取って表示する関数
+ */
+function createSessionProgressReporter({ stageTimeline, usageLimitClockPause, timeoutMs }) {
   const showSessionProgress = createThrottledStatusLine({
     minAppendIntervalMs: ELAPSED_TIME_APPEND_INTERVAL_MS
   })
-  return (elapsedMs) => {
-    const { stageName, startedAtMs } = stageTimeline.readCurrentStage()
-    const stageElapsedMs = Date.now() - startedAtMs
+  return (sessionElapsedMs) => {
+    const nowMs = Date.now()
+    const waitState = usageLimitClockPause.readWaitState(nowMs)
+    const currentStage = stageTimeline.readCurrentStage()
+    const stageName =
+      waitState === null
+        ? currentStage.stageName
+        : buildUsageLimitWaitText(
+            waitState.resetsAtMs === null ? null : new Date(waitState.resetsAtMs)
+          )
+    const stageElapsedMs = nowMs - (waitState?.pausedAtMs ?? currentStage.startedAtMs)
+    const timeoutClockElapsedMs = sessionElapsedMs - usageLimitClockPause.readPausedMs(nowMs)
     showSessionProgress(
-      buildSessionProgressAppendText({ stageName, stageElapsedMs, elapsedMs, limitMs: timeoutMs }),
+      buildSessionProgressAppendText({
+        stageName,
+        stageElapsedMs,
+        elapsedMs: timeoutClockElapsedMs,
+        limitMs: timeoutMs
+      }),
       {
         liveMessage: buildSessionProgressText({
           stageName,
           stageElapsedMs,
-          elapsedMs,
+          elapsedMs: timeoutClockElapsedMs,
           limitMs: timeoutMs
         }),
-        symbol: pickSpinnerFrame(elapsedMs)
+        symbol: pickSpinnerFrame(sessionElapsedMs)
       }
     )
   }
 }
 
 /**
- * セッションの終わりに、段ごとの合計時間を1行で出す。
+ * セッションの終わりに、段ごとの合計時間を1行で出す。使用制限のリセットを待った時間は、待っていた段の時間に入るので、
+ * 待った合計を添える。添えないと、遅かったのが作業か待ちかを見分けられない。
  *
- * @param {{ finish: (atMs: number) => import('./sessionStage.mjs').SessionStage[] }} stageTimeline 段の移り変わりの記録（sessionStage.mjs の createSessionStageTimeline。ここで閉じる）
- * @param {number} finishedAtMs セッションが終わった時刻（ミリ秒）
+ * @param {{ stageTimeline: { finish: (atMs: number) => import('./sessionStage.mjs').SessionStage[] }, usageLimitClockPause: { readPausedMs: (atMs: number) => number }, finishedAtMs: number }} params 段の移り変わりの記録（sessionStage.mjs の createSessionStageTimeline。ここで閉じる）・時計を止めた時間の記録（createUsageLimitClockPause）・セッションが終わった時刻（ミリ秒）
  * @returns {void}
  */
-function showStageDurations(stageTimeline, finishedAtMs) {
-  showInfo(buildStageDurationsText(sumStageDurations(stageTimeline.finish(finishedAtMs))))
+function showStageDurations({ stageTimeline, usageLimitClockPause, finishedAtMs }) {
+  showInfo(
+    buildStageDurationsText({
+      stageDurations: sumStageDurations(stageTimeline.finish(finishedAtMs)),
+      usageLimitWaitMs: usageLimitClockPause.readPausedMs(finishedAtMs)
+    })
+  )
 }
 
 /**
