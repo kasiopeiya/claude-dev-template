@@ -61,7 +61,7 @@ Bash / Grep で検証可能な信号だけを確認する。
 
 ## Phase 3: 総合判定とレポート
 
-1. `readiness-rubric.md`「総合判定」の集約ルールで **go / 条件付きgo / no-go** を決める（`fail` が1つでもあれば no-go、`fail` 無し・`warn` あれば条件付きgo、全 pass/N-A なら go）。
+1. `readiness-rubric.md`「総合判定」の集約ルールで **審査不能 / no-go / 条件付きgo / go** を決める（全領域 `N-A` なら審査不能、`fail` が1つでもあれば no-go、`fail` 無し・`warn` あれば条件付きgo、`pass` が1つ以上で残りが `pass`/`N-A` なら go）。
 2. `report-format.md` の様式でレポートを出力する。静的審査の限界注記を必ず含める。
 3. no-go / 条件付きgo のときは「本番投入前に解消すべきこと」を優先度順に、具体的なアクションで書く。
 
