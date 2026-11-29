@@ -5,15 +5,15 @@
 // - bypass permissions mode では Bash を止められるのは hook だけであり、取り返しのつかない操作は
 //   実行前に止めるしかない。Bash の実行前に掛ける hook はこの1本に統合してある——hook は1本ごとに
 //   node の起動コストが全 Bash 実行に乗るため、禁止を増やすときは hook ではなくルール表を増やす。
-// - 判定ロジックは forbiddenCommandMatcher.mjs に委ね、ここは stdin/stdout の配線と
-//   permissionDecision の返却だけを担う。
+// - 判定ロジックは forbiddenCommandMatcher.mjs に委ね、ここは stdin/stdout の配線、判定が要る
+//   読み取り（git・ファイル）の注入、permissionDecision の返却だけを担う。
 // - 「プロジェクト内」の基準（projectDir）は、環境変数 CLAUDE_PROJECT_DIR ではなく stdin の cwd の
 //   作業ツリーで決める。CLAUDE_PROJECT_DIR は EnterWorktree の後も元のフォルダのままで、これで決めると
 //   worktree 内の絶対パスが「外」、元のフォルダ内の絶対パスが「内」と判定されるため。
 //   決められないとき（cwd が無い・git の外・別のリポジトリ）だけ CLAUDE_PROJECT_DIR に戻す。
 
-import { readFileSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { readFileSync, statSync } from 'node:fs'
+import { dirname, isAbsolute, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { detectForbiddenCommand } from './forbiddenCommandMatcher.mjs'
@@ -22,6 +22,31 @@ import { findSessionWorktreeRoot } from './sessionWorktreeRoot.mjs'
 
 // .claude/hooks/ からプロジェクトルートへ。cwd の作業ツリーが同じリポジトリかの比較に使う
 const hookProjectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+
+// 通常のファイルではないが、読むと必ず空なので、本文として渡すと本文が消える
+const ALWAYS_EMPTY_DEVICE = '/dev/null'
+
+/**
+ * `--body-file` が指すファイルの中身を返す。通常のファイルと `/dev/null` 以外・読めないファイル・
+ * 場所が決まらないパス（cwd が無いときの相対パス）は undefined。
+ */
+function readBodyFile(path, sessionWorkingDirectory) {
+  // Windows の resolve は `/dev/null` をドライブ上のパスへ書き換えるので、解決する前に比べる
+  if (path === ALWAYS_EMPTY_DEVICE) return ''
+
+  const hasWorkingDirectory =
+    typeof sessionWorkingDirectory === 'string' && isAbsolute(sessionWorkingDirectory)
+  if (!isAbsolute(path) && !hasWorkingDirectory) return undefined
+
+  // 例外はここで止める。外へ漏れると hook 全体が fail-open になり、同じコマンドの他の禁止操作まで通る
+  try {
+    const bodyFilePath = hasWorkingDirectory ? resolve(sessionWorkingDirectory, path) : path
+    // 名前付きパイプは読むと hook が止まり、`/dev/stdin` は hook が読み切った自身の標準入力を指す
+    return statSync(bodyFilePath).isFile() ? readFileSync(bodyFilePath, 'utf8') : undefined
+  } catch {
+    return undefined
+  }
+}
 
 function main() {
   // Claude Code の hook 契約（外部仕様）：type: "command" の PreToolUse フックは、
@@ -37,7 +62,8 @@ function main() {
     process.cwd()
   const violation = detectForbiddenCommand(command, {
     projectDir,
-    readDefaultBranchName: () => readOriginDefaultBranchName(projectDir)
+    readDefaultBranchName: () => readOriginDefaultBranchName(projectDir),
+    readBodyFile: (path) => readBodyFile(path, input?.cwd)
   })
   if (!violation) return
 

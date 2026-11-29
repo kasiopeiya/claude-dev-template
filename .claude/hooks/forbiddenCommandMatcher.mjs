@@ -17,8 +17,9 @@
 //   文字列なので、shellSplit.mjs の段階で判定対象から外れる（Issue #396）。
 // - シェルの厳密なパースはしない。判定できない入力は通す（fail-open）。完全な安全機構ではなく、
 //   AI が取り返しのつかない操作を「うっかり」実行するのを止めるガードレールである。
-// - 外部状態は持たない。プロジェクトルート（削除先がプロジェクト外かの判定に要る）と、デフォルト
-//   ブランチ名を引く関数（ブランチ削除のときだけ呼ぶ）は、引数で受け取る。
+// - 外部状態は持たない。プロジェクトルート（削除先がプロジェクト外かの判定に要る）、デフォルト
+//   ブランチ名を引く関数（ブランチ削除のときだけ呼ぶ）、`--body-file` が指すファイルを読む関数
+//   （本文の空上書きの判定に要る）は、引数で受け取る。
 
 import { detectEmptyGhBodyOverwrite } from './emptyGhBodyOverwriteMatcher.mjs'
 import {
@@ -88,7 +89,7 @@ const OUTPUT_REDIRECT = /(?:^|[^0-9>&])(1?)>(?!>)/
  * - `anyFlag`: このいずれかのトークンがある
  * - `flagValue`: `[フラグ, 値]` が `--flag value` または `--flag=value` の形で並んでいる
  * - `detect`: 上の条件では書けないものだけ、`(tokens, context) => boolean` で判定する
- * - `detectWholeCommand`: 分割前のコマンド全体を見る判定（`(command) => string | null`）
+ * - `detectWholeCommand`: 分割前のコマンド全体を見る判定（`(command, context) => string | null`）
  */
 const RULE_GROUPS = [
   {
@@ -150,7 +151,8 @@ const RULE_GROUPS = [
       {
         label: '既存の本文を空で上書きする gh 操作',
         detectWholeCommand: detectEmptyGhBodyOverwrite,
-        advice: '本文を消すのが目的でなければ、本文を書いたファイルを --body-file <ファイル> で渡す'
+        advice:
+          '本文を消すのが目的でなければ、本文を作るコマンドと書き戻すコマンドを分け、本文が入っていると確かめたファイルを --body-file <ファイル> で渡す'
       }
     ]
   },
@@ -237,20 +239,26 @@ const FORBIDDEN_COMMANDS = RULE_GROUPS.flatMap(({ category, why, rules }) =>
  * bashコマンド文字列を検査し、禁止コマンドに該当すればその説明文字列を返す。該当しなければ null。
  *
  * @param {string} command bashコマンド文字列
- * @param {{ projectDir?: string, readDefaultBranchName?: () => string | undefined }} [options]
+ * @param {{
+ *   projectDir?: string,
+ *   readDefaultBranchName?: () => string | undefined,
+ *   readBodyFile?: (path: string) => string | undefined
+ * }} [options]
  *   `projectDir` はプロジェクトルートの絶対パス（削除先がプロジェクト外かの判定に使う。既定は実行時の作業ディレクトリ）。
  *   `readDefaultBranchName` はデフォルトブランチ名を返す関数で、ブランチ削除のときだけ呼ぶ。
- *   省略したとき・undefined を返すときは、`main`・`master` だけを守る
+ *   省略したとき・undefined を返すときは、`main`・`master` だけを守る。
+ *   `readBodyFile` は `--body-file` が指すファイルの中身を返す関数で、読めないときは undefined を返す。
+ *   省略したときは、ファイルの中身による本文の空上書きを判定しない
  * @returns {string | null} 該当したルールの説明。該当しなければ null
  */
 export function detectForbiddenCommand(
   command,
-  { projectDir = process.cwd(), readDefaultBranchName } = {}
+  { projectDir = process.cwd(), readDefaultBranchName, readBodyFile } = {}
 ) {
   if (typeof command !== 'string' || command.trim() === '') return null
 
   for (const rule of FORBIDDEN_COMMANDS) {
-    const detail = rule.detectWholeCommand?.(command)
+    const detail = rule.detectWholeCommand?.(command, { readBodyFile })
     if (detail) return describeViolation(rule, detail)
   }
 
