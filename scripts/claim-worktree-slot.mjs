@@ -1,15 +1,20 @@
 #!/usr/bin/env node
-// 責務: 固定の worktree（使い回す追加の作業フォルダ）のうち、空いている一番小さい番号を取り、パスを出す。まだ無い番号は作る。
+// 責務: 固定の worktree（使い回す追加の作業フォルダ）のうち、空いている一番小さい番号を取り、作業ブランチと依存を揃えて、
+//   パスを出す。まだ無い番号は作る。
 //
 // 使い方:
-//   npm run -s claim-worktree-slot
-//   取れた worktree の絶対パスを、標準出力に1行で返す。1つも取れなければ、番号ごとのブランチと空かない理由を
-//   標準エラーに出し、終了コード 1 で終わる。
-//   Claude Code の Bash から打つ（環境変数 CLAUDE_PID が要る）。
-//   まだ無い番号は origin/<デフォルトブランチ> の detached HEAD で作る（gh が要る。引き方は githubDefaultBranch.mjs）
+//   npm run -s claim-worktree-slot -- <ブランチ名>
+//   取れた worktree の絶対パスを、標準出力に1行で返す（経過と npm の出力は標準エラーに出す）。1つも取れなければ、
+//   番号ごとのブランチと空かない理由を標準エラーに出し、終了コード 1 で終わる。
+//   Claude Code の Bash から打つ（環境変数 CLAUDE_PID が要る）。gh も要る（引き方は githubDefaultBranch.mjs）。
+//   まだ無い番号は origin/<デフォルトブランチ> の detached HEAD で作る。
+//   ブランチは origin/<デフォルトブランチ> の最新から作る。同名のローカルブランチがあれば、そのまま切り替える。
+//   origin にだけあれば、それを追跡するブランチを作る。デフォルトブランチの名前は指定できない。
+//   指定のブランチを持つ固定の worktree があれば、番号の大小によらず、その番号だけを確かめて取る。
+//   固定の worktree の外（元のフォルダなど）が持っていれば、番号を取らずに止める。
 //
 // 設計意図（WHY）:
-// - 空きの判定を手順の文章で守らせないよう、取る操作をスクリプトにする
+// - 空きの判定・ブランチの切り替え・依存の導入を手順の文章で守らせないよう、スクリプトにする
 // - 番号のロックを先に排他で取ってから、空きを確かめる。判定してから取ると、その隙間に2つのセッションが同じ番号を取りうる
 // - 取れた番号のロックは外さない。持ち主を CLAUDE_PID（Claude Code のプロセス番号）にして、このスクリプトが終わった後も、
 //   セッションが生きている間は取られたままにする
@@ -26,9 +31,18 @@
 //   1つあるだけで、ほかの空いた番号まで取れなくならないようにする
 // - どの番号も空かなければ、番号を作り足さずに止める。同時に動かす作業は元のフォルダと固定の worktree で足りる前提で、
 //   作り足すと、片付いていない worktree が気づかれないまま増える
+// - デフォルトブランチは checkout しない。git は1つのブランチを2つの worktree で checkout させない（#1088 の決定記録
+//   2811631）。元のフォルダが持っていれば切り替えが失敗し、持っていない間に固定の worktree が持つと、元のフォルダが戻れなくなる
+// - 同じ理由で、ブランチを持つ固定の worktree があれば、その番号だけを確かめる。小さい番号を取ると切り替えが失敗し、
+//   ロックが残るので、打ち直しても同じ番号で失敗し続ける
+// - ブランチと依存は、番号を取り切った後に揃える。ブランチや npm ci の失敗を番号の失敗として次へ進むと、同じ失敗を
+//   番号の数だけ繰り返し、まだ無い番号を次々に作る。失敗してもロックは残り、打ち直すと条件を満たす限り同じ番号を使う
+// - npm ci は、`npm run` が渡す npm_execpath（npm 本体のパス）を node で起動する。Windows の `npm` は `.cmd` でシェルなしに
+//   起動できないので、`npm` の名前で起動すると scripts/auto-programmer/windowsShimFallback.mjs に頼ることになる
 
+import { spawnSync } from 'node:child_process'
 import { existsSync, realpathSync } from 'node:fs'
-import { isAbsolute, relative, sep } from 'node:path'
+import { isAbsolute, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { readDefaultBranchName } from './githubDefaultBranch.mjs'
@@ -37,36 +51,54 @@ import {
   readLiveSessionWorkingDirectories,
   resolveClaudeConfigDirectory
 } from './liveClaudeSessions.mjs'
+import { installOutdatedDependencies } from './npmDependencyInstall.mjs'
 import { releaseLockFile, tryAcquireNamedLockFile } from './pidLockFile.mjs'
 import { runCommand } from './runCommand.mjs'
 import { listWorktreeSlots, resolveWorktreeSlotLockDirectory } from './worktreeSlots.mjs'
+
+// `git check-ref-format --branch` が、ブランチ名に使えない文字列を拒むときの終了コード
+const INVALID_BRANCH_NAME_EXIT_CODE = 128
+// 成功した npm ci の印のファイル名。変えると、既存の固定の worktree が次の実行で依存をすべて入れ直す
+const INSTALL_STAMP_FILE_NAME = '.claim-worktree-slot-installed'
 
 /**
  * @typedef {object} ClaimContext どの番号を確かめるときにも使う値
  * @property {number} sessionProcessId ロックの持ち主にする、Claude Code のプロセス番号
  * @property {string} configDirectory Claude Code の設定ディレクトリ
  * @property {string} gitCommonDirectory git の共通ディレクトリの絶対パス
+ * @property {string} defaultBranchName GitHub に設定されたデフォルトブランチ名
  */
 
 /** @typedef {{ isClaimed: true } | { isClaimed: false, reason: string }} SlotClaimResult 番号を取れたか。取れなければ空かない理由を持つ */
 
 /**
- * CLI として実行したときの本体。取れた worktree のパスを出力する。
+ * CLI として実行したときの本体。固定の worktree を取り、作業ブランチと依存を揃えて、パスを出力する。
  *
  * @returns {void}
- * @throws {BusinessError} CLAUDE_PID が無いとき・どの番号も使用中のとき
- * @throws {TechnicalError} git の共通ディレクトリを引けないとき・どの番号も取れず、確かめるか作るのに失敗した番号があるとき
+ * @throws {BusinessError} CLAUDE_PID か npm_execpath が無いとき・ブランチ名の指定が不正なとき・どの番号も使用中のとき
+ * @throws {TechnicalError} git や gh が失敗したとき・どの番号も取れず、確かめるか作るのに失敗した番号があるとき・
+ *   npm ci が失敗したとき
  */
 function runCli() {
+  // 引数と環境変数の誤りは、番号のロックを取る前に止める
   const sessionProcessId = parseSessionProcessId(process.env.CLAUDE_PID)
-  const configDirectory = resolveClaudeConfigDirectory(process.env)
+  const npmCliPath = parseNpmCliPath(process.env.npm_execpath)
+  const branchName = parseBranchName(process.argv.slice(2))
+  const defaultBranchName = readDefaultBranchName(runGit(['remote', 'get-url', 'origin']))
+  rejectDefaultBranch({ branchName, defaultBranchName })
   const gitCommonDirectory = runGit(['rev-parse', '--path-format=absolute', '--git-common-dir'])
-  const { slotPath, failureReports } = claimWorktreeSlot({
-    sessionProcessId,
-    configDirectory,
-    gitCommonDirectory
-  })
+  const { slotPath, failureReports } = claimWorktreeSlot(
+    listCandidateSlots({ branchName, gitCommonDirectory }),
+    {
+      sessionProcessId,
+      configDirectory: resolveClaudeConfigDirectory(process.env),
+      gitCommonDirectory,
+      defaultBranchName
+    }
+  )
   failureReports.forEach((failureReport) => console.error(failureReport))
+  switchToWorkBranch({ slotPath, branchName, defaultBranchName })
+  installSlotDependencies({ slotPath, npmCliPath })
   console.log(slotPath)
 }
 
@@ -88,18 +120,130 @@ function parseSessionProcessId(rawSessionProcessId) {
 }
 
 /**
+ * 環境変数 npm_execpath の値を、npm 本体のパスとして読む。
+ *
+ * @param {string | undefined} rawNpmCliPath 環境変数の値
+ * @returns {string} npm 本体のパス
+ * @throws {BusinessError} 値が無いとき
+ */
+function parseNpmCliPath(rawNpmCliPath) {
+  if (!rawNpmCliPath) {
+    throw new BusinessError(
+      '環境変数 npm_execpath がありません。`npm run -s claim-worktree-slot -- <ブランチ名>` で打ってください'
+    )
+  }
+  return rawNpmCliPath
+}
+
+/**
+ * コマンドライン引数を、作業ブランチ名として読む。
+ *
+ * @param {string[]} commandLineArguments コマンドライン引数
+ * @returns {string} ブランチ名
+ * @throws {BusinessError} 引数が1つでない・ブランチ名として使えないとき
+ * @throws {TechnicalError} git で名前を確かめられないとき
+ */
+function parseBranchName(commandLineArguments) {
+  const [branchName] = commandLineArguments
+  if (commandLineArguments.length !== 1 || !isUsableBranchName(branchName)) {
+    throw new BusinessError(
+      'ブランチ名を1つ指定してください: npm run -s claim-worktree-slot -- <ブランチ名>'
+    )
+  }
+  return branchName
+}
+
+/**
+ * 文字列が、そのままブランチ名に使えるかを返す。
+ *
+ * @param {string} branchName 調べる文字列
+ * @returns {boolean} 使えれば true
+ * @throws {TechnicalError} git を起動できないなど、名前の良し悪しでない失敗のとき
+ */
+function isUsableBranchName(branchName) {
+  try {
+    // `@{-1}`（直前のブランチ）のような省略記法は別の名前に展開されるので、入力と同じ名前が返るかも見る
+    return runGit(['check-ref-format', '--branch', branchName]) === branchName
+  } catch (error) {
+    // git は、使えない名前を終了コード 128 で拒む。起動できないときは終了コードが無い
+    if (error.cause?.status === INVALID_BRANCH_NAME_EXIT_CODE) return false
+    throw error
+  }
+}
+
+/**
+ * 作業ブランチにデフォルトブランチが指定されていたら止める。
+ *
+ * @param {{ branchName: string, defaultBranchName: string }} params
+ *   branchName: 指定された作業ブランチ名 / defaultBranchName: デフォルトブランチ名
+ * @returns {void}
+ * @throws {BusinessError} 2つが同じとき
+ */
+function rejectDefaultBranch({ branchName, defaultBranchName }) {
+  if (branchName === defaultBranchName) {
+    throw new BusinessError(
+      `デフォルトブランチ（${defaultBranchName}）は作業ブランチにできません。別のブランチ名を指定してください`
+    )
+  }
+}
+
+/**
+ * 作業ブランチを置ける固定の worktree を挙げる。
+ *
+ * @param {{ branchName: string, gitCommonDirectory: string }} params
+ *   branchName: 作業ブランチ名 / gitCommonDirectory: このリポジトリの git の共通ディレクトリの絶対パス
+ * @returns {ReturnType<typeof listWorktreeSlots>} ブランチを持つ固定の worktree があればそれだけ、
+ *   どこも持っていなければ全部
+ * @throws {BusinessError} 固定の worktree でない場所がブランチを持つとき
+ * @throws {TechnicalError} git が失敗したとき
+ */
+function listCandidateSlots({ branchName, gitCommonDirectory }) {
+  const slots = listWorktreeSlots(gitCommonDirectory)
+  const holderPath = findWorktreePathHoldingBranch(branchName)
+  if (holderPath === undefined) return slots
+  const holderSlot = slots.find(
+    (slot) =>
+      relative(resolveRealPathIfPossible(slot.slotPath), resolveRealPathIfPossible(holderPath)) ===
+      ''
+  )
+  if (holderSlot === undefined) {
+    throw new BusinessError(
+      `ブランチ ${branchName} は、固定の worktree でない次の場所が使っています: ${holderPath}`
+    )
+  }
+  return [holderSlot]
+}
+
+/**
+ * ブランチを checkout している worktree を引く。
+ *
+ * @param {string} branchName ブランチ名
+ * @returns {string | undefined} その worktree のパス。どこも持っていなければ undefined
+ * @throws {TechnicalError} git が失敗したとき
+ */
+function findWorktreePathHoldingBranch(branchName) {
+  // 1つの worktree が空行で区切られた1かたまりで、1行目が `worktree <パス>`
+  const holderLines = runGit(['worktree', 'list', '--porcelain'])
+    .split('\n\n')
+    .map((worktreeRecord) => worktreeRecord.split('\n'))
+    .find((lines) => lines.includes(`branch refs/heads/${branchName}`))
+  return holderLines?.[0].slice('worktree '.length)
+}
+
+/**
  * 番号の小さい順に確かめ、最初に取れた固定の worktree を返す。
  *
+ * @param {ReturnType<typeof listWorktreeSlots>} candidateSlots 確かめる固定の worktree
  * @param {ClaimContext} context 番号を確かめるのに使う値
  * @returns {{ slotPath: string, failureReports: string[] }}
  *   取れた worktree の絶対パスと、それより前の番号のうち、確かめるか作るのに失敗したものの報告
  * @throws {BusinessError} どの番号も使用中のとき。メッセージは番号ごとのブランチと理由を含む
  * @throws {TechnicalError} どの番号も取れず、確かめるか作るのに失敗した番号があるとき。メッセージは同上
  */
-function claimWorktreeSlot(context) {
+function claimWorktreeSlot(candidateSlots, context) {
   const unavailableReports = []
   const failureReports = []
-  for (const slot of listWorktreeSlots(context.gitCommonDirectory)) {
+  for (const slot of candidateSlots) {
     const claimResult = tryClaimSlotCatchingFailure(slot, context)
     if (claimResult.isClaimed) return { slotPath: slot.slotPath, failureReports }
     const slotReport = formatUnavailableSlotReport(slot, {
@@ -178,7 +322,7 @@ function tryClaimSlot({ slotPath, lockName }, context) {
  */
 function prepareSlot(slotPath, context) {
   if (!existsSync(slotPath)) {
-    createSlotWorktree(slotPath)
+    createSlotWorktree({ slotPath, defaultBranchName: context.defaultBranchName })
     return undefined
   }
   if (!isOwnWorktree({ slotPath, gitCommonDirectory: context.gitCommonDirectory })) {
@@ -193,14 +337,97 @@ function prepareSlot(slotPath, context) {
 /**
  * origin/<デフォルトブランチ> の最新を、detached HEAD の worktree にする。
  *
- * @param {string} slotPath 作る場所
+ * @param {{ slotPath: string, defaultBranchName: string }} params
+ *   slotPath: 作る場所 / defaultBranchName: デフォルトブランチ名
  * @returns {void}
- * @throws {TechnicalError} デフォルトブランチを引けない・fetch か worktree の作成が失敗したとき
+ * @throws {TechnicalError} fetch か worktree の作成が失敗したとき
  */
-function createSlotWorktree(slotPath) {
-  const defaultBranchName = readDefaultBranchName(runGit(['remote', 'get-url', 'origin']))
-  runGit(['fetch', 'origin', '--end-of-options', defaultBranchName])
+function createSlotWorktree({ slotPath, defaultBranchName }) {
+  fetchOriginBranch(defaultBranchName)
   runGit(['worktree', 'add', '--detach', slotPath, `refs/remotes/origin/${defaultBranchName}`])
+}
+
+/**
+ * origin のブランチ1つの最新を取得する。
+ *
+ * @param {string} branchName origin にあるブランチ名
+ * @returns {void}
+ * @throws {TechnicalError} fetch が失敗したとき
+ */
+function fetchOriginBranch(branchName) {
+  runGit(['fetch', 'origin', '--end-of-options', branchName])
+}
+
+/**
+ * 取った worktree を作業ブランチに乗せる。同名のローカルブランチがあれば切り替える。origin にだけあれば、
+ * それを追跡するブランチを作る。どちらにも無ければ、origin/<デフォルトブランチ> の最新から作る。
+ *
+ * @param {{ slotPath: string, branchName: string, defaultBranchName: string }} params
+ *   slotPath: 取った worktree / branchName: 作業ブランチ名 / defaultBranchName: デフォルトブランチ名
+ * @returns {void}
+ * @throws {TechnicalError} git が失敗したとき
+ */
+function switchToWorkBranch({ slotPath, branchName, defaultBranchName }) {
+  if (runGit(['branch', '--list', branchName]) !== '') {
+    runGit(['-C', slotPath, 'switch', branchName])
+    return
+  }
+  // origin の同名ブランチを見落としてデフォルトブランチから作ると、履歴が分かれて push が拒まれる
+  const isOnOrigin = runGit(['ls-remote', 'origin', `refs/heads/${branchName}`]) !== ''
+  const startBranchName = isOnOrigin ? branchName : defaultBranchName
+  fetchOriginBranch(startBranchName)
+  runGit([
+    '-C',
+    slotPath,
+    'switch',
+    // デフォルトブランチから作るときに追跡を付けると、作業ブランチの上流がデフォルトブランチになる
+    isOnOrigin ? '--track' : '--no-track',
+    '-c',
+    branchName,
+    `refs/remotes/origin/${startBranchName}`
+  ])
+}
+
+/**
+ * 取った worktree の依存のうち、入っていないか古いものを入れる。
+ *
+ * @param {{ slotPath: string, npmCliPath: string }} params
+ *   slotPath: 取った worktree / npmCliPath: npm 本体のパス
+ * @returns {void}
+ * @throws {TechnicalError} git ls-files か npm ci が失敗したとき・npm ci を起動できないとき
+ */
+function installSlotDependencies({ slotPath, npmCliPath }) {
+  installOutdatedDependencies(slotPath, {
+    installStampFileName: INSTALL_STAMP_FILE_NAME,
+    runNpmCi: (packageDirectory) => runNpmCi({ packageDirectory, npmCliPath }),
+    onInstallStart: (relativePackageDirectory) =>
+      console.error(`依存を入れます: ${join(slotPath, relativePackageDirectory)}`),
+    onInstalled: (relativePackageDirectory, elapsedMs) =>
+      console.error(
+        `依存を入れました: ${relativePackageDirectory}（${Math.round(elapsedMs / 1000)}秒）`
+      )
+  })
+}
+
+/**
+ * 1つのディレクトリで `npm ci` を実行し、その出力を標準エラーへ流す。
+ *
+ * @param {{ packageDirectory: string, npmCliPath: string }} params
+ *   packageDirectory: ロックファイルを持つディレクトリ（絶対パス） / npmCliPath: npm 本体のパス
+ * @returns {{ exitCode: number | null }} `npm ci` の終了コード。シグナルで終わったときは null
+ * @throws {TechnicalError} `npm ci` を起動できないとき
+ */
+function runNpmCi({ packageDirectory, npmCliPath }) {
+  // `npm run -s` の loglevel=silent は子の npm に引き継がれ、失敗の原因まで消えるので、上書きする。
+  // 出力は取り込まない。spawnSync は maxBuffer を超えると子を止め、長い npm ci の経過も見えなくなる
+  const { status, error } = spawnSync(
+    process.execPath,
+    [npmCliPath, 'ci', '--loglevel=notice'],
+    // 子の標準出力も標準エラー（2）へ向ける。このスクリプトの標準出力はパスの1行だけにする
+    { cwd: packageDirectory, stdio: ['ignore', 2, 2] }
+  )
+  if (error) throw new TechnicalError('npm ci を起動できません', { cause: error })
+  return { exitCode: status }
 }
 
 /**
