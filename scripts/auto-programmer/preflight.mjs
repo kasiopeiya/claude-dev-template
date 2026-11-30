@@ -9,21 +9,18 @@
 // - どの検査も、カードを「着手中」へ動かす前に済ませる。動かした後に落ちると、人間が手でカードを戻す
 //   ことになるからである。
 
-import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
-import { basename, dirname, join } from 'node:path'
+import { existsSync, mkdirSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 
 import { TechnicalError } from '../lib/errors.mjs'
+import { installOutdatedDependencies } from '../npmDependencyInstall.mjs'
 import { config } from './config.mjs'
 import { NEEDS_HUMAN_CHECK_LABEL } from './needsHumanCheck.mjs'
 import { runCapture, runJson, runOrThrow, runStreaming } from './shell.mjs'
 import { relayChildProcessOutput, showInfo, showSuccess } from './ui.mjs'
 import { formatElapsedTime } from './uiFormat.mjs'
 
-// npm のロックファイル名。これを持つディレクトリごとに依存を入れる
-const LOCK_FILE_NAME = 'package-lock.json'
-
-// npm ci が成功した後にだけ node_modules の中へ置く印。npm ci は既存 node_modules の中身を消してから
-// 入れるので、途中で落ちると node_modules だけが新しい mtime で残る。ディレクトリではなく印の mtime と比べる
+// 成功した npm ci の印のファイル名。変えると、既存の clone が次の実行で依存をすべて入れ直す
 const INSTALL_STAMP_FILE_NAME = '.auto-programmer-installed'
 
 const LABEL_SEARCH_LIMIT = 100
@@ -38,29 +35,17 @@ const LABEL_SEARCH_LIMIT = 100
  * @throws {Error} `npm` を起動できないとき
  */
 export function ensureDependencies(workspaceDir) {
-  for (const relativePackageDirectory of listPackageLockDirectories(workspaceDir)) {
-    const packageDirectory = join(workspaceDir, relativePackageDirectory)
-    if (!needsDependencyInstall(packageDirectory)) continue
-
+  installOutdatedDependencies(workspaceDir, {
+    installStampFileName: INSTALL_STAMP_FILE_NAME,
+    runNpmCi,
     // 取り込むと終わるまで何も出ず止まって見えるので、始まりの行は先に出す
-    showInfo(`AI 専用 clone に依存をインストールします: ${relativePackageDirectory}`)
-    const startedAt = Date.now()
-    // 出力は取り込み、失敗したときだけ出す。成功時の funding・audit の行は、画面の半分以上を埋めて
-    // 要る情報を探しにくくする（Issue #848）
-    const { exitCode, stdout, stderr } = runCapture('npm', ['ci'], { cwd: packageDirectory })
-    if (exitCode !== 0) {
-      relayChildProcessOutput('stdout', Buffer.from(stdout))
-      relayChildProcessOutput('stderr', Buffer.from(stderr))
-      throw new TechnicalError(`npm ci に失敗しました: ${relativePackageDirectory}`)
-    }
-    // 依存が0件のロックファイルでは npm ci が成功しても node_modules ができず、印の書き込みが ENOENT で落ちる
-    const installStampPath = buildInstallStampPath(packageDirectory)
-    mkdirSync(dirname(installStampPath), { recursive: true })
-    writeFileSync(installStampPath, '')
-    showSuccess(
-      `依存をインストール  ${relativePackageDirectory}  ${formatElapsedTime(Date.now() - startedAt)}`
-    )
-  }
+    onInstallStart: (relativePackageDirectory) =>
+      showInfo(`AI 専用 clone に依存をインストールします: ${relativePackageDirectory}`),
+    onInstalled: (relativePackageDirectory, elapsedMs) =>
+      showSuccess(
+        `依存をインストール  ${relativePackageDirectory}  ${formatElapsedTime(elapsedMs)}`
+      )
+  })
 }
 
 /**
@@ -205,45 +190,19 @@ function ensureWorkspaceClone(workspaceDir) {
 }
 
 /**
- * clone 内でロックファイルを持つディレクトリを列挙する。
- *
- * 固定リストにしないのは、ロックファイルが増えたときの直し忘れを防ぐためである。
- *
- * @param {string} workspaceDir このプロセスが使う AI 専用 clone
- * @returns {string[]} clone 直下からの相対パス（直下は `.`）
- * @throws {TechnicalError} `git ls-files` に失敗したとき
- */
-function listPackageLockDirectories(workspaceDir) {
-  // pathspec の `*` は `/` もまたぐので、入れ子のロックファイルも拾える。
-  // -z を付けないと、日本語などを含むパスがクォート付きで出力されて使えない
-  const trackedPaths = runOrThrow('git', ['ls-files', '-z', '--', `*${LOCK_FILE_NAME}`], {
-    cwd: workspaceDir
-  })
-    .split('\0')
-    .filter(Boolean)
-  return trackedPaths.filter((path) => basename(path) === LOCK_FILE_NAME).map(dirname)
-}
-
-/**
- * 成功した npm ci の印のパスを返す。印を読む側と書く側が同じ場所を指すよう、ここだけで組み立てる。
+ * 1つのディレクトリで `npm ci` を実行し、失敗したときだけ出力を端末へ出す。
  *
  * @param {string} packageDirectory ロックファイルを持つディレクトリ（絶対パス）
- * @returns {string} 印のパス
+ * @returns {{ exitCode: number }} `npm ci` の終了コード
+ * @throws {Error} `npm` を起動できないとき
  */
-function buildInstallStampPath(packageDirectory) {
-  return join(packageDirectory, 'node_modules', INSTALL_STAMP_FILE_NAME)
-}
-
-/**
- * 依存を入れ直す必要があるかを判定する。
- *
- * clone は毎回デフォルトブランチまで戻されるので、そちらで依存が変わるとロックファイルだけが新しくなる。
- *
- * @param {string} packageDirectory 判定するディレクトリ（絶対パス）。ロックファイルを持つこと
- * @returns {boolean} 成功した npm ci の印が無いか、印がロックファイルより古ければ true
- */
-function needsDependencyInstall(packageDirectory) {
-  const stampPath = buildInstallStampPath(packageDirectory)
-  if (!existsSync(stampPath)) return true
-  return statSync(join(packageDirectory, LOCK_FILE_NAME)).mtimeMs > statSync(stampPath).mtimeMs
+function runNpmCi(packageDirectory) {
+  // 出力は取り込み、失敗したときだけ出す。成功時の funding・audit の行は、画面の半分以上を埋めて
+  // 要る情報を探しにくくする（Issue #848）
+  const { exitCode, stdout, stderr } = runCapture('npm', ['ci'], { cwd: packageDirectory })
+  if (exitCode !== 0) {
+    relayChildProcessOutput('stdout', Buffer.from(stdout))
+    relayChildProcessOutput('stderr', Buffer.from(stderr))
+  }
+  return { exitCode }
 }
