@@ -12,21 +12,37 @@
 //   origin にだけあれば、それを追跡するブランチを作る。デフォルトブランチの名前は指定できない。
 //   指定のブランチを持つ固定の worktree があれば、番号の大小によらず、その番号だけを確かめて取る。
 //   固定の worktree の外（元のフォルダなど）が持っていれば、番号を取らずに止める。
+//   固定の worktree の中（セッションの作業ディレクトリが中にある）から打つと、その番号だけを確かめ、そこで作業ブランチへ
+//   切り替える。指定のブランチを別の番号が持っていれば止める。
 //
 // 設計意図（WHY）:
 // - 空きの判定・ブランチの切り替え・依存の導入を手順の文章で守らせないよう、スクリプトにする
 // - 番号のロックを先に排他で取ってから、空きを確かめる。判定してから取ると、その隙間に2つのセッションが同じ番号を取りうる
 // - 取れた番号のロックは外さない。持ち主を CLAUDE_PID（Claude Code のプロセス番号）にして、このスクリプトが終わった後も、
 //   セッションが生きている間は取られたままにする
-// - 自分のロックがある番号も、ほかの番号と同じ条件を確かめて渡す。ロックがあるだけで飛ばすと、取った後の手順が失敗して
-//   打ち直すたびに、このセッションが番号を1つずつ抱え込む。条件を満たさなくても、そのロックは外さない
+// - 自分のロックがある番号も飛ばさず、空きを確かめて渡す。ロックがあるだけで飛ばすと、取った後の手順が失敗して
+//   打ち直すたびに、このセッションが番号を1つずつ抱え込む。条件を満たさなくても、前に取ったロックは外さない
 // - CLAUDE_PID が無ければ止める。すぐ終わるプロセスを持ち主にしたロックはすぐ死ぬので、取ってから worktree に入るまでの間に、
 //   別のセッションが同じ番号を取りうる。CLAUDE_PID は公開された仕様ではない
-// - ロックが取れても、次の2つを満たさない番号は渡さない
-//   - 生きたセッションの cwd が中に無い：ロックを持たずに中に居るセッション（resume で CLAUDE_PID が変わったなど）の
+// - ロックが取れても、次の3つを満たさない番号は渡さない
+//   - ほかの生きたセッションの cwd が中に無い：ロックを持たずに中に居るセッション（resume で CLAUDE_PID が変わったなど）の
 //     足元を渡さないため。cwd を確かめられないときは、空いていない扱いにする
 //   - 未コミットの変更（未追跡を含む）が無い：落ちたセッションの作業である見込みが高いため。stash で退避して取ると、
 //     その作業が人間に気づかれないまま stash に埋もれる
+//   - 中の作業が終わっている（HEAD に origin/<デフォルトブランチ> に無いコミットが無いか、ブランチがマージ済み PR の作業）：
+//     EnterWorktree で入ったセッションは、resume すると同じ worktree へ戻る（https://code.claude.com/docs/en/worktrees）。
+//     別のブランチに切り替えて渡すと、前の持ち主が CI の失敗などを直すコミットが、他人のブランチに乗る。
+//     判定できなければ、空いていない扱いにする。マージされずに閉じた PR のブランチは空かないので、人間が片付ける。
+//     コミットが無ければ終わったとみなす（Claude Code が --worktree の worktree を使い直す条件と同じ向き）。引き換えに、
+//     コミットする前に終わったセッションを resume すると、別のブランチに居ることがある
+// - 次の番号には、「中の作業が終わっている」の条件を当てない
+//   - このセッションの番号（自分のロックがある番号と、ロックを取れて自分の cwd が中にある番号）：防ぎたいのは前の持ち主の
+//     resume で、前の持ち主は自分である
+//   - 指定のブランチに乗っている番号：ブランチが切り替わらないので、前の持ち主が resume しても同じブランチに居る。
+//     当てると、マージ前の作業を新しいセッションが再開できない
+// - 固定の worktree の中から打ったら、別の番号へ移らない。.claude/worktrees/ の外への EnterWorktree は人間の承認が要り、
+//   移った後も元の番号のロックが残る
+// - 自分の作業ディレクトリを確かめられなければ止める。中に居る番号を見落とすと、別の番号を取りうる
 // - 1つの番号を確かめる・作る途中で失敗しても、次の番号へ進む。フォルダを手で消して git に登録が残った番号などが
 //   1つあるだけで、ほかの空いた番号まで取れなくならないようにする
 // - どの番号も空かなければ、番号を作り足さずに止める。同時に動かす作業は元のフォルダと固定の worktree で足りる前提で、
@@ -47,10 +63,8 @@ import { fileURLToPath } from 'node:url'
 
 import { readDefaultBranchName } from './githubDefaultBranch.mjs'
 import { BusinessError, TechnicalError } from './lib/errors.mjs'
-import {
-  readLiveSessionWorkingDirectories,
-  resolveClaudeConfigDirectory
-} from './liveClaudeSessions.mjs'
+import { readLiveSessions, resolveClaudeConfigDirectory } from './liveClaudeSessions.mjs'
+import { isCoveredByMergedPullRequest } from './mergedPullRequestCoverage.mjs'
 import { installOutdatedDependencies } from './npmDependencyInstall.mjs'
 import { releaseLockFile, tryAcquireNamedLockFile } from './pidLockFile.mjs'
 import { runCommand } from './runCommand.mjs'
@@ -66,7 +80,10 @@ const INSTALL_STAMP_FILE_NAME = '.claim-worktree-slot-installed'
  * @property {number} sessionProcessId ロックの持ち主にする、Claude Code のプロセス番号
  * @property {string} configDirectory Claude Code の設定ディレクトリ
  * @property {string} gitCommonDirectory git の共通ディレクトリの絶対パス
+ * @property {string} originUrl origin の URL
  * @property {string} defaultBranchName GitHub に設定されたデフォルトブランチ名
+ * @property {string} branchName 作業ブランチ名
+ * @property {string | undefined} ownOccupiedSlotPath このセッションの cwd が中にある固定の worktree。外なら undefined
  */
 
 /** @typedef {{ isClaimed: true } | { isClaimed: false, reason: string }} SlotClaimResult 番号を取れたか。取れなければ空かない理由を持つ */
@@ -75,27 +92,36 @@ const INSTALL_STAMP_FILE_NAME = '.claim-worktree-slot-installed'
  * CLI として実行したときの本体。固定の worktree を取り、作業ブランチと依存を揃えて、パスを出力する。
  *
  * @returns {void}
- * @throws {BusinessError} CLAUDE_PID か npm_execpath が無いとき・ブランチ名の指定が不正なとき・どの番号も使用中のとき
- * @throws {TechnicalError} git や gh が失敗したとき・どの番号も取れず、確かめるか作るのに失敗した番号があるとき・
- *   npm ci が失敗したとき
+ * @throws {BusinessError} CLAUDE_PID か npm_execpath が無いとき・ブランチ名の指定が不正なとき・指定のブランチを持つ場所が
+ *   使えないとき・確かめた番号がどれも使用中のとき
+ * @throws {TechnicalError} git や gh が失敗したとき・自分の作業ディレクトリを確かめられないとき・どの番号も取れず、
+ *   確かめるか作るのに失敗した番号があるとき・npm ci が失敗したとき
+ * @throws {Error} セッションの置き場や会話ログのファイルを読めなかったとき
  */
 function runCli() {
   // 引数と環境変数の誤りは、番号のロックを取る前に止める
   const sessionProcessId = parseSessionProcessId(process.env.CLAUDE_PID)
   const npmCliPath = parseNpmCliPath(process.env.npm_execpath)
   const branchName = parseBranchName(process.argv.slice(2))
-  const defaultBranchName = readDefaultBranchName(runGit(['remote', 'get-url', 'origin']))
+  const originUrl = runGit(['remote', 'get-url', 'origin'])
+  const defaultBranchName = readDefaultBranchName(originUrl)
   rejectDefaultBranch({ branchName, defaultBranchName })
   const gitCommonDirectory = runGit(['rev-parse', '--path-format=absolute', '--git-common-dir'])
-  const { slotPath, failureReports } = claimWorktreeSlot(
-    listCandidateSlots({ branchName, gitCommonDirectory }),
-    {
-      sessionProcessId,
-      configDirectory: resolveClaudeConfigDirectory(process.env),
-      gitCommonDirectory,
-      defaultBranchName
-    }
-  )
+  const configDirectory = resolveClaudeConfigDirectory(process.env)
+  const slots = listWorktreeSlots(gitCommonDirectory)
+  const ownOccupiedSlot = findOwnOccupiedSlot(slots, { sessionProcessId, configDirectory })
+  const candidateSlots = listCandidateSlots({ branchName, slots, ownOccupiedSlot })
+  // 中の作業が終わったかの判定と、まだ無い番号の作成は、origin/<デフォルトブランチ> の最新を基準にする
+  fetchOriginBranch(defaultBranchName)
+  const { slotPath, failureReports } = claimWorktreeSlot(candidateSlots, {
+    sessionProcessId,
+    configDirectory,
+    gitCommonDirectory,
+    originUrl,
+    defaultBranchName,
+    branchName,
+    ownOccupiedSlotPath: ownOccupiedSlot?.slotPath
+  })
   failureReports.forEach((failureReport) => console.error(failureReport))
   switchToWorkBranch({ slotPath, branchName, defaultBranchName })
   installSlotDependencies({ slotPath, npmCliPath })
@@ -188,19 +214,65 @@ function rejectDefaultBranch({ branchName, defaultBranchName }) {
 }
 
 /**
- * 作業ブランチを置ける固定の worktree を挙げる。
+ * このセッションの作業ディレクトリが中にある固定の worktree を引く。
  *
- * @param {{ branchName: string, gitCommonDirectory: string }} params
- *   branchName: 作業ブランチ名 / gitCommonDirectory: このリポジトリの git の共通ディレクトリの絶対パス
- * @returns {ReturnType<typeof listWorktreeSlots>} ブランチを持つ固定の worktree があればそれだけ、
- *   どこも持っていなければ全部
+ * @param {ReturnType<typeof listWorktreeSlots>} slots すべての固定の worktree
+ * @param {{ sessionProcessId: number, configDirectory: string }} params
+ *   sessionProcessId: このセッションのプロセス番号 / configDirectory: Claude Code の設定ディレクトリ
+ * @returns {ReturnType<typeof listWorktreeSlots>[number] | undefined} 中に居る固定の worktree。どれの外でもあれば undefined
+ * @throws {TechnicalError} このセッションの登録ファイルが無いとき・生きたセッションの作業ディレクトリを引けないとき
+ * @throws {Error} セッションの置き場や会話ログのファイルを読めなかったとき
+ */
+function findOwnOccupiedSlot(slots, { sessionProcessId, configDirectory }) {
+  const ownSession = readLiveSessions(configDirectory).find(({ pid }) => pid === sessionProcessId)
+  if (ownSession === undefined) {
+    throw new TechnicalError(
+      `このセッション（PID: ${sessionProcessId}）の登録ファイルが無く、作業ディレクトリを確かめられません`
+    )
+  }
+  const ownWorkingDirectory = resolveRealPathIfPossible(ownSession.workingDirectory)
+  return slots.find((slot) =>
+    isSameOrInsideDirectory({
+      targetPath: ownWorkingDirectory,
+      directoryPath: resolveRealPathIfPossible(slot.slotPath)
+    })
+  )
+}
+
+/**
+ * 確かめる固定の worktree を挙げる。
+ *
+ * @param {{ branchName: string, slots: ReturnType<typeof listWorktreeSlots>,
+ *   ownOccupiedSlot: ReturnType<typeof listWorktreeSlots>[number] | undefined }} params
+ *   branchName: 作業ブランチ名 / slots: すべての固定の worktree / ownOccupiedSlot: このセッションが中に居るもの
+ * @returns {ReturnType<typeof listWorktreeSlots>} 中に居るものがあればそれだけ。外からなら、ブランチを持つものが
+ *   あればそれだけ、どこも持っていなければ全部
+ * @throws {BusinessError} 固定の worktree でない場所がブランチを持つとき・中に居るのに別の番号がブランチを持つとき
+ * @throws {TechnicalError} git が失敗したとき
+ */
+function listCandidateSlots({ branchName, slots, ownOccupiedSlot }) {
+  const holderSlot = findSlotHoldingBranch({ branchName, slots })
+  if (ownOccupiedSlot === undefined) return holderSlot === undefined ? slots : [holderSlot]
+  if (holderSlot !== undefined && holderSlot !== ownOccupiedSlot) {
+    throw new BusinessError(
+      `ブランチ ${branchName} は ${holderSlot.slotNumber}番が使っています。いま中に居る ${ownOccupiedSlot.slotNumber}番からは、別の番号へ移りません`
+    )
+  }
+  return [ownOccupiedSlot]
+}
+
+/**
+ * ブランチを持つ固定の worktree を引く。
+ *
+ * @param {{ branchName: string, slots: ReturnType<typeof listWorktreeSlots> }} params
+ *   branchName: 作業ブランチ名 / slots: すべての固定の worktree
+ * @returns {ReturnType<typeof listWorktreeSlots>[number] | undefined} ブランチを持つもの。どこも持っていなければ undefined
  * @throws {BusinessError} 固定の worktree でない場所がブランチを持つとき
  * @throws {TechnicalError} git が失敗したとき
  */
-function listCandidateSlots({ branchName, gitCommonDirectory }) {
-  const slots = listWorktreeSlots(gitCommonDirectory)
+function findSlotHoldingBranch({ branchName, slots }) {
   const holderPath = findWorktreePathHoldingBranch(branchName)
-  if (holderPath === undefined) return slots
+  if (holderPath === undefined) return undefined
   const holderSlot = slots.find(
     (slot) =>
       relative(resolveRealPathIfPossible(slot.slotPath), resolveRealPathIfPossible(holderPath)) ===
@@ -211,7 +283,7 @@ function listCandidateSlots({ branchName, gitCommonDirectory }) {
       `ブランチ ${branchName} は、固定の worktree でない次の場所が使っています: ${holderPath}`
     )
   }
-  return [holderSlot]
+  return holderSlot
 }
 
 /**
@@ -237,7 +309,7 @@ function findWorktreePathHoldingBranch(branchName) {
  * @param {ClaimContext} context 番号を確かめるのに使う値
  * @returns {{ slotPath: string, failureReports: string[] }}
  *   取れた worktree の絶対パスと、それより前の番号のうち、確かめるか作るのに失敗したものの報告
- * @throws {BusinessError} どの番号も使用中のとき。メッセージは番号ごとのブランチと理由を含む
+ * @throws {BusinessError} 確かめた番号がどれも使用中のとき。メッセージは番号ごとのブランチと理由を含む
  * @throws {TechnicalError} どの番号も取れず、確かめるか作るのに失敗した番号があるとき。メッセージは同上
  */
 function claimWorktreeSlot(candidateSlots, context) {
@@ -255,9 +327,11 @@ function claimWorktreeSlot(candidateSlots, context) {
   }
   // 失敗が混じるときは、利用者が worktree を片付けるだけで直るとは限らないので、技術的な失敗にする
   const UnavailableError = failureReports.length > 0 ? TechnicalError : BusinessError
-  throw new UnavailableError(
-    `空いている固定の worktree がありません\n${unavailableReports.join('\n')}`
-  )
+  const summary =
+    context.ownOccupiedSlotPath === undefined
+      ? '空いている固定の worktree がありません'
+      : '中に居る固定の worktree を使えません（中からは、別の番号へ移りません）'
+  throw new UnavailableError(`${summary}\n${unavailableReports.join('\n')}`)
 }
 
 /**
@@ -300,19 +374,26 @@ function tryClaimSlot({ slotPath, lockName }, context) {
   if (lock === null && holderPid !== context.sessionProcessId) {
     return { isClaimed: false, reason: `ロックを取れない（持ち主の PID: ${holderPid ?? '不明'}）` }
   }
+  // lock が null なのは、このセッションが前に取ったロックがあるとき
+  const isOwnSessionSlot = lock === null || slotPath === context.ownOccupiedSlotPath
   let isClaimed = false
   try {
-    const unavailableReason = prepareSlot(slotPath, context)
+    // 中の作業が終わったかは、gh を呼びうるので最後に見る
+    const unavailableReason =
+      prepareSlot(slotPath, context) ??
+      (isOwnSessionSlot || isSlotOnBranch(slotPath, context.branchName)
+        ? undefined
+        : findReasonFromUnfinishedWork(slotPath, context))
     isClaimed = unavailableReason === undefined
     return isClaimed ? { isClaimed: true } : { isClaimed: false, reason: unavailableReason }
   } finally {
-    // lock が null なのは、このセッションが前に取ったロックがあるとき
     if (!isClaimed && lock !== null) releaseLockFile(lock)
   }
 }
 
 /**
- * ロックを取った番号を使える状態にする。まだ無ければ作り、あれば空いているかを確かめる。
+ * ロックを取った番号を使える状態にする。まだ無ければ作り、あれば、ほかのセッションと未コミットの変更が無いかを確かめる。
+ * 中の作業が終わったかは確かめない。
  *
  * @param {string} slotPath 固定の worktree の置き場
  * @param {ClaimContext} context 番号を確かめるのに使う値
@@ -329,21 +410,19 @@ function prepareSlot(slotPath, context) {
     return 'このリポジトリの worktree でないものがある'
   }
   return (
-    findReasonFromSessions({ slotPath, configDirectory: context.configDirectory }) ??
-    findReasonFromUncommittedChanges(slotPath)
+    findReasonFromOtherSessions(slotPath, context) ?? findReasonFromUncommittedChanges(slotPath)
   )
 }
 
 /**
- * origin/<デフォルトブランチ> の最新を、detached HEAD の worktree にする。
+ * origin/<デフォルトブランチ> を、detached HEAD の worktree にする。最新にするには、呼ぶ前に fetch しておく。
  *
  * @param {{ slotPath: string, defaultBranchName: string }} params
  *   slotPath: 作る場所 / defaultBranchName: デフォルトブランチ名
  * @returns {void}
- * @throws {TechnicalError} fetch か worktree の作成が失敗したとき
+ * @throws {TechnicalError} worktree の作成が失敗したとき
  */
 function createSlotWorktree({ slotPath, defaultBranchName }) {
-  fetchOriginBranch(defaultBranchName)
   runGit(['worktree', 'add', '--detach', slotPath, `refs/remotes/origin/${defaultBranchName}`])
 }
 
@@ -454,21 +533,23 @@ function isOwnWorktree({ slotPath, gitCommonDirectory }) {
 }
 
 /**
- * 生きたセッションが理由で、worktree が空かないかを調べる。
+ * ほかの生きたセッションが理由で、worktree が空かないかを調べる。このセッションは数えない。
  *
- * @param {{ slotPath: string, configDirectory: string }} params
- *   slotPath: 調べる worktree / configDirectory: Claude Code の設定ディレクトリ
- * @returns {string | undefined} 空かない理由（中に居るセッションがある）。無ければ undefined
+ * @param {string} slotPath 調べる worktree
+ * @param {ClaimContext} context 番号を確かめるのに使う値
+ * @returns {string | undefined} 空かない理由（中に居る別のセッションがある）。無ければ undefined
  * @throws {TechnicalError} セッションの登録ファイルや会話ログから、作業中のフォルダを引けないとき
  * @throws {Error} 置き場や会話ログのファイルを読めなかったとき
  */
-function findReasonFromSessions({ slotPath, configDirectory }) {
+function findReasonFromOtherSessions(slotPath, { sessionProcessId, configDirectory }) {
   const slotRealPath = realpathSync(slotPath)
-  const isUsed = readLiveSessionWorkingDirectories(configDirectory).some((workingDirectory) =>
-    isSameOrInsideDirectory({
-      targetPath: resolveRealPathIfPossible(workingDirectory),
-      directoryPath: slotRealPath
-    })
+  const isUsed = readLiveSessions(configDirectory).some(
+    ({ pid, workingDirectory }) =>
+      pid !== sessionProcessId &&
+      isSameOrInsideDirectory({
+        targetPath: resolveRealPathIfPossible(workingDirectory),
+        directoryPath: slotRealPath
+      })
   )
   return isUsed ? '中で作業中のセッションがある' : undefined
 }
@@ -484,6 +565,60 @@ function findReasonFromUncommittedChanges(slotPath) {
   // 利用者の設定（status.showUntrackedFiles=no）で、未追跡のファイルが隠れないようにする
   const changes = runGit(['-C', slotPath, 'status', '--porcelain', '--untracked-files=normal'])
   return changes === '' ? undefined : '未コミットの変更がある'
+}
+
+/**
+ * worktree が指定のブランチに乗っているかを返す。
+ *
+ * @param {string} slotPath 調べる worktree
+ * @param {string} branchName ブランチ名
+ * @returns {boolean} 乗っていれば true。detached HEAD なら false
+ * @throws {TechnicalError} git が失敗したとき
+ */
+function isSlotOnBranch(slotPath, branchName) {
+  return readSlotBranchName(slotPath) === branchName
+}
+
+/**
+ * worktree が乗っているブランチを引く。
+ *
+ * @param {string} slotPath 調べる worktree
+ * @returns {string} ブランチ名。detached HEAD なら空文字
+ * @throws {TechnicalError} git が失敗したとき
+ */
+function readSlotBranchName(slotPath) {
+  return runGit(['-C', slotPath, 'branch', '--show-current'])
+}
+
+/**
+ * 中の作業が終わっていないことが理由で、worktree が空かないかを調べる。
+ * origin/<デフォルトブランチ> は、呼ぶ前に fetch しておく。
+ *
+ * @param {string} slotPath 調べる worktree
+ * @param {ClaimContext} context 番号を確かめるのに使う値
+ * @returns {string | undefined} 空かない理由（origin/<デフォルトブランチ> に無いコミットがあり、マージ済み PR の作業でない）。
+ *   無ければ undefined
+ * @throws {TechnicalError} git や gh が失敗して確かめられないとき（マージ済み PR のコミットが手元に無いときを含む）
+ */
+function findReasonFromUnfinishedWork(slotPath, { originUrl, defaultBranchName }) {
+  const unmergedCommitCount = runGit([
+    '-C',
+    slotPath,
+    'rev-list',
+    '--count',
+    'HEAD',
+    '--not',
+    `refs/remotes/origin/${defaultBranchName}`
+  ])
+  if (unmergedCommitCount === '0') return undefined
+  // squash マージした作業は、コミットがデフォルトブランチに残らないので、PR で確かめる。detached HEAD は PR を引けない
+  const slotBranchName = readSlotBranchName(slotPath)
+  const isMergedWork =
+    slotBranchName !== '' &&
+    isCoveredByMergedPullRequest({ originUrl, defaultBranchName, branch: slotBranchName })
+  return isMergedWork
+    ? undefined
+    : `origin/${defaultBranchName} に無いコミットがあり、PR がマージされていない`
 }
 
 /**
@@ -511,7 +646,7 @@ function describeSlotBranch({ slotPath, gitCommonDirectory }) {
   if (!existsSync(slotPath)) return '未作成'
   try {
     if (!isOwnWorktree({ slotPath, gitCommonDirectory })) return '不明'
-    return runGit(['-C', slotPath, 'branch', '--show-current']) || 'detached HEAD'
+    return readSlotBranchName(slotPath) || 'detached HEAD'
   } catch {
     return '不明'
   }
