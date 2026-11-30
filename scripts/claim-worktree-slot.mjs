@@ -675,7 +675,7 @@ function resolveRealPathIfPossible(path) {
   try {
     return realpathSync(path)
   } catch {
-    // まだ作っていない番号の置き場は解けないので、そのままのパスで比べる
+    // まだ作っていない番号や、フォルダを消した worktree のパスは解けないので、そのままのパスで比べる
     return path
   }
 }
