@@ -1,8 +1,11 @@
-// 責務: 生きている Claude Code セッションを、登録ファイルと会話ログから引くことのみを担う。
+// 責務: 生きている Claude Code セッションを、登録ファイルと会話ログから引くことと、引いた作業ディレクトリが
+//   あるディレクトリの中にあるかを判定することのみを担う。
 //
 // 設計意図（WHY）:
 // - 登録ファイル（<設定ディレクトリ>/sessions/<pid>.json）と会話ログ（<設定ディレクトリ>/projects/<プロジェクト>/<sessionId>.jsonl）は
 //   Claude Code の非公開の内部ファイルで、形式は Claude Code の更新で変わりうる。読み方をここに集め、直す場所を1つにする
+// - 中にあるかの判定もここに置く。記録された cwd はシンボリックリンクを含みうるという、cwd の読み方の知識に依存し、
+//   呼び出し側がそれぞれ比べると、扱いが食い違うため。確かめられないときの扱いは、呼び出し側が決める
 // - 登録ファイルの pid は、中身ではなくファイル名から取る。中身が壊れていても生死を確かめられるようにするため
 // - 設定ディレクトリは呼び出し側が決めて渡す。環境変数は入口で1回だけ読む（configuration-policy）
 
@@ -13,10 +16,11 @@ import {
   openSync,
   readdirSync,
   readFileSync,
-  readSync
+  readSync,
+  realpathSync
 } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { isAbsolute, join, relative, sep } from 'node:path'
 
 import { TechnicalError } from './lib/errors.mjs'
 import { isProcessAlive } from './processLiveness.mjs'
@@ -95,6 +99,36 @@ export function readLiveSessions(configDirectory) {
  */
 export function readLiveSessionWorkingDirectories(configDirectory) {
   return readLiveSessions(configDirectory).map(({ workingDirectory }) => workingDirectory)
+}
+
+/**
+ * セッションの作業ディレクトリが、基準のディレクトリそのものか、その中にあるかを返す。
+ * 作業ディレクトリのシンボリックリンクは解いてから比べる。解けなければ、記録されたままのパスで比べる。
+ *
+ * @param {{ workingDirectory: string, directoryPath: string }} params
+ *   workingDirectory: セッションに記録された作業ディレクトリ（実在しなくてもよい） /
+ *   directoryPath: 基準のディレクトリ。リンクは解かないので、要るなら解いて渡す
+ * @returns {boolean} 同じか中にあれば true
+ */
+export function isWorkingDirectoryInside({ workingDirectory, directoryPath }) {
+  // relative は、Windows では大文字・小文字の違いを同じとみなす
+  const relativePath = relative(directoryPath, resolveRecordedWorkingDirectory(workingDirectory))
+  return relativePath !== '..' && !relativePath.startsWith(`..${sep}`) && !isAbsolute(relativePath)
+}
+
+/**
+ * 記録された作業ディレクトリの、シンボリックリンクを解いたパスを返す。
+ *
+ * @param {string} workingDirectory 記録された作業ディレクトリ
+ * @returns {string} 解いたパス。パスが無いなどで解けなければ workingDirectory
+ */
+function resolveRecordedWorkingDirectory(workingDirectory) {
+  try {
+    return realpathSync(workingDirectory)
+  } catch {
+    // 消えたフォルダを作業中のフォルダに持つセッションもあるので、記録されたままのパスで比べる
+    return workingDirectory
+  }
 }
 
 /**
