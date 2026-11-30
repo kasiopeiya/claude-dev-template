@@ -58,12 +58,16 @@
 
 import { spawnSync } from 'node:child_process'
 import { existsSync, realpathSync } from 'node:fs'
-import { isAbsolute, join, relative, sep } from 'node:path'
+import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { readDefaultBranchName } from './githubDefaultBranch.mjs'
 import { BusinessError, TechnicalError } from './lib/errors.mjs'
-import { readLiveSessions, resolveClaudeConfigDirectory } from './liveClaudeSessions.mjs'
+import {
+  isWorkingDirectoryInside,
+  readLiveSessions,
+  resolveClaudeConfigDirectory
+} from './liveClaudeSessions.mjs'
 import { isCoveredByMergedPullRequest } from './mergedPullRequestCoverage.mjs'
 import { installOutdatedDependencies } from './npmDependencyInstall.mjs'
 import { releaseLockFile, tryAcquireNamedLockFile } from './pidLockFile.mjs'
@@ -230,10 +234,9 @@ function findOwnOccupiedSlot(slots, { sessionProcessId, configDirectory }) {
       `このセッション（PID: ${sessionProcessId}）の登録ファイルが無く、作業ディレクトリを確かめられません`
     )
   }
-  const ownWorkingDirectory = resolveRealPathIfPossible(ownSession.workingDirectory)
   return slots.find((slot) =>
-    isSameOrInsideDirectory({
-      targetPath: ownWorkingDirectory,
+    isWorkingDirectoryInside({
+      workingDirectory: ownSession.workingDirectory,
       directoryPath: resolveRealPathIfPossible(slot.slotPath)
     })
   )
@@ -546,10 +549,7 @@ function findReasonFromOtherSessions(slotPath, { sessionProcessId, configDirecto
   const isUsed = readLiveSessions(configDirectory).some(
     ({ pid, workingDirectory }) =>
       pid !== sessionProcessId &&
-      isSameOrInsideDirectory({
-        targetPath: resolveRealPathIfPossible(workingDirectory),
-        directoryPath: slotRealPath
-      })
+      isWorkingDirectoryInside({ workingDirectory, directoryPath: slotRealPath })
   )
   return isUsed ? '中で作業中のセッションがある' : undefined
 }
@@ -675,21 +675,9 @@ function resolveRealPathIfPossible(path) {
   try {
     return realpathSync(path)
   } catch {
-    // 消えたフォルダを作業中のフォルダに持つセッションもあるので、記録されたままのパスで比べる
+    // まだ作っていない番号の置き場は解けないので、そのままのパスで比べる
     return path
   }
-}
-
-/**
- * パスが、ディレクトリそのものか、その中にあるかを返す。
- *
- * @param {{ targetPath: string, directoryPath: string }} params
- *   targetPath: 調べるパス（無くてもよい） / directoryPath: 基準のディレクトリ
- * @returns {boolean} 同じか中にあれば true
- */
-function isSameOrInsideDirectory({ targetPath, directoryPath }) {
-  const relativePath = relative(directoryPath, targetPath)
-  return relativePath !== '..' && !relativePath.startsWith(`..${sep}`) && !isAbsolute(relativePath)
 }
 
 /**

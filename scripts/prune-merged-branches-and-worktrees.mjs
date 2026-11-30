@@ -39,12 +39,13 @@
 //   引数には残らず環境変数 npm_config_dry_run だけが立つ。確認のつもりが実削除にならないよう、これも dry-run とみなす
 
 import { realpathSync } from 'node:fs'
-import { relative, sep } from 'node:path'
+import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { readDefaultBranchName } from './githubDefaultBranch.mjs'
 import { BusinessError, TechnicalError } from './lib/errors.mjs'
 import {
+  isWorkingDirectoryInside,
   readLiveSessionWorkingDirectories,
   resolveClaudeConfigDirectory
 } from './liveClaudeSessions.mjs'
@@ -348,9 +349,8 @@ function findReasonToKeepBranch({ branch, worktreePath, sessionWorkingDirectorie
 function isWorktreeUsedBySession({ worktreePath, sessionWorkingDirectories }) {
   if (sessionWorkingDirectories === undefined) return true
   const worktreeRealPath = resolveRealPathIfPossible(worktreePath)
-  return sessionWorkingDirectories.some(
-    (directory) =>
-      directory === worktreeRealPath || directory.startsWith(`${worktreeRealPath}${sep}`)
+  return sessionWorkingDirectories.some((workingDirectory) =>
+    isWorkingDirectoryInside({ workingDirectory, directoryPath: worktreeRealPath })
   )
 }
 
