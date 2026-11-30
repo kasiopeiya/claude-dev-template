@@ -6,6 +6,7 @@
 //   npm run prune-merged-branches-and-worktrees                消したブランチを標準出力に返す（外した worktree があれば、その行も返す）
 //   npm run prune-merged-branches-and-worktrees -- --dry-run   何も消さず、消す予定のブランチだけを1件1行で返す（`--` は要る）
 //   残したブランチがあれば、その理由を標準エラーに出し、終了コード 1 で終わる。
+//   固定の worktree が抱えるブランチは、残したブランチに数えず、何も出さない。
 //   デフォルトブランチと PR は GitHub のリポジトリから引く（gh が要る。引き方は githubDefaultBranch.mjs）
 //
 // 設計意図（WHY）:
@@ -20,6 +21,9 @@
 //   （.claude/hooks/forbiddenCommandMatcher.mjs 冒頭）。`-d` は、ブランチの upstream（無い・消えていれば HEAD）に
 //   取り込み済みかを確かめて拒む。worktree を外した後で拒まれると worktree だけが消えるので、外す前に同じ基準で確かめ、
 //   満たさないブランチは worktree ごと残す
+// - 固定の worktree（置き場は worktreeSlots.mjs が決める）は外さず、抱えるブランチも消さない。使い回す作業場なので、
+//   外すと次に取るとき作り直しになり、npm ci を払い直す。黙って残すのは、毎回「残した」と出して終了コード 1 にすると、
+//   着手のたびに失敗に見えるため。そのブランチは、worktree が別のブランチへ切り替わった後の実行で、ほかと同じ基準で消す
 // - worktree は --force なしで外す。未コミットの変更があれば git が拒否し、そのブランチは残す
 // - 生きている Claude Code セッションが中で作業している worktree は外さない（ブランチも残す）。着手時に AI が打つので、
 //   マージ後も開いたままの別セッションの作業ディレクトリを消しうる。git は、別プロセスが作業ディレクトリにしている
@@ -35,7 +39,7 @@
 //   引数には残らず環境変数 npm_config_dry_run だけが立つ。確認のつもりが実削除にならないよう、これも dry-run とみなす
 
 import { realpathSync } from 'node:fs'
-import { sep } from 'node:path'
+import { relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { readDefaultBranchName } from './githubDefaultBranch.mjs'
@@ -46,6 +50,7 @@ import {
 } from './liveClaudeSessions.mjs'
 import { isAncestorCommit, isCoveredByMergedPullRequest } from './mergedPullRequestCoverage.mjs'
 import { runCommand } from './runCommand.mjs'
+import { listWorktreeSlots } from './worktreeSlots.mjs'
 
 const KNOWN_OPTIONS = new Set(['--dry-run'])
 const LOCAL_BRANCH_REF_PREFIX = 'refs/heads/'
@@ -99,7 +104,11 @@ function parseCliOptions(args, env) {
 function planMergedBranchDeletions({ configDirectory }) {
   const { originUrl, defaultBranchName } = fetchOriginDefaultBranch()
   const { mainWorktreeBranch, worktreePathByBranch } = readWorktreeLayout()
-  const protectedBranches = listProtectedBranches({ defaultBranchName, mainWorktreeBranch })
+  const protectedBranches = listProtectedBranches({
+    defaultBranchName,
+    mainWorktreeBranch,
+    worktreePathByBranch
+  })
   const sessionWorkingDirectories = readSessionWorkingDirectoriesOrUndefined(configDirectory)
   const mergedCandidateBranches = listMergedCandidateBranches({
     defaultBranchName,
@@ -156,14 +165,40 @@ function readWorktreeLayout() {
 /**
  * 消さないブランチを挙げる。
  *
- * @param {{ defaultBranchName: string, mainWorktreeBranch: string | undefined }} params
- *   defaultBranchName: デフォルトブランチ名 / mainWorktreeBranch: メインの作業フォルダのブランチ
- * @returns {Set<string>} デフォルトブランチ・いまのブランチ・メインの作業フォルダのブランチ
+ * @param {{ defaultBranchName: string, mainWorktreeBranch: string | undefined,
+ *   worktreePathByBranch: Map<string, string> }} params
+ *   defaultBranchName: デフォルトブランチ名 / mainWorktreeBranch: メインの作業フォルダのブランチ /
+ *   worktreePathByBranch: メイン以外の worktree が抱えるブランチと、その場所
+ * @returns {Set<string>} デフォルトブランチ・いまのブランチ・メインの作業フォルダのブランチ・固定の worktree が抱えるブランチ
  * @throws {TechnicalError} git が失敗したとき
  */
-function listProtectedBranches({ defaultBranchName, mainWorktreeBranch }) {
+function listProtectedBranches({ defaultBranchName, mainWorktreeBranch, worktreePathByBranch }) {
   const currentBranch = runGit(['branch', '--show-current'])
-  return new Set([defaultBranchName, currentBranch, mainWorktreeBranch].filter(Boolean))
+  const fixedWorktreeBranches = listFixedWorktreeBranches(worktreePathByBranch)
+  return new Set(
+    [defaultBranchName, currentBranch, mainWorktreeBranch, ...fixedWorktreeBranches].filter(Boolean)
+  )
+}
+
+/**
+ * 固定の worktree が抱えるブランチを挙げる。
+ *
+ * @param {Map<string, string>} worktreePathByBranch メイン以外の worktree が抱えるブランチと、その場所
+ * @returns {string[]} 固定の worktree の置き場にある worktree が抱えるブランチ
+ * @throws {TechnicalError} git が失敗したとき
+ */
+function listFixedWorktreeBranches(worktreePathByBranch) {
+  const gitCommonDirectory = runGit(['rev-parse', '--path-format=absolute', '--git-common-dir'])
+  const slotRealPaths = listWorktreeSlots(gitCommonDirectory).map(({ slotPath }) =>
+    resolveRealPathIfPossible(slotPath)
+  )
+  return [...worktreePathByBranch]
+    .filter(([, worktreePath]) => {
+      const worktreeRealPath = resolveRealPathIfPossible(worktreePath)
+      // relative は、Windows では大文字・小文字と区切り文字の違いを同じとみなす
+      return slotRealPaths.some((slotRealPath) => relative(slotRealPath, worktreeRealPath) === '')
+    })
+    .map(([branch]) => branch)
 }
 
 /**
@@ -312,16 +347,25 @@ function findReasonToKeepBranch({ branch, worktreePath, sessionWorkingDirectorie
  */
 function isWorktreeUsedBySession({ worktreePath, sessionWorkingDirectories }) {
   if (sessionWorkingDirectories === undefined) return true
-  let worktreeRealPath
-  try {
-    worktreeRealPath = realpathSync(worktreePath)
-  } catch {
-    worktreeRealPath = worktreePath
-  }
+  const worktreeRealPath = resolveRealPathIfPossible(worktreePath)
   return sessionWorkingDirectories.some(
     (directory) =>
       directory === worktreeRealPath || directory.startsWith(`${worktreeRealPath}${sep}`)
   )
+}
+
+/**
+ * シンボリックリンクを解いたパスを返す。解けないパスは、そのまま返す。
+ *
+ * @param {string} path 解くパス
+ * @returns {string} 解いたパス。パスが無いなどで解けなければ path
+ */
+function resolveRealPathIfPossible(path) {
+  try {
+    return realpathSync(path)
+  } catch {
+    return path
+  }
 }
 
 /**
