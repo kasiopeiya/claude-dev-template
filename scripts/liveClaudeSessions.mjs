@@ -43,29 +43,58 @@ export function resolveClaudeConfigDirectory(env) {
  * @throws {Error} 登録ディレクトリ（`<設定ディレクトリ>/sessions`）を読めないとき
  */
 export function listLiveSessionRegistrationFilePaths(configDirectory) {
+  return listLiveSessionRegistrations(configDirectory).map(
+    ({ registrationFilePath }) => registrationFilePath
+  )
+}
+
+/**
+ * pid が生きているセッションの、pid と登録ファイルのパスを集める。
+ *
+ * @param {string} configDirectory Claude Code の設定ディレクトリ
+ * @returns {{ pid: number, registrationFilePath: string }[]} セッションの pid と登録ファイルのパス
+ * @throws {Error} 登録ディレクトリ（`<設定ディレクトリ>/sessions`）を読めないとき
+ */
+function listLiveSessionRegistrations(configDirectory) {
   const registrationDirectory = join(configDirectory, 'sessions')
   return readdirSync(registrationDirectory).flatMap((fileName) => {
     const pidMatch = REGISTRATION_FILE_NAME_PATTERN.exec(fileName)
-    if (pidMatch === null || !isProcessAlive(Number(pidMatch[1]))) return []
-    return [join(registrationDirectory, fileName)]
+    if (pidMatch === null) return []
+    const pid = Number(pidMatch[1])
+    if (!isProcessAlive(pid)) return []
+    return [{ pid, registrationFilePath: join(registrationDirectory, fileName) }]
   })
 }
 
 /**
- * 生きている Claude Code セッションそれぞれの、いまの作業ディレクトリを集める。
- * 会話ログの最後に記録された cwd を使い、会話ログがまだ無いセッションは登録ファイルの cwd（起動したフォルダ）を使う。
+ * 生きている Claude Code セッションそれぞれの、pid といまの作業ディレクトリを集める。
+ * 作業ディレクトリは会話ログの最後に記録された cwd を使い、会話ログがまだ無いセッションは登録ファイルの cwd（起動したフォルダ）を使う。
  *
  * @param {string} configDirectory Claude Code の設定ディレクトリ
- * @returns {string[]} 作業ディレクトリ
+ * @returns {{ pid: number, workingDirectory: string }[]} セッションの pid と作業ディレクトリ
  * @throws {TechnicalError} 登録ファイルを読めない・sessionId か cwd が無い・会話ログの末尾に cwd を持つ行が無いとき
  * @throws {Error} 会話ログのディレクトリ・ファイルを読めないとき（fs のエラーをそのまま通す）
  */
-export function readLiveSessionWorkingDirectories(configDirectory) {
+export function readLiveSessions(configDirectory) {
   const projectsDirectory = join(configDirectory, 'projects')
-  return listLiveSessionRegistrationFilePaths(configDirectory).map((registrationFilePath) => {
+  return listLiveSessionRegistrations(configDirectory).map(({ pid, registrationFilePath }) => {
     const { sessionId, cwd } = readSessionRegistration(registrationFilePath)
-    return readLastTranscriptWorkingDirectory({ projectsDirectory, sessionId }) ?? cwd
+    const workingDirectory =
+      readLastTranscriptWorkingDirectory({ projectsDirectory, sessionId }) ?? cwd
+    return { pid, workingDirectory }
   })
+}
+
+/**
+ * 生きている Claude Code セッションそれぞれの、いまの作業ディレクトリを集める。引き方は readLiveSessions と同じ。
+ *
+ * @param {string} configDirectory Claude Code の設定ディレクトリ
+ * @returns {string[]} 作業ディレクトリ
+ * @throws {TechnicalError} readLiveSessions と同じ
+ * @throws {Error} readLiveSessions と同じ
+ */
+export function readLiveSessionWorkingDirectories(configDirectory) {
+  return readLiveSessions(configDirectory).map(({ workingDirectory }) => workingDirectory)
 }
 
 /**
