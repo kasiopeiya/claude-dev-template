@@ -55,7 +55,7 @@ effort: high
 
 #### L5 が見る可読性
 
-L5 だけは判定基準が複数のポリシー・Rule にまたがる。`requirements-doc-policy.md` の「表は幅で潰さない」（立場）と `.claude/rule-bodies/requirements-doc.md` の「表は幅で潰さない（記法）」（詳細トグルの記法・どの表のどの項目を出すか）に加えて、`documentation-policy.md`・`documentation-policy-for-humans.md` と Rule `document-writing.md`・`document-writing-for-humans.md` の節を担当範囲で切って当てる。
+L5 だけは判定基準が複数のポリシー・Rule にまたがる。`requirements-doc-policy.md` の「表は幅で潰さない」（立場）と `.claude/rule-bodies/requirements-doc.md` の「表は幅で潰さない（記法）」（詳細トグルの記法・どの表のどの項目を出すか・非機能要件の分類 A〜F の項目を表にしないこと）と「非機能要件」節の項目の形（小見出しと1行1事実の箇条書き）に加えて、`documentation-policy.md`・`documentation-policy-for-humans.md` と Rule `document-writing.md`・`document-writing-for-humans.md` の節を担当範囲で切って当てる。
 
 - **構造設計**：削除テスト（「詳細な記載よりシンプルで短い方が良い」）を除いて当てる
 - **文章の書き方**：当てる
