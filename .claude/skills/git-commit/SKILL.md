@@ -160,14 +160,20 @@ fi
 
 1なら単独セッションなので、既定スコープをそのまま使う。
 
-CLAUDE.md に従って着手時（Issue 番号で頼まれたなら `move-issue-card` の直後。`decide-issue-start` と最初の Skill より前）に数えたときは、2以上（0 を含む）なら専用の worktree を切って入る。起動済みの subagent は起動時の作業フォルダで動き続けるので、途中で worktree に入ると、その Bash が隔離ガードに拒まれる。
+CLAUDE.md に従って着手時（Issue 番号で頼まれたなら `move-issue-card` の直後。`decide-issue-start` と最初の Skill より前）に数えたときは、2以上（0 を含む）なら固定の worktree（使い回す追加の作業フォルダ）を取って入る。起動済みの subagent は起動時の作業フォルダで動き続けるので、途中で worktree に入ると、その Bash が隔離ガードに拒まれる。
+
+着手時に固定の worktree の中に居るなら、数えずに（数えた後なら結果によらず）次のコマンドを打つ。中で数えると、自分だけなら単独と判定してコマンドを打たず、作業ブランチと依存が揃わないためである。中に居るかは、`git rev-parse --show-toplevel` の出力の末尾が `-worktree-<番号>` かで見る（例：中なら `/Users/me/dev/my-app-worktree-1`、元のフォルダなら `/Users/me/dev/my-app`）。
 
 ```bash
-git worktree add --no-track ../cdt-<Issue番号> -b <ブランチ> origin/<デフォルトブランチ>
-cd ../cdt-<Issue番号> && npm ci && (cd samples/infra && npm ci) && (cd samples/app/backend && npm ci)
+npm run -s claim-worktree-slot -- <ブランチ>
 ```
 
-`samples/` の2か所は、直下と別に `package-lock.json` を持つ。直下の `npm ci` だけでは入らず、`npm run knip` と `npm run check:static` が依存の欠落で落ちる。`<デフォルトブランチ>` は `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name` で引く。切ったら `EnterWorktree`（`path` 指定）で入って作業する。`cd` ではセッションが移らず、ターン末ゲートも worktree を見ない。マージ後の worktree は、着手時に打つ `npm run prune-merged-branches-and-worktrees` が消す。
+Bash ツールに `run_in_background: true` と `timeout: 7200000` を指定して打ち、終了の通知を待つ。`npm ci` に約20分かかる PC があり、フォアグラウンドの上限（10分）にも、`timeout` を省いたバックグラウンドの上限（10分）にも収まらないためである。空きの確認、作業ブランチの切り替え、依存の導入は、このコマンドが行う。
+
+- **成功した（終了コード 0）**：出力の最後の行が worktree のパスである。そのパスに `EnterWorktree`（`path` 指定）で入って作業する。もとから中に居たなら、入り直さない。`cd` ではセッションが移らず、ターン末ゲートも worktree を見ない
+- **止まった（終了コード 0 以外）**：出力された理由を人間に知らせ、編集せずに止まる。ほかの方法で作業場を作らない（例：その場で別の worktree を作る、`EnterWorktree` を `path` なしで呼ぶ）
+
+固定の worktree は、マージの後も消さずに使い回す。中の作業が終わっていない固定の worktree は、ほかのブランチの作業には空かない（空きの条件は `scripts/claim-worktree-slot.mjs` の冒頭コメント）。PR がマージされずに閉じたブランチを持つ固定の worktree は、人間が片付ける。着手時に打つ `npm run prune-merged-branches-and-worktrees` は固定の worktree を外さない。
 
 範囲を決めたら現在の状態を把握する。**スコープに不要なコマンドは実行しない**（`work` なら staged 側、`stage` なら worktree 側は取得不要）。依存関係のないコマンドは1回の Bash 呼び出しにまとめる：
 
