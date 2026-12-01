@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 責務: いまの作業ツリーで動いている claude セッションの数を数えて出力することのみを担う。
-//   /git-commit の「並行セッションを検出する」が呼ぶ。
+//   /git-commit の「並行セッションを検出する」が打ち、decide-workspace.mjs が数える関数を呼ぶ。
 //
 // 設計意図（WHY）:
 // - lsof があれば、OS のプロセスを ps と lsof で数える。登録ファイルだけでは、agent teams の teammate などを数え落とす
@@ -11,7 +11,7 @@
 //   呼び出し側は 0 を「判定できない＝別セッションが居る扱い」にできる
 //
 // 使い方: npm run -s count-claude-sessions-in-worktree
-//   件数を1行で標準出力に返す。終了コードは常に 0
+//   件数を1行で標準出力に返す。終了コードは常に 0。関数を呼ぶ側には、数えられないときに例外を投げることもある
 
 import { execFileSync, spawnSync } from 'node:child_process'
 import { dirname } from 'node:path'
@@ -22,6 +22,7 @@ import {
   readOwnWorktreeRoot
 } from './count-registered-worktree-sessions.mjs'
 import { TechnicalError } from './lib/errors.mjs'
+import { isExecutedDirectly } from './lib/isExecutedDirectly.mjs'
 import { isWorkingDirectoryInside, resolveClaudeConfigDirectory } from './liveClaudeSessions.mjs'
 
 const CLAUDE_PROCESS_NAME = 'claude'
@@ -36,11 +37,11 @@ const trustedWorkingDirectory = dirname(fileURLToPath(import.meta.url))
  * いまの作業ツリーで動いている claude セッションを数える。
  *
  * @param {{ configDirectory: string }} params configDirectory: Claude Code の設定ディレクトリ（lsof が無いときだけ使う）
- * @returns {number} セッションの数
+ * @returns {number} セッションの数。数えている自分も含むので、0 は数えられなかったことを表す
  * @throws {TechnicalError} lsof を最後まで実行できない・いまの作業ツリーを引けないとき
  * @throws {Error} ps が失敗したとき・登録ディレクトリを読めないとき
  */
-function countClaudeSessionsInWorktree({ configDirectory }) {
+export function countClaudeSessionsInWorktree({ configDirectory }) {
   const processWorkingDirectories = listProcessWorkingDirectories()
   if (processWorkingDirectories === undefined) {
     return countRegisteredWorktreeSessions({ configDirectory })
@@ -138,13 +139,15 @@ function countClaudeProcessesInDirectory({
   ).length
 }
 
-let sessionCount = 0
-try {
-  sessionCount = countClaudeSessionsInWorktree({
-    configDirectory: resolveClaudeConfigDirectory(process.env)
-  })
-} catch (error) {
-  // 標準出力は件数の1行だけにして、数えられなかった理由は標準エラーに出す
-  console.error(error)
+if (isExecutedDirectly(import.meta.url)) {
+  let sessionCount = 0
+  try {
+    sessionCount = countClaudeSessionsInWorktree({
+      configDirectory: resolveClaudeConfigDirectory(process.env)
+    })
+  } catch (error) {
+    // 標準出力は件数の1行だけにして、数えられなかった理由は標準エラーに出す
+    console.error(error)
+  }
+  console.log(sessionCount)
 }
-console.log(sessionCount)
