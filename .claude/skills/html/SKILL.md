@@ -22,7 +22,8 @@ argument-hint: '[説明したい内容 または PR番号]'
 
 - HTML を作る
 - ビルドなしでブラウザが直接描画できる状態にする
-- 保存先が指定されている場合は従う。指定がなければ現在の作業ディレクトリへ保存する
+- 保存先が指定されている場合は従う。指定がなければ、新しく作る HTML はリポジトリルートの `tmp/visual/`（無ければ作る。git 管理外）へ保存する。git 管理するフォルダに成果物と `design-system/` が混ざらないようにするためである
+- 既存の HTML の編集は、移動せずその場で直す。追跡中の文書を動かさないためである（#2110）
 - ファイル名は `{yyyymmdd}-{内容を表すケバブケース}.html` とする。既存ファイルの更新では名前を変えない
 - 個別の文書管理システム、メタデータ、Viewer、公開先に関する規則は、このスキルを参照する上位スキルの指示に従う
 - 作成・更新の最後に、毎回 `npm run --silent export-standalone-html -- <作成した HTML のパス>` を打つ。同じフォルダに、`design-system/` を埋め込んだ配布用の1枚（`<名前>-standalone.html`）が書き出される。人間が配るのはセッションの後で、いつ配るかは AI に分からないので、頼まれなくても打つ
@@ -32,7 +33,7 @@ argument-hint: '[説明したい内容 または PR番号]'
 
 作成前に `design-system/component-samples.html` を確認する。コンポーネント集は `design-system/document.css`、数式コピー機能は `design-system/math-copy.js` を正とする。
 
-既定では、成果物と一緒に必要なファイルを配置し、次の相対パスで読み込む。上位スキルが共有アセットのパスを指定した場合は、その指定を優先する。
+既定では、`.claude/skills/html/design-system/` を HTML と同じフォルダの `design-system/` へコピーし（既にあれば上書きしない）、次の相対パスで読み込む。上位スキルが共有アセットのパスを指定した場合は、その指定を優先する。
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
