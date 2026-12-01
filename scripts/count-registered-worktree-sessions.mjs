@@ -1,19 +1,14 @@
-#!/usr/bin/env node
 // 責務: Claude Code のセッション登録ファイルを読み、いまの作業ツリーで生きているセッションの数を数えることのみを担う。
-//   /git-commit の「並行セッションを検出する」が、lsof の無い環境（Windows の Git Bash など）でだけ呼ぶ。
+//   count-claude-sessions-in-worktree.mjs が、lsof の無い環境（Windows の Git Bash など）でだけ数える関数を呼ぶ。
+//   いまの作業ツリーのルートを引く関数は、どの環境でも呼ぶ。
 //
 // 設計意図（WHY）:
-// - lsof がある環境では、ps/lsof で OS のプロセスを数える方が取りこぼさない。ここを使うのは lsof が無いときだけ。
-//   Windows には他プロセスの cwd を引く標準のコマンドが無く、登録ファイルを読むほかに手が無い（Issue #951）
+// - Windows には他プロセスの cwd を引く標準のコマンドが無く、登録ファイルを読むほかに手が無い（Issue #951）
 // - 登録ファイル（<設定ディレクトリ>/sessions/<pid>.json）は Claude Code の非公開の内部ファイルである（読み方は liveClaudeSessions.mjs）。
 //   次のセッションは登録ファイルを書かないので数えられない：agent teams の teammate、別の claude から起動した
 //   一部の子セッション、登録に失敗したセッション、CLAUDE_CONFIG_DIR を分けて起動したセッション（v2.1.296 で確認）
 // - 迷ったら数える（別セッションが居る扱いにする）。数えすぎても不要な worktree を作るだけだが、
 //   数え落とすと別セッションの変更をコミットに巻き込む
-// - 登録ディレクトリを読めないときは 0 を出す。呼び出し側は 0 を「判定できない＝居る扱い」として扱う
-//
-// 使い方: npm run -s count-registered-worktree-sessions
-//   件数を1行で標準出力に返す。終了コードは常に 0
 
 import { execFileSync } from 'node:child_process'
 import { dirname } from 'node:path'
@@ -21,8 +16,7 @@ import { fileURLToPath } from 'node:url'
 
 import {
   listLiveSessionRegistrationFilePaths,
-  readRegisteredWorkingDirectory,
-  resolveClaudeConfigDirectory
+  readRegisteredWorkingDirectory
 } from './liveClaudeSessions.mjs'
 import { TechnicalError } from './lib/errors.mjs'
 
@@ -39,21 +33,29 @@ const trustedWorkingDirectory = dirname(fileURLToPath(import.meta.url))
  * いまの作業ツリーで生きている、登録済みのセッションを数える。
  *
  * @param {{ configDirectory: string }} params configDirectory: Claude Code の設定ディレクトリ
- * @returns {number} セッションの数。登録ディレクトリを読めない・いまの作業ツリーを引けなければ 0
+ * @returns {number} セッションの数
+ * @throws {TechnicalError} いまの作業ツリーを引けないとき
+ * @throws {Error} 登録ディレクトリを読めないとき
  */
-function countRegisteredWorktreeSessions({ configDirectory }) {
-  let ownWorktreeRoot
-  let registrationFilePaths
-  try {
-    ownWorktreeRoot = readWorktreeRoot(process.cwd())
-    registrationFilePaths = listLiveSessionRegistrationFilePaths(configDirectory)
-  } catch {
-    return 0
-  }
-  if (ownWorktreeRoot === undefined) return 0
-  return registrationFilePaths.filter((registrationFilePath) =>
+export function countRegisteredWorktreeSessions({ configDirectory }) {
+  const ownWorktreeRoot = readOwnWorktreeRoot()
+  return listLiveSessionRegistrationFilePaths(configDirectory).filter((registrationFilePath) =>
     isSessionInOwnWorktree({ registrationFilePath, ownWorktreeRoot })
   ).length
+}
+
+/**
+ * いまの作業ツリーのルートを返す。
+ *
+ * @returns {string} 作業ツリーのルート
+ * @throws {TechnicalError} git の外にいる・git に確かめられないとき
+ */
+export function readOwnWorktreeRoot() {
+  const ownWorktreeRoot = readWorktreeRoot(process.cwd())
+  if (ownWorktreeRoot === undefined) {
+    throw new TechnicalError(`作業ツリーの中ではありません: ${process.cwd()}`)
+  }
+  return ownWorktreeRoot
 }
 
 /**
@@ -109,7 +111,3 @@ function readWorktreeRoot(directory) {
 function toComparableWorktreeRoot(worktreeRoot) {
   return process.platform === 'win32' ? worktreeRoot.toLowerCase() : worktreeRoot
 }
-
-console.log(
-  countRegisteredWorktreeSessions({ configDirectory: resolveClaudeConfigDirectory(process.env) })
-)
