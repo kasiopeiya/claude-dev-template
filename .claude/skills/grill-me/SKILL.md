@@ -17,11 +17,11 @@ description: Interview the user relentlessly about a plan or design until reachi
 
 Quote the reason in the same reply that presents the sentence, so one yes confirms both. Never write the reason yourself, and never offer guessed reasons as options: once picked, your guess is kept as the user's words. Write the sentence so that it serves the quoted reason. Carry the quote verbatim to the end; `/to-plan` copies it into the Plan.
 
-**By default the sentence is a thin vertical slice（曳光弾）** — start small and grow later (refined-engineer-judgment-principles「小さく始めて育てる」). Don't ask for it: write the thinnest path from entry to exit that the request implies, as one sentence. If the sentence you wrote lists features rather than one path, cut it down to one path before presenting it. Only when the request gives too little to write one path (e.g. `/grill-me` with no context), ask this instead:
+**By default the sentence is a thin vertical slice（曳光弾）** — start small and grow later (refined-engineer-judgment-principles「小さく始めて育てる」). Don't ask for it: write the thinnest path from entry to exit that the request implies, as one sentence. If the sentence you wrote lists features rather than one path, cut it down to one path before presenting it. The sentence states the state to reach (what becomes possible), not the means (where to record, which tool, the shape of the mechanism). If the user already named a solution, keep it out of the sentence and treat it as a question inside the sentence. Only when the request gives too little to write one path (e.g. `/grill-me` with no context), ask this instead:
 
 > 「これが動いた」と言える、入口から出口まで通る一番薄い一本道は何ですか？
 
-When the work is not code — a Skill definition, a policy, a guide — read「一番薄い一本道」as「目的を満たす最小の変更」. If the answer is a list of features rather than one path, say so and ask again.
+When the work is not code — a Skill definition, a policy, a guide — read「一番薄い一本道」as「目的を満たす最小の状態」. If the answer is a list of features rather than one path, say so and ask again.
 
 **Only if the arguments contain `--deep`**, the sentence may be any state the user calls done. Ask:
 
@@ -31,7 +31,7 @@ Ask for an **externally observable state** of what is being built, not a restate
 
 If the caller passed a scope or a stopping condition in the arguments (another Skill may invoke this one), adopt it as the agreed sentence as is — don't cut it down to one path — and ask neither question, nor for the reason: the caller already fixed the scope, and asking the user again only widens it.
 
-**Look up past decisions next — always.** Right after the scope is agreed (or adopted from the caller) and before the first question, run `/past-decision-search` with the Skill tool, passing the mechanisms, paths, and keywords that appear on the agreed sentence. Do this every time, not only when it seems needed: an AI cannot tell which past decisions it is missing. When a recommendation would overturn a decision it returned, cite that decision and say why it should be overturned.
+**Look up past decisions next — always.** Right after the scope is agreed (or adopted from the caller) and before the first question, run `/past-decision-search` with the Skill tool, passing the mechanisms, paths, and keywords that appear on the agreed sentence, plus those of any solution you kept out of it. Do this every time, not only when it seems needed: an AI cannot tell which past decisions it is missing. When a recommendation would overturn a decision it returned, cite that decision and say why it should be overturned.
 
 **Share the big picture next — always.** After the past-decision lookup and before the first question, Read [explain-before-asking-human](../../rule-bodies/explain-before-asking-human.md) and follow its「全体像を共有する段」: show the parts and the flow on the agreed sentence as a table or a diagram that traces real values. End that reply as the section says, and ask the first question only after the user replies. A question is only part of the whole; a user who hasn't seen the whole can't tell where the question sits.
 
