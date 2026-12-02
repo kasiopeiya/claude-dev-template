@@ -1,8 +1,11 @@
-// 責務: 生きている Claude Code セッションを、登録ファイルと会話ログから引くことのみを担う。
+// 責務: 生きている Claude Code セッションを、登録ファイルと会話ログから引くことと、引いた作業ディレクトリが
+//   あるディレクトリの中にあるかを判定することのみを担う。
 //
 // 設計意図（WHY）:
 // - 登録ファイル（<設定ディレクトリ>/sessions/<pid>.json）と会話ログ（<設定ディレクトリ>/projects/<プロジェクト>/<sessionId>.jsonl）は
 //   Claude Code の非公開の内部ファイルで、形式は Claude Code の更新で変わりうる。読み方をここに集め、直す場所を1つにする
+// - 中にあるかの判定もここに置く。記録された cwd はシンボリックリンクを含みうるという、cwd の読み方の知識に依存し、
+//   呼び出し側がそれぞれ比べると、扱いが食い違うため。確かめられないときの扱いは、呼び出し側が決める
 // - 登録ファイルの pid は、中身ではなくファイル名から取る。中身が壊れていても生死を確かめられるようにするため
 // - 設定ディレクトリは呼び出し側が決めて渡す。環境変数は入口で1回だけ読む（configuration-policy）
 
@@ -13,10 +16,11 @@ import {
   openSync,
   readdirSync,
   readFileSync,
-  readSync
+  readSync,
+  realpathSync
 } from 'node:fs'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { isAbsolute, join, relative, sep } from 'node:path'
 
 import { TechnicalError } from './lib/errors.mjs'
 import { isProcessAlive } from './processLiveness.mjs'
@@ -43,29 +47,88 @@ export function resolveClaudeConfigDirectory(env) {
  * @throws {Error} 登録ディレクトリ（`<設定ディレクトリ>/sessions`）を読めないとき
  */
 export function listLiveSessionRegistrationFilePaths(configDirectory) {
+  return listLiveSessionRegistrations(configDirectory).map(
+    ({ registrationFilePath }) => registrationFilePath
+  )
+}
+
+/**
+ * pid が生きているセッションの、pid と登録ファイルのパスを集める。
+ *
+ * @param {string} configDirectory Claude Code の設定ディレクトリ
+ * @returns {{ pid: number, registrationFilePath: string }[]} セッションの pid と登録ファイルのパス
+ * @throws {Error} 登録ディレクトリ（`<設定ディレクトリ>/sessions`）を読めないとき
+ */
+function listLiveSessionRegistrations(configDirectory) {
   const registrationDirectory = join(configDirectory, 'sessions')
   return readdirSync(registrationDirectory).flatMap((fileName) => {
     const pidMatch = REGISTRATION_FILE_NAME_PATTERN.exec(fileName)
-    if (pidMatch === null || !isProcessAlive(Number(pidMatch[1]))) return []
-    return [join(registrationDirectory, fileName)]
+    if (pidMatch === null) return []
+    const pid = Number(pidMatch[1])
+    if (!isProcessAlive(pid)) return []
+    return [{ pid, registrationFilePath: join(registrationDirectory, fileName) }]
   })
 }
 
 /**
- * 生きている Claude Code セッションそれぞれの、いまの作業ディレクトリを集める。
- * 会話ログの最後に記録された cwd を使い、会話ログがまだ無いセッションは登録ファイルの cwd（起動したフォルダ）を使う。
+ * 生きている Claude Code セッションそれぞれの、pid といまの作業ディレクトリを集める。
+ * 作業ディレクトリは会話ログの最後に記録された cwd を使い、会話ログがまだ無いセッションは登録ファイルの cwd（起動したフォルダ）を使う。
  *
  * @param {string} configDirectory Claude Code の設定ディレクトリ
- * @returns {string[]} 作業ディレクトリ
+ * @returns {{ pid: number, workingDirectory: string }[]} セッションの pid と作業ディレクトリ
  * @throws {TechnicalError} 登録ファイルを読めない・sessionId か cwd が無い・会話ログの末尾に cwd を持つ行が無いとき
  * @throws {Error} 会話ログのディレクトリ・ファイルを読めないとき（fs のエラーをそのまま通す）
  */
-export function readLiveSessionWorkingDirectories(configDirectory) {
+export function readLiveSessions(configDirectory) {
   const projectsDirectory = join(configDirectory, 'projects')
-  return listLiveSessionRegistrationFilePaths(configDirectory).map((registrationFilePath) => {
+  return listLiveSessionRegistrations(configDirectory).map(({ pid, registrationFilePath }) => {
     const { sessionId, cwd } = readSessionRegistration(registrationFilePath)
-    return readLastTranscriptWorkingDirectory({ projectsDirectory, sessionId }) ?? cwd
+    const workingDirectory =
+      readLastTranscriptWorkingDirectory({ projectsDirectory, sessionId }) ?? cwd
+    return { pid, workingDirectory }
   })
+}
+
+/**
+ * 生きている Claude Code セッションそれぞれの、いまの作業ディレクトリを集める。引き方は readLiveSessions と同じ。
+ *
+ * @param {string} configDirectory Claude Code の設定ディレクトリ
+ * @returns {string[]} 作業ディレクトリ
+ * @throws {TechnicalError} readLiveSessions と同じ
+ * @throws {Error} readLiveSessions と同じ
+ */
+export function readLiveSessionWorkingDirectories(configDirectory) {
+  return readLiveSessions(configDirectory).map(({ workingDirectory }) => workingDirectory)
+}
+
+/**
+ * セッションの作業ディレクトリが、基準のディレクトリそのものか、その中にあるかを返す。
+ * 作業ディレクトリのシンボリックリンクは解いてから比べる。解けなければ、記録されたままのパスで比べる。
+ *
+ * @param {{ workingDirectory: string, directoryPath: string }} params
+ *   workingDirectory: セッションに記録された作業ディレクトリ（実在しなくてもよい） /
+ *   directoryPath: 基準のディレクトリ。リンクは解かないので、要るなら解いて渡す
+ * @returns {boolean} 同じか中にあれば true
+ */
+export function isWorkingDirectoryInside({ workingDirectory, directoryPath }) {
+  // relative は、Windows では大文字・小文字の違いを同じとみなす
+  const relativePath = relative(directoryPath, resolveRecordedWorkingDirectory(workingDirectory))
+  return relativePath !== '..' && !relativePath.startsWith(`..${sep}`) && !isAbsolute(relativePath)
+}
+
+/**
+ * 記録された作業ディレクトリの、シンボリックリンクを解いたパスを返す。
+ *
+ * @param {string} workingDirectory 記録された作業ディレクトリ
+ * @returns {string} 解いたパス。パスが無いなどで解けなければ workingDirectory
+ */
+function resolveRecordedWorkingDirectory(workingDirectory) {
+  try {
+    return realpathSync(workingDirectory)
+  } catch {
+    // 消えたフォルダを作業中のフォルダに持つセッションもあるので、記録されたままのパスで比べる
+    return workingDirectory
+  }
 }
 
 /**

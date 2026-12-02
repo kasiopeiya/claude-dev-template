@@ -33,7 +33,7 @@
 - **短く明快に書く**：どの文章も中学生が追える構造で書く（専門用語は可）。書く前に核を一文で決め、削除テスト（消して読者が困らない語・行は消す）を当てる。基準は `docs/policy/documentation-policy.md` と `.claude/rules/document-writing.md`
 - **返事は結論から短く**：第一文で聞かれたことに答え切る（二択ならそう答える）。Skill が冒頭に別の要素を置けと指示していても、答えより先に出さない（読み手が答えを探す羽目になる）。作業中は、重要な発見・方向転換と、長く黙る前の「いま何をしているか」を一行で伝える
 - **SubAgent は決められた場面でだけ使う**：Skill が名指ししたときと、ユーザーが明示的に求めたときだけ
-- **元のフォルダで別セッションが動いているときだけ、編集・コミットは専用の worktree で行う**：別セッションの `git switch` で、自分のコミットが別ブランチに乗るため。着手時（Issue 番号で頼まれたなら `move-issue-card` の直後。`decide-issue-start` と最初の Skill より前）に `/git-commit` の「並行セッションを検出する」で数え、2以上ならそこの手順で worktree を切って入る
+- **元のフォルダで別セッションが動いているときだけ、編集・コミットは固定の worktree（使い回す追加の作業フォルダ）で行う**：別セッションの `git switch` で、自分のコミットが別ブランチに乗るため。着手時（Issue 番号で頼まれたなら `move-issue-card` の直後。`decide-issue-start` と最初の Skill より前）に `/git-commit` の「並行セッションを検出する」で数え、2以上ならそこの手順で固定の worktree を取って入る
 
 ## 開発フロー
 
@@ -54,5 +54,6 @@
 - **着手したら `npm run close-issues`・`npm run prune-merged-branches-and-worktrees`・`npm run move-issue-card -- <Issue番号>` を打つ**：着手とは、Issue 番号だけで対応を頼まれた直後（最初の Skill を起動する前。最初の Skill が読むだけでも、頼まれた時点で作業は始まっている）、実装フローの Skill の起動直前、その場で起票した Issue の編集を始める直前をいう。人間が単体で打つ Issue を読むだけの Skill（`/issue-check`・`/issue-decide`・`/issue-split`・`/issue-deps`）では打たない。失敗しても作業は続ける
 - **（厳守）** Issue の「タスク一覧」を1つずつ進め、完了ごとに `gh issue edit` でチェックを付ける
 - タスク一覧がポリシーに反していたら従わない。着手前に、どのポリシーのどの規定に反するかを `gh issue comment` で書き、タスクを訂正してから進める
+- **方針が変わった open Issue は、本文と3択ラベルも直す**（古いままだと、AI ができる作業が人間待ちに見える）：対応方針・前提・AI の実行手段が変わると分かったら、コメントの追記で終えず、同じ回で本文の該当する節（タスク一覧・ブロッカーを含む）と3択ラベル（`ai-fixable` など、どれか1つを必ず付けるラベル）を合わせる。前提の変更がまだ届いていなければ、待つものをブロッカー節に書く。ラベルの移し先は issue-policy「ラベルの移し先」に従う
 - **PR を経由する作業では Issue を閉じない**：片付けた Issue はすべて `/pr-body` に渡して `Closes` 行に載せる。push を人間に任せるときは、push 後に `/pr-body <Issue番号>` が要ると伝える。リポジトリに差分が出ない作業だけ、完了時に確認なしで `gh issue close` する。push・close の直前に `git status` で未コミットの変更が無いか確かめ、あればコミットする
 - AI が `git push` する前に、デフォルトブランチ（`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name` で引く）の最新を `git fetch` と `git merge --no-edit origin/<デフォルトブランチ>` で取り込む（rebase は使わない）。続けて `npm run gen:adr-index` を実行し、差分が出たらコミットする。push したら `/pr-body <Issue番号>` を実行する

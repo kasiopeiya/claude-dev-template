@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Render an HTML file (typically under html-expl/) to PDF using headless Chrome.
+# Render an HTML file (typically under tmp/visual/) to PDF using headless Chrome.
 #
 # Usage:
 #   render-pdf.sh <html-file>
