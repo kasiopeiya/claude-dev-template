@@ -29,6 +29,12 @@ disable-model-invocation: true
   gh issue list --state open --limit 100 --search 'pr-ai-triage を Bedrock 認証に切り替える in:title' --json number,title --jq '.[] | select(.title | contains("pr-ai-triage を Bedrock 認証に切り替える"))'
   ```
 
+- **IAM ロールの Issue**：GitHub Actions から AWS に入るための IAM ロールを作る Issue。タイトルに目印の語「GitHub Actions から AWS に入る IAM ロールを作る」を含む。次で探す
+
+  ```bash
+  gh issue list --state open --limit 100 --search 'GitHub Actions から AWS に入る IAM ロールを作る in:title' --json number,title --jq '.[] | select(.title | contains("GitHub Actions から AWS に入る IAM ロールを作る"))'
+  ```
+
 ## すべての手順に効く決まり
 
 - **済んだ手順は飛ばす**：各手順は、まず済んでいるかを確かめ、済んでいれば飛ばす。途中で止まっても、もう一度 `/setup` を流せば続きから進む（例外は「ボードを作る」で、作りかけのボードを消してから流し直す）。何度流しても同じ結果になるスクリプトを流す手順（「ラベルを作る」「リポジトリ設定を入れる」）は、確かめをスクリプトに任せる
@@ -166,11 +172,16 @@ GitHub Projects のボードを API で作る。Auto-Programmer が拾う `Ready
 
   済ませたかを `AskUserQuestion` で聞き、済んだなら `gh secret list` に名前があるかだけを確かめる。無い、または済ませていないなら、手作業の Issue（見出しは「Claude の認証方式を決める」）を起票して次へ進む
 
-- **Bedrock**：その場では `pr-ai-triage.yml` を切り替えない。立ち上げ時は `infra/` が空で、GitHub Actions から AWS に入るための IAM ロールがまだ無いため。代わりに Bedrock 切り替えの Issue を `/quick-issue` で起票して次へ進む。Issue には次を書く
-  - **タイトル**：Bedrock 切り替えの Issue の目印の語「pr-ai-triage を Bedrock 認証に切り替える」を含める
-  - **理由**：`pr-ai-triage.yml` は `CLAUDE_CODE_OAUTH_TOKEN` で Claude を呼ぶ。Bedrock のプロジェクトはこのトークンを使わず、シークレットが無いと `pr-ai-triage` が落ちて PR が auto-merge されない
-  - **対応方針**：`pr-ai-triage.yml` を Bedrock 認証に切り替える。`.github/` はテンプレート同期の対象外なので、書き換えても戻らない
-  - **ブロッカー**：先に `infra/` で、GitHub Actions から AWS に入るための IAM ロールを作る
+- **Bedrock**：その場では `pr-ai-triage.yml` を切り替えない。立ち上げ時は `infra/` が空で、GitHub Actions から AWS に入るための IAM ロールがまだ無いため。代わりに、次の順で Issue を用意して次へ進む
+  1. IAM ロールの Issue を探す。open のものがあれば起票せず、その番号を使う。無ければ `/quick-issue` で起票する。Issue には次を書く
+     - **タイトル**：IAM ロールの Issue の目印の語を含める
+     - **理由**：Bedrock 認証の `pr-ai-triage.yml` が AWS に入るのに要る
+     - **対応方針**：`infra/` でロールを作る
+  2. Bedrock 切り替えの Issue を `/quick-issue` で起票する。Issue には次を書く
+     - **タイトル**：Bedrock 切り替えの Issue の目印の語を含める
+     - **理由**：`pr-ai-triage.yml` は `CLAUDE_CODE_OAUTH_TOKEN` で Claude を呼ぶ。Bedrock のプロジェクトはこのトークンを使わず、シークレットが無いと `pr-ai-triage` が落ちて PR が auto-merge されない
+     - **対応方針**：`pr-ai-triage.yml` を Bedrock 認証に切り替える。`.github/` はテンプレート同期の対象外なので、書き換えても戻らない
+     - **ブロッカー**：`- #<IAM ロールの Issue 番号> — GitHub Actions から AWS に入るための IAM ロールが要る` の1行を書く
 
 ### project-context の3ファイルを書く
 
