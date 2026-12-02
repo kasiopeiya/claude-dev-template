@@ -59,10 +59,10 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, realpathSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 import { readDefaultBranchName } from './githubDefaultBranch.mjs'
 import { BusinessError, TechnicalError } from './lib/errors.mjs'
+import { isExecutedDirectly } from './lib/isExecutedDirectly.mjs'
 import {
   isWorkingDirectoryInside,
   readLiveSessions,
@@ -72,7 +72,12 @@ import { isCoveredByMergedPullRequest } from './mergedPullRequestCoverage.mjs'
 import { installOutdatedDependencies } from './npmDependencyInstall.mjs'
 import { releaseLockFile, tryAcquireNamedLockFile } from './pidLockFile.mjs'
 import { runCommand } from './runCommand.mjs'
-import { listWorktreeSlots, resolveWorktreeSlotLockDirectory } from './worktreeSlots.mjs'
+import {
+  findSlotContainingDirectory,
+  listWorktreeSlots,
+  resolveRealPathIfPossible,
+  resolveWorktreeSlotLockDirectory
+} from './worktreeSlots.mjs'
 
 // `git check-ref-format --branch` が、ブランチ名に使えない文字列を拒むときの終了コード
 const INVALID_BRANCH_NAME_EXIT_CODE = 128
@@ -234,12 +239,7 @@ function findOwnOccupiedSlot(slots, { sessionProcessId, configDirectory }) {
       `このセッション（PID: ${sessionProcessId}）の登録ファイルが無く、作業ディレクトリを確かめられません`
     )
   }
-  return slots.find((slot) =>
-    isWorkingDirectoryInside({
-      workingDirectory: ownSession.workingDirectory,
-      directoryPath: resolveRealPathIfPossible(slot.slotPath)
-    })
-  )
+  return findSlotContainingDirectory({ slots, workingDirectory: ownSession.workingDirectory })
 }
 
 /**
@@ -666,21 +666,6 @@ function isSameDirectory(leftPath, rightPath) {
 }
 
 /**
- * シンボリックリンクを解いたパスを返す。解けないパスは、そのまま返す。
- *
- * @param {string} path 解くパス
- * @returns {string} 解いたパス。パスが無いなどで解けなければ path
- */
-function resolveRealPathIfPossible(path) {
-  try {
-    return realpathSync(path)
-  } catch {
-    // まだ作っていない番号や、フォルダを消した worktree のパスは解けないので、そのままのパスで比べる
-    return path
-  }
-}
-
-/**
  * git を1回実行し、標準出力の末尾の改行を落として返す。
  *
  * @param {string[]} args git に渡す引数
@@ -691,7 +676,7 @@ function runGit(args) {
   return runCommand('git', args)
 }
 
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isExecutedDirectly(import.meta.url)) {
   try {
     runCli()
   } catch (error) {

@@ -24,6 +24,7 @@
     "perf-report-html": "node scripts/perf-report-html.mjs",
     "progress-report": "node scripts/progress-report.mjs",
     "decide-issue-start": "node scripts/decide-issue-start.mjs",
+    "decide-workspace": "node scripts/decide-workspace.mjs",
     "move-issue-card": "node scripts/move-issue-card.mjs",
     "select-flow-skills": "node scripts/select-flow-skills.mjs",
     "prune-merged-branches-and-worktrees": "node scripts/prune-merged-branches-and-worktrees.mjs",

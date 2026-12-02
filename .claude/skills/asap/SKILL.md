@@ -42,7 +42,7 @@ CLAUDE.md と他の規定を、この Skill の中では次のとおり読み替
 ## 変えないこと
 
 - 着手時の `npm run close-issues`・`npm run prune-merged-branches-and-worktrees`・`npm run move-issue-card`。数秒で終わり、`move-issue-card` は時間を測り始める点でもある
-- 並行セッションの検出（`/git-commit` の「並行セッションを検出する」）
+- 着手時の作業場所の判定（`npm run --silent decide-workspace`）
 - 本筋外の課題と人間からの指摘の `/broken-window-issue` での起票。裏で走るので本筋を待たせない
 - 不可逆な操作（削除・公開・本番操作）の前の確認
 - コミットから push までの手順（`/git-commit`、CLAUDE.md「Issue 作業の共通ルール」の取り込みと `gen:adr-index`）と `/pr-body`。速さに効かず、`/pr-body` が PR を待つ時間（`pipeline.yml` の PR 作成 job の timeout まで）は、急いでも縮まない
@@ -66,7 +66,7 @@ npm run --silent decide-issue-start -- <番号> --skip-issue-check
 
 出力の1行目の指示に従う。進む指示なら、2行目の「`/asap` から打ったときは」の案内に従って手順2へ進み、1行目にある実装フローの表の読み方は使わない。止まる指示なら、着手せず、理由を人間に伝えて終了する。子を選ぶ指示なら、選んだ子の番号で、旗付きの `decide-issue-start` と `move-issue-card` を打ち直す。この Skill は実装フローの Skill を呼ばないので、Skill の起動直前に打つ機会が無い。打たないと、子のカードが In progress を通らず、時間を測れない。子の担当者にも自分が載らない。以降の Issue 番号は子の番号に読み替える。
 
-次に、`/git-commit` の「並行セッションを検出する」の手順どおりに並行セッションを数える。固定の worktree（使い回す追加の作業フォルダ）を取る条件に当たれば、そこの手順で固定の worktree を取って入ってから編集する。取るコマンドが止まったら、そこの手順どおりに編集せず止まる。これは、冒頭の「自分の判断で止まる」に当たらない。
+次に、`npm run --silent decide-workspace` を打ち、出力の1行目に従う。固定の worktree（使い回す追加の作業フォルダ）を取る指示なら、出力の手順で取って入ってから編集する。取るコマンドが止まったら、出力の手順どおりに編集せず止まる。これは、冒頭の「自分の判断で止まる」に当たらない。
 
 ### 2. 実装する
 
