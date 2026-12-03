@@ -1,5 +1,6 @@
 // 責務: 固定の worktree（使い回す追加の作業フォルダ）の置き場の知識（番号と置き場の対応・いまある番号・番号のロックの置き場と名前・
-//   ディレクトリがどの番号の中にあるか・番号を作り足したことを知らせる出力の目印の文言）のみを担う。
+//   ディレクトリがどの番号の中にあるか・番号を作り足したことを知らせる出力の目印の文言・作業ブランチをほかの場所が使っているときの
+//   終了コード）のみを担う。
 //
 // 設計意図（WHY）:
 // - 番号の数に上限は置かない。使える番号が無ければ claim-worktree-slot.mjs が作り足すので、上限は何も制限しない。
@@ -20,6 +21,9 @@ const LOCK_DIRECTORY_NAME = 'worktree-slot-locks'
 // 番号を作り足したことを知らせる出力の、1行目の頭の文言。出力する claim-worktree-slot.mjs と、AI にこの行を見分けさせる
 // decide-workspace.mjs が同じ文言を指すよう、ここに置く
 export const CREATED_SLOT_NOTICE_HEADLINE = '固定の worktree を作り足しました'
+// 作業ブランチをほかの場所が使っていて、番号を作り足しても元のフォルダへ移っても作業できないときの、終了コード。
+// 出力する claim-worktree-slot.mjs と、この終了コードで元のフォルダへ移らせず止める decide-workspace.mjs が同じ値を指すよう、ここに置く
+export const WORK_BRANCH_HELD_EXIT_CODE = 2
 // 先頭が 0 の番号（`-worktree-01`）は、番号から置き場を組み直すと別のフォルダを指すので、番号として読まない
 const SLOT_NUMBER_PATTERN = /^[1-9]\d*$/
 
