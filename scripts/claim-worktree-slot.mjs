@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 責務: 固定の worktree（使い回す追加の作業フォルダ）のうち、空いている一番小さい番号を取り、作業ブランチと依存を揃えて、
-//   パスを出す。空いている番号が無ければ、番号を作り足して取る。
+//   パスを出す。空いている番号が無ければ、番号を作り足して取る。作業ブランチをほかの場所が使っていれば、止まる。
 //
 // 使い方:
 //   npm run -s claim-worktree-slot -- <ブランチ名>
@@ -9,13 +9,17 @@
 //   既存の番号がどれも取れなければ、フォルダも git の登録も無い一番小さい番号を、origin/<デフォルトブランチ> の
 //   detached HEAD で作って取る。作ったときは、標準エラーに「固定の worktree を作り足しました」で始まる行と、
 //   既存の番号ごとのブランチと空かない理由を出す（呼び出した AI が人間に伝える。decide-workspace.mjs の案内が、この文言で見分ける）。
-//   終了コード 1 で終わるのは、取れなかったときと、そのほかの失敗のとき。
-//   - 取れなかったとき：ブランチを持つ固定の worktree が使えない・固定の worktree の中から打って、その番号が使えない
-//     （番号ごとのブランチと空かない理由を標準エラーに出す）・作り足す番号を作れなかった
+//   終了コード 2 で終わるのは、作業ブランチをほかの場所が使っていて、作り足しても元のフォルダへ移っても作業できないとき。
+//   何が起きたかを標準エラーに出す。ほかの場所とは、別のセッションが作業中の番号・使えるかを確かめる途中で失敗した番号・
+//   固定の worktree でない場所（元のフォルダ・フォルダが消えて git の登録だけが残った場所など）。
+//   終了コード 1 で終わるのは、そのほかの取れなかったときと、そのほかの失敗のとき。
+//   - 取れなかったとき：固定の worktree の中から打って、その番号が使えない（番号ごとのブランチと空かない理由を標準エラーに出す）・
+//     作り足す番号を作れなかった
 //   - そのほかの失敗：環境変数や引数の誤り・git や gh の失敗・取った後のブランチの切り替えや npm ci の失敗
 //   ブランチは origin/<デフォルトブランチ> の最新から作る。同名のローカルブランチがあれば、そのまま切り替える。
 //   origin にだけあれば、それを追跡するブランチを作る。デフォルトブランチの名前は指定できない。
-//   指定のブランチを持つ固定の worktree があれば、番号の大小によらず、その番号だけを確かめて取る。
+//   指定のブランチを持つ固定の worktree があれば、番号の大小によらず、その番号だけを確かめて取る。未コミットの変更が
+//   残っていても、ほかのセッションが居なければ取る（同じ作業の続き）。
 //   固定の worktree の外（元のフォルダなど）が持っていれば、番号を取らずに止める。
 //   固定の worktree の中（セッションの作業ディレクトリが中にある）から打つと、その番号だけを確かめ、そこで作業ブランチへ
 //   切り替える。指定のブランチを別の番号が持っていれば止める。
@@ -33,7 +37,7 @@
 //   - ほかの生きたセッションの cwd が中に無い：ロックを持たずに中に居るセッション（resume で CLAUDE_PID が変わったなど）の
 //     足元を渡さないため。cwd を確かめられないときは、空いていない扱いにする
 //   - 未コミットの変更（未追跡を含む）が無い：落ちたセッションの作業である見込みが高いため。stash で退避して取ると、
-//     その作業が人間に気づかれないまま stash に埋もれる
+//     その作業が人間に気づかれないまま stash に埋もれる。指定のブランチに乗っている番号には当てない（下記）
 //   - 中の作業が終わっている（HEAD に origin/<デフォルトブランチ> に無いコミットが無いか、ブランチがマージ済み PR の作業）：
 //     EnterWorktree で入ったセッションは、resume すると同じ worktree へ戻る（https://code.claude.com/docs/en/worktrees）。
 //     別のブランチに切り替えて渡すと、前の持ち主が CI の失敗などを直すコミットが、他人のブランチに乗る。
@@ -45,6 +49,10 @@
 //     resume で、前の持ち主は自分である
 //   - 指定のブランチに乗っている番号：ブランチが切り替わらないので、前の持ち主が resume しても同じブランチに居る。
 //     当てると、マージ前の作業を新しいセッションが再開できない
+// - 指定のブランチに乗っている番号には、「未コミットの変更が無い」の条件も当てない。この条件が防ぐのは、別のブランチへ切り替えて
+//   落ちたセッションの作業が stash に埋もれることで、同じブランチでは切り替えも stash も起きない。当てると、同じブランチを
+//   別の場所で開けないので、同じ作業の続きが止まる（49c2f95 が、指定のブランチに乗っている番号に「中の作業が終わっている」を
+//   当てないのと同じ理由）
 // - 固定の worktree の中から打ったら、別の番号へ移らない。.claude/worktrees/ の外への EnterWorktree は人間の承認が要り、
 //   移った後も元の番号のロックが残る
 // - 自分の作業ディレクトリを確かめられなければ止める。中に居る番号を見落とすと、別の番号を取りうる
@@ -62,6 +70,11 @@
 //   番号を増やし続ける。作り足しても取れないときは、decide-workspace.mjs の案内が元のフォルダへの逃げ道を示す（Issue #2137）
 // - 作り足すのは、固定の worktree の外から打ち、どの番号もブランチを持たないときだけ。ブランチを持つ番号が使えないとき・中に居る
 //   番号が使えないときは、別の番号へ移ると、ブランチを2つの worktree で checkout できない・元の番号のロックが残る問題が出る
+// - 作業ブランチをほかの場所が使っているときは、終了コード 2 で止める。git は1つのブランチを2か所で開かないので、番号を作り足しても
+//   元のフォルダへ移っても作業できない。別名のブランチで続けると、同じ Issue の PR が2本に分かれ、作業も重なる。番号を確かめられない
+//   ときも同じ（作った番号では切り替えが失敗してロックが残り、打ち直すたびに番号が増える）。止める失敗を終了コードで見分けさせるのは、
+//   文面を AI に解釈させると、元のフォルダへ移るかどうかの判定がぶれるため。止めるときは、何が起きたか（別のセッションが
+//   作業中など）を1行目に書く。番号ごとの空かない理由だけを出すと、全体の空きが無いように読める
 // - デフォルトブランチは checkout しない。git は1つのブランチを2つの worktree で checkout させない（#1088 の決定記録
 //   2811631）。元のフォルダが持っていれば切り替えが失敗し、持っていない間に固定の worktree が持つと、元のフォルダが戻れなくなる
 // - 同じ理由で、ブランチを持つ固定の worktree があれば、その番号だけを確かめる。小さい番号を取ると切り替えが失敗し、
@@ -93,7 +106,8 @@ import {
   findSlotContainingDirectory,
   listWorktreeSlots,
   resolveRealPathIfPossible,
-  resolveWorktreeSlotLockDirectory
+  resolveWorktreeSlotLockDirectory,
+  WORK_BRANCH_HELD_EXIT_CODE
 } from './worktreeSlots.mjs'
 
 // `git check-ref-format --branch` が、ブランチ名に使えない文字列を拒むときの終了コード
@@ -116,16 +130,33 @@ const INSTALL_STAMP_FILE_NAME = '.claim-worktree-slot-installed'
 
 /** @typedef {ReturnType<typeof listWorktreeSlots>[number]} WorktreeSlot 固定の worktree 1つ分の番号・置き場・ロックの名前 */
 
-/** @typedef {{ isClaimed: true } | { isClaimed: false, reason: string }} SlotClaimResult 番号を取れたか。取れなければ空かない理由を持つ */
+/**
+ * @typedef {{ isClaimed: true } | { isClaimed: false, reason: string, isUsedByOtherSession: boolean }} SlotClaimResult
+ *   番号を取れたか。取れなければ、空かない理由と、その理由が別のセッションの作業中かを持つ
+ */
+
+/**
+ * @typedef {{ candidateSlots: WorktreeSlot[], unavailableSummary: string | undefined } | { branchHolderSlot: WorktreeSlot }} SlotClaimPlan
+ *   確かめる固定の worktree と、取れなかったときの扱い。作業ブランチを持つ番号を外から取るときは、その番号だけを持つ
+ */
+
+// 作業ブランチをほかの場所が使っていて、番号を作り足しても元のフォルダへ移っても作業できないことを、終了コードで知らせるための失敗
+class WorkBranchHeldError extends BusinessError {}
+
+// 作業ブランチをほかの場所が使っているときに、何が起きたかの後へ添える文
+const WORK_BRANCH_HELD_STOP_NOTE =
+  '同じブランチは2か所で開けないので、番号を作り足しても元のフォルダへ移っても作業できません。止まります'
 
 /**
  * CLI として実行したときの本体。固定の worktree を取り、作業ブランチと依存を揃えて、パスを出力する。
  *
  * @returns {void}
- * @throws {BusinessError} CLAUDE_PID か npm_execpath が無いとき・ブランチ名の指定が不正なとき・指定のブランチを持つ場所が
- *   使えないとき・作り足さない場合（中に居る・ブランチを持つ番号がある）に、確かめた番号がどれも使用中のとき
- * @throws {TechnicalError} git や gh が失敗したとき・自分の作業ディレクトリを確かめられないとき・作り足さない場合に、
- *   どの番号も取れず、確かめるか作るのに失敗した番号があるとき・作り足す番号を作れなかったとき・npm ci が失敗したとき
+ * @throws {WorkBranchHeldError} 作業ブランチを、別のセッションが作業中の番号・確かめる途中で失敗した番号・固定の worktree でない場所が
+ *   持っているとき（CLI は終了コード 2 で終わる）
+ * @throws {BusinessError} CLAUDE_PID か npm_execpath が無いとき・ブランチ名の指定が不正なとき・中に居る場合に、別の番号が
+ *   ブランチを持つとき・確かめた番号がどれも使用中のとき
+ * @throws {TechnicalError} git や gh が失敗したとき・自分の作業ディレクトリを確かめられないとき・中に居る場合に、
+ *   番号が取れず、確かめるか作るのに失敗したとき・作り足す番号を作れなかったとき・npm ci が失敗したとき
  * @throws {Error} セッションの置き場や会話ログのファイルを読めなかったとき
  */
 function runCli() {
@@ -268,11 +299,12 @@ function findOwnOccupiedSlot(slots, { sessionProcessId, configDirectory }) {
  *
  * @param {{ branchName: string, slots: WorktreeSlot[], ownOccupiedSlot: WorktreeSlot | undefined }} params
  *   branchName: 作業ブランチ名 / slots: すべての固定の worktree / ownOccupiedSlot: このセッションが中に居るもの
- * @returns {{ candidateSlots: WorktreeSlot[], unavailableSummary: string | undefined }}
- *   candidateSlots: 中に居るものがあればそれだけ。外からなら、ブランチを持つものがあればそれだけ、どこも持っていなければ全部 /
- *   unavailableSummary: どれも取れなければ番号を作り足さずに止めるときの、止める理由の見出し。作り足してよいとき
- *   （外から打ち、どこもブランチを持たないとき）は undefined
- * @throws {BusinessError} 固定の worktree でない場所がブランチを持つとき・中に居るのに別の番号がブランチを持つとき
+ * @returns {SlotClaimPlan}
+ *   外から打ち、ブランチを持つ番号があれば、その番号だけ（取れなければ、作り足さず終了コード 2 で止める）。
+ *   外から打ち、どこもブランチを持たなければ、全部の番号（unavailableSummary は undefined。取れなければ作り足す）。
+ *   中に居れば、中の番号だけ（unavailableSummary は、取れなければ作り足さずに止めるときの、止める理由の見出し）
+ * @throws {WorkBranchHeldError} 固定の worktree でない場所がブランチを持つとき
+ * @throws {BusinessError} 中に居るのに別の番号がブランチを持つとき
  * @throws {TechnicalError} git が失敗したとき
  */
 function planSlotClaim({ branchName, slots, ownOccupiedSlot }) {
@@ -280,10 +312,7 @@ function planSlotClaim({ branchName, slots, ownOccupiedSlot }) {
   if (ownOccupiedSlot === undefined) {
     return holderSlot === undefined
       ? { candidateSlots: slots, unavailableSummary: undefined }
-      : {
-          candidateSlots: [holderSlot],
-          unavailableSummary: `ブランチ ${branchName} を持つ固定の worktree を使えません`
-        }
+      : { branchHolderSlot: holderSlot }
   }
   if (holderSlot !== undefined && holderSlot !== ownOccupiedSlot) {
     throw new BusinessError(
@@ -302,7 +331,7 @@ function planSlotClaim({ branchName, slots, ownOccupiedSlot }) {
  * @param {{ branchName: string, slots: WorktreeSlot[] }} params
  *   branchName: 作業ブランチ名 / slots: すべての固定の worktree
  * @returns {WorktreeSlot | undefined} ブランチを持つもの。どこも持っていなければ undefined
- * @throws {BusinessError} 固定の worktree でない場所がブランチを持つとき
+ * @throws {WorkBranchHeldError} 固定の worktree でない場所がブランチを持つとき
  * @throws {TechnicalError} git が失敗したとき
  */
 function findSlotHoldingBranch({ branchName, slots }) {
@@ -314,8 +343,8 @@ function findSlotHoldingBranch({ branchName, slots }) {
     const holderDescription = existsSync(holderPath)
       ? '固定の worktree でない次の場所'
       : 'フォルダが消えて git の登録だけが残った次の場所'
-    throw new BusinessError(
-      `ブランチ ${branchName} は、${holderDescription}が使っています: ${holderPath}`
+    throw new WorkBranchHeldError(
+      `ブランチ ${branchName} は、${holderDescription}が使っています。${WORK_BRANCH_HELD_STOP_NOTE}\n  ${holderPath}`
     )
   }
   return holderSlot
@@ -353,17 +382,22 @@ function readWorktreeRecords() {
 /**
  * 番号の小さい順に確かめ、最初に取れた固定の worktree を返す。どれも取れなければ、作り足してよいときは番号を作り足して取る。
  *
- * @param {{ candidateSlots: WorktreeSlot[], unavailableSummary: string | undefined }} slotClaimPlan
- *   candidateSlots: 確かめる固定の worktree / unavailableSummary: どれも取れなければ止めるときの理由の見出し（無ければ作り足す）
+ * @param {SlotClaimPlan} slotClaimPlan 確かめる固定の worktree と、取れなかったときの扱い
  * @param {ClaimContext} context 番号を確かめるのに使う値
  * @returns {{ slotPath: string, noticeLines: string[] }}
  *   取れた worktree の絶対パスと、標準エラーに出す行。既存の番号が取れたときは、それより前の番号のうち、確かめるか作るのに
  *   失敗したものの報告。作り足したときは、作った旨と、既存の番号が空かなかった理由
- * @throws {BusinessError} 止めるときに、確かめた番号がどれも使用中のとき。メッセージは番号ごとのブランチと理由を含む
- * @throws {TechnicalError} 止めるときに、どの番号も取れず、確かめるか作るのに失敗した番号があるとき（メッセージは同上）。
+ * @throws {WorkBranchHeldError} 作業ブランチを持つ番号が取れないとき（メッセージは、何が起きたかと、番号のブランチと理由を含む）
+ * @throws {BusinessError} 中に居て止めるときに、確かめた番号がどれも使用中のとき。メッセージは番号ごとのブランチと理由を含む
+ * @throws {TechnicalError} 中に居て止めるときに、どの番号も取れず、確かめるか作るのに失敗した番号があるとき（メッセージは同上）。
  *   作り足す番号を作れなかったとき（メッセージは、作れなかった番号と、既存の番号の理由）
  */
-function claimWorktreeSlot({ candidateSlots, unavailableSummary }, context) {
+function claimWorktreeSlot(slotClaimPlan, context) {
+  if ('branchHolderSlot' in slotClaimPlan) {
+    const heldSlot = claimBranchHolderSlot(slotClaimPlan.branchHolderSlot, context)
+    return { slotPath: heldSlot.slotPath, noticeLines: [] }
+  }
+  const { candidateSlots, unavailableSummary } = slotClaimPlan
   const { claimedSlot, unavailableReports, failureReports } = claimFirstAvailableSlot(
     candidateSlots,
     context
@@ -381,6 +415,30 @@ function claimWorktreeSlot({ candidateSlots, unavailableSummary }, context) {
     slotPath: newSlot.slotPath,
     noticeLines: formatCreatedSlotNoticeLines({ newSlot, unavailableReports })
   }
+}
+
+/**
+ * 作業ブランチを持つ固定の worktree を取る。取れなければ、番号を作り足さず止める。
+ *
+ * @param {WorktreeSlot} holderSlot 作業ブランチを持つ固定の worktree
+ * @param {ClaimContext} context 番号を確かめるのに使う値
+ * @returns {WorktreeSlot} 取れた固定の worktree（holderSlot）
+ * @throws {WorkBranchHeldError} 取れなかったとき。メッセージの1行目は、何が起きたか（別のセッションが作業中など）を書く
+ */
+function claimBranchHolderSlot(holderSlot, context) {
+  const claimResult = tryClaimSlotCatchingFailure(holderSlot, context)
+  if (claimResult.isClaimed) return holderSlot
+  const slotReport = formatUnavailableSlotReport(holderSlot, {
+    reason: claimResult.reason,
+    gitCommonDirectory: context.gitCommonDirectory
+  })
+  const heldBranchPrefix = `ブランチ ${context.branchName} は ${holderSlot.slotNumber}番`
+  let cause = `${heldBranchPrefix}が持っていますが、使えません`
+  if (claimResult.isUsedByOtherSession) cause = `${heldBranchPrefix}で別のセッションが作業中です`
+  if (claimResult.isFailure) {
+    cause = `${heldBranchPrefix}が持っていますが、使えるかを確かめる途中で失敗しました`
+  }
+  throw new WorkBranchHeldError(`${cause}。${WORK_BRANCH_HELD_STOP_NOTE}\n${slotReport}`)
 }
 
 /**
@@ -465,8 +523,8 @@ function formatCreatedSlotNoticeLines({ newSlot, unavailableReports }) {
  *
  * @param {{ slotPath: string, lockName: string }} slot 取ろうとする固定の worktree
  * @param {ClaimContext} context 番号を確かめるのに使う値
- * @returns {{ isClaimed: true } | { isClaimed: false, reason: string, isFailure: boolean }}
- *   取れたか。取れなければ理由と、使用中でなく失敗が原因なら true の isFailure
+ * @returns {{ isClaimed: true } | { isClaimed: false, reason: string, isUsedByOtherSession: boolean, isFailure: boolean }}
+ *   取れたか。取れなければ理由と、その理由が別のセッションの作業中か、使用中でなく失敗が原因なら true の isFailure
  */
 function tryClaimSlotCatchingFailure(slot, context) {
   try {
@@ -476,6 +534,7 @@ function tryClaimSlotCatchingFailure(slot, context) {
     return {
       isClaimed: false,
       reason: `確かめるか作るのに失敗した: ${error.message}`,
+      isUsedByOtherSession: false,
       isFailure: true
     }
   }
@@ -498,45 +557,71 @@ function tryClaimSlot({ slotPath, lockName }, context) {
     ownerPid: context.sessionProcessId
   })
   if (lock === null && holderPid !== context.sessionProcessId) {
-    return { isClaimed: false, reason: `ロックを取れない（持ち主の PID: ${holderPid ?? '不明'}）` }
+    return {
+      isClaimed: false,
+      reason: `ロックを取れない（持ち主の PID: ${holderPid ?? '不明'}）`,
+      isUsedByOtherSession: true
+    }
   }
   // lock が null なのは、このセッションが前に取ったロックがあるとき
   const isOwnSessionSlot = lock === null || slotPath === context.ownOccupiedSlotPath
   let isClaimed = false
   try {
-    // 中の作業が終わったかは、gh を呼びうるので最後に見る
-    const unavailableReason =
-      prepareSlot(slotPath, context) ??
-      (isOwnSessionSlot || isSlotOnBranch(slotPath, context.branchName)
-        ? undefined
-        : findReasonFromUnfinishedWork(slotPath, context))
-    isClaimed = unavailableReason === undefined
-    return isClaimed ? { isClaimed: true } : { isClaimed: false, reason: unavailableReason }
+    const claimResult = checkLockedSlot({ slotPath, isOwnSessionSlot }, context)
+    isClaimed = claimResult.isClaimed
+    return claimResult
   } finally {
     if (!isClaimed && lock !== null) releaseLockFile(lock)
   }
 }
 
 /**
- * ロックを取った番号を使える状態にする。まだ無ければ作り、あれば、ほかのセッションと未コミットの変更が無いかを確かめる。
- * 中の作業が終わったかは確かめない。
+ * ロックを取った番号を使える状態にする。まだ無ければ作り、あれば、ほかのセッションの有無と、作業の状態を確かめる。
  *
- * @param {string} slotPath 固定の worktree の置き場
+ * @param {{ slotPath: string, isOwnSessionSlot: boolean }} params
+ *   slotPath: 固定の worktree の置き場 / isOwnSessionSlot: このセッションの番号か（前に取ったロックがある・自分の cwd が中にある）
  * @param {ClaimContext} context 番号を確かめるのに使う値
- * @returns {string | undefined} 空かない理由。使える状態なら undefined
+ * @returns {SlotClaimResult} 取れたかと、取れなければその理由
  * @throws {TechnicalError} まだ無い番号を作れなかった・空きを確かめられなかったとき
  * @throws {Error} 置き場や会話ログのファイルを読めなかったとき
  */
-function prepareSlot(slotPath, context) {
+function checkLockedSlot({ slotPath, isOwnSessionSlot }, context) {
   if (!existsSync(slotPath)) {
     createSlotWorktree({ slotPath, defaultBranchName: context.defaultBranchName })
-    return undefined
+    return { isClaimed: true }
   }
   if (!isOwnWorktree({ slotPath, gitCommonDirectory: context.gitCommonDirectory })) {
-    return 'このリポジトリの worktree でないものがある'
+    return {
+      isClaimed: false,
+      reason: 'このリポジトリの worktree でないものがある',
+      isUsedByOtherSession: false
+    }
   }
+  if (isUsedByOtherSession(slotPath, context)) {
+    return { isClaimed: false, reason: '中で作業中のセッションがある', isUsedByOtherSession: true }
+  }
+  const unavailableReason = findReasonFromWorkState({ slotPath, isOwnSessionSlot }, context)
+  return unavailableReason === undefined
+    ? { isClaimed: true }
+    : { isClaimed: false, reason: unavailableReason, isUsedByOtherSession: false }
+}
+
+/**
+ * 作業の状態（未コミットの変更・中の作業が終わっているか）が理由で、worktree が空かないかを調べる。
+ * 指定のブランチに乗っている番号は、どちらも確かめず、空く扱いにする。
+ *
+ * @param {{ slotPath: string, isOwnSessionSlot: boolean }} params
+ *   slotPath: 調べる worktree / isOwnSessionSlot: このセッションの番号か（中の作業が終わったかは確かめない）
+ * @param {ClaimContext} context 番号を確かめるのに使う値
+ * @returns {string | undefined} 空かない理由。無ければ undefined
+ * @throws {TechnicalError} git や gh が失敗して確かめられないとき
+ */
+function findReasonFromWorkState({ slotPath, isOwnSessionSlot }, context) {
+  if (isSlotOnBranch(slotPath, context.branchName)) return undefined
+  // 中の作業が終わったかは、gh を呼びうるので最後に見る
   return (
-    findReasonFromOtherSessions(slotPath, context) ?? findReasonFromUncommittedChanges(slotPath)
+    findReasonFromUncommittedChanges(slotPath) ??
+    (isOwnSessionSlot ? undefined : findReasonFromUnfinishedWork(slotPath, context))
   )
 }
 
@@ -659,22 +744,21 @@ function isOwnWorktree({ slotPath, gitCommonDirectory }) {
 }
 
 /**
- * ほかの生きたセッションが理由で、worktree が空かないかを調べる。このセッションは数えない。
+ * ほかの生きたセッションが中で作業中かを返す。このセッションは数えない。
  *
  * @param {string} slotPath 調べる worktree
  * @param {ClaimContext} context 番号を確かめるのに使う値
- * @returns {string | undefined} 空かない理由（中に居る別のセッションがある）。無ければ undefined
+ * @returns {boolean} 作業ディレクトリが中にある別のセッションがあれば true
  * @throws {TechnicalError} セッションの登録ファイルや会話ログから、作業中のフォルダを引けないとき
  * @throws {Error} 置き場や会話ログのファイルを読めなかったとき
  */
-function findReasonFromOtherSessions(slotPath, { sessionProcessId, configDirectory }) {
+function isUsedByOtherSession(slotPath, { sessionProcessId, configDirectory }) {
   const slotRealPath = realpathSync(slotPath)
-  const isUsed = readLiveSessions(configDirectory).some(
+  return readLiveSessions(configDirectory).some(
     ({ pid, workingDirectory }) =>
       pid !== sessionProcessId &&
       isWorkingDirectoryInside({ workingDirectory, directoryPath: slotRealPath })
   )
-  return isUsed ? '中で作業中のセッションがある' : undefined
 }
 
 /**
@@ -831,6 +915,6 @@ if (isExecutedDirectly(import.meta.url)) {
     runCli()
   } catch (error) {
     console.error(error.message)
-    process.exit(1)
+    process.exit(error instanceof WorkBranchHeldError ? WORK_BRANCH_HELD_EXIT_CODE : 1)
   }
 }
