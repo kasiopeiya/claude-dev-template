@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 責務: いまの作業ツリーで動いている claude セッションの数を数えて出力することのみを担う。
-//   /git-commit の「並行セッションを検出する」が打ち、decide-workspace.mjs が数える関数を呼ぶ。
+//   /git-commit の「並行セッションを検出する」と、固定の worktree が取れなかったときの decide-workspace.mjs の手順が打つ。
 //
 // 設計意図（WHY）:
 // - lsof があれば、OS のプロセスを ps と lsof で数える。登録ファイルだけでは、agent teams の teammate などを数え落とす
@@ -41,7 +41,7 @@ const trustedWorkingDirectory = dirname(fileURLToPath(import.meta.url))
  * @throws {TechnicalError} lsof を最後まで実行できない・いまの作業ツリーを引けないとき
  * @throws {Error} ps が失敗したとき・登録ディレクトリを読めないとき
  */
-export function countClaudeSessionsInWorktree({ configDirectory }) {
+function countClaudeSessionsInWorktree({ configDirectory }) {
   const processWorkingDirectories = listProcessWorkingDirectories()
   if (processWorkingDirectories === undefined) {
     return countRegisteredWorktreeSessions({ configDirectory })
