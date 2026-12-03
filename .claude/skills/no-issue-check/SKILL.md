@@ -30,7 +30,7 @@ npm run --silent decide-issue-start -- <番号> --skip-issue-check
 
 ## 変えないこと
 
-- 着手時のコマンドと並行セッションの検出（CLAUDE.md「Issue 作業の共通ルール」）
+- 着手時のコマンド（CLAUDE.md「Issue 作業の共通ルール」）と、作業場所の判定（`decide-workspace`。CLAUDE.md「AIへの基本指示」）
 - Issue の「実装フロー（使用するSkill）」の Skill を記載順に実行すること。レビューの回数も、各 Skill の規定どおり
 - タスク一覧のチェック、本筋外の課題と人間からの指摘の `/broken-window-issue` での起票、不可逆な操作の前の確認
 - コミットから push までの手順と `/pr-body`（CLAUDE.md「issue番号だけで開発フローを自動追従する」）
