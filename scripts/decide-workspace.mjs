@@ -5,8 +5,13 @@
 // 設計意図（WHY）:
 // - 元のフォルダで単独で動くときも、まず固定の worktree を取らせる。元のフォルダは人間と後から来るセッションに空けておき、
 //   作業ブランチに切り替わったまま残らないようにする（Issue #2137）
-// - 取れなかったときだけ、元のフォルダの claude セッションが自分1つなら元のフォルダで進ませる。4つとも埋まっていても、
-//   単独なら別セッションの `git switch` に巻き込まれないので、止めて人間の手間を増やすより進む方がよい
+// - 取れなかったときだけ、元のフォルダの claude セッションが自分1つなら元のフォルダで進ませる。空きが無いときは
+//   claim-worktree-slot が番号を作り足して取るので、取れないのは、作り足しても解けない失敗（作り足す番号の作成・
+//   ブランチの切り替え・npm ci の失敗など）に限る。それでも単独なら別セッションの `git switch` に巻き込まれないので、
+//   止めて人間の手間を増やすより進む方がよい
+// - AI が別の方法で作業場を作ることは禁じる。作業ブランチと依存が揃わず、掃除スクリプトの保護の外になるため。
+//   作り足した旨は取るコマンドが出力に出すので、AI から人間へ一行で伝えさせる。取るコマンドはバックグラウンドで
+//   打たれ、人間は出力を見ないため
 // - 固定の worktree の中から打ったときは、取れなくても元のフォルダへ移らせず止める。中で数えると中のセッションしか
 //   数えず、元のフォルダの並行セッションを見落とす
 // - 中かは claim-worktree-slot と同じ findSlotContainingDirectory で引く。自前で比べると、シンボリックリンクや大文字・小文字の扱いが
@@ -22,7 +27,11 @@
 //   `--silent` が無いと、npm が先に `> root@1.0.0 …` の見出し行を出し、1行目が判定の語にならない
 
 import { runCommand } from './runCommand.mjs'
-import { findSlotContainingDirectory, listWorktreeSlots } from './worktreeSlots.mjs'
+import {
+  CREATED_SLOT_NOTICE_HEADLINE,
+  findSlotContainingDirectory,
+  listWorktreeSlots
+} from './worktreeSlots.mjs'
 
 /**
  * @typedef {{ headline: string, guidanceLines: string[] }} DecisionOutput
@@ -33,17 +42,18 @@ const CLAIM_GUIDANCE_LINES = [
   '起動済みの subagent は起動時の作業フォルダで動き続け、途中で worktree に入ると、その Bash が隔離ガードに拒まれます。subagent を起動する前に、次の手順を終えてください',
   '次のコマンドを、Bash ツールに run_in_background: true と timeout: 7200000 を指定して打ち、終了の通知を待ってください（npm ci に約20分かかる PC があり、フォアグラウンドの上限（10分）にも、timeout を省いたバックグラウンドの上限（10分）にも収まりません）。空きの確認、作業ブランチの切り替え、依存の導入は、このコマンドが行います',
   '  npm run -s claim-worktree-slot -- <作業ブランチ名>',
-  '成功した（終了コード 0）：出力の最後の行が worktree のパスです。そのパスに EnterWorktree（path 指定）で入って作業してください。もとから中に居るなら、入り直しません。cd ではセッションが移らず、ターン末ゲートも worktree を見ません'
+  '成功した（終了コード 0）：出力の最後の行が worktree のパスです。そのパスに EnterWorktree（path 指定）で入って作業してください。もとから中に居るなら、入り直しません。cd ではセッションが移らず、ターン末ゲートも worktree を見ません',
+  `成功したときの出力に「${CREATED_SLOT_NOTICE_HEADLINE}」の行があれば、空いた番号が無く、番号を作り足して取ったということです。作った番号と、既存の番号が使えなかった理由を、人間に一行で伝えてください（作り足した worktree は消えずに残るので、人間が気づけるようにするためです）`
 ]
 
 const FALLBACK_TO_ORIGINAL_FOLDER_LINES = [
   '止まった（終了コード 0 以外）：`npm run -s count-claude-sessions-in-worktree` を打ってください。出力が 1 なら、元のフォルダで動く claude は自分だけなので、いまの作業フォルダ（元のフォルダ）で編集してください。1 以外か、コマンドが失敗したら、claim-worktree-slot が出した理由を人間に知らせ、編集せずに止まってください',
-  'どちらのときも、ほかの方法で作業場を作らないでください（例：その場で別の worktree を作る、EnterWorktree を path なしで呼ぶ）',
+  'どちらのときも、ほかの方法で作業場を作らないでください（例：その場で別の worktree を作る、EnterWorktree を path なしで呼ぶ）。空きが無いときの番号の作り足しは、取るコマンドが行います',
   '固定の worktree は、マージの後も消さずに使い回します'
 ]
 
 const STOP_LINES = [
-  '止まった（終了コード 0 以外）：出力された理由を人間に知らせ、編集せずに止まってください。ほかの方法で作業場を作らないでください（例：その場で別の worktree を作る、EnterWorktree を path なしで呼ぶ）',
+  '止まった（終了コード 0 以外）：出力された理由を人間に知らせ、編集せずに止まってください。ほかの方法で作業場を作らないでください（例：その場で別の worktree を作る、EnterWorktree を path なしで呼ぶ）。空きが無いときの番号の作り足しは、取るコマンドが行います',
   '固定の worktree は、マージの後も消さずに使い回します'
 ]
 
