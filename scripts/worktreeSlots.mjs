@@ -1,38 +1,64 @@
-// 責務: 固定の worktree（使い回す追加の作業フォルダ）の置き場の知識（数・置き場・番号のロックの置き場と名前・
-//   ディレクトリがどの番号の中にあるか）のみを担う。
+// 責務: 固定の worktree（使い回す追加の作業フォルダ）の置き場の知識（番号と置き場の対応・いまある番号・番号のロックの置き場と名前・
+//   ディレクトリがどの番号の中にあるか・番号を作り足したことを知らせる出力の目印の文言）のみを担う。
 //
 // 設計意図（WHY）:
+// - 番号の数に上限は置かない。使える番号が無ければ claim-worktree-slot.mjs が作り足すので、上限は何も制限しない。
+//   数を固定すると、作り足した番号が一覧から外れ、掃除スクリプトに外され、作業場所の判定でも中に居ると見分けられなくなる。
+//   そのため、いまある番号は、置き場にフォルダがある番号とする
 // - どれも git の共通ディレクトリ（元のフォルダの `.git`）を基準にする。作業中の worktree のルートを基準にすると、
 //   worktree の中から使ったときに置き場がずれる
 // - ロックは git の共通ディレクトリの下に置く。worktree の中に置くと、自分のロックが未追跡のファイルに見え、
 //   まだ作っていない番号にも置けない
 
-import { realpathSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { readdirSync, realpathSync } from 'node:fs'
+import { basename, dirname, join } from 'node:path'
 
 import { isWorkingDirectoryInside } from './liveClaudeSessions.mjs'
 
-// 元のフォルダと合わせた5つの作業場で足りる、という人間の判断による数
-const WORKTREE_SLOT_COUNT = 4
 const LOCK_DIRECTORY_NAME = 'worktree-slot-locks'
 
+// 番号を作り足したことを知らせる出力の、1行目の頭の文言。出力する claim-worktree-slot.mjs と、AI にこの行を見分けさせる
+// decide-workspace.mjs が同じ文言を指すよう、ここに置く
+export const CREATED_SLOT_NOTICE_HEADLINE = '固定の worktree を作り足しました'
+// 先頭が 0 の番号（`-worktree-01`）は、番号から置き場を組み直すと別のフォルダを指すので、番号として読まない
+const SLOT_NUMBER_PATTERN = /^[1-9]\d*$/
+
 /**
- * 固定の worktree を、番号の小さい順に挙げる。まだ作っていない番号も含む。
+ * 番号から、固定の worktree の置き場とロックの名前を組む。その番号のフォルダが、あるかは問わない。
  *
  * @param {string} gitCommonDirectory git の共通ディレクトリ（元のフォルダの `.git`）の絶対パス
- * @returns {{ slotNumber: number, slotPath: string, lockName: string }[]}
+ * @param {number} slotNumber 固定の worktree の番号
+ * @returns {{ slotNumber: number, slotPath: string, lockName: string }}
  *   番号と、置き場（元のフォルダと同じ階層の `<元のフォルダ名>-worktree-<番号>`）と、番号のロックの名前
+ */
+export function buildWorktreeSlot(gitCommonDirectory, slotNumber) {
+  return {
+    slotNumber,
+    slotPath: `${dirname(gitCommonDirectory)}-worktree-${slotNumber}`,
+    lockName: `slot-${slotNumber}`
+  }
+}
+
+/**
+ * 置き場にフォルダがある固定の worktree を、番号の小さい順に挙げる。
+ *
+ * @param {string} gitCommonDirectory git の共通ディレクトリ（元のフォルダの `.git`）の絶対パス
+ * @returns {ReturnType<typeof buildWorktreeSlot>[]} 置き場にフォルダがある番号。まだ作っていない番号は含まない
+ * @throws {Error} 元のフォルダと同じ階層を読めなかったとき
  */
 export function listWorktreeSlots(gitCommonDirectory) {
   const mainWorktreePath = dirname(gitCommonDirectory)
-  return Array.from({ length: WORKTREE_SLOT_COUNT }, (_, index) => {
-    const slotNumber = index + 1
-    return {
-      slotNumber,
-      slotPath: `${mainWorktreePath}-worktree-${slotNumber}`,
-      lockName: `slot-${slotNumber}`
-    }
-  })
+  const slotNamePrefix = `${basename(mainWorktreePath)}-worktree-`
+  return readdirSync(dirname(mainWorktreePath))
+    .filter(
+      (entryName) =>
+        entryName.startsWith(slotNamePrefix) &&
+        SLOT_NUMBER_PATTERN.test(entryName.slice(slotNamePrefix.length))
+    )
+    .map((entryName) => Number(entryName.slice(slotNamePrefix.length)))
+    .filter(Number.isSafeInteger)
+    .sort((leftNumber, rightNumber) => leftNumber - rightNumber)
+    .map((slotNumber) => buildWorktreeSlot(gitCommonDirectory, slotNumber))
 }
 
 /**
