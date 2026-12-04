@@ -91,15 +91,7 @@ Plan を**曳光弾**の Issue に分ける。各 Issue は、すべての統合
 
 Plan の「実装フロー（使用するSkill）」を各 Issue に**必ず転記する**（そのスライスが実際に触れる種別の Skill だけに絞る）。これは「issue NNN 対応して」だけで開発フローを自動追従させるための情報なので、issue 化で**落とさない**こと。Plan に同セクションが無ければ、変更するパスで `npm run --silent select-flow-skills -- <パス>` を打った出力で補って記載する。
 
-各 Issue には `ai-fixable` / `needs-human-decision` / `ready-for-human` のどれか1つだけを必ず付ける（`broken-window` は付けない。AI が作業中に見つけ、その場で直さずに起票した問題に付けるラベルであり、`/to-issues` 産の Issue には当たらない）。どれを付けるかの判定は issue-policy の「人間が決めるべき Issue の条件」と「人間しかできない作業の条件」に従う。`ready-for-human` の Issue では、人間がするタスクの頭に「（人間）」と書く。
-
-同ポリシーの「`harness` を付ける条件」に当たる Issue には、`harness` も重ねる。
-
-同ポリシーの「`opus` を付ける条件」の条件B・Cに当たる Issue には、`opus` も重ねる。条件Aは `add-opus-label.yml` が付けるので、判定しない。
-
-同ポリシーの「Issue に付けるラベル」表の `customer-question` の付ける条件に当たる Issue には、`customer-question` も重ねる。
-
-同表の `human-ai-collaboration` の付ける条件に当たる Issue には、`human-ai-collaboration` も重ねる。
+ラベルは `/quick-issue` の「付与するラベル」に従う。`/to-issues` 産の Issue は AI が作業中に見つけた問題ではないので、`broken-window` は当たらない。`ready-for-human` の Issue では、人間がするタスクの頭に「（人間）」と書く。
 
 「タスク一覧」「完了条件」は、登録前に該当するポリシー・rules（`docs/policy-hub.md`・`.claude/rules/`）と照合する。ポリシーに反する作業を指示していたら、タスク側を直してから登録する。実装時はポリシーが優先されるため、反したまま登録すると手戻りになる。
 
@@ -135,7 +127,7 @@ Issue は依存順（ブロッカーが先）に登録する。そうすれば�
 gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:<起点Issueの番号>){parent{title labels(first:20){nodes{name}}}}}}'
 ```
 
-起点 Issue の親に `phase` ラベルがあるとき（起点 Issue が第2階層のとき）だけ、起点 Issue に `tracking-issue` を足す。親が無い、または `phase` ラベルが無いときは足さない（第3階層以下の親には付けない。issue-policy「`tracking-issue` を3択に重ねる理由」）。ラベル未作成で `gh` が失敗したら、`gh label create tracking-issue --description "<ポリシー「Issue に付けるラベル」表の意味>"` で作ってから同じコマンドを再実行する。
+起点 Issue の親に `phase` ラベルがあるとき（起点 Issue が第2階層のとき）だけ、起点 Issue に `tracking-issue` を足す。親が無い、または `phase` ラベルが無いときは足さない（第3階層以下の親には付けない。issue-policy「`tracking-issue` を3択に重ねる理由」）。ラベル未作成で `gh` が失敗したときは、`/quick-issue` の「4. 起票」に従う。
 
 ```bash
 gh issue edit <起点 Issue の番号> --add-label tracking-issue
