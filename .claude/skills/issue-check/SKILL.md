@@ -56,6 +56,8 @@ gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number
 
 **写し照合レンズは、`harness` ラベルがある Issue にだけ起動します。** 写しを寄せる方針はハーネスの部品を変えるときにしか出ないからです。
 
+**通過条件レンズは、`broken-window` と `harness` の両ラベルがあり、`issue:decided` が無い Issue にだけ起動します（ラベルは Phase 1 で取った時点のもの）。** `issue:decided` 付きを外すのは、人間が方針を決めた Issue を閉じると決定が捨てられるからです。
+
 起動の前に `.claude/agents/issue-auditor-agent/issue-auditor-agent.md` の「レンズ一覧と担当観点（正典）」を Read し、そこにあるレンズ名をそのまま使います。各起動に渡すのは **レンズ名と Issue 番号だけ**です。本文もポリシーもエージェント自身が読みます。**この SKILL.md に書いた指示は Task 起動されたエージェントには届かない**ので、判定に要る情報をここから渡そうとしないでください。
 
 ### 外部依存の前提を調べる
