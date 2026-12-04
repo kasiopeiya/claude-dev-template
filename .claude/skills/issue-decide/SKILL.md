@@ -208,9 +208,7 @@ gh issue comment <番号> --body "<何を決めたか・なぜか・却下した
 
 - **本文に「人間に決めてほしいこと」が無い**：本文から論点を組み立てて示す。案が無ければ2案作り、「AI が作った案」と明記する
 - **対象箇所が実在しない**：第一選択肢を「対応しない（close する）」にする
-- **`issue:decided` が未作成で `gh` が失敗する**：`gh label create "issue:decided" --description "人間が方針を決めた Issue。決めた条件を理由に人間判断へ戻さない"` を実行して再実行する
-- **`customer-question` が未作成で `gh` が失敗する**：`gh label create customer-question --description "<ポリシー「Issue に付けるラベル」表の意味>"` を実行して再実行する
-- **`ready-for-human` が未作成で `gh` が失敗する**：`gh label create "ready-for-human" --description "方針は決まっているが、残る作業を AI が実行する手段を持たない Issue"` を実行して再実行する
+- **ラベル（`issue:decided`・`customer-question`・`ready-for-human` など）が未作成で `gh` が失敗する**：`/quick-issue` の「4. 起票」に従って作り、再実行する
 - **別セッションの更新が入っている**：上書きせず中断し、その事実を報告する
 - **問いを2巡しても決着しない**：そこで初めて保留の可否を聞き、保留なら 2-5 の「Other に「保留」」に従って次へ移る。何が分かれば決まるかをコメントで残す
 - **人間が応答を打ち切った**：そこまでの反映は残る。残りの Issue を報告して終了する

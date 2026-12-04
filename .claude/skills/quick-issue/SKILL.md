@@ -43,14 +43,8 @@ description: 確認不要で手早く GitHub Issue を起票する。思いつ�
 
 ラベルの意味と付ける条件は [issue-policy](../../../docs/policy/issue-policy.md) が定める。**起票の前にこのポリシーを Read する。**
 
-- `broken-window`：AI が作業中に見つけ、その場で直さずに起票した問題にだけ付ける。条件はポリシーの「Issue に付けるラベル」表に従う
-- `human-correction`：ポリシーの「Issue に付けるラベル」表の `human-correction` の付ける条件に当たるときに、`broken-window` に重ねる
-- `ai-fixable` / `needs-human-decision` / `ready-for-human`：**必ずどれか1つだけ**を付ける。判定はポリシーの「人間が決めるべき Issue の条件」と「人間しかできない作業の条件」に従う
-- `issue:decided`：`ai-fixable` か `ready-for-human` にだけ重ねる。条件はポリシーの「人間が方針を決めたら `issue:decided` を付ける」に従う
-- `harness`：ポリシーの「`harness` を付ける条件」に当たるときに重ねる。3択のどれを付けたかとは別に決める
-- `opus`：ポリシーの「`opus` を付ける条件」の条件B・Cに当たるときに、起票時に重ねる。3択のどれを付けたかとは別に決める。条件Aは `add-opus-label.yml` が付けるので、ここでは判定しない
-- `customer-question`：ポリシーの「Issue に付けるラベル」表の `customer-question` の付ける条件に当たるときに、その条件が示すラベルに重ねる
-- `human-ai-collaboration`：ポリシーの「Issue に付けるラベル」表の `human-ai-collaboration` の付ける条件に当たるときに、`ready-for-human` に重ねる
+- `ai-fixable` / `needs-human-decision` / `ready-for-human`（3択）：**必ずどれか1つだけ**を付ける。判定はポリシーの「人間が決めるべき Issue の条件」と「人間しかできない作業の条件」に従う
+- ほかのラベル：ポリシーの「Issue に付けるラベル」表の行ごとに付ける条件を当て、当たるラベルをすべて付ける。重ねる先も、その行の付ける条件に従う。付ける条件が、ほかの仕組み・ほかの時点で付けると書く行（`issue:checked`・`ai-filed-issue`・`tracking-issue`・`needs-human-check` など）と、`opus` の条件A（`add-opus-label.yml` が付ける）は判定しない
 
 ### 人間の作業を別 Issue に切り出す
 
@@ -289,12 +283,8 @@ AI の作業と、ポリシーの「人間しかできない作業の条件」�
 - [ ] 「対応方針」の各手順が、「この変更が必要な理由」1行目の困りごとそのものを解く。周辺の手当て（一覧に載せる等）だけの手順は外した。「対応方針」の根拠に、1行目を解く手順を名指しした
 - [ ] 同じ種類の問題を、別の領域（コード・別の文書）がすでに解いている規約が無いか、`.claude/rules/`・`docs/policy/` を `git grep` で探した。あれば流用し、流用しないなら理由を根拠に書いた
 - [ ] `ai-fixable` / `needs-human-decision` / `ready-for-human` のどれか1つだけを決めた
-- [ ] ポリシーの「Issue に付けるラベル」表で `broken-window` を付けるかを決めた（当たれば `broken-window` を付けた）
-- [ ] ポリシーの「Issue に付けるラベル」表で `human-correction` を付けるかを決めた（当たれば `human-correction` を付けた）
+- [ ] ポリシーの「Issue に付けるラベル」表の行ごとに付ける条件を当て、当たるラベルをすべて付けた（「付与するラベル」が判定しないとした行・条件を除く）
 - [ ] `human-correction` を付けたなら、下の「人間の指摘を過去の指摘と照合する」で直す範囲を決め、その結果どおりに起票するかコメントで済ませた
-- [ ] ポリシーの「`harness` を付ける条件」に当たるかを決めた（当たれば `harness` を付けた）
-- [ ] ポリシーの「`opus` を付ける条件」の条件B・Cに当たるかを決めた（当たれば `opus` を付けた）
-- [ ] ポリシーの「Issue に付けるラベル」表で `customer-question` を付けるかを決めた（当たれば `customer-question` を付けた）
 - [ ] AI の作業と、ポリシーの「人間しかできない作業の条件」に当たる作業が1件に混ざっていない（混ざっていたら「人間の作業を別 Issue に切り出す」に従って2件に分けた）
 - [ ] `ready-for-human` を付けたなら、残るタスクがすべてポリシーの「人間しかできない作業の条件」のどれに当たるかを言えて、人間がするタスクの頭に「（人間）」と書いた
 - [ ] 人間が決めるべき条件に当たるのに `ai-fixable` か `ready-for-human` を付けたなら、ポリシーの「人間が方針を決めたら `issue:decided` を付ける」の条件を満たし、`issue:decided` と「人間が決めたこと」の行を付けた
@@ -333,14 +323,14 @@ close 済みの Issue にコメントで済ませないのは、着手の対象�
 gh issue create \
   --title "<タイトル>" \
   --assignee @me \
-  --label <ai-fixable|needs-human-decision|ready-for-human>[,broken-window][,human-correction][,issue:decided][,harness][,opus][,customer-question] \
+  --label <ai-fixable|needs-human-decision|ready-for-human>[,<表の行ごとに当たったラベル>] \
   --body "$(cat <<'EOF'
 （テンプレートの全セクションを埋めた本文）
 EOF
 )"
 ```
 
-- ラベル未作成でコマンドが失敗したら、`gh label create <名前> --description "<ポリシー「Issue に付けるラベル」表の意味>"` で作ってから同じコマンドを再実行する。事前確認はしない（毎回の `gh label list` は速さを損なうため、失敗したときだけ払う）。
+- ラベル未作成でコマンドが失敗したら、`gh label create <名前> --description "<scripts/setup-labels.sh の LABELS にある説明>"` で作ってから同じコマンドを再実行する。事前確認はしない（毎回の `gh label list` は速さを損なうため、失敗したときだけ払う）。
 
 ### 5. 親に紐づける
 

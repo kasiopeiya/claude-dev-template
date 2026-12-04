@@ -60,7 +60,7 @@ gh issue list --label phase --state open --json number,title
 gh issue create --title "<ルート名>" --label phase --body "<ルートの本文>"
 ```
 
-`gh` が `could not add label: 'phase' not found` で失敗したら、`gh label create phase --description "<scripts/setup-labels.sh の説明>"` で作ってからやり直す。ほかの文言で失敗したときは、作らず紐付けの失敗と同じく扱う。
+`gh` が `could not add label: 'phase' not found` で失敗したら、`/quick-issue` の「4. 起票」に従ってラベルを作り、やり直す。ほかの文言で失敗したときは、作らず紐付けの失敗と同じく扱う。
 
 #### 2-3. 紐づける
 
