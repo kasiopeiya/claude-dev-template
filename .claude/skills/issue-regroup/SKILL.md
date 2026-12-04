@@ -93,7 +93,7 @@ gh issue create --title "<関心事の名前>" --assignee @me --label ai-fixable
 
 `tracking-issue` を付けないとき（第3階層以下）は、`--label tracking-issue` を外して実行します。
 
-ラベル未作成で `gh` が失敗したら、`gh label create tracking-issue --description "<ポリシー「Issue に付けるラベル」表の意味>"` で作ってから同じコマンドを再実行します。
+ラベル未作成で `gh` が失敗したときは、`/quick-issue` の「4. 起票」に従います。
 
 ## Phase 3: 離脱条件を確かめる
 

@@ -98,15 +98,9 @@ Issue が触れる領域の設計書（`docs/design-hub.md` 経由）とポリ�
 
 親に「確定済みの決定」節が無く「grill-me で確定した仕様」節がある場合（`/to-issues` が起票した Issue）も、扱いは同じである。
 
-ラベルは `ai-fixable` / `needs-human-decision` / `ready-for-human` のどれか1つだけを必ず付ける（判定は issue-policy が正典）。`broken-window` は付けない。`needs-human-decision` を付けた子では、上から2番目の節が「対応方針」ではなく「人間に決めてほしいこと」になる。
+ラベルは `/quick-issue` の「付与するラベル」に従う。`broken-window` は付けない。親に付いていても書き写さず、子が変えるもの・作るものだけで子ごとに決める。`needs-human-decision` を付けた子では、上から2番目の節が「対応方針」ではなく「人間に決めてほしいこと」になる。
 
-同ポリシーの「`harness` を付ける条件」に当たる子には、`harness` も重ねる。親に付いていても書き写さず、子が変えるものだけで決める。
-
-同ポリシーの「`opus` を付ける条件」の条件B・Cに当たる子には、`opus` も重ねる。親に付いていても書き写さず、子が作るものだけで決める。条件Aは `add-opus-label.yml` が付けるので、判定しない。
-
-同ポリシーの「Issue に付けるラベル」表の `customer-question` の付ける条件に当たる子には、`customer-question` も重ねる。親に付いていても書き写さず、子ごとに条件に当たるかで決める。
-
-親のタスクに、同ポリシーの「人間しかできない作業の条件」に当たる作業があれば、その作業だけの子に切り出して `ready-for-human` を付け、AI の作業の子に混ぜない。切り出し方は `/quick-issue` の「人間の作業を別 Issue に切り出す」に従う。
+親のタスクに、issue-policy の「人間しかできない作業の条件」に当たる作業があれば、その作業だけの子に切り出して `ready-for-human` を付け、AI の作業の子に混ぜない。切り出し方は `/quick-issue` の「人間の作業を別 Issue に切り出す」に従う。
 
 親が `issue:decided` 付きなら、`ai-fixable` か `ready-for-human` にした子にも `issue:decided` を付け、親の「対応方針」にある「人間が決めたこと」の行のうち、その子に当たるものを書き写す。子は親で人間が決めた中身を分けたもので、新しい中身を足さないからである。印が無いと、`/issue-check` が子を同じ条件で差し戻す。
 
@@ -136,7 +130,7 @@ Issue が触れる領域の設計書（`docs/design-hub.md` 経由）とポリ�
 gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:<番号>){parent{title labels(first:20){nodes{name}}}}}}'
 ```
 
-親の親に `phase` ラベルがあるとき（対象が第2階層のとき）だけ、親に `tracking-issue` を足す。親の親が無い、または `phase` ラベルが無いとき（第3階層以下）は足さない（issue-policy「`tracking-issue` を3択に重ねる理由」）。例：第2階層の Issue を割れば付き、第3階層の Issue を割れば付かない。ラベル未作成で `gh` が失敗したら、`gh label create tracking-issue --description "<ポリシー「Issue に付けるラベル」表の意味>"` で作ってから同じコマンドを再実行する。
+親の親に `phase` ラベルがあるとき（対象が第2階層のとき）だけ、親に `tracking-issue` を足す。親の親が無い、または `phase` ラベルが無いとき（第3階層以下）は足さない（issue-policy「`tracking-issue` を3択に重ねる理由」）。例：第2階層の Issue を割れば付き、第3階層の Issue を割れば付かない。ラベル未作成で `gh` が失敗したときは、`/quick-issue` の「4. 起票」に従う。
 
 ```bash
 gh issue edit <番号> --add-label tracking-issue
