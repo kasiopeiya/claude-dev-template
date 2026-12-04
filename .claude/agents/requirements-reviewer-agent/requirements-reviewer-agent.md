@@ -33,7 +33,11 @@ effort: high
 
 ## Phase 1: レンズとレビュー対象の決定
 
-**最初に** [共通規約](../../rule-bodies/review-agent-common.md)（`.claude/rule-bodies/review-agent-common.md`）を Read する。入力の検証（禁止事項・エラー時の扱い）・差分の判定・判定の定義・出力形式の約束は、そこが正典である。
+**最初に** [共通規約](../../rule-bodies/review-agent-common.md)（`.claude/rule-bodies/review-agent-common.md`）を Read する。入力の検証（禁止事項・エラー時の扱い）・差分の判定・判定の定義・出力形式の約束は、そこが正典である。この agent は、共通規約を次のとおり読み替える。
+
+- 観点一覧は requirements-doc-policy.md の「レビューチェックリスト」、「違反と判定する条件」は NG サイン、「severity の決め方」は Phase 4 の重大度の当て方と読み替える
+- 「出力形式」の3つの部品のうち、「判定した観点」だけを共通の形で出す。照合結果の表と指摘の一覧は、この定義の書式で出す
+- 「出力前の自己点検」は当てない。担当行の漏れは、Phase 3 の「担当行を飛ばしてはならない」で防ぐ
 
 タスクプロンプトから次を読み取る。
 
