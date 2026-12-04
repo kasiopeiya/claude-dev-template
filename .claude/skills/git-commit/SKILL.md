@@ -95,7 +95,7 @@ Decision-Record: yes
 
 ### コミットの粒度
 
-粒度は基本的に任意とする。ただし、コミットメッセージと無関係なファイルを含めてはならない。気づいた割れ窓は直すか起票するが、無関係な変更を1つのコミットに詰めるのは別問題である（「割れ窓を放置しない」[refined-engineer-judgment-principles](../../../docs/policy/refined-engineer-judgment-principles.md)）。
+粒度は基本的に任意とする。ただし、コミットメッセージと無関係なファイルを含めてはならない。気づいた割れ窓を直すとしても、無関係な変更を1つのコミットに詰めてはならない（「割れ窓を放置しない」[refined-engineer-judgment-principles](../../../docs/policy/refined-engineer-judgment-principles.md)）。
 
 ```
 # Bad: ログイン修正とは無関係なCSSの変更が混入している
