@@ -30,7 +30,6 @@ hook:
       '.claude/skills/issue-deps/**/*.md',
       '.claude/skills/doc-consistency/**/*.md',
       '.claude/skills/slim-always-loaded-docs/**/*.md',
-      '.claude/skills/prune-docs/**/*.md',
       '.claude/skills/sre-prr/**/*.md',
       '.claude/hooks/label-ai-filed-issue.mjs',
       '.claude/skills/auto-dev/**/*.md',
