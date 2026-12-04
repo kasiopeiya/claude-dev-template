@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// 責務: open な週次 docs/・.claude/・CLAUDE.md の横断整合性チェック Issue が無いときだけ、その Issue を起票する。
-//   起点は、実行結果コメントが付いた直近の週次 Issue の HEAD SHA から今回の HEAD までに
-//   変わった、docs/ と .claude/ の Skill・agent・Rule とルートの CLAUDE.md の *.md に絞る（設計判断は
-//   scripts/auto-programmer/README.md 「週次スクリプトが Issue を供給する」を参照）。
-//   毎回読まれる文書（ALWAYS_LOADED_DOC_PATHS）が対象に含まれる週は、同じ Issue に減量チェック
-//   （/slim-always-loaded-docs）も載せる。
+// 責務: open な週次の文書点検 Issue が無いときだけ、その Issue を起票する。
+//   起点は、実行結果コメントが付いた直近の週次 Issue の HEAD SHA から今回の HEAD までの変更にする（設計判断は
+//   scripts/auto-programmer/README.md 「週次スクリプトが Issue を供給する」を参照）。載せるチェックは次の3つ。
+//   - /doc-consistency：docs/ と .claude/ の Skill・agent・Rule とルートの CLAUDE.md（CHECK_TARGET_PATHS）の *.md が変わった週
+//   - /slim-always-loaded-docs：毎回読まれる文書（ALWAYS_LOADED_DOC_PATHS）が /doc-consistency の対象に含まれる週
+//   - /prune-docs：リポジトリが追跡する *.md のどれかが変わった週（起点の SHA が無い週は載せない）
 //   ラベルの作成から起票まで自分で行い、呼び出し側の GitHub Actions
 //   （.github/workflows/doc-consistency-weekly.yml）にはこのファイルを1回呼ぶことだけを残す
 //   （判定に使うラベルと起票時に付けるラベルを分けて持つと、一致を呼び出し側の約束に頼ることになるため）。
@@ -12,7 +12,7 @@
 // 使い方:
 //   node scripts/ci/doc-audit-weekly-issue.mjs         起票したら、その URL を標準出力に返す。
 //                                                     次のどちらかに当たるときは起票せず、その理由を標準出力に返す：
-//                                                     open な週次 Issue がある／前回処理以降に走査範囲の変更が無い
+//                                                     open な週次 Issue がある／前回処理以降に Markdown の変更が無い
 
 import { execFileSync } from 'child_process'
 import { dirname, resolve } from 'path'
@@ -36,7 +36,7 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
 const WEEKLY_ISSUE_LABEL = 'doc-audit-weekly'
 
-// 週次チェックの走査範囲。差分の起点を集める `git diff` のパスと、起点が無いときに Issue 本文へ書く
+// /doc-consistency の走査範囲。差分の起点を集める `git diff` のパスと、起点が無いときに Issue 本文へ書く
 // 「全体」の表示が、ともにこの一覧になる（別々に持つと、広げたときに片方だけ漏れる）。
 // /doc-consistency が実際に走査する範囲は doc-consistency-reviewer-agent.md の「走査範囲」が別に持つので、
 // 変えるときは両方を直す。.claude/ の hooks・settings.json は文書ではないので入れない
@@ -48,6 +48,9 @@ const CHECK_TARGET_PATHS = [
   '.claude/rule-bodies',
   'CLAUDE.md'
 ]
+
+// /prune-docs の対象。/prune-docs の「対象」節（リポジトリが追跡する *.md のすべて）と同じ範囲にする
+const ALL_MARKDOWN_PATHSPECS = ['*.md']
 
 // ディレクトリには末尾の `/` を付けて表示する（ファイルの CLAUDE.md には付けない）
 const CHECK_TARGET_PATHS_LABEL = CHECK_TARGET_PATHS.map((path) =>
@@ -65,43 +68,34 @@ const ALWAYS_LOADED_DOC_PATHS = [
   'docs/design-hub.md'
 ]
 
+const DOC_CONSISTENCY_COMMAND_NAME = '/doc-consistency'
 const SLIM_COMMAND_NAME = '/slim-always-loaded-docs'
+const PRUNE_COMMAND_NAME = '/prune-docs'
 
 const AI_FIXABLE_LABEL = 'ai-fixable'
 
-const WEEKLY_ISSUE_TITLE_WITHOUT_SLIM_CHECK =
-  '週次: 文書横断の重複・矛盾チェック (/doc-consistency)'
-
-// 題から、減量チェックが載る週だと分かるようにする
-const WEEKLY_ISSUE_TITLE_WITH_SLIM_CHECK = `${WEEKLY_ISSUE_TITLE_WITHOUT_SLIM_CHECK} と毎回読まれる文書の減量チェック (${SLIM_COMMAND_NAME})`
-
 /**
- * @typedef {object} SlimCheck 減量チェックを載せる週に、週次 Issue の各節へ足す文言。載せない週は、題以外すべて空文字にする
- *   （各節が「載せるか」で分岐せず、渡された文言をそのまま並べるだけにするため）。節ごとの文言を1か所に集め、
- *   減量チェックの仕様が変わったときに直す場所を `buildSlimCheck` だけにする
- * @property {string} title Issue の題
- * @property {string} reasonNote 「この変更が必要な理由」の末尾に足す文（先頭は改行）
- * @property {string} approachNote 「対応方針」の採る案に続けて書く文
- * @property {string} taskLine 「タスク一覧」に足す行（先頭は改行）
- * @property {string} resultNote 「タスク一覧」の実行結果コメントの括弧内に足す文
- * @property {string} completionLine 「完了条件」に足す行（先頭は改行）
- * @property {string} targetsLine 「現状」の対象箇所の次に足す行（先頭は改行）
- * @property {string} flowNote 「実装フロー」の表の直前に足す文（先頭は空行）
- * @property {string} flowRow 「実装フロー」の表に足す行（先頭は改行）
+ * @typedef {{ kind: 'all' } | { kind: 'changedFiles', files: string[] } | { kind: 'none' }} DocConsistencyScope
+ *   /doc-consistency の対象範囲。all は走査範囲の全体、changedFiles は変わったファイル（必ず1件以上）、none は載せない週
  */
 
-/** @type {SlimCheck} */
-const NO_SLIM_CHECK = {
-  title: WEEKLY_ISSUE_TITLE_WITHOUT_SLIM_CHECK,
-  reasonNote: '',
-  approachNote: '',
-  taskLine: '',
-  resultNote: '',
-  completionLine: '',
-  targetsLine: '',
-  flowNote: '',
-  flowRow: ''
-}
+/**
+ * @typedef {object} WeeklyCheckScope 今回の週次 Issue に載せるチェックの対象範囲
+ * @property {DocConsistencyScope} docConsistency /doc-consistency の対象範囲
+ * @property {string | null} pruneBaseSha /prune-docs に渡す起点の SHA。null なら /prune-docs を載せない
+ */
+
+/**
+ * @typedef {object} WeeklyCheck 週次 Issue に載せるチェック1つ分の、各節へ足す文言。各節は載せるチェックの文言を
+ *   並べるだけにし、節ごとの文言を1か所に集めて、チェックの仕様が変わったときに直す場所をそのチェックを作る関数だけにする
+ * @property {string} skillName 完了条件に書く Skill の名前（引数なし）
+ * @property {string} command タスク一覧・対応方針・実装フローに書く、実行するコマンド
+ * @property {string} titlePart 題に並べる、チェックの名前
+ * @property {string} reason 「この変更が必要な理由」に足す段落
+ * @property {string} approach 「対応方針」の採る案に足す文
+ * @property {string} targets 「現状」に足す行（`- ` から始まる）
+ * @property {string} flowKind 「実装フロー」の表の変更種別
+ */
 
 // タスク一覧・完了条件に書く見出しと、処理済みの週次 Issue を見分ける目印を1か所で持つ
 // （ずれると処理済みの Issue が見つからず、毎回走査範囲の全体が起点に戻る）
@@ -126,7 +120,7 @@ function main() {
   }
   ensureLabelExists({
     name: WEEKLY_ISSUE_LABEL,
-    description: '週次の docs/・.claude/・CLAUDE.md の横断整合性チェック Issue',
+    description: '週次の文書点検 Issue',
     color: '5319E7'
   })
   ensureLabelExists({
@@ -138,7 +132,7 @@ function main() {
   const headSha = getCurrentHeadSha()
   const scope = decideCheckScope(headSha)
   if (!scope) {
-    console.log('起票しない（前回処理以降に走査範囲の変更が無い）')
+    console.log('起票しない（前回処理以降に Markdown の変更が無い）')
     return
   }
   const { title, body } = buildWeeklyIssue(headSha, scope)
@@ -182,20 +176,40 @@ function getCurrentHeadSha() {
  * 今回の週次チェックの対象範囲を決める。
  *
  * 処理済みの週次 Issue が無い・本文から SHA を読み取れない・SHA がこのリポジトリに無い
- * （履歴の書き換えなど）場合は走査範囲の全体を対象にする。前回処理以降に走査範囲の変更が無い
- * 場合は null を返し、起票しないと呼び出し側に判断させる。
+ * （履歴の書き換えなど）場合は、/doc-consistency を走査範囲の全体にし、/prune-docs は載せない
+ * （/prune-docs は起点が無いと動かない）。前回処理以降に Markdown の変更が無い場合は null を返し、
+ * 起票しないと呼び出し側に判断させる。
  *
  * @param {string} headSha 今回のチェックの終点にする HEAD SHA
- * @returns {{ kind: 'all' } | { kind: 'changedFiles', files: string[] } | null} 対象範囲。files は必ず1件以上
+ * @returns {WeeklyCheckScope | null} 対象範囲
  * @throws {BusinessError} 変わったファイルのパスに、Issue 本文へ埋め込めない文字（改行など）があるとき
  */
 function decideCheckScope(headSha) {
   const lastProcessedSha = findLastProcessedWeeklyIssueSha()
-  if (!lastProcessedSha || !isCommitAvailable(lastProcessedSha)) return { kind: 'all' }
+  if (!lastProcessedSha || !isCommitAvailable(lastProcessedSha)) {
+    return { docConsistency: { kind: 'all' }, pruneBaseSha: null }
+  }
 
-  const files = computeChangedDocFilesBetween(lastProcessedSha, headSha)
-  assertEmbeddablePaths(files)
-  return files.length === 0 ? null : { kind: 'changedFiles', files }
+  const changedMarkdownFiles = computeChangedMarkdownFilesBetween({
+    fromSha: lastProcessedSha,
+    toSha: headSha,
+    pathspecs: ALL_MARKDOWN_PATHSPECS
+  })
+  if (changedMarkdownFiles.length === 0) return null
+
+  const docConsistencyFiles = computeChangedMarkdownFilesBetween({
+    fromSha: lastProcessedSha,
+    toSha: headSha,
+    pathspecs: CHECK_TARGET_PATHS
+  })
+  assertEmbeddablePaths(docConsistencyFiles)
+  return {
+    docConsistency:
+      docConsistencyFiles.length === 0
+        ? { kind: 'none' }
+        : { kind: 'changedFiles', files: docConsistencyFiles },
+    pruneBaseSha: lastProcessedSha
+  }
 }
 
 /**
@@ -253,19 +267,19 @@ function isCommitAvailable(sha) {
 }
 
 /**
- * 指定した2つの SHA の間で変わった、走査範囲（`CHECK_TARGET_PATHS`）の `*.md` の一覧を返す。
+ * 指定した2つの SHA の間で変わった、指定したパスの `*.md` の一覧を返す。
  * 削除されたファイルは除き、リネームは新しいパスにする。
  *
- * @param {string} fromSha 起点にするコミット SHA
- * @param {string} toSha 終点にするコミット SHA
+ * @param {{ fromSha: string, toSha: string, pathspecs: string[] }} diffRange
+ *   fromSha: 起点にするコミット SHA / toSha: 終点にするコミット SHA / pathspecs: `git diff` に渡すパスの絞り込み
  * @returns {string[]} 変わった Markdown ファイルのパスの一覧
  */
-function computeChangedDocFilesBetween(fromSha, toSha) {
+function computeChangedMarkdownFilesBetween({ fromSha, toSha, pathspecs }) {
   // -z（NUL区切り）でないと、日本語などASCII外のパスが core.quotePath でクォートされ、
   // 拡張子判定（.endsWith('.md')）に一致しなくなる
   const nameStatusOutput = execFileSync(
     'git',
-    ['diff', '--name-status', '-z', '-M', fromSha, toSha, '--', ...CHECK_TARGET_PATHS],
+    ['diff', '--name-status', '-z', '-M', fromSha, toSha, '--', ...pathspecs],
     { cwd: repoRoot, encoding: 'utf8' }
   )
   const fields = nameStatusOutput.split('\0').filter((field) => field.length > 0)
@@ -286,30 +300,18 @@ function computeChangedDocFilesBetween(fromSha, toSha) {
 
 /**
  * 今回の週次 Issue の題と本文を組み立てる。本文の長さが GitHub の Issue 本文の上限を超える場合は、
- * 対象範囲を走査範囲の全体に落として作り直す（題も、落とした後の対象範囲で決め直す）。
+ * /doc-consistency の対象範囲を走査範囲の全体に落として作り直す（題も、落とした後の対象範囲で決め直す）。
+ * /prune-docs の起点は残す（ファイルの一覧を本文に書かないので、上限を超える原因にならない。
+ * 外すと、その週の変更が次の週の起点より前になり、一度も見られずに残る）。
  *
  * @param {string} headSha 起票時点の HEAD の SHA
- * @param {{ kind: 'all' } | { kind: 'changedFiles', files: string[] }} scope 対象範囲
+ * @param {WeeklyCheckScope} scope 対象範囲
  * @returns {{ title: string, body: string }} Issue の題と本文
  */
 function buildWeeklyIssue(headSha, scope) {
   const weeklyIssue = renderWeeklyIssue(headSha, scope)
   if (weeklyIssue.body.length <= GITHUB_ISSUE_BODY_MAX_LENGTH) return weeklyIssue
-  return renderWeeklyIssue(headSha, { kind: 'all' })
-}
-
-/**
- * 減量チェックの対象にする、毎回読まれる文書を決める。
- *
- * 走査範囲の全体を対象にする週は（理由を問わず）`ALWAYS_LOADED_DOC_PATHS` のすべて、
- * 差分を対象にする週は変わったものだけにする。
- *
- * @param {{ kind: 'all' } | { kind: 'changedFiles', files: string[] }} scope 対象範囲
- * @returns {string[]} 対象のパス。減量チェックを載せない週は空配列
- */
-function decideSlimTargets(scope) {
-  if (scope.kind === 'all') return ALWAYS_LOADED_DOC_PATHS
-  return ALWAYS_LOADED_DOC_PATHS.filter((path) => scope.files.includes(path))
+  return renderWeeklyIssue(headSha, { ...scope, docConsistency: { kind: 'all' } })
 }
 
 /**
@@ -323,28 +325,95 @@ function formatPathBulletList(paths) {
 }
 
 /**
- * 減量チェックを載せる週に、各節へ足す文言を作る。
+ * 今回の週次 Issue に載せるチェックを、載せる順に並べる。
  *
+ * @param {WeeklyCheckScope} scope 対象範囲
+ * @returns {WeeklyCheck[]} 載せるチェック。呼び出し側が null で起票をやめるので、必ず1件以上になる
+ */
+function buildWeeklyChecks(scope) {
+  return [
+    buildDocConsistencyCheck(scope.docConsistency),
+    buildSlimCheck(decideSlimTargets(scope.docConsistency)),
+    buildPruneCheck(scope.pruneBaseSha)
+  ].filter((check) => check !== null)
+}
+
+/**
+ * @param {DocConsistencyScope} docConsistencyScope /doc-consistency の対象範囲
+ * @returns {WeeklyCheck | null} /doc-consistency の文言。載せない週は null
+ */
+function buildDocConsistencyCheck(docConsistencyScope) {
+  if (docConsistencyScope.kind === 'none') return null
+  const isWholeScope = docConsistencyScope.kind === 'all'
+  const command = isWholeScope
+    ? DOC_CONSISTENCY_COMMAND_NAME
+    : `${DOC_CONSISTENCY_COMMAND_NAME} ${docConsistencyScope.files.join(' ')}`
+  const targetDocs = isWholeScope
+    ? `${CHECK_TARGET_PATHS_LABEL} の全体`
+    : formatPathBulletList(docConsistencyScope.files)
+  return {
+    skillName: DOC_CONSISTENCY_COMMAND_NAME,
+    command,
+    titlePart: `文書横断の重複・矛盾チェック (${DOC_CONSISTENCY_COMMAND_NAME})`,
+    reason: `docs/ 配下の文書と、.claude/ の Skill・agent・Rule と、ルートの CLAUDE.md は、差分レビューでは変更行しか見ないため、文書をまたぐ重複・矛盾を拾えない。
+放置すると、劣化した文書を手本に AI が横展開し、重複・矛盾が加速度的に増える。`,
+    approach: `\`${command}\` を実行し、下記の対象箇所を横断チェックする。`,
+    targets: `- **対象箇所**：\n${targetDocs}`,
+    flowKind: '定期チェックの実行'
+  }
+}
+
+/**
+ * 減量チェックの対象にする、毎回読まれる文書を決める。
+ *
+ * /doc-consistency が走査範囲の全体を対象にする週は（理由を問わず）`ALWAYS_LOADED_DOC_PATHS` のすべて、
+ * 差分を対象にする週は変わったものだけにする。
+ *
+ * @param {DocConsistencyScope} docConsistencyScope /doc-consistency の対象範囲
+ * @returns {string[]} 対象のパス。減量チェックを載せない週は空配列
+ */
+function decideSlimTargets(docConsistencyScope) {
+  if (docConsistencyScope.kind === 'all') return ALWAYS_LOADED_DOC_PATHS
+  if (docConsistencyScope.kind === 'none') return []
+  return ALWAYS_LOADED_DOC_PATHS.filter((path) => docConsistencyScope.files.includes(path))
+}
+
+/**
  * @param {string[]} slimTargets 減量チェックの対象のパス。空配列なら載せない週
- * @returns {SlimCheck} 各節へ足す文言。載せない週は `NO_SLIM_CHECK`
+ * @returns {WeeklyCheck | null} 減量チェックの文言。載せない週は null
  */
 function buildSlimCheck(slimTargets) {
-  if (slimTargets.length === 0) return NO_SLIM_CHECK
+  if (slimTargets.length === 0) return null
   const command = `${SLIM_COMMAND_NAME} ${slimTargets.join(' ')}`
   const targetPathsLabel = slimTargets.map((path) => `\`${path}\``).join('・')
   return {
-    title: WEEKLY_ISSUE_TITLE_WITH_SLIM_CHECK,
-    reasonNote: `
-あわせて、毎回全文が読まれる文書のうち ${targetPathsLabel} が今回の対象に含まれるため、その減量チェックも載せている。
-これらは文字数がそのまま毎回のコンテキスト消費になり、上限内なら足されるばかりで、後から削る仕組みが他に無い。`,
-    approachNote: `あわせて \`${command}\` を実行し、毎回読まれる文書の減量候補を Issue に起票する（文書そのものは直さない）。`,
-    taskLine: `\n- [ ] \`${command}\` を実行する`,
-    resultNote: '。減量チェックの結果も同じコメントに、チェックごとに分けて書く',
-    completionLine: `\n- [ ] \`${SLIM_COMMAND_NAME}\` の結果（起票した Issue の番号、または「該当なし」）が、そのコメントに書かれている`,
-    targetsLine: `\n- **減量チェックの対象**：\n${formatPathBulletList(slimTargets)}`,
-    flowNote: `\n${PARALLEL_FLOW_NOTE}\n`,
-    // 順は /doc-consistency の行と同じ 1 にする。2件は互いの出力を使わず、どちらも Issue を起票するだけで文書を編集しない
-    flowRow: `\n| 1   | 減量チェックの実行 | \`${command}\` |`
+    skillName: SLIM_COMMAND_NAME,
+    command,
+    titlePart: `毎回読まれる文書の減量チェック (${SLIM_COMMAND_NAME})`,
+    reason: `毎回全文が読まれる文書のうち ${targetPathsLabel} が今回の対象に含まれるため、その減量チェックを載せている。
+これらは文字数がそのまま毎回のコンテキスト消費になるため、変わった行だけでなく全文を見直す。`,
+    approach: `\`${command}\` を実行し、毎回読まれる文書の減量候補を Issue に起票する（文書そのものは直さない）。`,
+    targets: `- **減量チェックの対象**：\n${formatPathBulletList(slimTargets)}`,
+    flowKind: '減量チェックの実行'
+  }
+}
+
+/**
+ * @param {string | null} pruneBaseSha /prune-docs に渡す起点の SHA。null なら載せない週
+ * @returns {WeeklyCheck | null} /prune-docs の文言。載せない週は null
+ */
+function buildPruneCheck(pruneBaseSha) {
+  if (!pruneBaseSha) return null
+  // ファイルの一覧は渡さない（/prune-docs が起点から変わった *.md を自分で集める。渡すと本文が長くなり、上限を超えうる）
+  const command = `${PRUNE_COMMAND_NAME} ${pruneBaseSha}`
+  return {
+    skillName: PRUNE_COMMAND_NAME,
+    command,
+    titlePart: `変わった文書の要らない記述の洗い出し (${PRUNE_COMMAND_NAME})`,
+    reason: `文書は足されるばかりで、毎回読まれる文書のほかには、要らない記述を削る候補を出す点検が無い。前回処理した週次 Issue 以降に変わった Markdown の追加行を見て、要らない記述を拾う。`,
+    approach: `\`${command}\` を実行し、起点から変わった Markdown の要らない記述を、削除の候補として Issue に起票する（文書そのものは直さない）。`,
+    targets: `- **要らない記述を拾う対象**：\`${pruneBaseSha}\` から HEAD までに変わった、リポジトリが追跡する \`*.md\` の追加行`,
+    flowKind: '削除候補の洗い出し'
   }
 }
 
@@ -352,49 +421,46 @@ function buildSlimCheck(slimTargets) {
  * 週次 Issue の題と本文を描画する。
  *
  * @param {string} headSha 起票時点の HEAD の SHA
- * @param {{ kind: 'all' } | { kind: 'changedFiles', files: string[] }} scope 対象範囲
+ * @param {WeeklyCheckScope} scope 対象範囲
  * @returns {{ title: string, body: string }} Issue の題と本文
  */
 function renderWeeklyIssue(headSha, scope) {
-  const slimCheck = buildSlimCheck(decideSlimTargets(scope))
-  const docConsistencyCommand =
-    scope.kind === 'all' ? '/doc-consistency' : `/doc-consistency ${scope.files.join(' ')}`
-
+  const checks = buildWeeklyChecks(scope)
   return {
-    title: slimCheck.title,
+    // 題から、どのチェックが載る週かが分かるようにする
+    title: `週次: ${checks.map((check) => check.titlePart).join(' と ')}`,
     body: [
-      renderReasonSection(slimCheck),
-      renderApproachSection({ docConsistencyCommand, slimCheck }),
-      renderTaskSection({ docConsistencyCommand, slimCheck }),
-      renderCompletionSection(slimCheck),
-      renderCurrentStateSection({ headSha, scope, slimCheck }),
-      renderImplementationFlowSection({ docConsistencyCommand, slimCheck }),
+      renderReasonSection(checks),
+      renderApproachSection(checks),
+      renderTaskSection(checks),
+      renderCompletionSection(checks),
+      renderCurrentStateSection({ headSha, checks }),
+      renderImplementationFlowSection(checks),
       renderBlockerSection()
     ].join('\n\n')
   }
 }
 
 /**
- * @param {SlimCheck} slimCheck 減量チェックの文言
+ * @param {WeeklyCheck[]} checks 載せるチェック
  * @returns {string} 「この変更が必要な理由」の節
  */
-function renderReasonSection(slimCheck) {
+function renderReasonSection(checks) {
   return `## この変更が必要な理由
 
-docs/ 配下の文書と、.claude/ の Skill・agent・Rule と、ルートの CLAUDE.md は、差分レビューでは変更行しか見ないため、文書をまたぐ重複・矛盾を拾えない。
-このIssueは、週1回そのギャップを埋めるために自動起票された定期チェックである。
-放置すると、劣化した文書を手本に AI が横展開し、重複・矛盾が加速度的に増える。${slimCheck.reasonNote}`
+このIssueは、差分レビューでは拾えない文書の劣化を週1回拾うために自動起票された定期チェックである。
+
+${checks.map((check) => check.reason).join('\n\n')}`
 }
 
 /**
- * @param {{ docConsistencyCommand: string, slimCheck: SlimCheck }} sectionInputs
- *   docConsistencyCommand: 実行する `/doc-consistency` / slimCheck: 減量チェックの文言
+ * @param {WeeklyCheck[]} checks 載せるチェック
  * @returns {string} 「対応方針」の節
  */
-function renderApproachSection({ docConsistencyCommand, slimCheck }) {
+function renderApproachSection(checks) {
   return `## 対応方針
 
-**採る案**：\`${docConsistencyCommand}\` を実行し、下記の対象箇所を横断チェックする。${slimCheck.approachNote}
+**採る案**：${checks.map((check) => check.approach).join('')}
 
 **根拠**：このIssueは定期チェックとして自動起票されたものであり、対応方針は起票時点で固定されている。
 
@@ -402,55 +468,64 @@ function renderApproachSection({ docConsistencyCommand, slimCheck }) {
 }
 
 /**
- * @param {{ docConsistencyCommand: string, slimCheck: SlimCheck }} sectionInputs
- *   docConsistencyCommand: 実行する `/doc-consistency` / slimCheck: 減量チェックの文言
+ * @param {WeeklyCheck[]} checks 載せるチェック
  * @returns {string} 「タスク一覧」の節
  */
-function renderTaskSection({ docConsistencyCommand, slimCheck }) {
+function renderTaskSection(checks) {
+  const taskLines = checks.map((check) => `- [ ] \`${check.command}\` を実行する`).join('\n')
+  const perCheckNote = checks.length > 1 ? '。チェックごとに分けて書く' : ''
   return `## タスク一覧
 
-- [ ] \`${docConsistencyCommand}\` を実行する${slimCheck.taskLine}
-- [ ] 実行結果を \`${RESULT_COMMENT_HEADING}\` から始まるコメントとして残す（起票した Issue の番号。0件なら「0件」と書く${slimCheck.resultNote}）`
+${taskLines}
+- [ ] 実行結果を \`${RESULT_COMMENT_HEADING}\` から始まるコメントとして残す（起票した Issue の番号。0件なら「0件」と書く${perCheckNote}）`
 }
 
 /**
- * @param {SlimCheck} slimCheck 減量チェックの文言
+ * @param {WeeklyCheck[]} checks 載せるチェック
  * @returns {string} 「完了条件」の節
  */
-function renderCompletionSection(slimCheck) {
+function renderCompletionSection(checks) {
+  const perCheckLines = checks
+    .map(
+      (check) =>
+        `- [ ] \`${check.skillName}\` の結果（起票した Issue の番号、または「該当なし」）が、そのコメントに書かれている`
+    )
+    .join('\n')
   return `## 完了条件
 
-- [ ] \`${RESULT_COMMENT_HEADING}\` から始まるコメントが残っている${slimCheck.completionLine}`
+- [ ] \`${RESULT_COMMENT_HEADING}\` から始まるコメントが残っている
+${perCheckLines}`
 }
 
 /**
- * @param {{ headSha: string, scope: { kind: 'all' } | { kind: 'changedFiles', files: string[] }, slimCheck: SlimCheck }} sectionInputs
- *   headSha: 起票時点の HEAD の SHA / scope: 対象範囲 / slimCheck: 減量チェックの文言
+ * @param {{ headSha: string, checks: WeeklyCheck[] }} sectionInputs
+ *   headSha: 起票時点の HEAD の SHA / checks: 載せるチェック
  * @returns {string} 「現状」の節
  */
-function renderCurrentStateSection({ headSha, scope, slimCheck }) {
-  const targetDocsSection =
-    scope.kind === 'all' ? `${CHECK_TARGET_PATHS_LABEL} の全体` : formatPathBulletList(scope.files)
+function renderCurrentStateSection({ headSha, checks }) {
   return `## 現状
 
-- **対象箇所**：
-${targetDocsSection}${slimCheck.targetsLine}
+${checks.map((check) => check.targets).join('\n')}
 - **確認済み**：${HEAD_SHA_LINE_PREFIX} \`${headSha}\`
 - **未確認**：なし
 - **却下した案**：なし`
 }
 
 /**
- * @param {{ docConsistencyCommand: string, slimCheck: SlimCheck }} sectionInputs
- *   docConsistencyCommand: 実行する `/doc-consistency` / slimCheck: 減量チェックの文言
+ * @param {WeeklyCheck[]} checks 載せるチェック
  * @returns {string} 「実装フロー（使用するSkill）」の節
  */
-function renderImplementationFlowSection({ docConsistencyCommand, slimCheck }) {
+function renderImplementationFlowSection(checks) {
+  // 順はすべて 1 にする。どのチェックも互いの出力を使わず、Issue を起票するだけで文書を編集しない
+  const flowRows = checks
+    .map((check) => `| 1   | ${check.flowKind} | \`${check.command}\` |`)
+    .join('\n')
+  const flowNote = checks.length > 1 ? `\n${PARALLEL_FLOW_NOTE}\n` : ''
   return `## 実装フロー（使用するSkill）
-${slimCheck.flowNote}
+${flowNote}
 | 順  | 変更種別         | 使用Skill             |
 | --- | ---------------- | ---------------------- |
-| 1   | 定期チェックの実行 | \`${docConsistencyCommand}\` |${slimCheck.flowRow}`
+${flowRows}`
 }
 
 /**
