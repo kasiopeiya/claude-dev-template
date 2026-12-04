@@ -80,16 +80,20 @@ AI の提案が違うと思ったら、「`/grill-me` で始めて」「直接�
 
 このフローで Issue を起票したら、[`/link-root-issue`](../../.claude/skills/link-root-issue/SKILL.md) の手順に従って親の sub-issue にする。
 
-## 週次の docs 整合性チェック Issue が届く
+## 週次の文書点検 Issue が届く
 
-`doc-audit-weekly` ワークフローが週1回、`/doc-consistency`（文書間の重複・矛盾を横断的に探す Skill）の実行を依頼する Issue を自動起票する（ラベル：`doc-audit-weekly` と `ai-fixable`）。差分レビューでは変更行しか見ないため、既にある重複・矛盾はこの週次チェックでしか拾えない。
+`doc-audit-weekly` ワークフローが週1回、前回処理以降に変わった文書を点検する Issue を自動起票する（ラベル：`doc-audit-weekly` と `ai-fixable`）。差分レビューでは変更行しか見ないため、文書をまたぐ重複・矛盾はこの週次チェックでしか拾えない。
 
-届いたら次のどちらかで捌く。
+Issue に載るチェックは、変わった文書で決まる。
 
-- **「issue N 対応して」と直接指示する**：その場で `/doc-consistency` を実行させる
+- **`/doc-consistency`**（文書間の重複・矛盾を横断的に探す Skill）：`docs/`・`.claude/` の Skill・agent・Rule・`CLAUDE.md` が変わった週
+- **`/slim-always-loaded-docs`**（毎回読まれる文書の減量候補を Issue に起票する Skill）：毎回読まれる文書（`CLAUDE.md`・各ハブなど）が変わった週
+- **`/prune-docs`**（変わった行の要らない記述を、削除の候補として Issue に起票する Skill）：どれかの Markdown が変わった週
+
+届いたら次のどちらかで捌く。どの結果も、同じ「実行結果」コメントに書く。
+
+- **「issue N 対応して」と直接指示する**：その場で、Issue に載ったチェックを実行させる
 - **ボードで Ready に動かし、Auto Programmer に拾わせる**（手順は次節）
-
-毎回読まれる文書（`CLAUDE.md`・各ハブなど）が前回処理以降に変わった週は、同じ Issue に `/slim-always-loaded-docs`（その減量候補を Issue に起票する Skill）も載る。どちらの結果も、同じ「実行結果」コメントに書く。
 
 open な週次 Issue が残っている間は、次の週のワークフローは新しく起票しない（未処理が積み上がるのを防ぐため）。実行そのものを GitHub Actions が行わない理由を含む設計判断は [auto-programmer の README](../../scripts/auto-programmer/README.md#週次スクリプトが-issue-を供給する)を参照。
 
