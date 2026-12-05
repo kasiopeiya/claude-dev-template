@@ -30,6 +30,7 @@
     "prune-merged-branches-and-worktrees": "node scripts/prune-merged-branches-and-worktrees.mjs",
     "count-claude-sessions-in-worktree": "node scripts/count-claude-sessions-in-worktree.mjs",
     "export-standalone-html": "node scripts/export-standalone-html.mjs",
+    "export-drawio-page": "node scripts/export-drawio-page.mjs",
     "gen:adr-index": "node scripts/generate-adr-index.mjs",
     "knip": "knip",
     "knip:fix": "knip --fix"
