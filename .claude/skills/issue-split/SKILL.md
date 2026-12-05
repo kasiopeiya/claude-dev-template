@@ -130,7 +130,7 @@ Issue が触れる領域の設計書（`docs/design-hub.md` 経由）とポリ�
 gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:<番号>){parent{title labels(first:20){nodes{name}}}}}}'
 ```
 
-親の親に `phase` ラベルがあるとき（対象が第2階層のとき）だけ、親に `tracking-issue` を足す。親の親が無い、または `phase` ラベルが無いとき（第3階層以下）は足さない（issue-policy「`tracking-issue` を3択に重ねる理由」）。例：第2階層の Issue を割れば付き、第3階層の Issue を割れば付かない。ラベル未作成で `gh` が失敗したときは、`/quick-issue` の「4. 起票」に従う。
+親の親に `phase` ラベルがあるとき（対象が第2階層のとき）だけ、親に `tracking-issue` を足す。親の親が無い、または `phase` ラベルが無いとき（第3階層以下）は足さない（issue-lifecycle-policy「`tracking-issue` を3択に重ねる理由」）。例：第2階層の Issue を割れば付き、第3階層の Issue を割れば付かない。ラベル未作成で `gh` が失敗したときは、`/quick-issue` の「4. 起票」に従う。
 
 ```bash
 gh issue edit <番号> --add-label tracking-issue
