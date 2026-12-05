@@ -34,7 +34,7 @@ stateDiagram-v2
     Fixable --> Pending: /issue-check が人間が決めるべき条件に当たると判定
     Decided --> Pending: /issue-check が判定不能と判定、または「人間が決めたこと」の行に無い条件に当たると判定
     AIWork --> Human: /issue-check が残る作業はすべて人間しかできないと判定
-    Human --> AIWork: /issue-check が AI に実行手段のある作業が残ると判定
+    Human --> AIWork: /issue-check が人間しかできない作業の条件に当たらない作業が残ると判定
     Human --> Pending: /issue-check が「人間が決めたこと」の行に無い、人間が決めるべき条件に当たると判定
     AIWork --> [*]: Auto Programmer か開発フロー Skill が実装して close
     Human --> [*]: 人間が作業して close
