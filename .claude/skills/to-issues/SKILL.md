@@ -195,7 +195,7 @@ gh issue edit <まとめ用の親の番号> --add-label tracking-issue
 
 ## タスク一覧
 
-実装を完了させるために必要なタスクをチェックボックス形式で列挙する。実装者はこのリストを1つずつ確認し、完了ごとに `gh issue edit` でチェックを更新する（CLAUDE.md の厳守ルール）。設計書・要件定義書（`docs/requirements.md` と `docs/requirements-detail.md`）の更新が必要な場合は、その更新タスクも必ず含めること（Plan の「設計書・要件定義への影響」から転記）。
+実装を完了させるために必要なタスクをチェックボックス形式で列挙する。実装者はこのリストを1つずつ確認し、完了ごとに `gh issue edit` でチェックを更新する（CLAUDE.md の厳守ルール）。設計書・要件定義書（`docs/requirements.md` と `docs/requirements-detail.md`）の更新が必要な場合は、その更新タスクも必ず含めること（Plan の「設計書・要件定義への影響」から転記）。確認・検証・試走のタスクは、`/quick-issue` の「2. 本文の組み立て」の、同じ書き出しの段落に従う。
 
 - [ ] タスク1
 - [ ] タスク2
