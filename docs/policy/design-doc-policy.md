@@ -15,7 +15,7 @@ hook:
 > - 却下案（なぜBでなくAか）と経緯は設計書に書かない（書き先は [adr-policy](adr-policy.md)）。まだ無いものは書かない
 
 > [!IMPORTANT]
-> **（AI・必須）** 本ポリシーか Rule `design-doc.md` を改訂したら、`.claude/skills/quick-doc-review/SKILL.md` と `.claude/skills/doc-review/references/review-criteria.md` の観点一覧の追従要否を判断すること。どちらも速度のため判定基準を書き下した派生コピーであり、追従しないと**どのゲートも通らない規約が生まれる**。載せないと判断した場合は、その理由を quick-doc-review の「チェック項目に載せない規約と理由」に書く。
+> **（AI・必須）** 本ポリシーか Rule `design-doc.md` を改訂したら、`.claude/skills/quick-doc-review/SKILL.md` と `.claude/skills/doc-review/references/review-criteria.md` の観点一覧の追従要否を判断すること。どちらも速度のため判定基準を書き下した派生コピーである。ただし quick-doc-review は Rule を写さず照合させ、Rule に無い本ポリシーの基準だけを書き下している。追従しないと**どのゲートも通らない規約が生まれる**。載せないと判断した場合は、その理由を quick-doc-review の「チェック項目に載せない規約と理由」に書く。
 
 ## 基盤との関係：documentation-policy を継承し、差分だけを足す
 
