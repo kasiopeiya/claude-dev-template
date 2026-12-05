@@ -13,7 +13,7 @@
 
 観点名に**（〜のみ対象）**と注記のあるものは条件付き観点で、該当する文書だけを判定する（非該当は対象外）。注記のない観点は全文書共通。
 
-要件定義書（`docs/requirements.md` と `docs/requirements-detail.md`）では、`docs/policy/requirements-doc-policy.md` と `.claude/rule-bodies/requirements-doc.md` が書き方を上書きした箇所は、上書き後の書き方で判定する。
+要件定義書（`docs/requirements.md` と `docs/requirements-detail.md`）では、`docs/policy/requirements-doc-policy.md` と、`.claude/rule-bodies/requirements-doc.md` およびその冒頭の「項目ごとのファイル」が挙げるファイルが書き方を上書きした箇所は、上書き後の書き方で判定する。
 
 - **種別**：`/doc-review` が `references/doc-types.md` で1回だけ決め、レンズに渡す
 - **人間向け文書**：`docs/policy/documentation-policy-for-humans.md` の frontmatter `applies-to` に当たる文書。これも `/doc-review` が決めて渡す
