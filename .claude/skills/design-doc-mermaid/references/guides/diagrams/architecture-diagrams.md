@@ -34,12 +34,12 @@ Use architecture diagrams when you need to:
 
 **Choose the Right Abstraction Level:**
 
-| Audience                    | Diagram Type                      | Focus                                       |
-| --------------------------- | --------------------------------- | ------------------------------------------- |
-| Executives, stakeholders    | C4 Context                        | System in ecosystem, external dependencies  |
-| Architects, technical leads | C4 Container, Component           | Services, databases, communication patterns |
-| Developers                  | Component, Layered                | Modules, interfaces, dependencies           |
-| Operations                  | Deployment (see deployment guide) | Infrastructure, servers, networks           |
+| Audience | Diagram Type | Focus |
+| --- | --- | --- |
+| Executives, stakeholders | C4 Context | System in ecosystem, external dependencies |
+| Architects, technical leads | C4 Container, Component | Services, databases, communication patterns |
+| Developers | Component, Layered | Modules, interfaces, dependencies |
+| Operations | Deployment (see deployment guide) | Infrastructure, servers, networks |
 
 ---
 
@@ -825,11 +825,11 @@ sequenceDiagram
 
 **Saga Compensation Logic:**
 
-| Event                      | Compensating Action | Trigger          |
-| -------------------------- | ------------------- | ---------------- |
-| PaymentFailed              | Cancel order        | OrderService     |
-| InventoryReservationFailed | Refund payment      | PaymentService   |
-| ShipmentFailed             | Release inventory   | InventoryService |
+| Event | Compensating Action | Trigger |
+| --- | --- | --- |
+| PaymentFailed | Cancel order | OrderService |
+| InventoryReservationFailed | Refund payment | PaymentService |
+| ShipmentFailed | Release inventory | InventoryService |
 
 ---
 
@@ -837,23 +837,23 @@ sequenceDiagram
 
 ### Choose the Right Abstraction Level
 
-| Too High Level | ❌  | Just Right                           | ✅  | Too Detailed                                        | ❌  |
-| -------------- | --- | ------------------------------------ | --- | --------------------------------------------------- | --- |
-| "The system"   |     | "API Gateway → Services → Databases" |     | "UserController.getUser() → UserService.findById()" |     |
+| Too High Level | ❌ | Just Right | ✅ | Too Detailed | ❌ |
+| --- | --- | --- | --- | --- | --- |
+| "The system" |  | "API Gateway → Services → Databases" |  | "UserController.getUser() → UserService.findById()" |  |
 
 ### Use Consistent Symbols
 
 Create a legend or use the same Unicode symbols throughout. The node shape carries meaning too, so keep the symbol and the shape paired:
 
-| Symbol | Meaning             | Node syntax           |
-| ------ | ------------------- | --------------------- |
-| 👤     | User / Actor        | `User([👤 User])`     |
-| ⚙️     | Service / Component | `Service[⚙️ Service]` |
-| 💾     | Database            | `DB[(💾 Database)]`   |
-| 📬     | Message Queue       | `Queue[📬 Queue]`     |
-| ⚡     | Cache               | `Cache[(⚡ Cache)]`   |
-| 🔌     | API / Interface     | `API[🔌 API]`         |
-| ☁️     | External System     | `Ext[☁️ External]`    |
+| Symbol | Meaning | Node syntax |
+| --- | --- | --- |
+| 👤 | User / Actor | `User([👤 User])` |
+| ⚙️ | Service / Component | `Service[⚙️ Service]` |
+| 💾 | Database | `DB[(💾 Database)]` |
+| 📬 | Message Queue | `Queue[📬 Queue]` |
+| ⚡ | Cache | `Cache[(⚡ Cache)]` |
+| 🔌 | API / Interface | `API[🔌 API]` |
+| ☁️ | External System | `Ext[☁️ External]` |
 
 ### Label Communication Protocols
 
@@ -993,19 +993,19 @@ graph TB
 
 ## Summary
 
-| Diagram Type      | When to Use                 | Key Elements                                          |
-| ----------------- | --------------------------- | ----------------------------------------------------- |
-| **C4 Context**    | System in ecosystem         | System boundary, external actors, external systems    |
-| **C4 Container**  | Runtime structure           | Web apps, APIs, databases, message queues, tech stack |
-| **C4 Component**  | Internal module structure   | Controllers, services, repositories, interfaces       |
-| **Component**     | Plugin/modular architecture | Plugin API, implementations, dependencies             |
-| **Layered**       | Strict layer separation     | Presentation, business, data layers, dependency flow  |
-| **Hexagonal**     | Ports & Adapters pattern    | Inbound/outbound ports, adapters, domain core         |
-| **Microservices** | Distributed services        | Service boundaries, ownership, communication patterns |
-| **Service Mesh**  | Inter-service communication | Sidecars, control plane, mTLS, observability          |
-| **Event-Driven**  | Event flows                 | Events, producers, consumers, event store             |
-| **CQRS**          | Command-query separation    | Command side, query side, projections                 |
-| **Saga**          | Distributed transactions    | Events, compensating actions, choreography            |
+| Diagram Type | When to Use | Key Elements |
+| --- | --- | --- |
+| **C4 Context** | System in ecosystem | System boundary, external actors, external systems |
+| **C4 Container** | Runtime structure | Web apps, APIs, databases, message queues, tech stack |
+| **C4 Component** | Internal module structure | Controllers, services, repositories, interfaces |
+| **Component** | Plugin/modular architecture | Plugin API, implementations, dependencies |
+| **Layered** | Strict layer separation | Presentation, business, data layers, dependency flow |
+| **Hexagonal** | Ports & Adapters pattern | Inbound/outbound ports, adapters, domain core |
+| **Microservices** | Distributed services | Service boundaries, ownership, communication patterns |
+| **Service Mesh** | Inter-service communication | Sidecars, control plane, mTLS, observability |
+| **Event-Driven** | Event flows | Events, producers, consumers, event store |
+| **CQRS** | Command-query separation | Command side, query side, projections |
+| **Saga** | Distributed transactions | Events, compensating actions, choreography |
 
 ---
 

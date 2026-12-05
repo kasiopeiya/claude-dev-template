@@ -17,12 +17,12 @@ hook:
 
 ## 境界：コードの書式・機械ルール・設計書とは別物
 
-| 対象                       | 何を定めるか                                                           | どこ                                                          |
-| -------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------- |
-| CDK **コード設計の判断軸** | 環境差分の出し方・命名方針・Stack 抽象化・インターフェース設計（なぜ） | **本ポリシー**                                                |
-| CDK **コードの機械ルール** | Construct レベル・差分検知の具体 DON'T/MUST                            | `.claude/rules/cdk.md`                                        |
-| インフラ設計**書**（文書） | 全体像の図・設計判断・組織/運用の制約をどう書くか                      | [iac-infra-design-doc-policy](iac-infra-design-doc-policy.md) |
-| IaC 設計**書**（文書）     | IaC 管理範囲・スタック分割・命名規約をどう書くか                       | [iac-infra-design-doc-policy](iac-infra-design-doc-policy.md) |
+| 対象 | 何を定めるか | どこ |
+| --- | --- | --- |
+| CDK **コード設計の判断軸** | 環境差分の出し方・命名方針・Stack 抽象化・インターフェース設計（なぜ） | **本ポリシー** |
+| CDK **コードの機械ルール** | Construct レベル・差分検知の具体 DON'T/MUST | `.claude/rules/cdk.md` |
+| インフラ設計**書**（文書） | 全体像の図・設計判断・組織/運用の制約をどう書くか | [iac-infra-design-doc-policy](iac-infra-design-doc-policy.md) |
+| IaC 設計**書**（文書） | IaC 管理範囲・スタック分割・命名規約をどう書くか | [iac-infra-design-doc-policy](iac-infra-design-doc-policy.md) |
 
 ## 貫く原則：決定論的な構築を最優先する
 

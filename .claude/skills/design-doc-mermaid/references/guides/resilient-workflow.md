@@ -88,16 +88,16 @@ Analyze the Mermaid code to determine the diagram type and load appropriate refe
 
 **Detection Patterns:**
 
-| First Line Pattern                      | Type      | Reference Guide                                       |
-| --------------------------------------- | --------- | ----------------------------------------------------- |
-| `flowchart TD/LR/...` or `graph TB/...` | Flowchart | `references/guides/diagrams/activity-diagrams.md`     |
-| `sequenceDiagram`                       | Sequence  | `references/guides/diagrams/sequence-diagrams.md`     |
-| `classDiagram`                          | Class     | (use general mermaid-diagram-guide.md)                |
-| `stateDiagram-v2`                       | State     | (use general mermaid-diagram-guide.md)                |
-| `erDiagram`                             | ER        | (use general mermaid-diagram-guide.md)                |
-| `gantt`                                 | Gantt     | (use general mermaid-diagram-guide.md)                |
-| `pie`                                   | Pie       | (use general mermaid-diagram-guide.md)                |
-| `C4Context/Container/...`               | C4        | `references/guides/diagrams/architecture-diagrams.md` |
+| First Line Pattern | Type | Reference Guide |
+| --- | --- | --- |
+| `flowchart TD/LR/...` or `graph TB/...` | Flowchart | `references/guides/diagrams/activity-diagrams.md` |
+| `sequenceDiagram` | Sequence | `references/guides/diagrams/sequence-diagrams.md` |
+| `classDiagram` | Class | (use general mermaid-diagram-guide.md) |
+| `stateDiagram-v2` | State | (use general mermaid-diagram-guide.md) |
+| `erDiagram` | ER | (use general mermaid-diagram-guide.md) |
+| `gantt` | Gantt | (use general mermaid-diagram-guide.md) |
+| `pie` | Pie | (use general mermaid-diagram-guide.md) |
+| `C4Context/Container/...` | C4 | `references/guides/diagrams/architecture-diagrams.md` |
 
 **Action:** Load the appropriate reference guide to ensure correct syntax and patterns are used.
 
@@ -213,13 +213,13 @@ It extracts every mermaid block in the file, renders each one, and exits non-zer
 
 ### Components
 
-| Component       | Description                                | Example                          |
-| --------------- | ------------------------------------------ | -------------------------------- |
-| `markdown_file` | Source file name (no extension, sanitized) | `api_design`                     |
-| `num`           | Zero-padded diagram number (01-99)         | `01`, `02`, `03`                 |
-| `type`          | Diagram type (lowercase)                   | `flowchart`, `sequence`, `class` |
-| `title`         | Sanitized title (max 20 chars)             | `auth_flow`, `user_reg`          |
-| `ext`           | File extension                             | `.mmd`, `.png`, `.svg`           |
+| Component | Description | Example |
+| --- | --- | --- |
+| `markdown_file` | Source file name (no extension, sanitized) | `api_design` |
+| `num` | Zero-padded diagram number (01-99) | `01`, `02`, `03` |
+| `type` | Diagram type (lowercase) | `flowchart`, `sequence`, `class` |
+| `title` | Sanitized title (max 20 chars) | `auth_flow`, `user_reg` |
+| `ext` | File extension | `.mmd`, `.png`, `.svg` |
 
 ### Sanitization Rules
 
@@ -273,17 +273,17 @@ python scripts/resilient_diagram.py \
 
 ### CLI Options
 
-| Option            | Short | Description                | Default      |
-| ----------------- | ----- | -------------------------- | ------------ |
-| `--code`          | `-c`  | Mermaid code string        | -            |
-| `--mmd-file`      | `-i`  | Path to .mmd file          | -            |
-| `--stdin`         | -     | Read from stdin            | -            |
-| `--output-dir`    | `-o`  | Output directory           | `./diagrams` |
-| `--markdown-file` | `-m`  | Source markdown name       | `diagram`    |
-| `--diagram-num`   | `-n`  | Diagram number             | `1`          |
-| `--title`         | `-t`  | Diagram title              | `diagram`    |
-| `--format`        | `-f`  | Image format (png/svg/pdf) | `png`        |
-| `--json`          | `-j`  | Output as JSON             | `false`      |
+| Option | Short | Description | Default |
+| --- | --- | --- | --- |
+| `--code` | `-c` | Mermaid code string | - |
+| `--mmd-file` | `-i` | Path to .mmd file | - |
+| `--stdin` | - | Read from stdin | - |
+| `--output-dir` | `-o` | Output directory | `./diagrams` |
+| `--markdown-file` | `-m` | Source markdown name | `diagram` |
+| `--diagram-num` | `-n` | Diagram number | `1` |
+| `--title` | `-t` | Diagram title | `diagram` |
+| `--format` | `-f` | Image format (png/svg/pdf) | `png` |
+| `--json` | `-j` | Output as JSON | `false` |
 
 ### JSON Output Format
 

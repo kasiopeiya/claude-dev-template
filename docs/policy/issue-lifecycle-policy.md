@@ -37,12 +37,12 @@ AIエージェントが、起票した後の Issue のラベルを付け替え�
 
 ## このポリシーが決めること
 
-| このポリシーが決める                       | 決めない（置き場所）                                                             |
-| ------------------------------------------ | -------------------------------------------------------------------------------- |
-| 起票した後のラベルの移し先                 | ラベルの意味と起票時に付ける条件（issue-policy）                                 |
-| `needs-human-check` を付ける条件と外す場面 | 付ける手順（`/auto-dev`・`/auto-fix-ci`・`/auto-resolve-conflict`）              |
-| `tracking-issue` を3択に重ねる理由         | `tracking-issue` を付ける条件・Issue の階層の形・親の決め方（issue-policy）      |
-| ボードの Status の意味                     | Status を動かす手順と、ボードの表記の設定（`scripts/auto-programmer/README.md`） |
+| このポリシーが決める | 決めない（置き場所） |
+| --- | --- |
+| 起票した後のラベルの移し先 | ラベルの意味と起票時に付ける条件（issue-policy） |
+| `needs-human-check` を付ける条件と外す場面 | 付ける手順（`/auto-dev`・`/auto-fix-ci`・`/auto-resolve-conflict`） |
+| `tracking-issue` を3択に重ねる理由 | `tracking-issue` を付ける条件・Issue の階層の形・親の決め方（issue-policy） |
+| ボードの Status の意味 | Status を動かす手順と、ボードの表記の設定（`scripts/auto-programmer/README.md`） |
 
 ## `tracking-issue` を3択に重ねる理由
 
@@ -65,28 +65,28 @@ AIエージェントが、起票した後の Issue のラベルを付け替え�
 
 ## ラベルの移し先
 
-| 場面                                                                                                                                                                                     | 移し先                                                                                                                                                                                                                       |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/issue-decide` で、人間が方針を決めた                                                                                                                                                   | `needs-human-decision` を外し、issue-policy「人間が方針を決めたら `issue:decided` を付ける」のとおりに付ける                                                                                                                 |
-| `/issue-check` が、`ai-fixable` か `ready-for-human` の Issue は人間が決めるべき条件に当たると判定した（`issue:decided` 付きなら、「人間が決めたこと」の行に無い条件に当たると判定した） | `needs-human-decision` に貼り替える。`issue:decided` が付いていれば外す                                                                                                                                                      |
-| `/issue-check` が、`needs-human-decision` の Issue はどの条件にも当たらないと判定した                                                                                                    | `ai-fixable` に貼り替える。残る作業がすべて人間しかできない作業の条件に当たるなら `ready-for-human` に貼り替える                                                                                                             |
-| `/issue-check` が、`ai-fixable` の Issue は残る作業がすべて人間しかできない作業の条件に当たると判定した                                                                                  | `ready-for-human` に貼り替える                                                                                                                                                                                               |
-| `/issue-check` が、`ready-for-human` の Issue に、人間しかできない作業の条件に当たらない作業が残ると判定した                                                                             | `ai-fixable` に貼り替える                                                                                                                                                                                                    |
-| `/issue-check` が、`issue:decided` の Issue を「方針差し替え」または判定不能と判定した                                                                                                   | `issue:decided` を外す。判定不能なら `needs-human-decision` に移す                                                                                                                                                           |
-| AI が `/issue-check` の外で、open Issue の対応方針・前提・AI の実行手段の変化を知った                                                                                                    | 人間が決めるべき Issue の条件と人間しかできない作業の条件に当て直し、結果が変われば3択を貼り替える。`issue:decided` は issue-policy「人間が方針を決めたら `issue:decided` を付ける」に従って付け外しする                     |
-| 人間が、割り方の人間判断で止まった Issue を `/issue-split` で割った                                                                                                                      | `needs-human-decision` を外し、`ai-fixable` に戻す。`issue:decided` は重ねない。割った後の親は open な子を持つので `/issue-check` が飛ばし、同じ条件で戻されないためである（issue-policy「3択の例外は…」の umbrella の段落） |
-| 人間が、`needs-human-check` の Issue を確かめた                                                                                                                                          | `needs-human-check` を外す                                                                                                                                                                                                   |
-| Auto-Programmer が、同じ Issue をもう一度 `/auto-dev` に回す                                                                                                                             | 回す直前に `needs-human-check` を外す。前回の印を消しておけば、CI を待つ前に付いている印を今回の離脱と読める                                                                                                                 |
+| 場面 | 移し先 |
+| --- | --- |
+| `/issue-decide` で、人間が方針を決めた | `needs-human-decision` を外し、issue-policy「人間が方針を決めたら `issue:decided` を付ける」のとおりに付ける |
+| `/issue-check` が、`ai-fixable` か `ready-for-human` の Issue は人間が決めるべき条件に当たると判定した（`issue:decided` 付きなら、「人間が決めたこと」の行に無い条件に当たると判定した） | `needs-human-decision` に貼り替える。`issue:decided` が付いていれば外す |
+| `/issue-check` が、`needs-human-decision` の Issue はどの条件にも当たらないと判定した | `ai-fixable` に貼り替える。残る作業がすべて人間しかできない作業の条件に当たるなら `ready-for-human` に貼り替える |
+| `/issue-check` が、`ai-fixable` の Issue は残る作業がすべて人間しかできない作業の条件に当たると判定した | `ready-for-human` に貼り替える |
+| `/issue-check` が、`ready-for-human` の Issue に、人間しかできない作業の条件に当たらない作業が残ると判定した | `ai-fixable` に貼り替える |
+| `/issue-check` が、`issue:decided` の Issue を「方針差し替え」または判定不能と判定した | `issue:decided` を外す。判定不能なら `needs-human-decision` に移す |
+| AI が `/issue-check` の外で、open Issue の対応方針・前提・AI の実行手段の変化を知った | 人間が決めるべき Issue の条件と人間しかできない作業の条件に当て直し、結果が変われば3択を貼り替える。`issue:decided` は issue-policy「人間が方針を決めたら `issue:decided` を付ける」に従って付け外しする |
+| 人間が、割り方の人間判断で止まった Issue を `/issue-split` で割った | `needs-human-decision` を外し、`ai-fixable` に戻す。`issue:decided` は重ねない。割った後の親は open な子を持つので `/issue-check` が飛ばし、同じ条件で戻されないためである（issue-policy「3択の例外は…」の umbrella の段落） |
+| 人間が、`needs-human-check` の Issue を確かめた | `needs-human-check` を外す |
+| Auto-Programmer が、同じ Issue をもう一度 `/auto-dev` に回す | 回す直前に `needs-human-check` を外す。前回の印を消しておけば、CI を待つ前に付いている印を今回の離脱と読める |
 
 ## ボードの Status の意味
 
-| Status        | 意味                                                         | 誰が動かすか                                                    |
-| ------------- | ------------------------------------------------------------ | --------------------------------------------------------------- |
-| `Todo`        | ボードに積まれただけで、まだ着手待ちにしていない             | 組み込みワークフロー「Item added to project」                   |
-| `Ready`       | 着手してよい。Auto-Programmer はこの Status のカードから拾う | 人間。親から子へ引き継ぐときは Auto-Programmer                  |
-| `In progress` | AI か人間が着手した                                          | Auto-Programmer と、AI が着手時に打つ `npm run move-issue-card` |
-| `In Review`   | PR が出た（Issue に紐づいた）                                | 組み込みワークフロー「Pull request linked to issue」            |
-| `Done`        | 完了した                                                     | 組み込みワークフロー「Item closed」                             |
+| Status | 意味 | 誰が動かすか |
+| --- | --- | --- |
+| `Todo` | ボードに積まれただけで、まだ着手待ちにしていない | 組み込みワークフロー「Item added to project」 |
+| `Ready` | 着手してよい。Auto-Programmer はこの Status のカードから拾う | 人間。親から子へ引き継ぐときは Auto-Programmer |
+| `In progress` | AI か人間が着手した | Auto-Programmer と、AI が着手時に打つ `npm run move-issue-card` |
+| `In Review` | PR が出た（Issue に紐づいた） | 組み込みワークフロー「Pull request linked to issue」 |
+| `Done` | 完了した | 組み込みワークフロー「Item closed」 |
 
 `In Review` の意味は「CI が通った」ではない。CI の結果でカードを動かす手は2つしかなく、どちらも割に合わないためである（#995）。1つは GitHub Actions に classic の個人アクセストークンを持たせる手、もう1つは AI が CI の結果を見届けてカードを動かす手である。対話では hook が CI を見張るが、起こすのは落ちたときだけで、通った結果は AI に届かない。通ったときも起こすと、通るたびに寝ているセッションを起こすことになり、人間が push した分は見られない。CI が通らなかった Issue は、列ではなく `needs-human-check` で引く（#1000）。
 

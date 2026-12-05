@@ -887,16 +887,16 @@ graph LR
 
 **High-Contrast Color Palette**:
 
-| State   | Background Fill | Text Color        | Stroke    |
-| ------- | --------------- | ----------------- | --------- |
-| Normal  | `#F0F0F0`       | `color:black`     | `#333`    |
-| Success | `#90EE90`       | `color:darkgreen` | `#2E7D2E` |
-| Warning | `#FFD700`       | `color:black`     | `#B8860B` |
-| Error   | `#FFB6C1`       | `color:black`     | `#DC143C` |
-| Info    | `#87CEEB`       | `color:darkblue`  | `#4682B4` |
-| Public  | `#FFE4B5`       | `color:black`     | `#FF8C00` |
-| Private | `#E6E6FA`       | `color:darkblue`  | `#8A2BE2` |
-| Dark    | `#2C3E50`       | `color:white`     | `#34495E` |
+| State | Background Fill | Text Color | Stroke |
+| --- | --- | --- | --- |
+| Normal | `#F0F0F0` | `color:black` | `#333` |
+| Success | `#90EE90` | `color:darkgreen` | `#2E7D2E` |
+| Warning | `#FFD700` | `color:black` | `#B8860B` |
+| Error | `#FFB6C1` | `color:black` | `#DC143C` |
+| Info | `#87CEEB` | `color:darkblue` | `#4682B4` |
+| Public | `#FFE4B5` | `color:black` | `#FF8C00` |
+| Private | `#E6E6FA` | `color:darkblue` | `#8A2BE2` |
+| Dark | `#2C3E50` | `color:white` | `#34495E` |
 
 ### Link Styles
 
@@ -944,10 +944,10 @@ graph LR
 
 ノード ID は略さず、同じ実体は同じ名前で書く。良し悪しの1対1の対比なので、図にせず表で示す。
 
-| 判定 | Node IDs                       | なぜ                                             |
-| ---- | ------------------------------ | ------------------------------------------------ |
-| ❌   | `usr`, `sys` / `system`, `db1` | 略語が読めず、`sys` と `system` が同じ実体か不明 |
-| ✅   | `User`, `System`, `Database`   | 略さず、同じ実体を同じ名前で書いている           |
+| 判定 | Node IDs | なぜ |
+| --- | --- | --- |
+| ❌ | `usr`, `sys` / `system`, `db1` | 略語が読めず、`sys` と `system` が同じ実体か不明 |
+| ✅ | `User`, `System`, `Database` | 略さず、同じ実体を同じ名前で書いている |
 
 ### Add Context
 

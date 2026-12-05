@@ -100,25 +100,25 @@ L5 だけは判定基準が複数のポリシー・Rule にまたがる。`requi
 
 レビュー実行前に、以下を**必ず** Read すること。判定基準の正典はポリシー側にあり、**本ファイルには転記していない**（ポリシーが追補されても照合対象は自動で最新になる）。**表で自分のレンズの行にあるものだけを読む。** 構成テンプレート（要件定義書 Rule）は、共通の `.claude/rule-bodies/requirements-doc.md` と項目ごとのファイルに分かれており、レンズごとに読むファイルを表で決めている。「担当する節だけを読む」という指示では、多くのレンズが本体の全文を読んでいたので、読む範囲をファイルの境界で決める。
 
-| 読むもの                                                                                                                                                                             | 目的                                                                                                                                                                                                                                                       | 読むレンズ |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| `docs/policy/requirements-doc-review-policy.md`                                                                                                                                      | 判定基準の正典。レビューチェックリスト表の担当行と、担当の節（セキュリティ・BABOK チェックリスト）を読む                                                                                                                                                   | 全レンズ   |
-| `docs/policy/requirements-doc-policy.md`                                                                                                                                             | 書く立場の原則の正典。担当の原則節を読む（L5 は「documentation-policy のどの規定を上書きするか」も読む）                                                                                                                                                   | L1・L5     |
-| `.claude/rule-bodies/requirements-doc-business-requirements.md`                                                                                                                      | 構成テンプレートの正典のうち、エコシステムマップと業務要件の節（列定義・ID体系・条件付き項目の判定基準）                                                                                                                                                   | L2         |
-| `.claude/rule-bodies/requirements-doc-functional-requirements.md`・`.claude/rule-bodies/requirements-doc-traceability.md`                                                            | 構成テンプレートの正典のうち、機能要件の節と、相互参照（トレーサビリティ）の追跡列                                                                                                                                                                         | L3         |
-| `.claude/rule-bodies/requirements-doc-non-functional-and-acceptance.md`                                                                                                              | 構成テンプレートの正典のうち、非機能要件・優先順位・スコープ外・受入基準・リスクと対応の節                                                                                                                                                                 | L4         |
-| `.claude/rule-bodies/requirements-doc.md`（共通）・`.claude/rule-bodies/requirements-doc-table-notation.md`・`.claude/rule-bodies/requirements-doc-non-functional-and-acceptance.md` | 共通は、ポリシーの「documentation-policy のどの規定を上書きするか」が名指しする「全項目に共通するルール」の名前の列の規定。表の記法は詳細トグルの記法。非機能要件ほかは、非機能要件の項目とリスクと対応の形                                                | L5         |
-| レビュー対象の要件定義書（2つのファイル）                                                                                                                                            | 本文全体・セクション構造・表・図（Mermaid ブロック・埋め込みの `.drawio.svg`）                                                                                                                                                                             | 全レンズ   |
-| `docs/reference/non-functional-requirement-items.md`                                                                                                                                 | 非機能要件の分類が節としてすべて立っているかを照合する項目カタログ                                                                                                                                                                                         | L4         |
-| 要件定義書のエコシステムマップ・アクター×機能図・入出力情報一覧・ビジネスルール一覧                                                                                                  | 名前が「セキュリティ（…）」の観点の判定にだけ使う（ほかの観点は L2・L3 が判定する）。接点・アクター・データを拾う。ビジネスルール一覧は手当てを探す場所でもある                                                                                            | L4         |
-| 本体が `別紙：` で指すファイル                                                                                                                                                       | チェックリストの「別紙（…）」の観点の照合に必要。`grep -n '別紙：' <要件定義書の2ファイル>` で引く                                                                                                                                                         | L1         |
-| 構成テンプレートの全ファイル（`.claude/rule-bodies/requirements-doc.md` と、その冒頭の「項目ごとのファイル」が挙げるファイル）の全文                                                 | 構成テンプレートの正典（項目一覧・条件付き項目の判定基準・記載段階・仕分け台帳）と、「消しても要件が変わらない記述は書かない」の例外①（Rule・レビューチェックリストが書けと定める記述）のうち、Rule の側の照合。担当節だけでは、書けと定める箇所を見落とす | L1         |
-| `docs/policy/documentation-policy.md` の「本文には読者が使う情報だけを書く——書き手の事情は書かない」節                                                                               | 書き手の事情の3種と、例外③（要件がどうあるべきかに答える理由）との線引きの正典                                                                                                                                                                             | L1         |
-| 渡された入力資料（原本）                                                                                                                                                             | 台帳の漏れ（入力資料の記述に対応する行が台帳にあるか）の照合に必要                                                                                                                                                                                         | L1         |
-| 渡された仕分け台帳                                                                                                                                                                   | 台帳の漏れ・反映の漏れの照合に必要。列の定義は Rule `requirements-doc.md`「仕分け台帳」が正典                                                                                                                                                              | L1         |
-| `docs/policy/documentation-policy.md`                                                                                                                                                | 文章・構造の可読性を当てる規定の正典                                                                                                                                                                                                                       | L5         |
-| `docs/policy/documentation-policy-for-humans.md`                                                                                                                                     | 同上のうち、人間が画面で読む文書に上乗せする体裁の規定の正典                                                                                                                                                                                               | L5         |
-| `.claude/rules/document-writing.md`・`.claude/rules/document-writing-for-humans.md`                                                                                                  | 上の2ポリシーを踏まえた書き方（How）の正典                                                                                                                                                                                                                 | L5         |
+| 読むもの | 目的 | 読むレンズ |
+| --- | --- | --- |
+| `docs/policy/requirements-doc-review-policy.md` | 判定基準の正典。レビューチェックリスト表の担当行と、担当の節（セキュリティ・BABOK チェックリスト）を読む | 全レンズ |
+| `docs/policy/requirements-doc-policy.md` | 書く立場の原則の正典。担当の原則節を読む（L5 は「documentation-policy のどの規定を上書きするか」も読む） | L1・L5 |
+| `.claude/rule-bodies/requirements-doc-business-requirements.md` | 構成テンプレートの正典のうち、エコシステムマップと業務要件の節（列定義・ID体系・条件付き項目の判定基準） | L2 |
+| `.claude/rule-bodies/requirements-doc-functional-requirements.md`・`.claude/rule-bodies/requirements-doc-traceability.md` | 構成テンプレートの正典のうち、機能要件の節と、相互参照（トレーサビリティ）の追跡列 | L3 |
+| `.claude/rule-bodies/requirements-doc-non-functional-and-acceptance.md` | 構成テンプレートの正典のうち、非機能要件・優先順位・スコープ外・受入基準・リスクと対応の節 | L4 |
+| `.claude/rule-bodies/requirements-doc.md`（共通）・`.claude/rule-bodies/requirements-doc-table-notation.md`・`.claude/rule-bodies/requirements-doc-non-functional-and-acceptance.md` | 共通は、ポリシーの「documentation-policy のどの規定を上書きするか」が名指しする「全項目に共通するルール」の名前の列の規定。表の記法は詳細トグルの記法。非機能要件ほかは、非機能要件の項目とリスクと対応の形 | L5 |
+| レビュー対象の要件定義書（2つのファイル） | 本文全体・セクション構造・表・図（Mermaid ブロック・埋め込みの `.drawio.svg`） | 全レンズ |
+| `docs/reference/non-functional-requirement-items.md` | 非機能要件の分類が節としてすべて立っているかを照合する項目カタログ | L4 |
+| 要件定義書のエコシステムマップ・アクター×機能図・入出力情報一覧・ビジネスルール一覧 | 名前が「セキュリティ（…）」の観点の判定にだけ使う（ほかの観点は L2・L3 が判定する）。接点・アクター・データを拾う。ビジネスルール一覧は手当てを探す場所でもある | L4 |
+| 本体が `別紙：` で指すファイル | チェックリストの「別紙（…）」の観点の照合に必要。`grep -n '別紙：' <要件定義書の2ファイル>` で引く | L1 |
+| 構成テンプレートの全ファイル（`.claude/rule-bodies/requirements-doc.md` と、その冒頭の「項目ごとのファイル」が挙げるファイル）の全文 | 構成テンプレートの正典（項目一覧・条件付き項目の判定基準・記載段階・仕分け台帳）と、「消しても要件が変わらない記述は書かない」の例外①（Rule・レビューチェックリストが書けと定める記述）のうち、Rule の側の照合。担当節だけでは、書けと定める箇所を見落とす | L1 |
+| `docs/policy/documentation-policy.md` の「本文には読者が使う情報だけを書く——書き手の事情は書かない」節 | 書き手の事情の3種と、例外③（要件がどうあるべきかに答える理由）との線引きの正典 | L1 |
+| 渡された入力資料（原本） | 台帳の漏れ（入力資料の記述に対応する行が台帳にあるか）の照合に必要 | L1 |
+| 渡された仕分け台帳 | 台帳の漏れ・反映の漏れの照合に必要。列の定義は Rule `requirements-doc.md`「仕分け台帳」が正典 | L1 |
+| `docs/policy/documentation-policy.md` | 文章・構造の可読性を当てる規定の正典 | L5 |
+| `docs/policy/documentation-policy-for-humans.md` | 同上のうち、人間が画面で読む文書に上乗せする体裁の規定の正典 | L5 |
+| `.claude/rules/document-writing.md`・`.claude/rules/document-writing-for-humans.md` | 上の2ポリシーを踏まえた書き方（How）の正典 | L5 |
 
 L2〜L4 が `requirements-doc-policy.md` を読まないのは、担当行の判定基準が `requirements-doc-review-policy.md` と要件定義書 Rule にあり、原則の節は判定に使わないからである。L2〜L4 の担当行が原則の節を名指しするのは、理由の出典としてである。2つのポリシーを分けたのも、L2〜L4 が原則の全文を読まずに判定できるようにするためである。
 
@@ -205,10 +205,10 @@ L2 は続いて **「業務要件の品質検証（BABOK チェックリスト�
 
 ### チェックリスト照合結果
 
-| 観点                         | 判定            | 引用                        | 指摘・修正案                      |
-| ---------------------------- | --------------- | --------------------------- | --------------------------------- |
-| <担当する観点名>             | ✅準拠 / ❌違反 | <原文の引用／準拠なら「-」> | <NGサインと修正案／準拠なら「-」> |
-| …（担当行を漏れなく並べる）… |                 |                             |                                   |
+| 観点 | 判定 | 引用 | 指摘・修正案 |
+| --- | --- | --- | --- |
+| <担当する観点名> | ✅準拠 / ❌違反 | <原文の引用／準拠なら「-」> | <NGサインと修正案／準拠なら「-」> |
+| …（担当行を漏れなく並べる）… |  |  |  |
 
 ---
 
