@@ -184,7 +184,7 @@ PR に付く `needs-human-review` などのラベルの意味は `pr-review-poli
 
 次のどれかに当たる Issue は、AI が方針を決めず、人間が決める。取り返しがつかない、何を作るかが変わる、など、AI だけで決めると困るものを並べている。
 
-当たれば `needs-human-decision`、当たらなければ `ai-fixable`（既定）か `ready-for-human`（下の「人間しかできない作業の条件」）を付ける。迷ったら `needs-human-decision` にする。ただし最後の「外部依存の制約を受けて…」だけは、確実と言い切れないなら当たらない扱いにする。
+当たれば `needs-human-decision`、当たらなければ `ai-fixable`（既定）か `ready-for-human`（下の「人間しかできない作業の条件」）を付ける。迷ったら `needs-human-decision` にする。ただし最後の「外部依存の制約を受けて…」だけは、確実と言い切れないなら当たらない扱いにする。方針が変わらない制約で止めると、人間が「このまま進める」と答えるためだけに `/issue-decide` を回し、無人実行もその Issue で止まるからである（`/issue-check`「外部依存の前提の報告を判定に変える」）。
 
 - **不可逆・外部に出る**：ファイル削除・公開・本番操作・外部サービス設定
 - **要件／プロダクト方針が変わる**：「何を作るか」に触れる
@@ -256,7 +256,7 @@ PR に付く `needs-human-review` などのラベルの意味は `pr-review-poli
 
 これらは専用の経路（常設・自動 close・人間の確認）で扱う。3択を付けると、`/issue-check` や Auto-Programmer（ボードの `Ready` の Issue を1件ずつ拾い、AI に実装させるツール。`scripts/auto-programmer/`）が拾って空回りし、専用の経路と二重に扱われる（#996）。
 
-**umbrella の親は3択の例外にしない。** `/issue-regroup` が立てる子への入口の親も、`/to-issues` のまとめ用の親と同じく `ai-fixable` を付ける。`tracking-issue` は、親の親が `phase` のときだけ重ねる。子が open な間は `/issue-check` が飛ばし、子が全部 close されたら完了条件を見て閉じるので、空回りしない（#996）。親から `ai-fixable` を外さないのは、Auto-Programmer が `ai-fixable` のカードだけを拾い、拾った親の子を Ready に載せて引き継ぐからである。外すと親が拾われず、引き継ぎが止まる。
+**umbrella の親は3択の例外にしない。** `/issue-regroup` が立てる子への入口の親も、`/to-issues` のまとめ用の親と同じく `ai-fixable` を付ける。子が open な間は `/issue-check` が飛ばし、子が全部 close されたら完了条件を見て閉じるので、空回りしない（#996）。親から `ai-fixable` を外さないのは、Auto-Programmer が `ai-fixable` のカードだけを拾い、拾った親の子を Ready に載せて引き継ぐからである。外すと親が拾われず、引き継ぎが止まる。
 
 ## Issue の階層の形
 

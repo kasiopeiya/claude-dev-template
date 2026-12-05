@@ -24,25 +24,25 @@ hook:
 
 # Issue ライフサイクルポリシー（ラベルの移し先・ボード Status）
 
-AIエージェントが、起票した後の Issue のラベルを付け替える・`needs-human-check` を付け外しする・ボードの Status を動かす・`tracking-issue` を付けるときと、それらの規則を説明する文書を書くときに参照する。起票時の規定（付けるラベルと条件・階層・ルート）は [issue-policy](issue-policy.md) が持つ。Issue の立場はこの2本だけが持ち、同じ規定を両方に書かない（分けた理由は issue-policy の冒頭にある）。
+AIエージェントが、起票した後の Issue のラベルを付け替える・`needs-human-check` を付け外しする・ボードの Status を動かす・`tracking-issue` を付けるときと、それらの規則を説明する文書を書くときに参照する。起票時の規定（付けるラベルと条件・階層・ルート）は [issue-policy](issue-policy.md) が持つ。Issue のラベル・ボード Status・階層の立場は、この2本だけが持ち、同じ規定を両方に書かない（分けた理由は issue-policy の冒頭にある）。「3択」「人間が決めるべき Issue の条件」「人間しかできない作業の条件」「Auto-Programmer」は、issue-policy の同名の節（Auto-Programmer は「3択の例外は…」）で定める。
 
 > [!IMPORTANT]
 > **TL;DR（このポリシーの決定事項）**
 >
 > - **起票した後のラベルの移し先と、ボード Status の意味は、このポリシーだけが持つ。** Skill・SubAgent・Policy は条件の文を書き写さず、このポリシーの節名で参照する
 > - **無人実行が予定した終わり方以外で止まったら、`needs-human-check` を重ねる。** 人間が確かめたら外す
-> - **`tracking-issue` は、ルート Issue の直下（第2階層）で子を持つ親にだけ3択に重ねる。** 第3階層以下の親には付けない
+> - **`tracking-issue` を第2階層の親に限る理由と、付け外ししない理由は、このポリシーが持つ。** 付ける条件は issue-policy のラベル表が持つ
 > - **`In Review` は「PR が出た」で、「CI が通った」ではない。** CI が通らなかった Issue は `needs-human-check` で引く
 > - **手順・書式・状態図はこのポリシーに置かない。** 選んだ後の How は各 Skill が持つ
 
 ## このポリシーが決めること
 
-| このポリシーが決める                             | 決めない（置き場所）                                                             |
-| ------------------------------------------------ | -------------------------------------------------------------------------------- |
-| 起票した後のラベルの移し先                       | ラベルの意味と起票時に付ける条件（[issue-policy](issue-policy.md)）              |
-| `needs-human-check` を付ける条件と外す場面       | 付ける手順（`/auto-dev`・`/auto-fix-ci`・`/auto-resolve-conflict`）              |
-| `tracking-issue` を3択に重ねる理由と、付ける階層 | Issue の階層の形と親の決め方（issue-policy）                                     |
-| ボードの Status の意味                           | Status を動かす手順と、ボードの表記の設定（`scripts/auto-programmer/README.md`） |
+| このポリシーが決める                       | 決めない（置き場所）                                                             |
+| ------------------------------------------ | -------------------------------------------------------------------------------- |
+| 起票した後のラベルの移し先                 | ラベルの意味と起票時に付ける条件（issue-policy）                                 |
+| `needs-human-check` を付ける条件と外す場面 | 付ける手順（`/auto-dev`・`/auto-fix-ci`・`/auto-resolve-conflict`）              |
+| `tracking-issue` を3択に重ねる理由         | `tracking-issue` を付ける条件・Issue の階層の形・親の決め方（issue-policy）      |
+| ボードの Status の意味                     | Status を動かす手順と、ボードの表記の設定（`scripts/auto-programmer/README.md`） |
 
 ## `tracking-issue` を3択に重ねる理由
 
