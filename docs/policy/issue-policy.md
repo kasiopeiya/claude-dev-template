@@ -4,7 +4,6 @@ hook:
     [
       'scripts/setup-labels.sh',
       'scripts/auto-programmer/**/*.mjs',
-      'scripts/move-issue-card.mjs',
       'scripts/decide-issue-start.mjs',
       'scripts/perf-report.mjs',
       'scripts/perf-report-html.mjs',
@@ -32,10 +31,8 @@ hook:
       '.claude/skills/slim-always-loaded-docs/**/*.md',
       '.claude/skills/sre-prr/**/*.md',
       '.claude/hooks/label-ai-filed-issue.mjs',
-      '.claude/skills/auto-dev/**/*.md',
       '.claude/skills/perf-report/assets/report-template.html',
       '.claude/skills/auto-fix-ci/**/*.md',
-      '.claude/skills/auto-resolve-conflict/**/*.md',
       '.claude/skills/design/SKILL.md',
       '.claude/skills/asap/SKILL.md',
       '.claude/skills/code-review/**/*.md',
@@ -51,19 +48,20 @@ hook:
     ]
 ---
 
-# Issue ポリシー（ラベル・ボード Status・階層）
+# Issue ポリシー（起票時のラベル・階層・ルート）
 
-AIエージェントが、Issue を起票する・Issue のラベルを付け替える・ボードの Status を動かす・Issue の親を決める・ラベルや Status や Issue の親子の規則を説明する文書を書くときに参照する。Issue のラベル・ボード Status・階層の立場は、このポリシー1か所に置く（ここに置かないものの置き場は「このポリシーが決めること」の表にある）。置き場が Skill やガイドに散ると、変えるたびにどこを直せば全体が変わるのか分からなくなり、直し漏れで判断が食い違う（#996）。
+AIエージェントが、Issue を起票する・Issue の親を決める・ラベルや Issue の親子の規則を説明する文書を書くときに参照する。Issue のラベル・ボード Status・階層の立場は、このポリシーと [issue-lifecycle-policy](issue-lifecycle-policy.md) の2本だけが持ち、同じ規定を両方に書かない（ここに置かないものの置き場は「このポリシーが決めること」の表にある）。起票で使う規定（付けるラベルと条件・階層・ルート）はこちらが、起票した後に使う規定（ラベルの移し先・`needs-human-check`・ボードの Status・`tracking-issue` を重ねる理由）は issue-lifecycle-policy が持つ。
+
+置き場が Skill やガイドに散ると、変えるたびにどこを直せば全体が変わるのか分からなくなり、直し漏れで判断が食い違う（#996）。一方、起票は Issue を作るたびに走り、そのたびにこのポリシーを全文で読む。起票で使わない規定まで読ませないために、使う時点で2本に分けた（#2211）。#996 が防いだのは Skill やガイドへの散らばりで、2本のポリシーに重ならず分けることはその理由を崩さない。階層の立場は #1055 の決定どおり、このポリシーに残す。
 
 > [!IMPORTANT]
 > **TL;DR（このポリシーの決定事項）**
 >
-> - **Issue ラベルの意味・付ける条件・移し先と、ボード Status の意味は、このポリシーだけが持つ。** Skill・SubAgent・Policy は条件の文を書き写さず、条件の名前（例：「不可逆・外部に出る」）とこのポリシーの節名で参照する
+> - **Issue ラベルの意味と起票時に付ける条件は、このポリシーだけが持つ。** 起票した後の移し先とボード Status の意味は issue-lifecycle-policy が持つ。Skill・SubAgent・Policy は条件の文を書き写さず、条件の名前（例：「不可逆・外部に出る」）とこのポリシーの節名で参照する
 > - **既定は `ai-fixable`。「人間が決めるべき Issue の条件」に当たるときは `needs-human-decision`、方針は決まっていて残る作業がすべて「人間しかできない作業の条件」に当たるときは `ready-for-human` にする。** 3択のどれか1つだけを必ず付ける。ただし、専用のラベルで扱いが決まっている Issue だけは、「3択の例外」として付けない
 > - **AI の作業と人間しかできない作業が混ざるなら、人間の作業を別 Issue に切り出す。**
 > - **人間が方針を決めたら、`ai-fixable` か `ready-for-human` に `issue:decided` を重ねる。**
-> - **無人実行が予定した終わり方以外で止まったら、`needs-human-check` を重ねる。** 人間が確かめたら外す
-> - **Issue の親子は分解の関係を表す。** 例外は最上位のルート Issue だけで、`phase` ラベルで探す。一度張った親子は、親の open な子が全部ブロッカー待ちになったときだけ動かす（親がルート Issue なら動かさない）。ルート Issue の直下（第2階層）で子を持つ親には、`tracking-issue` を3択に重ねる。第3階層以下の親には付けない
+> - **Issue の親子は分解の関係を表す。** 例外は最上位のルート Issue だけで、`phase` ラベルで探す。一度張った親子は、親の open な子が全部ブロッカー待ちになったときだけ動かす（親がルート Issue なら動かさない）
 > - **分解元の Issue が親になる。分解元の無い Issue は、すべてルート Issue の sub-issue にする。** 使うルートと振り分け条件は、起票先ファイル（`docs/project-context/issue-destinations.md`）が決める。ルートに紐づける手順は `/link-root-issue` が持つ
 > - **`broken-window` と `harness` の両方が付く Issue は、既定を「対応しない」にする。** 「ハーネスの割れ窓を通す条件」のどれかを引用で示せるときだけ、着手の対象として起票する。当たらない人間の指摘は、記録として起票して閉じる
 > - **手順・書式・状態図はこのポリシーに置かない。** 選んだ後の How は各 Skill が持つ
@@ -72,13 +70,13 @@ AIエージェントが、Issue を起票する・Issue のラベルを付け替
 
 | このポリシーが決める                                          | 決めない（置き場所）                                                                            |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Issue ラベルの意味・付ける条件・移し先                        | ラベルを付ける手順・本文の書式（`/quick-issue` など各 Skill）                                   |
+| Issue ラベルの意味と、起票時に付ける条件                      | ラベルを付ける手順・本文の書式（`/quick-issue` など各 Skill）                                   |
+| —                                                             | 起票した後に使う規定（issue-lifecycle-policy）                                                  |
 | —                                                             | `opus` の条件Aに当たる Skill の一覧と、新しい設計書を見分ける書き方（`add-opus-label.yml`）     |
 | 人間が決めるべき Issue の条件と、`issue:decided` を付ける条件 | 「人間が決めたこと」の行の形（`/quick-issue`）                                                  |
 | 人間しかできない作業の条件と、混ざったときの切り出し          | 切り出す手順と、人間がするタスクの書き方（`/quick-issue`）                                      |
 | ハーネスの割れ窓を通す条件と、当たらないときの扱い            | 起票の前に条件を当てる手順（`/quick-issue` の起票前セルフチェック）                             |
 | 3択の例外                                                     | 状態の遷移を示す図（`/issue-decide`）                                                           |
-| ボードの Status の意味                                        | Status を動かす手順と、ボードの表記の設定（`scripts/auto-programmer/README.md`）                |
 | Issue の階層の意味と、親子を動かしてよい条件                  | 段番号（タイトル先頭の着手順の数字。`/quick-issue`）                                            |
 | ルート Issue の方針と、親の決め方                             | このプロジェクトが使うルートと振り分け条件（`docs/project-context/issue-destinations.md`）      |
 | —                                                             | ルート Issue の作成・紐付け・世代交代（上限に達したルートの後継を作ること。`/link-root-issue`） |
@@ -103,7 +101,7 @@ AIエージェントが、Issue を起票する・Issue のラベルを付け替
 | `opus`                                   | 実行セッション全体を最上位モデルで回す Issue。モデルを選ぶ人間が見る印                                         | 下の「`opus` を付ける条件」に当たるとき。3択に重ねる                                                                                                                                                                                                                                                                                 |
 | `tracking-issue`                         | ルート Issue の直下（第2階層）で子を持つ親 Issue。自分では実装せず、子に分けて進める単位                       | 子を紐づけて親にした Skill が、親にした Issue の親が `phase` のときだけ付ける。判定は親にした時点で行い、あとで階層が変わっても付け外ししない。3択に重ねる。子が全部 close されても外さない。人間が GitHub の画面で子を紐づけたときは、人間が同じ条件で付ける（#1126、#1207）                                                        |
 | `customer-question`                      | 顧客・プロダクトオーナー（PO）への確認事項を含む Issue。未回答のものは `needs-human-decision` との AND で引く  | 「人間に決めてほしいこと」の論点に答えられるのが顧客・PO で、開発側の人間だけでは決められないとき、`needs-human-decision` に重ねる。顧客がその場で合意した内容を起票するときは、`ai-fixable` と `issue:decided` に重ねる。方針が決まっても外さない（誰と合意した決定かを後から引くため）。起票する Skill と `/issue-decide` が付ける |
-| `needs-human-check`                      | 無人実行が問題で止まった。人間に確かめてほしい                                                                 | 下の「無人実行が止まったら `needs-human-check` を付ける」の条件に当たるとき                                                                                                                                                                                                                                                          |
+| `needs-human-check`                      | 無人実行が問題で止まった。人間に確かめてほしい                                                                 | issue-lifecycle-policy「無人実行が止まったら `needs-human-check` を付ける」の条件に当たるとき                                                                                                                                                                                                                                        |
 | `phase`                                  | Issue 階層の最上位の常設 Issue（ルート Issue）                                                                 | ルート Issue にだけ付ける（3択の例外）                                                                                                                                                                                                                                                                                               |
 | `requirement`                            | 要件定義書のレビュー指摘に起因する Issue                                                                       | `/requirements-review` が起票するとき、ほかのラベルに重ねる                                                                                                                                                                                                                                                                          |
 | `doc-audit-weekly`・`code-policy-weekly` | 週次ワークフローが起票した Issue を見分ける専用の印                                                            | 週次スクリプトが `ai-fixable` と一緒に付ける                                                                                                                                                                                                                                                                                         |
@@ -182,12 +180,6 @@ PR に付く `needs-human-review` などのラベルの意味は `pr-review-poli
 
 `ai-fixable` には重ねない。`ai-fixable` は AI が単独で対応する分類なので、重ねると分類が食い違う。
 
-## `tracking-issue` を3択に重ねる理由
-
-`tracking-issue` は「実行タスクか、子をまとめる親か」という、3択と別の軸を表す。親も `ai-fixable` を持つので、GitHub Projects の Dashboard のカードだけでは、親と実行タスクを見分けられない。このラベルで見分ける（#1126）。子が全部 close されても外さないのは、予実管理などで親を分析の単位にするとき、親だった印で引けるようにするためである。
-
-付けるのは第2階層の親に限る。予実管理などの分析の単位になるのは、ルート直下の Issue だけだからである。第3階層以下の親（`/issue-split` や `/to-issues` でさらに分解した親）にも付けると、分析の単位でない親が一覧に混ざり、引くたびに除く手間が要る（#1207）。ボードでラベルで見分けられる親も第2階層だけになる。第3階層以下の親のカードを Ready に動かしても、Auto-Programmer は open な sub-issue を持つ Issue を実装せず、子を Ready に載せて引き継ぐので害は無い。判定は親にした時点で行い、`/issue-regroup` の付け替えで階層が変わっても付け外ししない。一度付けた印を動かさない方が単純だからである。
-
 ## 人間が決めるべき Issue の条件
 
 次のどれかに当たる Issue は、AI が方針を決めず、人間が決める。取り返しがつかない、何を作るかが変わる、など、AI だけで決めると困るものを並べている。
@@ -251,34 +243,6 @@ PR に付く `needs-human-review` などのラベルの意味は `pr-review-poli
 
 **`ai-fixable` か `issue:decided` の Issue のタスク一覧に、「人間に確かめる」「人間に聞く」タスクを入れない。** 未決の判断は、起票するセッションで人間に聞いて決めるか、推奨案として「対応方針」に書く（上の「案が2つ以上ある」の扱い）。人間が決める判断が残り、それが「人間が決めるべき Issue の条件」に当たるなら `needs-human-decision` にする。`ready-for-human` の「（人間）」タスクは当たらない。決定済みの印と未決の判断が同じ Issue に同居すると、着手した AI が人間に同じ判断を二度求め、無人実行も止まるからである（#1808）。
 
-## 無人実行が止まったら `needs-human-check` を付ける
-
-無人実行（Auto-Programmer と、それが起動する `/auto-dev`・`/auto-fix-ci`・`/auto-resolve-conflict`）が予定した終わり方以外で止まったら、Issue に `needs-human-check` を付ける。止まった Issue を、人間がこのラベル1つで引けるようにするためである。止まり方ごとに印を変えたり、ボードの列で示したりすると、引き漏れる（#1000）。
-
-`needs-human-check` を付けないのは、処理中の例外もセッションの失敗も無く、次の4つの予定した終わり方のどれかで終わったときだけである。付ける例：`/auto-dev`・`/auto-fix-ci` の離脱、上限まで直させても CI が通らない、CI の時間切れ・キャンセル、`/issue-check` の判定が書き戻されない。
-
-- CI が通った
-- 差分が出ない Issue を、`/auto-dev` が閉じた
-- `/issue-check` の判定（人間判断・人間しかできない作業・close など）で止めた。人間への渡し方は、判定で付いたラベルと close が担う
-- 子を1件以上、着手待ちに載せて引き継いだ
-
-対話セッションでは付けない。対話で hook に起こされて動かした `/auto-fix-ci` も同じである。人間がその場に居るので、止まったことを知らせる印が要らない。3択は外さずに重ねる。止まっても、方針と作業の担い手は変わらないからである。外す場面は「ラベルの移し先」にある。
-
-## ラベルの移し先
-
-| 場面                                                                                                                                                                                     | 移し先                                                                                                                                                                                                               |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/issue-decide` で、人間が方針を決めた                                                                                                                                                   | `needs-human-decision` を外し、上の「人間が方針を決めたら `issue:decided` を付ける」のとおりに付ける                                                                                                                 |
-| `/issue-check` が、`ai-fixable` か `ready-for-human` の Issue は人間が決めるべき条件に当たると判定した（`issue:decided` 付きなら、「人間が決めたこと」の行に無い条件に当たると判定した） | `needs-human-decision` に貼り替える。`issue:decided` が付いていれば外す                                                                                                                                              |
-| `/issue-check` が、`needs-human-decision` の Issue はどの条件にも当たらないと判定した                                                                                                    | `ai-fixable` に貼り替える。残る作業がすべて人間しかできない作業の条件に当たるなら `ready-for-human` に貼り替える                                                                                                     |
-| `/issue-check` が、`ai-fixable` の Issue は残る作業がすべて人間しかできない作業の条件に当たると判定した                                                                                  | `ready-for-human` に貼り替える                                                                                                                                                                                       |
-| `/issue-check` が、`ready-for-human` の Issue に、人間しかできない作業の条件に当たらない作業が残ると判定した                                                                             | `ai-fixable` に貼り替える                                                                                                                                                                                            |
-| `/issue-check` が、`issue:decided` の Issue を「方針差し替え」または判定不能と判定した                                                                                                   | `issue:decided` を外す。判定不能なら `needs-human-decision` に移す                                                                                                                                                   |
-| AI が `/issue-check` の外で、open Issue の対応方針・前提・AI の実行手段の変化を知った                                                                                                    | 人間が決めるべき Issue の条件と人間しかできない作業の条件に当て直し、結果が変われば3択を貼り替える。`issue:decided` は上の「人間が方針を決めたら `issue:decided` を付ける」に従って付け外しする                      |
-| 人間が、割り方の人間判断で止まった Issue を `/issue-split` で割った                                                                                                                      | `needs-human-decision` を外し、`ai-fixable` に戻す。`issue:decided` は重ねない。割った後の親は open な子を持つので `/issue-check` が飛ばし、同じ条件で戻されないためである（下の「3択の例外は…」の umbrella の段落） |
-| 人間が、`needs-human-check` の Issue を確かめた                                                                                                                                          | `needs-human-check` を外す                                                                                                                                                                                           |
-| Auto-Programmer が、同じ Issue をもう一度 `/auto-dev` に回す                                                                                                                             | 回す直前に `needs-human-check` を外す。前回の印を消しておけば、CI を待つ前に付いている印を今回の離脱と読める                                                                                                         |
-
 ## 3択の例外は、専用のラベルで扱いが決まっている Issue に限る
 
 **3択**とは、`ai-fixable`・`needs-human-decision`・`ready-for-human` の3つをいう。起票する Issue には、このうちどれか1つだけを必ず付ける（AI が本筋外の問題を見つけて起票するときは、加えて `broken-window` を付ける）。どれも付かない Issue は、AI の着手からも、人間の判断や作業からも漏れて、誰の目にも触れなくなる。
@@ -293,18 +257,6 @@ PR に付く `needs-human-review` などのラベルの意味は `pr-review-poli
 これらは専用の経路（常設・自動 close・人間の確認）で扱う。3択を付けると、`/issue-check` や Auto-Programmer（ボードの `Ready` の Issue を1件ずつ拾い、AI に実装させるツール。`scripts/auto-programmer/`）が拾って空回りし、専用の経路と二重に扱われる（#996）。
 
 **umbrella の親は3択の例外にしない。** `/issue-regroup` が立てる子への入口の親も、`/to-issues` のまとめ用の親と同じく `ai-fixable` を付ける。`tracking-issue` は、親の親が `phase` のときだけ重ねる。子が open な間は `/issue-check` が飛ばし、子が全部 close されたら完了条件を見て閉じるので、空回りしない（#996）。親から `ai-fixable` を外さないのは、Auto-Programmer が `ai-fixable` のカードだけを拾い、拾った親の子を Ready に載せて引き継ぐからである。外すと親が拾われず、引き継ぎが止まる。
-
-## ボードの Status の意味
-
-| Status        | 意味                                                         | 誰が動かすか                                                    |
-| ------------- | ------------------------------------------------------------ | --------------------------------------------------------------- |
-| `Todo`        | ボードに積まれただけで、まだ着手待ちにしていない             | 組み込みワークフロー「Item added to project」                   |
-| `Ready`       | 着手してよい。Auto-Programmer はこの Status のカードから拾う | 人間。親から子へ引き継ぐときは Auto-Programmer                  |
-| `In progress` | AI か人間が着手した                                          | Auto-Programmer と、AI が着手時に打つ `npm run move-issue-card` |
-| `In Review`   | PR が出た（Issue に紐づいた）                                | 組み込みワークフロー「Pull request linked to issue」            |
-| `Done`        | 完了した                                                     | 組み込みワークフロー「Item closed」                             |
-
-`In Review` の意味は「CI が通った」ではない。CI の結果でカードを動かす手は2つしかなく、どちらも割に合わないためである（#995）。1つは GitHub Actions に classic の個人アクセストークンを持たせる手、もう1つは AI が CI の結果を見届けてカードを動かす手である。対話では hook が CI を見張るが、起こすのは落ちたときだけで、通った結果は AI に届かない。通ったときも起こすと、通るたびに寝ているセッションを起こすことになり、人間が push した分は見られない。CI が通らなかった Issue は、列ではなく `needs-human-check` で引く（#1000）。
 
 ## Issue の階層の形
 
@@ -364,9 +316,9 @@ Issue は GitHub のネイティブ sub-issue で階層にする。sub-issue の
 
 ## 適用範囲
 
-このポリシーは、frontmatter 冒頭の `hook.applies-to` が指すファイル（ラベルを説明・付け外しするもの、ボードの Status を動かすもの、Issue の親子・段番号を説明するもの）を編集する前に自動で差し込まれる。起票・付け替えという行為で発火する分は、各 Skill の手順がこのポリシーを読ませる。
+このポリシーは、frontmatter 冒頭の `hook.applies-to` が指すファイル（起票時のラベルを説明・付与するもの、Issue の親子・段番号・ルートを説明するもの）を編集する前に自動で差し込まれる。起票という行為で発火する分は、各 Skill の手順がこのポリシーを読ませる。
 
-ラベルを説明・付け外しする、ボードの Status を動かす、または Issue の親子・段番号を説明するファイルを新しく作ったら、そのパスを `applies-to` に足す。
+起票時のラベルを説明・付与する、または Issue の親子・段番号・ルートを説明するファイルを新しく作ったら、そのパスを `applies-to` に足す。起票した後のラベルの付け替え・`needs-human-check`・ボードの Status・`tracking-issue` も扱うなら、issue-lifecycle-policy の `applies-to` にも足す。
 
 ## 上位原則との関係
 
