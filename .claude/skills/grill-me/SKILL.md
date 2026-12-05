@@ -47,7 +47,7 @@ These are never reasons to ask:「後で困るから今決めておく」「つ�
 
 **Not-now list.** Every topic you did not ask about goes on a Not-now list — one line each, in the form `<論点> — <何が起きたら決める必要が出るか>`. Present it at the end alongside the confirmed decisions, and tell the user it carries into the Plan's スコープ「やらないこと」. It records a deferral, not a rejection. When a rebuttal (e.g. from `/devil`) raises a topic outside the agreed sentence, put it on this list instead of turning it into a question — even if the rebuttal holds.
 
-**Stop** once every element of the agreed sentence has a decision, and hand control back instead of continuing indefinitely. When you present the confirmed decisions, mark each decision's reason: the user's own words in「」, and （AI案を選択） when the user only picked your option or recommendation — the Plan and Issues keep these marks so a later reader can tell who gave the reason. If the caller passed a stopping condition in the arguments, that one wins.
+**Stop** once every element of the agreed sentence has a decision, and hand control back instead of continuing indefinitely. Before you list the confirmed decisions, follow「決まったことを見せる段」in `explain-before-asking-human.md`: summarize what was decided and show at least one usage example (a command the user types, a screen, or an output), then wait for the user's reply. When you present the confirmed decisions, mark each decision's reason: the user's own words in「」, and （AI案を選択） when the user only picked your option or recommendation — the Plan and Issues keep these marks so a later reader can tell who gave the reason. If the caller passed a stopping condition in the arguments, that one wins.
 
 ## Interview
 
