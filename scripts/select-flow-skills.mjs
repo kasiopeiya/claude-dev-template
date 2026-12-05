@@ -117,6 +117,12 @@ const FLOW_SKILL_RULES = [
     newOrMajorAdditionSkill: `/code-review ${PATH_PLACEHOLDER}`
   },
   {
+    kind: 'スライド',
+    isTarget: isSlide,
+    directEditSkill: '/prune-slide',
+    newOrMajorAdditionSkill: '/prune-slide'
+  },
+  {
     kind: 'その他の文書',
     isTarget: isMarkdown,
     directEditSkill: '/quick-doc-review',
@@ -217,6 +223,16 @@ function isOtherCode(normalizedPath) {
   if (normalizedPath.startsWith('.claude/skills/'))
     return hasExtension(normalizedPath, ['.py', '.sh', '.js'])
   return false
+}
+
+/**
+ * スライド（`docs/guide/` 直下の `.drawio`）かを判定する。
+ *
+ * @param {string} normalizedPath 正規化したパス
+ * @returns {boolean} 当たれば true
+ */
+function isSlide(normalizedPath) {
+  return /^docs\/guide\/[^/]+\.drawio$/.test(normalizedPath)
 }
 
 /**

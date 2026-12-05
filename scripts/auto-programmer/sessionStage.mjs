@@ -26,6 +26,7 @@ const SESSION_STAGE_NAMES = new Map([
   ['actions-review', 'workflow のレビュー中'],
   ['doc-review', '文書のレビュー中'],
   ['quick-doc-review', '文書の軽いレビュー中'],
+  ['prune-slide', 'スライドの削り込み中'],
   ['requirements-review', '要件定義書のレビュー中'],
   ['code-ci', '実装後のテスト中'],
   ['cdk-ci', 'CDK の実装後のテスト中'],
