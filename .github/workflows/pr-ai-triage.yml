@@ -79,7 +79,7 @@ jobs:
           fi
 
           # 名指しのポリシー（空白区切り）。足すときは、そのポリシーの applies-to が判定表として読まれていないことを先に確かめる。
-          exempt_policies="docs/policy/issue-policy.md"
+          exempt_policies="docs/policy/issue-policy.md docs/policy/issue-lifecycle-policy.md"
 
           # $2 のファイルの $1 時点の版で、frontmatter を閉じる --- の行番号を出す。frontmatter が無ければ失敗。
           frontmatter_end() {

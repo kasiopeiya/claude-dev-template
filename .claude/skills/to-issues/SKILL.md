@@ -127,13 +127,13 @@ Issue は依存順（ブロッカーが先）に登録する。そうすれば�
 gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number:<起点Issueの番号>){parent{title labels(first:20){nodes{name}}}}}}'
 ```
 
-起点 Issue の親に `phase` ラベルがあるとき（起点 Issue が第2階層のとき）だけ、起点 Issue に `tracking-issue` を足す。親が無い、または `phase` ラベルが無いときは足さない（第3階層以下の親には付けない。issue-policy「`tracking-issue` を3択に重ねる理由」）。ラベル未作成で `gh` が失敗したときは、`/quick-issue` の「4. 起票」に従う。
+起点 Issue の親に `phase` ラベルがあるとき（起点 Issue が第2階層のとき）だけ、起点 Issue に `tracking-issue` を足す。親が無い、または `phase` ラベルが無いときは足さない（第3階層以下の親には付けない。issue-lifecycle-policy「`tracking-issue` を3択に重ねる理由」）。ラベル未作成で `gh` が失敗したときは、`/quick-issue` の「4. 起票」に従う。
 
 ```bash
 gh issue edit <起点 Issue の番号> --add-label tracking-issue
 ```
 
-まとめ用の親（2 で作ったもの）は、ルート Issue に紐づけられたときだけ、`tracking-issue` を足す。4 で決めたルートが「親なし」のとき、または紐付けに失敗したときは足さない。どちらも親の親が `phase` にならないからである（issue-policy「`tracking-issue` を3択に重ねる理由」）。ラベル未作成で `gh` が失敗したときの扱いは、上の起点 Issue の段と同じにする。
+まとめ用の親（2 で作ったもの）は、ルート Issue に紐づけられたときだけ、`tracking-issue` を足す。4 で決めたルートが「親なし」のとき、または紐付けに失敗したときは足さない。どちらも親の親が `phase` にならないからである（issue-lifecycle-policy「`tracking-issue` を3択に重ねる理由」）。ラベル未作成で `gh` が失敗したときの扱いは、上の起点 Issue の段と同じにする。
 
 ```bash
 gh issue edit <まとめ用の親の番号> --add-label tracking-issue
