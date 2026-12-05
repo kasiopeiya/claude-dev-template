@@ -1,6 +1,6 @@
 # samples — 参照実装
 
-`app/`・`infra/` に実装を、`docs/` に要件定義書・設計書を書き起こすときの**手本**。AI は書き始める前にこれを読んで構造・命名・テストの粒度と、文書の様式を掴む。
+`app/`・`infra/` に実装を、`docs/` に要件定義書・設計書を書き起こすときと、`docs/guide/` のスライドを描くときの**手本**。AI は書き始める前にこれを読んで構造・命名・テストの粒度と、文書・スライドの様式を掴む。
 
 > [!IMPORTANT]
 > **（AI・必須）ここは書き換えない。** 手本が変わると、以降に生まれる実装・文書すべての手本が変わる。実装は `app/`・`infra/`、要件定義書・設計書は `docs/` に書く。
@@ -15,12 +15,13 @@
 | `docs`                               | 要件定義書（`requirements.md` と `requirements-detail.md`）と仕分け台帳（`requirements-triage.md`） | 要件定義書の各項目の粒度・密度、台帳の1行の粒度と `行き先` の書き方        |
 | `docs/design`                        | 設計書（`cicd-design.md`・`infrastructure-design.md`・`iac-design.md`）                             | 設計書の構成と図の粒度                                                     |
 | `docs/adr`                           | ADR                                                                                                 | ADR のフル版／軽量版の書き分け                                             |
+| `slides`                             | drawio のスライド（`aia-slide-sample.drawio`）                                                      | 1ページの文字量、図の型、帯とアイコンの `style`                            |
 
 テストの手本も同じ場所にある。`app/backend/test/` はアーキテクチャテスト（レイヤー境界・循環依存・凝集度）、`infra/test/` は CDK のスナップショットテストと fine-grained assertions。
 
 ## どのポリシー・ガイドの実例か
 
-実装は次の判断基準に沿って書かれている。**なぜそうなっているか**はサンプルではなくこちらが持つ。
+サンプルは次の判断基準に沿って書かれている。**なぜそうなっているか**はサンプルではなくこちらが持つ。
 
 - [application-architecture-policy](../docs/policy/application-architecture-policy.md)：詳細を差し替え可能に保つ構造
 - [application-design-policy](../docs/policy/application-design-policy.md)：クラス・関数・エラーの設計
@@ -28,6 +29,7 @@
 - [unit-test-policy](../docs/policy/unit-test-policy.md)：単体テストの粒度とテストダブル
 - [clean-architecture-guide](../docs/reference/clean-architecture-guide.md)：レイヤーの考え方
 - [ddd-tactical-design-guide](../docs/reference/ddd-tactical-design-guide.md)：値オブジェクト・エンティティの作り方
+- [documentation-policy「視覚表現」](../docs/policy/documentation-policy.md#視覚表現)：図にするかの判断と、1枚に詰め込みすぎない目安（スライドの見本）
 
 ## 使い方
 
@@ -36,6 +38,8 @@
 3. ルート設定（`knip.jsonc` の workspace、`eslint.config.mjs` の glob、`package.json` の `check:static`、`.github/workflows/pipeline.yml` の `ci-common`）に、新しく作ったワークスペースを足す
 
 現在 `app/`・`infra/` は空で、CI の `ci-app`・`ci-cdk`・`cdk-deploy` はその間スキップされ続ける。実装を置くと自動で動き出す。
+
+スライドの見本は写さない。`docs/guide/` のスライドを描く前に開いて、1ページの文字量と図の型を掴む。流用してよいのは帯とアイコンの `style` だけである。
 
 ## 検査の扱い
 
