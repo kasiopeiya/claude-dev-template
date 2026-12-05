@@ -7,20 +7,27 @@
 //   - 組み込みの markdown プリンタ（astFormat は mdast）は、`proseWrap: 'never'` のときに表を
 //     `[breakParent, group(ifBreak(詰めた形, 揃えた形))]` で返す。このうち詰めた形を取り出す
 //   - prettier はパーサーを持つプラグインのプリンタを優先するので、組み込みのパーサーもこのプラグインから出し直す
-//   prettier の更新でこの作りが変わると、表は揃えた形に戻り、`npm run format:check` が全部の表で落ちるので気づける。
+//   prettier の更新でこの作りが変わると、表のある Markdown の整形が、原因を名指しした例外で止まる。
+//   揃えた形へ黙って戻すと、`npm run format` や pre-commit の整形で全部の表が揃えた形に戻り、気づけないため。
 
 import { parsers as markdownParsers, printers as markdownPrinters } from 'prettier/plugins/markdown'
 
 const mdastPrinter = markdownPrinters.mdast
 
 /**
- * 表の doc から詰めた形を取り出す。形が想定と違えば、揃えた形のまま返す（整形は止めない）。
+ * 表の doc から詰めた形を取り出す。
+ *
+ * @throws {Error} doc の形が想定と違うとき（prettier の更新で内部の作りが変わり、このプラグインを直す必要がある）
  */
 function pickCompactTable(tableDoc) {
-  if (!Array.isArray(tableDoc)) return tableDoc
-  const [breakParentDoc, tableGroup] = tableDoc
+  const [breakParentDoc, tableGroup] = Array.isArray(tableDoc) ? tableDoc : []
   const compactTableDoc = tableGroup?.contents?.breakContents
-  return compactTableDoc === undefined ? tableDoc : [breakParentDoc, compactTableDoc]
+  if (compactTableDoc === undefined) {
+    throw new Error(
+      'compactMarkdownTables: prettier の表の doc が想定の [breakParent, group(ifBreak(詰めた形, 揃えた形))] ではない。prettier の更新で内部の作りが変わったので、scripts/prettier/compactMarkdownTables.mjs を直す'
+    )
+  }
+  return [breakParentDoc, compactTableDoc]
 }
 
 export const parsers = markdownParsers
