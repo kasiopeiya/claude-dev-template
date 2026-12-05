@@ -132,6 +132,8 @@ AI は AI 専用 clone の中だけで作業するので、人間が作業中で
 
 モデルの切り替えは人間が `/model` で行う。Auto Programmer の無人セッションは例外で、`/model` ではなく `scripts/auto-programmer/config.mjs` の `sessionModel`・`sessionEffort`（既定 Sonnet / xhigh）で決まり、`opus` ラベルを読まない。`opus` の Issue は、この2つを上の表の値に変えて Auto Programmer で回すか、人間が対話で回す。対話で Issue を実行するセッションは、Issue の `opus` ラベルを見て、上の表のモデルを選んで始め、途中で切り替えない。`opus` を付ける条件は [issue-policy](../policy/issue-policy.md)「`opus` を付ける条件」が決める。Skill の `model` に書くと切り替えのたびに会話を読み直すことになり、軽い Skill ほど遅くなる。
 
+表が決めるのは、人間が開いたセッションのモデルと effort である。SubAgent は、段階によらず agent 定義（`.claude/agents/`）の `effort` で動く。レンズ（観点のまとまり）の数だけ同時に起動するレビュー agent は、effort 最大の段階で呼ばれても high にする。思考量がレンズの数だけ掛け算で効き、xhigh では待ち時間とトークン消費が大きく、利用制限にかかるためである（人間の決定）。
+
 ## （任意）アーキテクチャ品質レビュー
 
 変更がマクロ構造・境界（UI/DB/外部サービス/言語の差し替え可能性・依存方向・レイヤー構成）に影響するとき、`/arch-review [対象]` で設計・アーキテクチャの「質」をレビューできる（ペルソナ：世界一流アーキテクト）。開発フローの常設ステップではなく**必要なタイミングで任意に実行**する。
