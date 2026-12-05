@@ -27,7 +27,7 @@ readonly LABELS=(
   'issue:decided|1D76DB|人間が方針を決めた Issue。決めた条件を理由に人間判断へ戻さない'
   'human-ai-collaboration|C5DEF5|人間と AI が対話しながら成果物を作る Issue。ready-for-human にだけ重ねる'
   'ai-filed-issue|FEF2C0|AI の Bash から起票された Issue'
-  'harness|BFDADC|ハーネス（Policy・Rule・Skill・SubAgent・hooks）を変えるIssue'
+  'harness|BFDADC|ハーネス（AI の作業を支える仕組み）を変えるIssue'
   'tracking-issue|D4C5F9|ルート直下（第2階層）で子を持つ親 Issue。自分では実装せず、子に分けて進める単位'
   'customer-question|D876E3|顧客・プロダクトオーナーに確認する事項を含む Issue。回答後も外さない'
   'opus|7057FF|実行セッション全体を最上位モデル（Opus）で回す Issue'
