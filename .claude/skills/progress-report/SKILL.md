@@ -32,9 +32,9 @@ npm run --silent progress-report -- $ARGUMENTS
 
 JSON の `assigneeSections` は人ごとの欄の配列で、1つの欄は次のキーを持つ。
 
-| キー         | 中身                                                                                       |
-| ------------ | ------------------------------------------------------------------------------------------ |
-| `assignee`   | ログイン名。assignee の無い Issue の欄は「担当なし」                                       |
+| キー | 中身 |
+| --- | --- |
+| `assignee` | ログイン名。assignee の無い Issue の欄は「担当なし」 |
 | `workIssues` | その人の作業 Issue。1件ごとに `number`・`title`・`body`・`closingPullRequestTitles` を持つ |
 
 ### 2. 一覧を並べる

@@ -93,10 +93,10 @@ export const handler = async (event: APIGatewayProxyEvent) => {
 **対角線ルール（判定のポイント）：強い結合ほど近くに閉じ込める。遠くに置く結合ほど弱くする。** 遠く離れた場所どうしが強く結合していると、片方の変更が離れた場所を静かに壊す——これが最も避けたい結合である。これをマトリクスにする（このマトリクスが判定の SSOT）。
 
 | 強度＼局所性 | 近い | 中間 | 遠い |
-| ------------ | ---- | ---- | ---- |
-| 弱           | ○    | ○    | ○    |
-| 中           | ○    | ○    | △    |
-| 強           | ○    | △    | ✕    |
+| --- | --- | --- | --- |
+| 弱 | ○ | ○ | ○ |
+| 中 | ○ | ○ | △ |
+| 強 | ○ | △ | ✕ |
 
 > [!IMPORTANT]
 > **（AI・必須）** この軸が見るのは**ファイルをまたぐ結合**である。同一ファイル内の結合（＝局所性が「近い」で全て ○）は `/code-review` と application-design-policy の領分なので、ここでは問わない。適用手順は `/arch-review` に委ねる。Connascence 9種を強度3段階へ束ねる分類と結合インスタンスの列挙手順は [architecture-reviewer-agent](../../.claude/agents/architecture-reviewer-agent/architecture-reviewer-agent.md) の「結合を測るレンズ」、✕・△ を重大度へ引き当てる判定は [観点一覧](../../.claude/skills/arch-review/references/review-criteria.md) が定める。

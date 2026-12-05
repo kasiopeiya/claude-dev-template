@@ -102,33 +102,33 @@ flowchart TD
 
 ### Type Selection (read this first)
 
-| Resource                 | Full Path                              | What It Provides                                                                                              |
-| ------------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Resource | Full Path | What It Provides |
+| --- | --- | --- |
 | **Type Selection Table** | `references/diagram-type-selection.md` | Shape → diagram type, and how each shape degrades if drawn as a flowchart. **Entry point for every diagram.** |
-| **Full Type Catalog**    | `references/mermaid-diagram-guide.md`  | Syntax and worked examples for all 26 diagram types                                                           |
+| **Full Type Catalog** | `references/mermaid-diagram-guide.md` | Syntax and worked examples for all 26 diagram types |
 
 ### Deep-Dive Guides (`references/guides/diagrams/`)
 
 These four cover the most common shapes in depth. They are **not** the full set of options — the catalog above is. Do not settle for one of these four just because it loaded first.
 
-| Guide                 | Full Path                                             | Load When The Shape Is                                                | Examples                                                                    |
-| --------------------- | ----------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Activity Diagrams     | `references/guides/diagrams/activity-diagrams.md`     | Workflows, processes, business logic, user flows, decision trees      | "Show checkout flow", "Document ETL pipeline", "Create approval workflow"   |
-| Deployment Diagrams   | `references/guides/diagrams/deployment-diagrams.md`   | Infrastructure, cloud architecture, K8s, serverless, network topology | "Show AWS architecture", "Document GCP deployment", "Create K8s diagram"    |
-| Architecture Diagrams | `references/guides/diagrams/architecture-diagrams.md` | System architecture, component design, high-level structure           | "Show system components", "Document microservices", "Architecture overview" |
-| Sequence Diagrams     | `references/guides/diagrams/sequence-diagrams.md`     | API interactions, service communication, request/response flows       | "Show API call sequence", "Document auth flow", "Service interactions"      |
+| Guide | Full Path | Load When The Shape Is | Examples |
+| --- | --- | --- | --- |
+| Activity Diagrams | `references/guides/diagrams/activity-diagrams.md` | Workflows, processes, business logic, user flows, decision trees | "Show checkout flow", "Document ETL pipeline", "Create approval workflow" |
+| Deployment Diagrams | `references/guides/diagrams/deployment-diagrams.md` | Infrastructure, cloud architecture, K8s, serverless, network topology | "Show AWS architecture", "Document GCP deployment", "Create K8s diagram" |
+| Architecture Diagrams | `references/guides/diagrams/architecture-diagrams.md` | System architecture, component design, high-level structure | "Show system components", "Document microservices", "Architecture overview" |
+| Sequence Diagrams | `references/guides/diagrams/sequence-diagrams.md` | API interactions, service communication, request/response flows | "Show API call sequence", "Document auth flow", "Service interactions" |
 
 ### Code-to-Diagram Guide & Examples
 
-| Resource         | Full Path                                     | What It Provides                                                                                                   |
-| ---------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Master Guide** | `references/guides/code-to-diagram/README.md` | Complete workflow for analyzing any codebase and extracting diagrams                                               |
-| **Spring Boot**  | `examples/spring-boot/README.md`              | Controller→Service→Repository architecture, deployment config, sequence from methods, activity from business logic |
-| **FastAPI**      | `examples/fastapi/README.md`                  | Python async patterns, Pydantic models, dependency injection, cloud deployment                                     |
-| **React**        | `examples/react/README.md`                    | Component hierarchy, state management, data flow, build pipeline                                                   |
-| **Python ETL**   | `examples/python-etl/README.md`               | Data pipeline, transformation steps, error handling, scheduling                                                    |
-| **Node/Express** | `examples/node-webapp/README.md`              | Middleware chain, route handlers, async patterns, deployment                                                       |
-| **Java Web App** | `examples/java-webapp/README.md`              | Traditional MVC, servlet containers, WAR deployment                                                                |
+| Resource | Full Path | What It Provides |
+| --- | --- | --- |
+| **Master Guide** | `references/guides/code-to-diagram/README.md` | Complete workflow for analyzing any codebase and extracting diagrams |
+| **Spring Boot** | `examples/spring-boot/README.md` | Controller→Service→Repository architecture, deployment config, sequence from methods, activity from business logic |
+| **FastAPI** | `examples/fastapi/README.md` | Python async patterns, Pydantic models, dependency injection, cloud deployment |
+| **React** | `examples/react/README.md` | Component hierarchy, state management, data flow, build pipeline |
+| **Python ETL** | `examples/python-etl/README.md` | Data pipeline, transformation steps, error handling, scheduling |
+| **Node/Express** | `examples/node-webapp/README.md` | Middleware chain, route handlers, async patterns, deployment |
+| **Java Web App** | `examples/java-webapp/README.md` | Traditional MVC, servlet containers, WAR deployment |
 
 ### Unicode Symbols Guide
 
@@ -147,22 +147,22 @@ These four cover the most common shapes in depth. They are **not** the full set 
 
 ### Python Scripts (`scripts/`)
 
-| Script                 | Use For                                                              | Load When                                                                 |
-| ---------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `extract_mermaid.py`   | Extract diagrams from Markdown, validate syntax, replace with images | "extract diagrams", "validate mermaid", "find all diagrams"               |
-| `mermaid_to_image.py`  | Convert .mmd to PNG/SVG, batch conversion, custom themes             | "convert to image", "render diagram", "create PNG"                        |
-| `resilient_diagram.py` | Full workflow: save .mmd, generate image, validate, error recovery   | "generate diagram", "create diagram with validation", "resilient diagram" |
+| Script | Use For | Load When |
+| --- | --- | --- |
+| `extract_mermaid.py` | Extract diagrams from Markdown, validate syntax, replace with images | "extract diagrams", "validate mermaid", "find all diagrams" |
+| `mermaid_to_image.py` | Convert .mmd to PNG/SVG, batch conversion, custom themes | "convert to image", "render diagram", "create PNG" |
+| `resilient_diagram.py` | Full workflow: save .mmd, generate image, validate, error recovery | "generate diagram", "create diagram with validation", "resilient diagram" |
 
 ## Usage Patterns
 
 Common request patterns and guide selection. See [When to Use What](#when-to-use-what) for complete mapping.
 
-| Pattern          | Example Request                            | Guides to Load                       |
-| ---------------- | ------------------------------------------ | ------------------------------------ |
-| Single Diagram   | "Create activity diagram for login flow"   | Diagram type guide + Unicode symbols |
-| Code-to-Diagram  | "Generate deployment from application.yml" | Framework example + Deployment guide |
-| Extract/Validate | "Extract diagrams from design.md"          | Use `scripts/extract_mermaid.py`     |
-| Batch Convert    | "Convert all .mmd to PNG"                  | Use `scripts/mermaid_to_image.py`    |
+| Pattern | Example Request | Guides to Load |
+| --- | --- | --- |
+| Single Diagram | "Create activity diagram for login flow" | Diagram type guide + Unicode symbols |
+| Code-to-Diagram | "Generate deployment from application.yml" | Framework example + Deployment guide |
+| Extract/Validate | "Extract diagrams from design.md" | Use `scripts/extract_mermaid.py` |
+| Batch Convert | "Convert all .mmd to PNG" | Use `scripts/mermaid_to_image.py` |
 
 ## Resilient Workflow
 

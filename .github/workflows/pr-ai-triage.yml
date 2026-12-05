@@ -168,7 +168,7 @@ jobs:
           PR: ${{ steps.pr.outputs.number }}
         run: |
           names=$(gh pr diff "$PR" --name-only)
-          lint_re='^(eslint\.config\.mjs|tsconfig\.json|\.prettierrc\.js|\.prettierignore|knip\.jsonc)$|^eslint-rules/'
+          lint_re='^(eslint\.config\.mjs|tsconfig\.json|\.prettierrc\.js|\.prettierignore|knip\.jsonc)$|^(eslint-rules|scripts/prettier)/'
           if grep -qE '^(\.github/|scripts/ci/)' <<< "$names"; then
             echo "cicd path touched"
           elif grep -qE "$lint_re" <<< "$names"; then

@@ -86,9 +86,9 @@ npm run --silent decide-issue-start -- <番号> --skip-issue-check
 
 種別（`.md`／それ以外）ごとに1つずつ、次のレビューを回す。各レビューには、この Issue で編集したその種別のファイルのパスをすべて引数で渡す。
 
-| 種別     | 線以下               | 線を超える     |
-| -------- | -------------------- | -------------- |
-| `.md`    | `/quick-doc-review`  | `/doc-review`  |
+| 種別 | 線以下 | 線を超える |
+| --- | --- | --- |
+| `.md` | `/quick-doc-review` | `/doc-review` |
 | それ以外 | `/quick-code-review` | `/code-review` |
 
 線以下のときは、次のとおりにする。

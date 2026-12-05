@@ -58,17 +58,17 @@ sequenceDiagram
 
 機械的に判断できることは、AI に任せず CI に判定させる。AI の成果物はすべて関門を通り、**1つでも落ちたらマージ不可**——人間の検品を待たず AI へ差し戻して再挑戦させる。AI が確率論的だからこそ、関門は同じ入力に必ず同じ判定を返す決定論的なチェックで固める。
 
-| 関門                        | 何を止めるか                                                                                | 定義の場所                                                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| 静的解析（ESLint / 型検査） | 書き方の逸脱（`any`・import 順序・未使用変数・await 忘れ・型エラー など）                   | `eslint.config.mjs`・各 `tsconfig.json`                                                                                   |
-| コードメトリクス            | 複雑さ（循環的/認知的複雑度・関数の行数・引数の数・ネストの深さ）                           | しきい値は `.claude/rules/typescript.md`、適用は `eslint.config.mjs`                                                      |
-| アーキテクチャテスト        | 構造の腐り（レイヤー依存の向き・循環依存・凝集度）                                          | `samples/app/backend/test/`                                                                                               |
-| 不要物・脆弱性              | 増えっぱなし（未使用の export・ファイル・依存、脆弱性のある依存）                           | `knip.jsonc`・`scripts/ci/audit-dependencies.mjs`                                                                         |
-| テスト                      | 振る舞いの退行（単体テスト・CDK snapshot ＋ synth・dev 環境での結合テスト）                 | 各ワークスペースの `*.test.ts`・`samples/infra/test/`                                                                     |
-| CLAUDE.md 文字数検査        | 毎セッション消費する文脈の肥大（CLAUDE.md と `@` import 先の合計文字数が上限超過）          | 上限は `scripts/ci/check-claude-md-size.mjs` の定数、超えたときの対処は `docs/policy/policy-driven-development-policy.md` |
-| Rule 文字数検査             | 対象ファイルを読むたびに消費する文脈の肥大（`.claude/rules/*.md` の文字数が上限超過）       | 上限は `scripts/ci/check-rule-size.mjs` の定数、超えたときの対処は `docs/policy/policy-driven-development-policy.md`      |
-| description 文字数検査      | 毎セッション消費する文脈の肥大（Skill・agent の description の合計と1件の文字数が上限超過） | 上限は `scripts/ci/check-description-size.mjs` の定数                                                                     |
-| workflow 検査               | workflow の事故（Action のタグ固定・既定の権限・`run:` への式の直接埋め込み）               | 判定は `scripts/ci/check-workflow-pins-and-permissions.mjs`                                                               |
+| 関門 | 何を止めるか | 定義の場所 |
+| --- | --- | --- |
+| 静的解析（ESLint / 型検査） | 書き方の逸脱（`any`・import 順序・未使用変数・await 忘れ・型エラー など） | `eslint.config.mjs`・各 `tsconfig.json` |
+| コードメトリクス | 複雑さ（循環的/認知的複雑度・関数の行数・引数の数・ネストの深さ） | しきい値は `.claude/rules/typescript.md`、適用は `eslint.config.mjs` |
+| アーキテクチャテスト | 構造の腐り（レイヤー依存の向き・循環依存・凝集度） | `samples/app/backend/test/` |
+| 不要物・脆弱性 | 増えっぱなし（未使用の export・ファイル・依存、脆弱性のある依存） | `knip.jsonc`・`scripts/ci/audit-dependencies.mjs` |
+| テスト | 振る舞いの退行（単体テスト・CDK snapshot ＋ synth・dev 環境での結合テスト） | 各ワークスペースの `*.test.ts`・`samples/infra/test/` |
+| CLAUDE.md 文字数検査 | 毎セッション消費する文脈の肥大（CLAUDE.md と `@` import 先の合計文字数が上限超過） | 上限は `scripts/ci/check-claude-md-size.mjs` の定数、超えたときの対処は `docs/policy/policy-driven-development-policy.md` |
+| Rule 文字数検査 | 対象ファイルを読むたびに消費する文脈の肥大（`.claude/rules/*.md` の文字数が上限超過） | 上限は `scripts/ci/check-rule-size.mjs` の定数、超えたときの対処は `docs/policy/policy-driven-development-policy.md` |
+| description 文字数検査 | 毎セッション消費する文脈の肥大（Skill・agent の description の合計と1件の文字数が上限超過） | 上限は `scripts/ci/check-description-size.mjs` の定数 |
+| workflow 検査 | workflow の事故（Action のタグ固定・既定の権限・`run:` への式の直接埋め込み） | 判定は `scripts/ci/check-workflow-pins-and-permissions.mjs` |
 
 ### コーディング規約・技術ルール
 
@@ -143,11 +143,11 @@ npm run format       # フォーマット
 
 以下のポリシーは `applies-to` にファイル名のキーワードを含む。**キーワードを外れた名前を付けると、ポリシーが無言で適用されない。** 新規ファイルを作るときは、この表の名前に合わせる。
 
-| ファイル名に含める語                            | 発火するポリシー                                           | 対象                                       |
-| ----------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------ |
-| `infra` / `iac`（`docs/design/` 配下の `.md`）  | `iac-infra-design-doc-policy`・Rule `iac-infra-design-doc` | インフラ設計書・IaC 設計書                 |
-| `monitoring` / `Monitoring` / `alarm` / `Alarm` | `monitoring-policy`                                        | 監視・アラームを定義する `.ts`             |
-| `table` / `Table`                               | `database-design-policy`                                   | テーブル定義を扱う `.ts`                   |
-| `config` / `parameter`                          | `configuration-policy`                                     | 構成値を扱う `.ts`・`config/` 配下・`.env` |
+| ファイル名に含める語 | 発火するポリシー | 対象 |
+| --- | --- | --- |
+| `infra` / `iac`（`docs/design/` 配下の `.md`） | `iac-infra-design-doc-policy`・Rule `iac-infra-design-doc` | インフラ設計書・IaC 設計書 |
+| `monitoring` / `Monitoring` / `alarm` / `Alarm` | `monitoring-policy` | 監視・アラームを定義する `.ts` |
+| `table` / `Table` | `database-design-policy` | テーブル定義を扱う `.ts` |
+| `config` / `parameter` | `configuration-policy` | 構成値を扱う `.ts`・`config/` 配下・`.env` |
 
 なお `.claude/`・`.github/` はこのセクションの対象外（ハーネス本体として別枠で扱う）。

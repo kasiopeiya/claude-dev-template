@@ -429,28 +429,28 @@ graph TB
 
 ## Unicode Symbols for Infrastructure
 
-| Symbol | Meaning            | Use Case              |
-| ------ | ------------------ | --------------------- |
-| ☁️     | Cloud Service      | Cloud resources, SaaS |
-| 🌐     | Load Balancer      | LB, API Gateway       |
-| ⚙️     | Application Server | Compute instances     |
-| 💾     | Database           | Persistent storage    |
-| ⚡     | Cache              | Redis, Memcached      |
-| 📦     | Object Storage     | S3, GCS, Blob Storage |
-| 🐰     | Message Queue      | RabbitMQ, SQS         |
-| 🔌     | Network Connector  | VPN, VPC peering      |
-| 🛡️     | Security           | Firewall, WAF         |
-| 🔐     | IAM/Auth           | Identity, secrets     |
-| 🔑     | Secrets            | API keys, passwords   |
-| 📊     | Monitoring         | Metrics, dashboards   |
-| 📝     | Logging            | Log aggregation       |
-| 🔄     | Replication        | DB replication, sync  |
-| 🌍     | Internet           | Public access         |
-| 👤     | User/Client        | End users             |
-| 🔧     | Management         | Admin tools, bastion  |
-| ⚛️     | Frontend           | React, Vue, Angular   |
-| 📨     | Event Bus          | EventBridge, Pub/Sub  |
-| 📬     | Queue              | Job queues            |
+| Symbol | Meaning | Use Case |
+| --- | --- | --- |
+| ☁️ | Cloud Service | Cloud resources, SaaS |
+| 🌐 | Load Balancer | LB, API Gateway |
+| ⚙️ | Application Server | Compute instances |
+| 💾 | Database | Persistent storage |
+| ⚡ | Cache | Redis, Memcached |
+| 📦 | Object Storage | S3, GCS, Blob Storage |
+| 🐰 | Message Queue | RabbitMQ, SQS |
+| 🔌 | Network Connector | VPN, VPC peering |
+| 🛡️ | Security | Firewall, WAF |
+| 🔐 | IAM/Auth | Identity, secrets |
+| 🔑 | Secrets | API keys, passwords |
+| 📊 | Monitoring | Metrics, dashboards |
+| 📝 | Logging | Log aggregation |
+| 🔄 | Replication | DB replication, sync |
+| 🌍 | Internet | Public access |
+| 👤 | User/Client | End users |
+| 🔧 | Management | Admin tools, bastion |
+| ⚛️ | Frontend | React, Vue, Angular |
+| 📨 | Event Bus | EventBridge, Pub/Sub |
+| 📬 | Queue | Job queues |
 
 ## Best Practices
 
@@ -492,12 +492,12 @@ graph TB
 
 エッジラベルに `プロトコル ポート` を書く（記法：`App -->|PostgreSQL 5432| DB`）。区間ごとの1対1の対応なので、一覧は表で持つ。
 
-| From   | To    | Protocol   | Port |
-| ------ | ----- | ---------- | ---- |
-| Client | ALB   | HTTPS      | 443  |
-| ALB    | App   | HTTP       | 8080 |
-| App    | DB    | PostgreSQL | 5432 |
-| App    | Cache | Redis      | 6379 |
+| From | To | Protocol | Port |
+| --- | --- | --- | --- |
+| Client | ALB | HTTPS | 443 |
+| ALB | App | HTTP | 8080 |
+| App | DB | PostgreSQL | 5432 |
+| App | Cache | Redis | 6379 |
 
 ### 5. Indicate High Availability
 
