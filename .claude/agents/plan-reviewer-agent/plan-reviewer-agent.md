@@ -51,7 +51,7 @@ Plan を書いたセッションが自分で点検すると、書かれていな
 
 **着手前に** `docs/design-hub.md`・`docs/policy-hub.md`・`docs/policy/refined-engineer-judgment-principles.md`（判断の北極星）・`docs/policy/adr-policy.md`（ADR にするかの判定基準）を読む。加えて、Plan が触れる領域に該当 ADR（`docs/adr/`）があれば読む。
 
-続けて、**毎回必ず** `.claude/skills/past-decision-search/SKILL.md` を Read し、その「手順」を Plan が触れる仕組み・パス・キーワードについて Bash で実行して、過去の決定を引く（このエージェントは Skill ツールを持たない）。
+続けて、**初回の監査では必ず** `.claude/skills/past-decision-search/SKILL.md` を Read し、その「手順」を Plan が触れる仕組み・パス・キーワードについて Bash で実行して、過去の決定を引く（このエージェントは Skill ツールを持たない）。
 
 ## Phase 3: 観点ごとに判定する
 
