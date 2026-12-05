@@ -61,7 +61,7 @@ allowed-tools: Task, Bash, Read, Edit
 
 ### カバレッジを検証する
 
-`docs/policy/requirements-doc-policy.md` の「レビューチェックリスト」表と「業務要件の品質検証（BABOK チェックリスト）」を Read し、**どのレンズも判定していない観点**を洗い出します。
+`docs/policy/requirements-doc-review-policy.md` の「レビューチェックリスト」表と「業務要件の品質検証（BABOK チェックリスト）」を Read し、**どのレンズも判定していない観点**を洗い出します。
 
 `--stage` のときは、突き合わせる対象を、起動したレンズの担当行のうち、`requirements-reviewer-agent` の「判定対象が渡されたとき」が飛ばす・判定しないと定めた行を除いた行に限ります。
 
