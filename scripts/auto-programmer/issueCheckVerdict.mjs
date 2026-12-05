@@ -16,6 +16,8 @@
 // - 書き戻しの確認だけを外す指定（isWritebackCheckSkipped）は、人間が監査を飛ばす経路（`/asap`・`/no-issue-check`）のためにある。
 //   監査を打たないので `issue:checked` が無いのは正常で、そこで止めると監査を飛ばせない。人間向けのラベルと対象ラベルの
 //   確認は外さない（止めるべき Issue に着手しないことは速さより優先する）。Auto Programmer は指定しない。
+//   対話の経路は、監査を飛ばした `needs-human-decision` の Issue にも指定する。指定しないと「判定を書き戻しませんでした」が
+//   先に当たり、止めた理由が人間判断待ちだと分からず、相談の例外の案内も出ない（Issue #2215）。
 // - 対話の「issue N 対応して」の経路は、scripts/decide-issue-start.mjs がこのファイルの関数を呼ぶ。
 //   止めた理由が人間向けのどのラベルかを humanOnlyLabel で返すのは、対話の経路が needs-human-decision のときだけ
 //   案内を変えるため。理由の文言を読んで見分けると、文言を直したときに黙って壊れる。
@@ -51,7 +53,7 @@ export function shouldRunIssueCheck(labelNames) {
  *
  * @param {{ state: string, labelNames: string[] }} issue 監査後（監査済みで飛ばしたときはその時点）に引き直した Issue（state は gh の表記で 'OPEN' / 'CLOSED'）
  * @param {string} targetIssueLabel 実装へ進めてよい Issue に付く対象ラベル（config.mjs の targetIssueLabel）
- * @param {{ isWritebackCheckSkipped?: boolean }} [options] `isWritebackCheckSkipped` が true なら、判定が書き戻されたかの確認だけを外す（人間が監査を飛ばして急ぐときの指定。既定は false）。人間向けのラベル・対象ラベルの確認は外さない
+ * @param {{ isWritebackCheckSkipped?: boolean }} [options] `isWritebackCheckSkipped` が true なら、判定が書き戻されたかの確認だけを外す（人間が監査を飛ばして急ぐときと、対話の経路が監査を飛ばした `needs-human-decision` の Issue の指定。既定は false）。人間向けのラベル・対象ラベルの確認は外さない
  * @returns {{ reason: string, isVerdict: boolean, humanOnlyLabel: string | null } | null} 止める理由と、それが /issue-check の判定そのものか（判定が書き戻されていなければ false）と、人間向けのラベルで止めたならそのラベル名（それ以外の理由なら null）。実装へ進めてよければ null
  */
 export function findSkipImplementationDecision(
