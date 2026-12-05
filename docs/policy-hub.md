@@ -46,6 +46,10 @@
 
 **参照タイミング**: 要件定義書を作成・編集・レビューする前（`/elicit-requirements` 実行時、要件定義書レビューSkill実行時）
 
+### [requirements-doc-review-policy.md](policy/requirements-doc-review-policy.md)
+
+**参照タイミング**: 要件定義書をレビューする前と、書く前に違反と判定される目印（NG サイン）を確かめるとき。レビューチェックリスト・セキュリティの見方・BABOK チェックリストを持つ
+
 ### [code-comment-policy.md](policy/code-comment-policy.md)
 
 **参照タイミング**: コードのコメントを書く・レビューする前
