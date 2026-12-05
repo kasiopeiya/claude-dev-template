@@ -158,7 +158,7 @@ npm run auto-programmer
 | `sessionEventLogDir`          | claude セッション中のイベントを、セッションごとのファイルに残すディレクトリ                                                        | ふだんは触らない。既定は `AUTO_PROGRAMMER_HOME` の下の `session-events/` で、置き場ごと変えるなら環境変数のほうを使う                                        |
 | `dashboard.port`              | 実行の記録を見る画面が待ち受けるポート                                                                                             | ほかのプロセスが同じポートを使っていたら変える                                                                                                               |
 
-フィールド ID・選択肢 ID は設定に持たせない。表記から実行時に引き直す。各 Status が何を意味するかは [issue-policy](../../docs/policy/issue-policy.md)「ボードの Status の意味」が定める。
+フィールド ID・選択肢 ID は設定に持たせない。表記から実行時に引き直す。各 Status が何を意味するかは [issue-lifecycle-policy](../../docs/policy/issue-lifecycle-policy.md)「ボードの Status の意味」が定める。
 
 この設定は `scripts/move-issue-card.mjs`（`npm run move-issue-card -- <Issue番号>`）も共有する。AI が着手の直前に打って、自分を担当者に足し、カードを着手中へ動かすスクリプトで、ボードの設定を2か所に持たないためである。`repository` が今いるリポジトリと違えばボード未設定とみなし、カードは動かさず、警告だけ出して終了コード 0 で終わる。担当者はボードの設定に関係なく、今いるリポジトリの Issue に足す。`scripts/decide-issue-start.mjs`（`npm run --silent decide-issue-start -- <Issue番号>`）も、対象ラベル `targetIssueLabel` をここから読む。「issue N 対応して」で、AI が最初の Skill の前に打つ。着手するか止めるかを決め、1行目の先頭の語で返す。読む Issue は `repository` ではなく、今いるリポジトリのものである。
 
@@ -355,7 +355,7 @@ npm run auto-programmer:dashboard
 
 ## 止まったとき
 
-予定した終わり方以外で終えた Issue には、`needs-human-check` が付く（どれを予定とするかは issue-policy が定め、`needsHumanCheck.mjs` が判定する）。止まった Issue は `gh issue list --label needs-human-check` で引ける。下の表で直したら、ラベルを外す。付けられなかったときは、記録の `needsHumanCheckLabelError` に理由が残る。
+予定した終わり方以外で終えた Issue には、`needs-human-check` が付く（どれを予定とするかは issue-lifecycle-policy が定め、`needsHumanCheck.mjs` が判定する）。止まった Issue は `gh issue list --label needs-human-check` で引ける。下の表で直したら、ラベルを外す。付けられなかったときは、記録の `needsHumanCheckLabelError` に理由が残る。
 
 止まるまでの会話の続きから引き取るときは、次の順に進める。
 
@@ -410,7 +410,7 @@ npm run auto-programmer:dashboard
 `/issue-decide` は割らないので使わない。
 
 1. 人間が割り方を決めて `/issue-split <番号>` を打つ
-2. issue-policy「ラベルの移し先」の行に従い、親の `needs-human-decision` を外して `ai-fixable` に戻す
+2. issue-lifecycle-policy「ラベルの移し先」の行に従い、親の `needs-human-decision` を外して `ai-fixable` に戻す
 3. カードを Ready へ戻す
 
 </details>

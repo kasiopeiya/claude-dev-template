@@ -104,7 +104,7 @@ GitHub Projects のボードを API で作る。Auto-Programmer が拾う `Ready
    repo=$(gh repo view "$(git remote get-url origin)" --json nameWithOwner --jq .nameWithOwner) && ids=$(gh api graphql -f query='query($o:String!,$n:String!){repository(owner:$o,name:$n){id owner{id}}}' -f o="${repo%/*}" -f n="${repo#*/}" --jq '.data.repository | "\(.owner.id) \(.id)"') && gh api graphql -f query='mutation($o:ID!,$r:ID!,$t:String!){createProjectV2(input:{ownerId:$o,repositoryId:$r,title:$t}){projectV2{id number}}}' -f o="${ids% *}" -f r="${ids#* }" -f t="${repo#*/}" --jq '.data.createProjectV2.projectV2 | "\(.id) \(.number)"'
    ```
 
-4. Status の選択肢を `Todo`・`Ready`・`In progress`・`In Review`・`Done` にする（表記は [issue-policy](../../../docs/policy/issue-policy.md)「ボードの Status の意味」と同じ）。`updateProjectV2Field` は渡した値で選択肢を上書きするので、残す選択肢には `id` を渡す。まず Status のフィールド ID と選択肢の ID を引く。
+4. Status の選択肢を `Todo`・`Ready`・`In progress`・`In Review`・`Done` にする（表記は [issue-lifecycle-policy](../../../docs/policy/issue-lifecycle-policy.md)「ボードの Status の意味」と同じ）。`updateProjectV2Field` は渡した値で選択肢を上書きするので、残す選択肢には `id` を渡す。まず Status のフィールド ID と選択肢の ID を引く。
 
    ```bash
    gh api graphql -f query='query($p:ID!){node(id:$p){... on ProjectV2{fields(first:30){nodes{... on ProjectV2SingleSelectField{id name options{id name}}}}}}}' -f p=<ボードID> --jq '.data.node.fields.nodes[] | select(.name=="Status")'

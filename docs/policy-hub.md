@@ -120,4 +120,8 @@
 
 ### [issue-policy.md](policy/issue-policy.md)
 
-**参照タイミング**: Issue を起票する前・Issue のラベルを付け替える前・ボードの Status を動かす前・Issue の親を決める前
+**参照タイミング**: Issue を起票する前・Issue の親を決める前
+
+### [issue-lifecycle-policy.md](policy/issue-lifecycle-policy.md)
+
+**参照タイミング**: 起票した後の Issue のラベルを付け替える前・ボードの Status を動かす前
