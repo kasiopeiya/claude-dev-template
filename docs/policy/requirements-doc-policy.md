@@ -12,7 +12,7 @@ hook:
 
 # 要件定義書ポリシー
 
-**AIエージェントが、要件定義書（`docs/requirements.md` と `docs/requirements-detail.md`）とその別紙を書く・レビューし、良い要件定義書とは何かを知りたいとき**に参照するドキュメント。`/elicit-requirements` での作成時と、要件定義書レビュー Skill（`/requirements-review`）で原則の節を当てるときに使う。**構成の書き方（How）**は [requirements-doc.md](../../.claude/rules/requirements-doc.md)（Rule）が、**レビューでだけ使う判定基準**（レビューチェックリスト・セキュリティの見方・BABOK チェックリスト）は [requirements-doc-review-policy.md](requirements-doc-review-policy.md) が定める。
+**AIエージェントが、要件定義書（`docs/requirements.md` と `docs/requirements-detail.md`）とその別紙を書く・レビューし、良い要件定義書とは何かを知りたいとき**に参照するドキュメント。`/elicit-requirements` での作成時に使う。**構成の書き方（How）**は [requirements-doc.md](../../.claude/rules/requirements-doc.md)（Rule）が、**レビューでだけ使う判定基準**（レビューチェックリスト・セキュリティの見方・BABOK チェックリスト）は [requirements-doc-review-policy.md](requirements-doc-review-policy.md) が定める。
 
 > [!IMPORTANT]
 > **TL;DR（このポリシーの決定事項）**

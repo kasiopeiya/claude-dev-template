@@ -48,7 +48,7 @@
 
 ### [requirements-doc-review-policy.md](policy/requirements-doc-review-policy.md)
 
-**参照タイミング**: 要件定義書をレビューする前と、書く前に違反と判定される目印（NG サイン）を確かめるとき。レビューチェックリスト・セキュリティの見方・BABOK チェックリストを持つ
+**参照タイミング**: 要件定義書をレビューする前と、書く前に違反と判定される目印（NG サイン）を確かめるとき
 
 ### [code-comment-policy.md](policy/code-comment-policy.md)
 
