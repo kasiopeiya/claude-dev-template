@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 責務: ハーネス部品（Skill・SubAgent・Rule・Policy の Markdown）の正味の字数を数える。
 //   引数が無ければ、全部品を字数の多い順に並べ、`/halve-doc` 用の Issue がすでにある文書を外した上位と、外した文書（Issue 番号つき）を出す。
+//   各行には、会話記録から数えた直近の読み込み回数を添える。
 //   `--count` でパスを渡せば、その文書（`--lines` があればその行範囲）の正味の字数だけを出す（`/halve-doc` 手順1が使う）。
 //
 // 設計意図（WHY）:
@@ -15,24 +16,41 @@
 // - Issue の見分け方は、タイトルが `/halve-doc で` を含み、本文に `/halve-doc <対象のパス>` を持つこと。
 //   GitHub の検索は語に区切って当てるので、検索で絞った後にタイトルを文字列で当て直す。
 //   GitHub の検索は1000件までしか返さないので、上限に届いたら取りこぼしとして止める。
+// - 読み込み回数は、選ぶ AI が参考にする値で、順位には使わない（#2297）。順位を字数×回数にすると、
+//   app/・infra/ が空のこのリポジトリでは、利用先でよく読まれるコード用の文書が選ばれなくなる。
+// - 会話記録の読み方は liveClaudeSessions.mjs に任せ、ここでは projects のパスを組み立てない。形式は Claude Code の版で変わりうるので、
+//   直す場所を1つにする（4007b18d）。ここが持つのは、同じリポジトリの見分け・期間の絞り込み・文書の種類ごとの数え方である。
+// - 同じリポジトリかは、記録の cwd で引いた origin を、いまのリポジトリの origin と比べて見分ける。利用先も同じ相対パスの文書を持つので、
+//   パスだけでは混ざる。cwd が消えた記録は見分けられないので数えない。
+// - 会話記録のフォルダを読めない端末では、回数を「不明」と出して続ける。端末の違いで週次の選定を止めないため。
+// - 数える期間（READ_COUNT_PERIOD_DAYS）は、Claude Code が会話記録を消すまでの日数（設定 cleanupPeriodDays。既定30日）より短くする。
+//   利用者がこの設定を期間より短くすると、消えた分だけ少なく数え、「不明」とは出ない。
+// - 文書の種類ごとに、並べる範囲（pathspec）と数え方を HARNESS_DOC_KINDS の1行にまとめる。分けて持つと、種類を足したときに
+//   数え方だけ漏れ、読まれていても「0回」と出る。
 //
 // 使い方:
 //   npm run --silent rank-harness-docs                                        字数の上位と、外した文書を出す
 //   npm run --silent rank-harness-docs -- --count <パス> [--lines 開始,終了]   正味の字数だけを出す（行範囲は1始まりで両端を含む）
 
 import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
-import { runJson } from './auto-programmer/shell.mjs'
+import { runCapture, runJson } from './auto-programmer/shell.mjs'
 import { countCharacters } from './ci/count-characters.mjs'
 import { listWorkingTreeFiles } from './ci/list-working-tree-files.mjs'
 import { BusinessError, TechnicalError } from './lib/errors.mjs'
+import {
+  readTranscriptDocumentReferences,
+  resolveClaudeConfigDirectory
+} from './liveClaudeSessions.mjs'
 
 const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 const TOP_COUNT = 10
+const READ_COUNT_PERIOD_DAYS = 28
+const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000
 const ISSUE_SEARCH_LIMIT = 1000
 const HALVE_DOC_TITLE_MARKER = '/halve-doc で'
 const HALVE_DOC_TARGET_PATTERN = /\/halve-doc\s+([^\s`]+)/g
@@ -45,13 +63,51 @@ const WHITESPACE_RUN = new RegExp(`${WHITESPACE_CLASS}{2,}`, 'g')
 const LEADING_WHITESPACE = new RegExp(`^${WHITESPACE_CLASS}`)
 const TRAILING_WHITESPACE = new RegExp(`${WHITESPACE_CLASS}$`)
 
-// 並べる対象。#2247 の選定で数えた範囲と同じ。`:(glob)` を付けないと、git の `*` が `/` にも当たり、下の階層まで拾う
-const HARNESS_DOC_PATHSPECS = [
-  ':(glob).claude/skills/*/SKILL.md',
-  ':(glob).claude/agents/*/*.md',
-  ':(glob).claude/rules/*.md',
-  ':(glob).claude/rule-bodies/*.md',
-  ':(glob)docs/policy/*.md'
+// 並べる対象と、読み込みの数え方。範囲は #2247 の選定で数えた範囲と同じ。`:(glob)` を付けないと、git の `*` が `/` にも当たり、下の階層まで拾う。
+// referenceKind は数える手がかりの種類（liveClaudeSessions.mjs の TranscriptDocumentReference）。
+// Skill と SubAgent は起動（Skill は Skill ツールと `/コマンド`）、Rule は読み込み（nested_memory）、Rule の本体と Policy は Read で数える。
+// toDocPath は手がかりを数える先の文書のパスに直し、この種類に当たらなければ undefined を返す
+const HARNESS_DOC_KINDS = [
+  {
+    pathspec: ':(glob).claude/skills/*/SKILL.md',
+    referenceKind: 'skill',
+    toDocPath: (skillName) => `.claude/skills/${skillName}/SKILL.md`
+  },
+  {
+    pathspec: ':(glob).claude/agents/*/*.md',
+    referenceKind: 'subagent',
+    toDocPath: (agentType) => `.claude/agents/${agentType}/${agentType}.md`
+  },
+  {
+    pathspec: ':(glob).claude/rules/*.md',
+    referenceKind: 'nestedMemory',
+    toDocPath: (absolutePath, recordRepositoryRoot) =>
+      toRepositoryRelativePathUnder({
+        absolutePath,
+        recordRepositoryRoot,
+        directory: '.claude/rules/'
+      })
+  },
+  {
+    pathspec: ':(glob).claude/rule-bodies/*.md',
+    referenceKind: 'read',
+    toDocPath: (absolutePath, recordRepositoryRoot) =>
+      toRepositoryRelativePathUnder({
+        absolutePath,
+        recordRepositoryRoot,
+        directory: '.claude/rule-bodies/'
+      })
+  },
+  {
+    pathspec: ':(glob)docs/policy/*.md',
+    referenceKind: 'read',
+    toDocPath: (absolutePath, recordRepositoryRoot) =>
+      toRepositoryRelativePathUnder({
+        absolutePath,
+        recordRepositoryRoot,
+        directory: 'docs/policy/'
+      })
+  }
 ]
 
 try {
@@ -75,7 +131,7 @@ function runCli() {
     if (options.lines !== undefined) {
       throw new BusinessError('--lines は --count と一緒に渡してください')
     }
-    printRanking()
+    printRanking(resolveClaudeConfigDirectory(process.env))
     return
   }
   const lineRange = options.lines === undefined ? undefined : parseLineRange(options.lines)
@@ -85,19 +141,109 @@ function runCli() {
 /**
  * 字数の上位と、外した文書を出す。
  *
+ * @param {string} configDirectory Claude Code の設定ディレクトリ
  * @throws {TechnicalError} gh が失敗したとき
  */
-function printRanking() {
+function printRanking(configDirectory) {
   const issueNumbersByPath = findHalveDocIssueNumbersByPath()
+  const readCountOf = countDocumentReads(configDirectory)
   const rankedDocs = rankByNetCharacters(
-    listWorkingTreeFiles(repositoryRoot, HARNESS_DOC_PATHSPECS)
-  )
+    listWorkingTreeFiles(
+      repositoryRoot,
+      HARNESS_DOC_KINDS.map(({ pathspec }) => pathspec)
+    )
+  ).map((doc) => ({ ...doc, readCount: readCountOf(doc.path) }))
   const excludedDocs = rankedDocs.filter(({ path }) => issueNumbersByPath.has(path))
   const remainingDocs = rankedDocs.filter(({ path }) => !issueNumbersByPath.has(path))
   printTopDocs(remainingDocs, rankedDocs.length)
   console.log('')
   printExcludedDocs(excludedDocs, issueNumbersByPath)
 }
+
+/**
+ * 直近 READ_COUNT_PERIOD_DAYS 日に、このリポジトリの会話記録で各文書が読み込まれた回数を数える。
+ * 数え方は文書の種類ごとに決める（HARNESS_DOC_KINDS）。
+ *
+ * @param {string} configDirectory Claude Code の設定ディレクトリ
+ * @returns {(docPath: string) => number | undefined} リポジトリ直下からのパスを受け、回数を返す関数。
+ *   読まれていない文書は 0。会話記録のフォルダを読めない、またはこのリポジトリの origin を引けないときは、常に undefined
+ */
+function countDocumentReads(configDirectory) {
+  const since = Date.now() - READ_COUNT_PERIOD_DAYS * MILLISECONDS_PER_DAY
+  const references = readTranscriptDocumentReferences({ configDirectory, since })
+  const repositoryOrigin = readGitOutput(repositoryRoot, ['remote', 'get-url', 'origin'])
+  if (references === undefined || repositoryOrigin === undefined) return () => undefined
+
+  const repositoryRootByCwd = new Map()
+  const findSameRepositoryRoot = (cwd) => {
+    if (!repositoryRootByCwd.has(cwd)) {
+      const isSameRepository =
+        readGitOutput(cwd, ['remote', 'get-url', 'origin']) === repositoryOrigin
+      repositoryRootByCwd.set(
+        cwd,
+        isSameRepository ? readGitOutput(cwd, ['rev-parse', '--show-toplevel']) : undefined
+      )
+    }
+    return repositoryRootByCwd.get(cwd)
+  }
+
+  const readCounts = new Map()
+  for (const reference of references) {
+    const recordRepositoryRoot = findSameRepositoryRoot(reference.cwd)
+    if (recordRepositoryRoot === undefined) continue
+    const docPath = resolveCountedDocPath(reference, recordRepositoryRoot)
+    if (docPath !== undefined) readCounts.set(docPath, (readCounts.get(docPath) ?? 0) + 1)
+  }
+  return (docPath) => readCounts.get(docPath) ?? 0
+}
+
+/**
+ * 手がかりを、数える先の文書のパスに直す。数え方は HARNESS_DOC_KINDS が決める。
+ *
+ * @param {import('./liveClaudeSessions.mjs').TranscriptDocumentReference} reference 手がかり
+ * @param {string} recordRepositoryRoot 記録の cwd が属するリポジトリの最上位
+ * @returns {string | undefined} リポジトリ直下からのパス。数える種類に当たらなければ undefined
+ */
+function resolveCountedDocPath({ kind, target }, recordRepositoryRoot) {
+  return HARNESS_DOC_KINDS.filter(({ referenceKind }) => referenceKind === kind)
+    .map(({ toDocPath }) => toDocPath(target, recordRepositoryRoot))
+    .find((docPath) => docPath !== undefined)
+}
+
+/**
+ * @param {{ absolutePath: string, recordRepositoryRoot: string, directory: string }} params
+ *   absolutePath: 記録されたファイルの絶対パス / recordRepositoryRoot: リポジトリの最上位 /
+ *   directory: 当てるディレクトリ（リポジトリ直下からの `/` 区切り。末尾に `/` を付ける）
+ * @returns {string | undefined} `/` 区切りのリポジトリ直下からのパス。directory の外なら undefined
+ */
+function toRepositoryRelativePathUnder({ absolutePath, recordRepositoryRoot, directory }) {
+  const relativePath = relative(recordRepositoryRoot, absolutePath)
+  // 外かどうかの判定は liveClaudeSessions.mjs の isWorkingDirectoryInside と同じ式にそろえる
+  if (relativePath === '..' || relativePath.startsWith(`..${sep}`) || isAbsolute(relativePath)) {
+    return undefined
+  }
+  const docPath = relativePath.split(sep).join('/')
+  return docPath.startsWith(directory) ? docPath : undefined
+}
+
+/**
+ * @param {string} directoryPath git を打つディレクトリ
+ * @param {string[]} args git の引数
+ * @returns {string | undefined} 前後の空白を除いた標準出力。失敗した・ディレクトリが無いときは undefined
+ */
+function readGitOutput(directoryPath, args) {
+  try {
+    const { exitCode, stdout } = runCapture('git', ['-C', directoryPath, ...args])
+    return exitCode === 0 ? stdout.trim() : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/**
+ * @typedef {{ path: string, netCharacters: number, readCount: number | undefined }} RankedDoc
+ *   readCount は直近 READ_COUNT_PERIOD_DAYS 日の読み込み回数。数えられなければ undefined
+ */
 
 /**
  * @param {string[]} relativePaths リポジトリ直下からのパス
@@ -113,32 +259,44 @@ function rankByNetCharacters(relativePaths) {
 }
 
 /**
- * @param {Array<{ path: string, netCharacters: number }>} remainingDocs 外した後の文書（字数の多い順）
+ * @param {RankedDoc[]} remainingDocs 外した後の文書（字数の多い順）
  * @param {number} totalDocCount 並べた対象の本数
  */
 function printTopDocs(remainingDocs, totalDocCount) {
   console.log(
-    `正味の字数の上位${TOP_COUNT}（/halve-doc 用の Issue がある文書を除く。対象 ${totalDocCount}本）`
+    `正味の字数の上位${TOP_COUNT}（/halve-doc 用の Issue がある文書を除く。対象 ${totalDocCount}本。読み込みは直近${READ_COUNT_PERIOD_DAYS}日）`
   )
-  remainingDocs.slice(0, TOP_COUNT).forEach(({ path, netCharacters }, index) => {
-    console.log(`${index + 1}. ${formatCharacters(netCharacters)} ${path}`)
+  remainingDocs.slice(0, TOP_COUNT).forEach(({ path, netCharacters, readCount }, index) => {
+    console.log(
+      `${index + 1}. ${formatCharacters(netCharacters)} ${path} ${formatReadCount(readCount)}`
+    )
   })
 }
 
 /**
- * @param {Array<{ path: string, netCharacters: number }>} excludedDocs 外した文書（字数の多い順）
+ * @param {RankedDoc[]} excludedDocs 外した文書（字数の多い順）
  * @param {Map<string, number[]>} issueNumbersByPath 対象のパスから Issue 番号への対応
  */
 function printExcludedDocs(excludedDocs, issueNumbersByPath) {
   console.log(`外した文書（/halve-doc 用の Issue がある。${excludedDocs.length}本）`)
   if (excludedDocs.length === 0) console.log('なし')
-  for (const { path, netCharacters } of excludedDocs) {
+  for (const { path, netCharacters, readCount } of excludedDocs) {
     const issueReferences = issueNumbersByPath
       .get(path)
       .map((issueNumber) => `#${issueNumber}`)
       .join('・')
-    console.log(`- ${formatCharacters(netCharacters)} ${path}（${issueReferences}）`)
+    console.log(
+      `- ${formatCharacters(netCharacters)} ${path} ${formatReadCount(readCount)}（${issueReferences}）`
+    )
   }
+}
+
+/**
+ * @param {number | undefined} readCount 読み込み回数。数えられなければ undefined
+ * @returns {string} 3桁区切りの回数（例: `読み込み1,234回`）。数えられなければ `読み込み不明`
+ */
+function formatReadCount(readCount) {
+  return readCount === undefined ? '読み込み不明' : `読み込み${readCount.toLocaleString('en-US')}回`
 }
 
 /**
