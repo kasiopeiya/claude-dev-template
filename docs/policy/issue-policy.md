@@ -12,6 +12,7 @@ hook:
       'scripts/auto-programmer/README.md',
       'scripts/ci/doc-audit-weekly-issue.mjs',
       'scripts/ci/code-policy-weekly-issue.mjs',
+      'scripts/ci/halve-doc-weekly-issue.mjs',
       '.github/workflows/pr-ai-triage.yml',
       '.github/workflows/deploy-dev.yml',
       '.github/workflows/close-human-review-issue.yml',
@@ -104,7 +105,7 @@ AIエージェントが、Issue を起票する・Issue の親を決める・ラ
 | `needs-human-check` | 無人実行が問題で止まった。人間に確かめてほしい | issue-lifecycle-policy「無人実行が止まったら `needs-human-check` を付ける」の条件に当たるとき |
 | `phase` | Issue 階層の最上位の常設 Issue（ルート Issue） | ルート Issue にだけ付ける（3択の例外） |
 | `requirement` | 要件定義書のレビュー指摘に起因する Issue | `/requirements-review` が起票するとき、ほかのラベルに重ねる |
-| `doc-audit-weekly`・`code-policy-weekly` | 週次ワークフローが起票した Issue を見分ける専用の印 | 週次スクリプトが `ai-fixable` と一緒に付ける |
+| `doc-audit-weekly`・`code-policy-weekly`・`halve-doc-weekly` | 週次ワークフローが起票した Issue を見分ける専用の印 | 週次スクリプトが `ai-fixable` と一緒に付ける |
 | `dev-deploy-failure` | dev への deploy が失敗した通知の Issue | `deploy-dev.yml` が起票するとき（3択の例外） |
 
 PR に付く `needs-human-review` などのラベルの意味は `pr-review-policy.md` が持つ。このポリシーが扱うのは、そのラベルを付けて起票される通知の Issue（下の「3択の例外」）だけである。

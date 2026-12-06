@@ -99,7 +99,15 @@ open な週次 Issue が残っている間は、次の週のワークフロー�
 
 Issue 本文に書かれた `/code-review` を実行し、**指摘は直さず `/quick-issue` で起票する**。捌き方（直接指示するか、ボードで Ready に動かすか）と、open な週次 Issue が残っている間は次を起票しない点は、docs 用と同じである。
 
-実行するレンズと、`samples/` を対象にしない理由などの設計判断は [scripts/auto-programmer/README.md](../../scripts/auto-programmer/README.md) の「週次スクリプトが Issue を供給する」を参照。
+実行するレンズと、`samples/` を対象にしない理由などの設計判断は `scripts/auto-programmer/README.md` の「週次スクリプトが Issue を供給する」を参照。
+
+## 週次の /halve-doc 選定 Issue が届く
+
+`halve-doc-weekly` ワークフローが週1回、字数の多いハーネス部品から1つを選んで `/halve-doc` 用の Issue を起票するよう依頼する Issue を自動起票する（ラベル：`halve-doc-weekly` と `ai-fixable`）。ハーネスの記載量を、一気にではなく毎週1つずつ削るためである。
+
+週次 Issue を処理する AI は、`npm run rank-harness-docs` の上位から1つを選び、`/quick-issue` で `/halve-doc` 用の Issue を1件起票して、週次 Issue を閉じる。起票された Issue は `ready-for-human` なので、人間が新しいセッションで `/halve-doc` を打って削る。捌き方と、open な週次 Issue が残っている間は次を起票しない点は、docs 用と同じである。
+
+選ぶ段で全文を読ませない理由などの設計判断は `scripts/auto-programmer/README.md` の「週次スクリプトが Issue を供給する」を参照。
 
 ## ボードに積んだ Issue を無人で PR にする（Auto Programmer）
 
@@ -117,7 +125,7 @@ Issue 番号を人間が渡して 4〜9 を回す代わりに、ボードに積�
 - コメントと記録を読み、専用のセッションで着手する
 - 確かめたらラベルを外す
 
-AI は AI 専用 clone の中だけで作業するので、人間が作業中でも走らせておける。設定と、止まったときの対処は [scripts/auto-programmer/README.md](../../scripts/auto-programmer/README.md) にある。
+AI は AI 専用 clone の中だけで作業するので、人間が作業中でも走らせておける。設定と、止まったときの対処は `scripts/auto-programmer/README.md` にある。
 
 ## フェーズごとにどのモデルで回すか
 
