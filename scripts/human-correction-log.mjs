@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// 責務: 起票を取りやめた人間の指摘を、この端末のログに1行ずつ足すことと、全行を出すことのみを担う。
-//   `/quick-issue`「人間の指摘を過去の指摘と照合する」が、取りやめるときに `add` を、照合するときに `list` を打つ。
+// 責務: 起票を取りやめた人間の指摘を、この端末のログに1行ずつ足すことと、照合に使う過去の人間の指摘
+//   （`human-correction` の Issue とログの行）を1件1行で出すことのみを担う。
+//   `/quick-issue`「人間の指摘を過去の指摘と照合する」が、照合するときに `past` を、取りやめるときに `add` を打つ。
 //
 // 設計意図（WHY）:
 // - 置き場は Claude Code の設定ディレクトリ（既定は ~/.claude）の下の `human-correction/<リポジトリ名>.log` にする。
@@ -18,12 +19,16 @@
 //   二重引用符の中の `` ` ``・`$(...)` が展開されて発言の一部が実行される。引用符付きのヒアドキュメント（`<<'EOF'`）なら何も展開されない
 // - 足す前に、ファイルが改行で終わっていなければ改行を補う。人間が行を手で消すと末尾の改行が落ちうり、
 //   そのまま足すと2件が1行につながる
+// - `past` は Issue の本文を丸ごと出さず、番号・state・タイトル・`**人間の発言**` の行（無ければ「この変更が必要な理由」の
+//   1行目）だけを出す。照合に使わない本文は、無関係な指摘のノイズになる（62件で約53万字が約2万字になった。#2330）。
+//   取り出しを手順のシェル（jq）に書くと、AI が写して打つたびに崩れうるので、ここに置く
 //
 // 使い方:
 //   npm run --silent human-correction-log -- add <<'EOF'   # ログに1行足す（発言は次の行から書き、EOF の行で閉じる）
 //   <人間の発言>
 //   EOF
-//   npm run --silent human-correction-log -- list          # 全行を出す（ログが無ければ何も出さない）
+//   npm run --silent human-correction-log -- past          # 過去の人間の指摘を、Issue・ログの順に1件1行で出す
+//   npm run --silent human-correction-log -- list          # ログの全行だけを出す（ログが無ければ何も出さない）
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -33,11 +38,14 @@ import { isExecutedDirectly } from './lib/isExecutedDirectly.mjs'
 import { resolveClaudeConfigDirectory } from './liveClaudeSessions.mjs'
 import { runCommand } from './runCommand.mjs'
 
+const SUBCOMMANDS = ['add', 'past', 'list']
+
 const USAGE = [
   '使い方:',
   "  npm run --silent human-correction-log -- add <<'EOF'",
   '  <人間の発言>',
   '  EOF',
+  '  npm run --silent human-correction-log -- past',
   '  npm run --silent human-correction-log -- list'
 ].join('\n')
 
@@ -129,16 +137,58 @@ function printLog(logFilePath) {
 }
 
 /**
- * 引数に従って、標準入力の発言をログに1行足すか、全行を出す。
+ * `human-correction` の Issue 1件を、照合に使う1行にする。
  *
- * @param {string[]} args コマンドライン引数（`add` か `list` の1つだけ）
+ * @param {{ number: number, state: string, title: string, body: string }} issue gh issue list が返す Issue
+ * @returns {string} `#<番号><タブ><state><タブ><タイトル><タブ><人間の発言の行、無ければ理由の1行目、どちらも無ければ ->`
+ */
+function formatPastIssueLine(issue) {
+  const summary =
+    issue.body.match(/\*\*人間の発言\*\*：([^\n]*)/)?.[1] ??
+    issue.body.match(/## この変更が必要な理由\s*\n+([^\n]+)/)?.[1] ??
+    '-'
+  return `#${issue.number}\t${issue.state}\t${issue.title}\t${summary}`
+}
+
+/**
+ * 過去の人間の指摘を、`human-correction` の Issue・ログの行の順に、1件1行で出す。
+ *
+ * @param {string} logFilePath ログの絶対パス
+ * @returns {void}
+ * @throws {TechnicalError} gh で Issue を引けないとき
+ */
+function printPastCorrections(logFilePath) {
+  const issues = JSON.parse(
+    runCommand('gh', [
+      'issue',
+      'list',
+      '--label',
+      'human-correction',
+      '--state',
+      'all',
+      '--limit',
+      '500',
+      '--json',
+      'number,title,state,body'
+    ])
+  )
+  for (const issue of issues) {
+    console.log(formatPastIssueLine(issue))
+  }
+  printLog(logFilePath)
+}
+
+/**
+ * 引数に従って、標準入力の発言をログに1行足すか、過去の人間の指摘を出すか、ログの全行を出す。
+ *
+ * @param {string[]} args コマンドライン引数（`add`・`past`・`list` のどれか1つだけ）
  * @returns {void}
  * @throws {BusinessError} 引数が使い方に合わないとき・足す発言が空のとき
- * @throws {TechnicalError} origin の URL を引けないとき・URL からリポジトリ名を取り出せないとき
+ * @throws {TechnicalError} origin の URL を引けないとき・URL からリポジトリ名を取り出せないとき・gh で Issue を引けないとき
  */
 function runCli(args) {
   const [subcommand, ...extraArgs] = args
-  if ((subcommand !== 'add' && subcommand !== 'list') || extraArgs.length > 0) {
+  if (!SUBCOMMANDS.includes(subcommand) || extraArgs.length > 0) {
     throw new BusinessError(USAGE)
   }
   const logFilePath = resolveLogFilePath(
@@ -147,6 +197,10 @@ function runCli(args) {
   )
   if (subcommand === 'add') {
     appendLogLine(logFilePath, readFileSync(0, 'utf8'))
+    return
+  }
+  if (subcommand === 'past') {
+    printPastCorrections(logFilePath)
     return
   }
   printLog(logFilePath)
