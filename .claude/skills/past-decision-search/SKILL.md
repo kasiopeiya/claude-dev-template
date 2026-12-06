@@ -67,10 +67,10 @@ git show --no-patch --format=%B <コミット>
 ### 4. close 済み Issue
 
 ```bash
-gh issue list --state closed --search "<検索語>" --limit 30 --json number,title,stateReason
+npm run --silent search-issues -- --state closed "<検索語>"
 ```
 
-検索はタイトル・本文・コメントのすべてに当たる。複数の語は、すべてを含む Issue だけに当たる。0件なら語を減らして引き直し、上限の30件に達したら語を足して絞る。`gh search issues` は使わない。`gh issue list` で当たる語でも、ハイフンを含む名前で0件になることがある。
+検索はタイトル・本文・コメントのすべてに当たる。複数の語は、すべてを含む Issue だけに当たる。
 
 タイトルから対象について何かを決めた Issue を選び、本文とコメントを読む。
 

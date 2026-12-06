@@ -99,7 +99,7 @@ gh issue view <番号> --json number,title,body,labels,state,comments
 
 **観点一覧（`.claude/skills/issue-check/references/audit-criteria.md`）は常に読む。** そのうえで、自分のレンズの行にあるものだけを読む。先頭のファイルが、そのレンズが担当する観点の当て方である。**ほかのレンズの当て方は読まない**——担当外の観点は判定しないので、読んでも使わない。**引き当てたものだけを読む**——当てずっぽうに広く読むと、判定に使わない条文で頭が埋まる。
 
-- **要否**：`.claude/skills/issue-check/references/lens-necessity.md`：常に。重複は `gh issue list --search` で見つかる Issue とだけ照らす。同じ波で並列に監査されている Issue は見えないので、そちらの重複は呼び出し側が判定する
+- **要否**：`.claude/skills/issue-check/references/lens-necessity.md`：常に。重複は `npm run --silent search-issues -- --state open "<語>"` で見つかる Issue とだけ照らす。同じ波で並列に監査されている Issue は見えないので、そちらの重複は呼び出し側が判定する
 - **規約照合**：
   - `.claude/skills/issue-check/references/lens-policy.md`：常に
   - `docs/policy-hub.md`：常に。Issue の主題から該当ポリシーを引き当てるための索引
