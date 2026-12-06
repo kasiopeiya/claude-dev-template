@@ -1,4 +1,4 @@
-<mxfile host="Electron" pages="24">
+<mxfile host="Electron" pages="27">
   <diagram name="human-review-feedback" id="humanReviewFeedback01">
     <mxGraphModel dx="1580" dy="1185" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
@@ -1195,6 +1195,41 @@
       </root>
     </mxGraphModel>
   </diagram>
+  <diagram name="harness-slimming-map" id="harnessSlimMap01">
+    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="hsm-r0" />
+        <mxCell id="hsm-r1" parent="hsm-r0" />
+        <mxCell id="hsm-1" parent="hsm-r1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="ハーネスの記載量を削減する仕組み" vertex="1">
+          <mxGeometry x="48" y="13" width="1500" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="hsm-2" parent="hsm-r1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry x="37" y="18" width="6" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hsm-3" parent="hsm-r1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="AIは指摘を受けるたびに書き足す。削る仕組みを、効くタイミング別に置く" vertex="1">
+          <mxGeometry x="37" y="124" width="1520" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="hsm-5" parent="hsm-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;rounded=1;" value='&lt;font style="font-size: 36px;"&gt;&lt;b&gt;書いた直後&lt;/b&gt;&lt;/font&gt;' vertex="1">
+          <mxGeometry x="60" y="250" width="460" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="hsm-6" parent="hsm-r1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;" value='&lt;font style="font-size: 28px;"&gt;&lt;b&gt;deletion-advocate-agent&lt;br&gt;/prune-slide&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style="font-size: 26px;"&gt;足した行・要素だけに&lt;br&gt;「要らなくない？」を当てる&lt;/font&gt;' vertex="1">
+          <mxGeometry x="60" y="340" width="460" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="hsm-7" parent="hsm-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;rounded=1;" value='&lt;font style="font-size: 36px;"&gt;&lt;b&gt;毎回読まれる文書&lt;/b&gt;&lt;/font&gt;' vertex="1">
+          <mxGeometry x="570" y="250" width="460" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="hsm-8" parent="hsm-r1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;" value='&lt;font style="font-size: 28px;"&gt;&lt;b&gt;/slim-always-loaded-docs&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style="font-size: 26px;"&gt;CLAUDE.md・ハブの&lt;br&gt;減量候補を Issue にする&lt;/font&gt;' vertex="1">
+          <mxGeometry x="570" y="340" width="460" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="hsm-9" parent="hsm-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;rounded=1;" value='&lt;font style="font-size: 36px;"&gt;&lt;b&gt;週1回&lt;/b&gt;&lt;/font&gt;' vertex="1">
+          <mxGeometry x="1080" y="250" width="460" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="hsm-10" parent="hsm-r1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;" value='&lt;font style="font-size: 28px;"&gt;&lt;b&gt;rank-harness-docs&lt;br&gt;→ /halve-doc&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style="font-size: 26px;"&gt;字数の多い部品を1本選ぶ&lt;/font&gt;' vertex="1">
+          <mxGeometry x="1080" y="340" width="460" height="260" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
   <diagram name="deletion-advocate-agent" id="efxmxlBoetddj98Wx8Ri">
     <mxGraphModel dx="1885" dy="1133" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
@@ -1261,6 +1296,112 @@
         </mxCell>
         <mxCell id="ETBtJFankpZn8yHRKg1P-1" parent="QDaxBL2OE9wjjR2mA8Qn-1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#000000;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.robotics;" value="" vertex="1">
           <mxGeometry height="69" width="69" x="1142" y="502" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="halve-doc-flow" id="halveDocFlow01">
+    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="hdf-r0" />
+        <mxCell id="hdf-r1" parent="hdf-r0" />
+        <mxCell id="hdf-1" parent="hdf-r1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="ハーネスの記載量を削減する仕組み" vertex="1">
+          <mxGeometry x="48" y="13" width="1500" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="hdf-2" parent="hdf-r1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry x="37" y="18" width="6" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hdf-3" parent="hdf-r1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="「5割削るならどこ？」と聞くと、AIは「全部要る」と言えなくなる" vertex="1">
+          <mxGeometry x="37" y="124" width="1520" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="hdf-6" parent="hdf-r1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;" value='&lt;font style="font-size: 28px;"&gt;&lt;b&gt;① 5割削減案&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style="font-size: 22px;"&gt;正味の字数の5割まで&lt;br&gt;消す塊を挙げる&lt;/font&gt;' vertex="1">
+          <mxGeometry x="204" y="340" width="280" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="hdf-7" parent="hdf-r1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;" value='&lt;font style="font-size: 28px;"&gt;&lt;b&gt;② 写し元と照合&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style="font-size: 22px;"&gt;同じ内容がほかにあるか&lt;br&gt;行ごとに確かめる&lt;/font&gt;' vertex="1">
+          <mxGeometry x="508" y="340" width="280" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="hdf-8" parent="hdf-r1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;" value='&lt;font style="font-size: 28px;"&gt;&lt;b&gt;③ 3つに仕分け&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style="font-size: 22px;"&gt;消す／残す／&lt;br&gt;判断が要る&lt;/font&gt;' vertex="1">
+          <mxGeometry x="812" y="340" width="280" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="hdf-10" parent="hdf-r1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;fillColor=#D4D2CD;" value='&lt;font style="font-size: 28px;"&gt;&lt;b&gt;④ 人間が決める&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style="font-size: 22px;"&gt;判断が要る行だけ&lt;br&gt;原文を見て選ぶ&lt;/font&gt;' vertex="1">
+          <mxGeometry x="1116" y="340" width="280" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="hdf-11" edge="1" parent="hdf-r1" source="hdf-6" target="hdf-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endSize=10;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hdf-12" edge="1" parent="hdf-r1" source="hdf-7" target="hdf-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endSize=10;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hdf-15" parent="hdf-r1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;fontColor=#FFFFFF;strokeColor=none;" value='&lt;font style="font-size: 26px;"&gt;&lt;b&gt;AI&lt;/b&gt;&lt;/font&gt;' vertex="1">
+          <mxGeometry x="204" y="280" width="888" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="hdf-16" parent="hdf-r1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#666666;fontColor=#FFFFFF;strokeColor=none;" value='&lt;font style="font-size: 26px;"&gt;&lt;b&gt;人間&lt;/b&gt;&lt;/font&gt;' vertex="1">
+          <mxGeometry x="1116" y="280" width="280" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="hdf-99" edge="1" parent="hdf-r1" source="hdf-8" target="hdf-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endSize=10;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="halve-doc-funnel" id="halveDocFunnel01">
+    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="hdn-r0" />
+        <mxCell id="hdn-r1" parent="hdn-r0" />
+        <mxCell id="hdn-1" parent="hdn-r1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="ハーネスの記載量を削減する仕組み" vertex="1">
+          <mxGeometry x="48" y="13" width="1500" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-2" parent="hdn-r1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry x="37" y="18" width="6" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-3" parent="hdn-r1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="5割の削減案から、人間が実際に削ったのは約2割" vertex="1">
+          <mxGeometry x="37" y="124" width="1520" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-4" parent="hdn-r1" style="text;whiteSpace=wrap;html=1;fontSize=35;fillColor=none;align=left;verticalAlign=middle;" value="&lt;b&gt;AIに半分を挙げさせ、事実と人間の判断で2割に絞る&lt;/b&gt;" vertex="1">
+          <mxGeometry x="110" y="1040" width="1400" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-6" parent="hdn-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);align=right;verticalAlign=middle;" value='&lt;font style="font-size: 30px;"&gt;&lt;b&gt;元の文書&lt;/b&gt;&lt;/font&gt;' vertex="1">
+          <mxGeometry x="60" y="300" width="390" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-7" parent="hdn-r1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#999999;" value="" vertex="1">
+          <mxGeometry x="480" y="315" width="860" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-8" parent="hdn-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);verticalAlign=middle;" value='&lt;font style="font-size: 26px;"&gt;正味 20,207字&lt;/font&gt;' vertex="1">
+          <mxGeometry x="1360" y="300" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-9" parent="hdn-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);align=right;verticalAlign=middle;" value='&lt;font style="font-size: 30px;"&gt;&lt;b&gt;5割削減案&lt;/b&gt;&lt;/font&gt;' vertex="1">
+          <mxGeometry x="60" y="450" width="390" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-10" parent="hdn-r1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry x="480" y="465" width="465" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-11" parent="hdn-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);verticalAlign=middle;" value='&lt;font style="font-size: 26px;"&gt;10,920字（54%）&lt;/font&gt;' vertex="1">
+          <mxGeometry x="965" y="450" width="595" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-12" parent="hdn-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);align=right;verticalAlign=middle;" value='&lt;font style="font-size: 30px;"&gt;&lt;b&gt;仕分け&lt;/b&gt;&lt;/font&gt;' vertex="1">
+          <mxGeometry x="60" y="600" width="390" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-13" parent="hdn-r1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#D32F2F;" value="" vertex="1">
+          <mxGeometry x="480" y="615" width="20" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-14" parent="hdn-r1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#D4D2CD;" value="" vertex="1">
+          <mxGeometry x="500" y="615" width="358" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-15" parent="hdn-r1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#666666;" value="" vertex="1">
+          <mxGeometry x="858" y="615" width="83" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-16" parent="hdn-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);verticalAlign=middle;" value='&lt;font style="font-size: 26px;"&gt;消す 477&lt;/font&gt;' vertex="1">
+          <mxGeometry x="961" y="600" width="599" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-17" parent="hdn-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);align=right;verticalAlign=middle;" value='&lt;font style="font-size: 30px;"&gt;&lt;b&gt;削った&lt;/b&gt;&lt;/font&gt;' vertex="1">
+          <mxGeometry x="60" y="750" width="390" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-18" parent="hdn-r1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#D32F2F;" value="" vertex="1">
+          <mxGeometry x="480" y="765" width="165" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hdn-19" parent="hdn-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);verticalAlign=middle;" value='&lt;font style="font-size: 26px;"&gt;3,871字（19%）&lt;/font&gt;' vertex="1">
+          <mxGeometry x="665" y="750" width="895" height="90" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
