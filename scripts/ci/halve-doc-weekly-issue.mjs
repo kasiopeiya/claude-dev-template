@@ -11,6 +11,7 @@
 //                                               open な週次 Issue があるときは起票せず、その理由を標準出力に返す
 
 import {
+  AI_FIXABLE_LABEL,
   PARALLEL_FLOW_NOTE,
   createIssue,
   ensureLabelExists,
@@ -18,7 +19,6 @@ import {
 } from './weekly-issue-filing.mjs'
 
 const WEEKLY_ISSUE_LABEL = 'halve-doc-weekly'
-const AI_FIXABLE_LABEL = 'ai-fixable'
 
 // タイトルに「/halve-doc で」を含めない。scripts/rank-harness-docs.mjs は、それを含むタイトルを
 // /halve-doc 用の Issue と見なして対象から外すため、週次 Issue が紛れると見分けが崩れる
@@ -37,15 +37,11 @@ function main() {
     description: '週次の /halve-doc 対象選定 Issue',
     color: '1D76DB'
   })
-  ensureLabelExists({
-    name: AI_FIXABLE_LABEL,
-    description: '問題と対応方針が一意に定まり、AIが単独で対応できるIssue',
-    color: '0E8A16'
-  })
+  ensureLabelExists(AI_FIXABLE_LABEL)
 
   const issueUrl = createIssue({
     title: WEEKLY_ISSUE_TITLE,
-    labelNames: [AI_FIXABLE_LABEL, WEEKLY_ISSUE_LABEL],
+    labelNames: [AI_FIXABLE_LABEL.name, WEEKLY_ISSUE_LABEL],
     body: buildWeeklyIssueBody()
   })
   console.log(issueUrl)

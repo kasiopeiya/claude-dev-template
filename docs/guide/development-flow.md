@@ -105,9 +105,12 @@ Issue 本文に書かれた `/code-review` を実行し、**指摘は直さず `
 
 `halve-doc-weekly` ワークフローが週1回、字数の多いハーネス部品から1つを選んで `/halve-doc` 用の Issue を起票するよう依頼する Issue を自動起票する（ラベル：`halve-doc-weekly` と `ai-fixable`）。ハーネスの記載量を、一気にではなく毎週1つずつ削るためである。
 
-週次 Issue を処理する AI は、`npm run rank-harness-docs` の上位から1つを選び、`/quick-issue` で `/halve-doc` 用の Issue を1件起票して、週次 Issue を閉じる。起票された Issue は `ready-for-human` なので、人間が新しいセッションで `/halve-doc` を打って削る。捌き方と、open な週次 Issue が残っている間は次を起票しない点は、docs 用と同じである。
+届いた後は次の順に進む。
 
-選ぶ段で全文を読ませない理由などの設計判断は `scripts/auto-programmer/README.md` の「週次スクリプトが Issue を供給する」を参照。
+1. **選んで起票する（AI）**：`npm run rank-harness-docs` の上位から1つを選び、`/quick-issue` で `/halve-doc` 用の Issue を1件起票して、週次 Issue を閉じる
+2. **削る（人間と AI）**：起票された Issue は `ready-for-human` なので、人間が新しいセッションで `/halve-doc` を打つ
+
+捌き方と、open な週次 Issue が残っている間は次を起票しない点は、docs 用と同じである。
 
 ## ボードに積んだ Issue を無人で PR にする（Auto Programmer）
 

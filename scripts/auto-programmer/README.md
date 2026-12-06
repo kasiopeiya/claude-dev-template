@@ -111,8 +111,8 @@ auto-merge を外すのは、残っていると、解いた push の CI が通�
 
 `scripts/ci/halve-doc-weekly-issue.mjs` の設計判断：
 
-- **数える・選ぶ・起票するのは、週次 Issue を処理するローカルの AI にする**：読み込み回数の元になる会話記録は端末にしか無い。GitHub Actions で Claude Code を使えない利用先でも動かすためでもある。
-- **`doc-audit-weekly` に相乗りせず、別ワークフロー・別ラベルにする**：`doc-audit-weekly-issue.mjs` は文書が変わらない週は起票しないので、相乗りだと週に1回を満たさない。ラベルを分けるのは、code-policy 用と同じく、一方の未処理がもう一方の起票を止めないためである。
+- **数える・選ぶ・起票するのは、週次 Issue を処理するローカルの AI にする**：読み込み回数の元になる会話記録は端末にしか無い。
+- **`doc-audit-weekly` に相乗りせず、別ワークフロー・別ラベルにする**：`doc-audit-weekly-issue.mjs` は文書が変わらない週は起票しないので、相乗りだと週に1回を満たさない。
 - **`/halve-doc` 用の Issue がすでにある文書は、open も closed も `rank-harness-docs` が外す**：AI に文章で外させると、退けた候補を再び起票した（#2063）。open だけを外すと、削り終えた文書がまた選ばれる。
 - **選ぶ段で候補を全文読まず、SubAgent も起動しない**：週次で全文書を SubAgent に渡した `/prune-docs` は、無人実行で5時間の利用枠を使い切って廃止された（#2192）。見出しと本文の一部で見立て、削れるかの判定は人間が打つ `/halve-doc` に任せる。
 - **選ぶ手順は週次 Issue の本文に書き、Skill にしない**：Skill にすると、description が毎セッション読み込まれる（#2237）。

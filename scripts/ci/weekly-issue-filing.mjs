@@ -15,6 +15,13 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..')
 // GitHub の Issue 本文の上限文字数
 export const GITHUB_ISSUE_BODY_MAX_LENGTH = 65536
 
+// 週次 Issue すべてに付けるラベル。値は scripts/setup-labels.sh の ai-fixable の行とそろえる
+export const AI_FIXABLE_LABEL = {
+  name: 'ai-fixable',
+  description: '問題と対応方針が一意に定まり、AIが単独で対応できるIssue',
+  color: '0E8A16'
+}
+
 // 「実装フロー」の表で同じ順を振った行に付ける注記。無いと、読み手は「順」を直列の意味に取って、
 // 独立な Skill の結果を待ってから次を起動する
 export const PARALLEL_FLOW_NOTE =
