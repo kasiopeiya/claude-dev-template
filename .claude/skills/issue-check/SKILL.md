@@ -14,7 +14,7 @@ Issue を監査してください。あなたは判定本体を行わず、**Iss
 - **モデルが起動してよいのは、着手する Issue 1件を `#番号` で指定するときだけです**（CLAUDE.md「issue番号だけで開発フローを自動追従する」）。件数指定・指定なし（全件）は、一度に多数の Issue を書き換えるため、人間のスラッシュコマンドの明示呼び出しに限ります。
 - **リポジトリのファイルは変更しません。** 触るのは GitHub Issue（タイトル・本文・ラベル・コメント・close）と、`/issue-split` 経由の sub-issue 起票と、人間の作業を切り出す Issue の起票だけです。
 - **サイズ超過で割れる Issue は、確認なしで分割します。** 分割は GitHub Issue の操作だけで、誤っても子を閉じて親を戻せます。人間判断に倒すと、人間が気づくまで無人実行が止まります。
-- **判定の基準と優先順位は [`references/audit-criteria.md`](references/audit-criteria.md)（観点一覧）が、レンズの一覧と担当観点は `issue-auditor-agent` の定義が正典です。** ここに書き写しません——2箇所に持つと、判定を変えたときに片方が古いまま残ります。ただし観点「外部依存の前提」は、レンズではなく `premise-checker-agent` が担当します（Phase 2）。
+- **判定の基準と優先順位は [`references/audit-criteria.md`](references/audit-criteria.md)（観点一覧）と、レンズごとの当て方（`references/lens-*.md`）が、レンズの一覧と担当観点は `issue-auditor-agent` の定義が正典です。** ここに書き写しません——2箇所に持つと、判定を変えたときに片方が古いまま残ります。ただし観点「外部依存の前提」は、レンズではなく `premise-checker-agent` が担当します（Phase 2）。
 - **`issue:checked` の意味は「一度 `/issue-check` を通した」**であって、「いま妥当」ではありません。
 
 ## Phase 1: 対象の決定
