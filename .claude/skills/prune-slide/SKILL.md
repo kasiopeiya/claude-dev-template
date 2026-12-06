@@ -6,7 +6,7 @@ argument-hint: '[drawio のパス]'
 
 # Prune Slide
 
-drawio のスライドを編集した後に、変わったページを PNG にし、描いた文脈を知らない評価役（`slide-deletion-advocate-agent`）に「消してもメッセージが伝わる要素」を挙げさせ、要るかどうかを選り分けずに**すべて削る**（要素を特定できないなどの、手順4に挙げた機械的な理由で削れないものを除く）。
+drawio のスライドを編集した後に、変わったページを PNG にし、描いた文脈を知らない評価役（`slide-deletion-advocate-agent`）に「あるとメッセージが伝わりにくくなる要素」を挙げさせ、要るかどうかを選り分けずに**すべて削る**（要素を特定できないなどの、手順4に挙げた機械的な理由で削れないものを除く）。字数が330字以下のページは、もう十分少ないので評価役に回さない（手順1）。
 
 AI は図にも文章と同じく網羅性と具体性を求め、細かい記載を足しがちである。図の役目は1つのメッセージを一目で伝えることなので、足した要素は見る人の目を散らす。
 
@@ -33,16 +33,19 @@ const file = process.argv[1];
 const pages = (text) => new Map([...text.matchAll(/<diagram\b[^>]*\bid="([^"]*)"[^>]*>[\s\S]*?<\/diagram>/g)].map((m) => [m[1], m[0]]));
 const inHead = execFileSync("git", ["ls-tree", "--name-only", "HEAD", "--", file], { encoding: "utf8" }).trim() !== "";
 const before = inHead ? pages(execFileSync("git", ["show", `HEAD:./${file}`], { encoding: "utf8", maxBuffer: 1 << 30 })) : new Map();
-const decode = (s) => s.replace(/&(lt|gt|quot|apos|amp);/g, (_, e) => ({ lt: "<", gt: ">", quot: "\"", apos: "'", amp: "&" })[e]);
-for (const [id, body] of pages(fs.readFileSync(file, "utf8"))) if (before.get(id) !== body) console.log(JSON.stringify(decode(body.match(/\bname="([^"]*)"/)?.[1] ?? id)));
+const decode = (s) => s.replace(/&(lt|gt|quot|apos|amp);/g, (_, e) => ({ lt: "<", gt: ">", quot: "\"", apos: "\x27", amp: "&" })[e]);
+const count = (body) => [...body.matchAll(/<mxCell\b[^>]*\bvalue="([^"]*)"/g)].map((v) => decode(v[1]).replace(/<[^>]*>|&nbsp;|\s/g, "")).join("").length;
+for (const [id, body] of pages(fs.readFileSync(file, "utf8"))) if (before.get(id) !== body) console.log(count(body), JSON.stringify(decode(body.match(/\bname="([^"]*)"/)?.[1] ?? id)));
 ' <drawio のパス>
 ```
 
-出力はページ名を1行ずつ、`"` で囲んで並べる（末尾に空白を持つページ名があるため）。何も出なければ、評価するページは無いので終了する。
+出力は1行に1ページで、字数とページ名を並べる（例：`212 "default-and-flip"`）。ページ名は `"` で囲む（末尾に空白を持つページ名があるため）。何も出なければ、評価するページは無いので終了する。
+
+字数は、ページ内の全 `mxCell` の `value` から、HTML タグと空白を除いた文字数である（タイトルと帯を含む）。**330字以下のページは、手順2以降に回さない**。評価役は要素ごとに問うだけで、「もう十分少ない」と止める線を持たないからである。330字は「以下なら評価しない」だけを意味し、「超えたら多すぎる」とは言わない。
 
 ### 2. ページを PNG にする
 
-変わったページごとに書き出す。出力先は作業ツリーの外にする。
+手順1で門を超えたページごとに書き出す。出力先は作業ツリーの外にする。
 
 ```bash
 npm run --silent export-drawio-page -- "<drawio のパス>" "<ページ名>" "/tmp/prune-slide/<ページ名>.png"
@@ -62,7 +65,7 @@ npm run --silent export-drawio-page -- "<drawio のパス>" "<ページ名>" "/t
 
 ### 4. 候補をすべて削る
 
-返った削除候補を、**選り分けずにすべて**削る。候補の「書かれている文字」と「位置」を手がかりに、該当ページの `mxCell` を drawio から消す。あわせて次も消し、孤立した要素を残さない。
+返った削除候補を、**選り分けずにすべて**削る。候補の「書かれている文字」と「位置」を手がかりに、該当ページの `mxCell` を drawio から消す。候補が箱の文字の一部（箱の中の補足の1行など）を指すときは、`mxCell` は残し、その部分だけを `value` から消す。あわせて次も消し、孤立した要素を残さない。
 
 - 消した要素につながっていた矢印（`source`・`target` がその `id` を指す `mxCell`）
 - 消した要素の中の要素（`parent` がその `id` を指す `mxCell`。中の要素の中も同じく辿る）
@@ -71,13 +74,13 @@ npm run --silent export-drawio-page -- "<drawio のパス>" "<ページ名>" "/t
 
 次の候補だけは削らず、報告に理由を書く。
 
-- 根拠が欠けている（評価役の出力形式を守っていない。例：「消してもメッセージが伝わる根拠」の欄が無い、または空）
+- 根拠が欠けている（評価役の出力形式を守っていない。例：「あるとメッセージが伝わりにくくなる根拠」の欄が無い、または空）
 - 文字と位置から、drawio の要素を1つに特定できない（例：同じ文字の箱が2つあり、位置「中央」ではどちらか決まらない／「（文字なし）」で、形と色の説明に合う `mxCell` が複数ある）
 - タイトルか帯（タイトル直下などに置く、ページのメッセージを1文で書いた枠）を指している
 
 ### 5. 報告する
 
-ページごとに、次の3つを報告する。
+手順1で回さなかったページは、「字数（例：212字）が門の330字以下なので評価しなかった」とだけ書く。評価役に回したページごとに、次の3つを報告する。
 
 - 削った要素の一覧（書かれている文字と位置）と、削らなかった候補とその理由
 - 評価役が返した「この図のメッセージ」
