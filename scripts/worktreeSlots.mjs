@@ -22,7 +22,7 @@ const LOCK_DIRECTORY_NAME = 'worktree-slot-locks'
 // decide-workspace.mjs が同じ文言を指すよう、ここに置く
 export const CREATED_SLOT_NOTICE_HEADLINE = '固定の worktree を作り足しました'
 // 作業ブランチをほかの場所が使っていて、番号を作り足しても元のフォルダへ移っても作業できないときの、終了コード。
-// 出力する claim-worktree-slot.mjs と、この終了コードで元のフォルダへ移らせず止める decide-workspace.mjs が同じ値を指すよう、ここに置く
+// 出力する claim-worktree-slot.mjs が、ほかの失敗（終了コード 1）と見分けられるよう、この値で終わる
 export const WORK_BRANCH_HELD_EXIT_CODE = 2
 // 先頭が 0 の番号（`-worktree-01`）は、番号から置き場を組み直すと別のフォルダを指すので、番号として読まない
 const SLOT_NUMBER_PATTERN = /^[1-9]\d*$/
