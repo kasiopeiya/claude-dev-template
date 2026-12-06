@@ -43,6 +43,9 @@
 //   進まないので、監査が守る「行数の線をすり抜けた大きい PR を出さない」（Issue #1231）は起きない。先に監査すると、
 //   相談したい Issue のたびに監査の数分とトークンを使ってから止まる。相談の結果は `/issue-decide`・`/to-issues` を経て
 //   `issue:checked` の無い Issue として着手されるので、そこで監査が走る（Issue #2215）。
+// - `監査する：` を返すときも、同じ相談の条件に当たる Issue では、監査を打たずに相談を始めてよい例外を載せる。
+//   相談で本文の中身が変わるので、相談の前の監査は無駄になる。相談を終えて打ち直したときは例外に当てず監査させ、
+//   実装の前に #1231 の関所を通す。無人の経路（auto-programmer）は相談できないので変えない（Issue #2327）。
 // - 対象ラベルは config.mjs の targetIssueLabel から読み、このファイルには持たない。
 // - `進む：` の1行目に、実装フローの表の「順」の読み方（同じ順の Skill は並行して起動してよい）を載せる。
 //   CLAUDE.md は「記載順に実行する」と書くだけで、従わせるのはこの1行目だけである。CLAUDE.md を変えずに、
@@ -104,9 +107,15 @@ const SUB_ISSUES_QUERY = `query($owner: String!, $name: String!, $number: Int!) 
 const LABELS_NOT_FROM_THIS_RUN_NOTE =
   '今回は /issue-check を打っていません。理由は、前回の監査か人間が付けたラベルの状態です'
 
+// 相談から始める Issue の条件。止めるとき（#2215）と監査させるとき（#2327）の例外で共有する
+const CONSULTATION_FIRST_CONDITION =
+  '人間がこの対話で着手を頼んだ・選んだ Issue で、実装フロー（使用するSkill）の先頭が `/grill-me` か、タスク一覧の最初が Plan モードか `/grill-me` で人間と相談する作業なら'
+
 // needs-human-decision で止めるとき、止める案内の行と差し替える
-const GRILL_ME_EXCEPTION_GUIDANCE =
-  '人間がこの対話で着手を頼んだ・選んだ Issue で、実装フロー（使用するSkill）の先頭が `/grill-me` か、タスク一覧の最初が Plan モードか `/grill-me` で人間と相談する作業なら、止まらず相談を始めてください。それ以外は、この Issue には着手せず、理由を人間に伝えて止まってください'
+const GRILL_ME_EXCEPTION_GUIDANCE = `${CONSULTATION_FIRST_CONDITION}、止まらず相談を始めてください。それ以外は、この Issue には着手せず、理由を人間に伝えて止まってください`
+
+// 監査させるときに足す。相談を終えても本文の表とタスク一覧は変わらず、条件が真のまま残るので、打ち直しでは当てさせない
+const CONSULT_BEFORE_ISSUE_CHECK_GUIDANCE = `${CONSULTATION_FIRST_CONDITION}、/issue-check を打たずに相談を始めてください。相談を終えてこのコマンドを打ち直したときは、この例外に当てず /issue-check を打ってください`
 
 let decisionOutput
 try {
@@ -374,7 +383,8 @@ function buildRunIssueCheckOutput(issueNumber) {
   return {
     headline: `監査する：#${issueNumber} は /issue-check を通していません。人間に確認せずに /issue-check #${issueNumber} を1回だけ打ってください`,
     guidanceLines: [
-      `打ち終えたら、${DECIDE_ISSUE_START_COMMAND} ${issueNumber} ${AFTER_ISSUE_CHECK_FLAG} を打ち直し、その1行目の指示に従ってください`
+      `打ち終えたら、${DECIDE_ISSUE_START_COMMAND} ${issueNumber} ${AFTER_ISSUE_CHECK_FLAG} を打ち直し、その1行目の指示に従ってください`,
+      CONSULT_BEFORE_ISSUE_CHECK_GUIDANCE
     ]
   }
 }
