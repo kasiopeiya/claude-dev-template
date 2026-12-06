@@ -893,7 +893,7 @@
                 <mxCell id="sb2354-5" parent="f0x387n7T8ARU4Yv3asU-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);fontSize=40;" value="→" vertex="1">
                     <mxGeometry height="50" width="50" x="962" y="357" as="geometry"/>
                 </mxCell>
-                <mxCell id="sb2354-6" parent="f0x387n7T8ARU4Yv3asU-1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#000000;strokeColor=#000000;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 30px;&quot;&gt;デリバリーの安定性 −7.2%&lt;/b&gt;" vertex="1">
+                <mxCell id="sb2354-6" parent="f0x387n7T8ARU4Yv3asU-1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#000000;strokeColor=#000000;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;リリースの失敗・手戻り↑&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;安定性 −7.2%&lt;/span&gt;" vertex="1">
                     <mxGeometry height="80" width="430" x="1020" y="342" as="geometry"/>
                 </mxCell>
                 <mxCell id="sb2354-7" parent="f0x387n7T8ARU4Yv3asU-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);fontSize=20;" value="DORA 2024：AI導入が25%増えるごとの変化&lt;br&gt;原因は変更が大きくなったこととDORAは推測" vertex="1">
@@ -994,7 +994,7 @@
                 <mxCell id="sbice-c6" parent="sbice-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=30;" value="失敗しても戻しやすい" vertex="1">
                     <mxGeometry height="60" width="600" x="330" y="610" as="geometry"/>
                 </mxCell>
-                <mxCell id="sbice-c7" parent="sbice-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=30;" value="デリバリーが安定する" vertex="1">
+                <mxCell id="sbice-c7" parent="sbice-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=30;" value="リリースの失敗・手戻りが減る" vertex="1">
                     <mxGeometry height="60" width="600" x="330" y="700" as="geometry"/>
                 </mxCell>
                 <mxCell id="sbice-c8" parent="sbice-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=30;" value="AIの成果が上がる" vertex="1">
@@ -1009,7 +1009,7 @@
                         <mxPoint x="1002" y="730" as="targetPoint"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="sbice-c11" parent="sbice-1" style="whiteSpace=wrap;html=1;rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontSize=26;" value="&lt;b&gt;大きなバッチでは&lt;br&gt;デリバリーの安定性 −7.2%&lt;/b&gt;" vertex="1">
+                <mxCell id="sbice-c11" parent="sbice-1" style="whiteSpace=wrap;html=1;rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontSize=26;" value="&lt;b&gt;大きなバッチでは&lt;br&gt;リリースの失敗・手戻りが増える&lt;/b&gt;&lt;br&gt;安定性 −7.2%" vertex="1">
                     <mxGeometry height="96" width="390" x="1060" y="682" as="geometry"/>
                 </mxCell>
                 <mxCell id="sbice-c12" parent="sbice-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);fontSize=19;" value="DORA 2024：AI導入が25%増えるごとの変化&lt;br&gt;原因は変更が大きくなったこととDORAは推測" vertex="1">
@@ -1062,7 +1062,7 @@
                         <mxPoint x="838" y="330" as="targetPoint"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="sbfork-c7" parent="sbfork-1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#000000;strokeColor=#000000;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=1;fontSize=30;" value="デリバリーの安定性 −7.2%" vertex="1">
+                <mxCell id="sbfork-c7" parent="sbfork-1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#000000;strokeColor=#000000;strokeWidth=2;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontStyle=1;fontSize=30;" value="&lt;span style=&quot;font-size: 26px;&quot;&gt;リリースの失敗・手戻り↑&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;安定性 −7.2%&lt;/span&gt;" vertex="1">
                     <mxGeometry height="80" width="440" x="850" y="290" as="geometry"/>
                 </mxCell>
                 <mxCell id="sbfork-c8" parent="sbfork-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);fontSize=20;" value="DORA 2024：AI導入が25%増えるごとの変化&lt;br&gt;原因は変更が大きくなったこととDORAは推測" vertex="1">
