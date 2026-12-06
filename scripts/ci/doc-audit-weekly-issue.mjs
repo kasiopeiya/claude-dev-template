@@ -19,6 +19,7 @@ import { dirname, resolve } from 'path'
 import { fileURLToPath } from 'url'
 
 import {
+  AI_FIXABLE_LABEL,
   GITHUB_ISSUE_BODY_MAX_LENGTH,
   PARALLEL_FLOW_NOTE,
   assertEmbeddablePaths,
@@ -66,8 +67,6 @@ const ALWAYS_LOADED_DOC_PATHS = [
 ]
 
 const SLIM_COMMAND_NAME = '/slim-always-loaded-docs'
-
-const AI_FIXABLE_LABEL = 'ai-fixable'
 
 const WEEKLY_ISSUE_TITLE_WITHOUT_SLIM_CHECK =
   '週次: 文書横断の重複・矛盾チェック (/doc-consistency)'
@@ -129,11 +128,7 @@ function main() {
     description: '週次の docs/・.claude/・CLAUDE.md の横断整合性チェック Issue',
     color: '5319E7'
   })
-  ensureLabelExists({
-    name: AI_FIXABLE_LABEL,
-    description: '問題と対応方針が一意に定まり、AIが単独で対応できるIssue',
-    color: '0E8A16'
-  })
+  ensureLabelExists(AI_FIXABLE_LABEL)
 
   const headSha = getCurrentHeadSha()
   const scope = decideCheckScope(headSha)
@@ -144,7 +139,7 @@ function main() {
   const { title, body } = buildWeeklyIssue(headSha, scope)
   const issueUrl = createIssue({
     title,
-    labelNames: [AI_FIXABLE_LABEL, WEEKLY_ISSUE_LABEL],
+    labelNames: [AI_FIXABLE_LABEL.name, WEEKLY_ISSUE_LABEL],
     body
   })
   console.log(issueUrl)
