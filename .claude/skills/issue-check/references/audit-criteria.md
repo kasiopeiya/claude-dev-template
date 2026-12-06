@@ -1,6 +1,6 @@
 # Issue 監査の観点
 
-`issue-auditor-agent` が Issue 1件を監査するときに、どの観点を見て、何に当たったら既定の GO から外すかを引く観点一覧。判定基準はここが正典であり、どのレンズがどの観点を担当するかは [`issue-auditor-agent`](../../../agents/issue-auditor-agent/issue-auditor-agent.md) の「レンズ一覧と担当観点」が決める。ただし観点「外部依存の前提」は、レンズではなく `premise-checker-agent` が担当する（[`/issue-check`](../SKILL.md)「外部依存の前提を調べる」）。
+`issue-auditor-agent` が Issue 1件を監査するときに、どの観点を見て、何に当たったら既定の GO から外すかを引く観点一覧。判定基準はここと、下に書くレンズごとのファイルが正典であり、どのレンズがどの観点を担当するかは [`issue-auditor-agent`](../../../agents/issue-auditor-agent/issue-auditor-agent.md) の「レンズ一覧と担当観点」が決める。ただし観点「外部依存の前提」は、レンズではなく `premise-checker-agent` が担当する（[`/issue-check`](../SKILL.md)「外部依存の前提を調べる」）。
 
 観点ごとの当て方は、担当するレンズごとのファイル（同じフォルダの `lens-*.md`）に分けた。レンズは自分の観点しか判定しないのに、起動のたびに全レンズの当て方を読んでいたためである（#2329）。どのレンズがどのファイルを読むかは、`issue-auditor-agent` の「Phase 3: 判定基準を読む」が決める。2つ以上のレンズが使う規定は、レンズごとのファイルに分けず、このファイルに置く。
 
