@@ -25,7 +25,7 @@ import path from 'node:path'
 import { BusinessError, TechnicalError } from './lib/errors.mjs'
 
 const USAGE_MESSAGE =
-  'drawio のパス・ページ名・出力先の .png のパスの3つを渡してください（例: npm run --silent export-drawio-page -- docs/guide/harness-overview-slides.drawio subagent-use-cases /tmp/page.png）'
+  'drawio のパス・ページ名・出力先の .png のパスの3つを渡してください（例: npm run --silent export-drawio-page -- docs/guide/ai-driven-development-practices.drawio subagent-use-cases /tmp/page.png）'
 // デスクトップ版が応答しないときに、呼び出し元ごと止めないための上限。1ページは約4秒で書き出せる
 const EXPORT_TIMEOUT_MS = 120_000
 const DIAGRAM_TAG_PATTERN = /<diagram\b[^>]*>/g
