@@ -12,7 +12,7 @@
 
 export const HUMAN_REVIEW_LABEL = 'needs-human-review'
 const ROOT_ISSUE_LABEL = 'phase'
-const WEEKLY_ISSUE_LABELS = ['doc-audit-weekly', 'code-policy-weekly']
+const WEEKLY_ISSUE_LABELS = ['doc-audit-weekly', 'code-policy-weekly', 'halve-doc-weekly']
 
 /**
  * 判定が読む Issue の項目。GraphQL の `... on Issue { }` の中に埋め込む。
