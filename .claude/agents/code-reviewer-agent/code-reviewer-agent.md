@@ -118,31 +118,7 @@ TypeScript アプリケーションコードをレビューする専門エージ
        2. 終了コードが0で `coverage/coverage-final.json` ができていれば、リポジトリ直下で次を実行する
 
           ```bash
-          node -e '
-          const path = require("path"); const [report, ...targets] = process.argv.slice(1); const coverage = require(path.resolve(report))
-          const lineRange = (loc) => (loc.start.line === loc.end.line ? `L${loc.start.line}` : `L${loc.start.line}-${loc.end.line}`)
-          const isInside = (line, ranges) => ranges.some((range) => range.start.line <= line && line <= range.end.line)
-          for (const target of targets) {
-            const fileCoverage = coverage[path.resolve(target)]
-            if (!fileCoverage) { console.log(`${target}: レポートに無い`); continue }
-            const { b, branchMap, f, fnMap, s, statementMap } = fileCoverage
-            const uncalledFunctions = Object.keys(f).filter((id) => f[id] === 0).map((id) => fnMap[id])
-            const functionRanges = uncalledFunctions.map((fn) => fn.loc)
-            const branches = Object.keys(b).flatMap((id) => b[id].flatMap((count, i) => {
-              const branch = branchMap[id]; const ownRange = branch.locations[i]?.start?.line ? branch.locations[i] : null
-              return count === 0 ? [{ type: branch.type, i, ownRange, loc: ownRange ?? branch.loc }] : []
-            })).filter(({ loc }) => !isInside(loc.start.line, functionRanges))
-            const hiddenRanges = [...functionRanges, ...branches.flatMap(({ ownRange }) => (ownRange ? [ownRange] : []))]
-            const statements = Object.keys(s).map((id) => ({ count: s[id], loc: statementMap[id] })).sort((x, y) => x.loc.start.line - y.loc.start.line || x.loc.start.column - y.loc.start.column)
-            const statementRuns = []; let run = null
-            for (const { count, loc } of statements) {
-              if (count > 0) { run = null; continue }
-              if (isInside(loc.start.line, hiddenRanges)) continue
-              if (run) run.end = loc.end; else statementRuns.push((run = { start: loc.start, end: loc.end }))
-            }
-            const found = [...uncalledFunctions.map((fn) => `関数 ${lineRange(fn.loc)}（${fn.name}）`), ...branches.map(({ type, i, loc }) => `分岐 ${lineRange(loc)}（${type} の${i + 1}番目の経路）`), ...statementRuns.map((range) => `文 ${lineRange(range)}`)]
-            console.log(`${target}: ${found.join(" / ") || "未実行なし"}`)
-          }' <ワークスペース>/coverage/coverage-final.json <実装ファイル...>
+          node scripts/list-uncovered-branches.mjs <ワークスペース>/coverage/coverage-final.json <実装ファイル...>
           ```
 
        3. 出力の1項目を、未実行の分岐1つとして判定する
