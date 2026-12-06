@@ -52,6 +52,12 @@ gh api graphql -f query='{repository(owner:"<owner>",name:"<repo>"){issue(number
 
 `issue-auditor-agent` を、**Issue 1件につきレンズごとに1回ずつ、1メッセージ内でまとめて** Task 起動します。逐次に投げると、割った意味（速さ）が消えます。1波は Issue 5件までとし、超える分は次の波へ回します。次の「外部依存の前提を調べる」で起動する `premise-checker-agent` は、その Issue の起動に数え、波の Issue の上限（5件）は変えません。
 
+**要否レンズは、`broken-window` ラベルがある Issue か、起票から3時間を過ぎた Issue にだけ起動します。** `broken-window` の無い Issue は人間が頼んだか相談して起票したもので、起票直後は要るかを人間が決めたばかりだからです。一覧から取った Issue はすべて `broken-window` なので必ず起動します。`#` 付きで指定した Issue は、次のコマンドが `true` を返すときに起動します。日付を自分で比べず、出力の真偽をそのまま使ってください。
+
+```bash
+gh issue view <番号> --json labels,createdAt --jq '(any(.labels[]; .name == "broken-window")) or ((now - (.createdAt | fromdate)) > 10800)'
+```
+
 **分割検討レンズは、`broken-window` ラベルが無い Issue にだけ起動します。** `broken-window` は小さく直す前提だからです。
 
 **写し照合レンズは、`harness` ラベルがある Issue にだけ起動します。** 写しを寄せる方針はハーネスの部品を変えるときにしか出ないからです。
