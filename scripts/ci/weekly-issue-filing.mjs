@@ -33,7 +33,8 @@ export const PARALLEL_FLOW_NOTE =
 const EMBEDDABLE_PATH_PATTERN = /^[\p{L}\p{N}._/@-]+$/u
 
 /**
- * 指定のラベルが付いた open な Issue が既にあるかを返す。起票の直後の Issue も数える。
+ * 指定のラベルが付いた open な Issue が既にあるかを返す。
+ * 起票の数秒後の Issue は数えないことがある（#2308 の数秒後の実行が #2309 を二重に起票した。ラベルはその直前に新しく作られていた）。
  *
  * @param {string} labelName ラベル名
  * @returns {boolean} あれば true
