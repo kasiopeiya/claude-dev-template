@@ -32,7 +32,7 @@ ultrathink
 起票を飛ばして一括で書く道を残さないため、入力資料から始めるときは必ずここを通る。項目は Rule で固定なので、起票に対話は要らない。
 
 1. 入力が要求テキストなら、`docs/project-context/requirements-input.md` に書き出し、以降はそのパスを入力資料のパスとして使う（記載段階1を後から Issue 番号で打ち直しても入力資料を読めるようにするため）。コミットは、記載段階1の「完了後」で台帳と一緒に行う
-2. 同じ入力資料を指す記載段階の Issue が既にあるか、`gh issue list --state all --search "<入力資料のパス> in:body"` で確かめる。あれば起票せず、見つかった Issue のうち open でブロッカーが全部 close 済みのもの（次に着手する記載段階）の番号で `/elicit-requirements <番号>` を打つよう案内して終える
+2. 同じ入力資料を指す記載段階の Issue が既にあるか、`npm run --silent search-issues -- --state all "<入力資料のパス> in:body"` で確かめる。あれば起票せず、見つかった Issue のうち open でブロッカーが全部 close 済みのもの（次に着手する記載段階）の番号で `/elicit-requirements <番号>` を打つよう案内して終える
 3. [`/link-root-issue`](../link-root-issue/SKILL.md) の SKILL.md を Read し、「ルートを決める」段にルート名「要件定義」を渡して従う（段番号のグループを決める）
 4. Rule の「記載段階」表と「項目一覧」の `記載段階` 列を Read し、記載段階の数だけ Issue を作る。書き方は [`/quick-issue`](../quick-issue/SKILL.md) の SKILL.md を Read し、**本文テンプレートの全セクション**を埋める
 
