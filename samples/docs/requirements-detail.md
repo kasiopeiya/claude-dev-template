@@ -37,12 +37,12 @@
 | AC-03 | 購入日時 | 受信時点以前の日時 | 秒まで固定14桁 | `YYYY-MM-DDThh:mm:ss`（JST） | BR-03 |
 | AC-05 | 付与ポイント | 0以上の整数。付与/利用結果の区分が `付与` 以外では0 | なし | 半角数字のみ | BR-01, BR-12 |
 | AC-09 | 失効予告の最も早い失効日 | 失効予告の対象ロットの有効期限日の翌日のうち、最も早い日 | 8桁 | `YYYY-MM-DD`（JST） | BR-03, BR-13 |
-| AC-10 | 調整ポイント | 0を除く整数。絶対値は99,999以下（マイナスは調整減算。扱いは BR-11 が定める） | 符号を除き最大5桁 | 先頭の符号と半角数字 | BR-06, BR-10, BR-11, BR-12 |
+| AC-10 | 調整ポイント | 0を除く整数。絶対値は99,999以下（マイナスは調整減算。扱いは BR-11 が定める） | 符号を除き最大5桁 | 先頭の符号と半角数字 | BR-06, BR-11, BR-12 |
 | AC-11 | 調整の理由 | 自由記述 | 200文字以内（全角・半角を区別せず1文字と数える） | 改行を含まない文字列 | BR-06 |
 | AC-15 | 手動調整の申請者 | 社内 IdP の利用者ID。店舗スタッフか運用担当 | 8桁固定 | `U`＋半角数字7桁 | BR-16 |
 | AC-16 | 手動調整の承認日時 | 同じ申請の手動調整申請（IO-06）の受信時点以後で、手動調整承認（IO-16）の受信時点以前の日時。その日付を発行日とするロットの有効期限日（BR-03）が、IO-16 の受信日以後になる | 秒まで固定14桁 | `YYYY-MM-DDThh:mm:ss`（JST） | BR-03, BR-06 |
 | AC-18 | 種別（ポイント履歴） | `付与` ／ `利用` ／ `失効` ／ `調整減算` ／ `移行` のいずれか1つ | なし | 区分値 | BR-10, BR-11 |
-| AC-22 | 利用ポイント | 0以上の整数。付与/利用結果の区分が `利用` 以外では0 | なし | 半角数字のみ | BR-04, BR-10 |
+| AC-22 | 利用ポイント | 0以上の整数。付与/利用結果の区分が `利用` 以外では0 | なし | 半角数字のみ | BR-04 |
 | AC-23 | 購入確定ID | `E`（EC）か `P`（POS）で始まる。EC/POS が発番する | 20桁固定 | `E` か `P`＋半角英数字19桁 | BR-07 |
 | AC-24 | ギフト券額 | 0以上の整数（単位は円・税抜）。3つの額（ギフト券額・送料・ポイント利用充当額）の合計は購入の税抜金額以下（EC/POS が保証する。BR-02）。無ければ0 | 最大9桁 | 半角数字のみ | BR-02 |
 | AC-25 | 送料 | 0以上の整数（単位は円・税抜）。無ければ0。合計の上限は AC-24 | 最大9桁 | 半角数字のみ | BR-02 |
@@ -733,9 +733,11 @@ flowchart TD
 flowchart TD
     start(["手動調整申請を受信"]) --> applicant{"申請者の役割が店舗スタッフか運用担当?"}
     applicant -->|ほかの役割| refuse(["申請を受け付けない"])
-    applicant -->|店舗スタッフか運用担当| approval{"この申請への最初の手動調整承認を受けた?"}
+    applicant -->|店舗スタッフか運用担当| approval{"手動調整承認を受けた?"}
     approval -->|受けていない| hold(["調整に反映せず、申請は承認前のまま"])
-    approval -->|受けた| same{"承認者が運用担当で、申請者と別の人?"}
+    approval -->|受けた| target{"承認が指す申請は受け付け済みで、まだ承認を受けていない?"}
+    target -->|違う| ignore(["承認を受け付けない"])
+    target -->|そのとおり| same{"承認者が運用担当で、申請者と別の人?"}
     same -->|違う| hold
     same -->|そのとおり| sign{"調整ポイントの符号は?"}
     sign -->|プラス| plus(["手動調整付与のロットとポイント履歴・監査証跡ができ、結果は反映"])
@@ -746,9 +748,9 @@ flowchart TD
     classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
     classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
     classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class applicant,approval,same,sign,neg decision
+    class applicant,approval,target,same,sign,neg decision
     class plus,minus result
-    class refuse,hold,reject error
+    class refuse,hold,ignore,reject error
 ```
 
 **凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝調整に反映した結果 ／ 🟥 桃＝調整に反映しない結果。
