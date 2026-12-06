@@ -15,7 +15,7 @@
 | `docs` | 要件定義書（`requirements.md` と `requirements-detail.md`）と仕分け台帳（`requirements-triage.md`） | 要件定義書の各項目の粒度・密度、台帳の1行の粒度と `行き先` の書き方 |
 | `docs/design` | 設計書（`cicd-design.md`・`infrastructure-design.md`・`iac-design.md`） | 設計書の構成と図の粒度 |
 | `docs/adr` | ADR | ADR のフル版／軽量版の書き分け |
-| `slides` | drawio のスライド（`aia-slide-sample.drawio`） | 1ページの文字量、図の型、帯とアイコンの `style` |
+| `slides` | drawio のスライド（`slide-sample.drawio`） | 1ページの文字量、図の型、帯とアイコンの `style` |
 
 テストの手本も同じ場所にある。`app/backend/test/` はアーキテクチャテスト（レイヤー境界・循環依存・凝集度）、`infra/test/` は CDK のスナップショットテストと fine-grained assertions。
 

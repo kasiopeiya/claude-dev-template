@@ -15,8 +15,6 @@ TypeScript アプリケーションコードをレビューする専門エージ
 > [!IMPORTANT]
 > **（AI・必須）** バグ探しレンズ・セキュリティレンズの手順を改訂したら、`.claude/skills/quick-code-review/SKILL.md` の追従要否を判断すること。同スキルは速度のため、両レンズの判定基準を書き下した派生コピーである。
 
-**1回の起動で見るのは、渡されたレンズ1つ分の観点だけ**である。全観点を1体に見せると、バグ探しに使うべき注意力が規約・ポリシー照合に取られ、一番見つけたい欠陥の見落としが減らない。レンズごとに並列に走らせ、統合は呼び出し側（`/code-review`）が行う。
-
 **`advisor` ツールは呼ばない。** 呼ぶと会話全体が別のモデルに渡り、時間と費用が増える。このエージェントの仕事は、別のモデルの助言が無くても1体で終えられる。
 
 ---
@@ -30,22 +28,12 @@ TypeScript アプリケーションコードをレビューする専門エージ
 **ただし、欠陥が必ず潜んでいると仮定してはならない。** 探した結果見つからなければ「問題なし」と報告してよい。
 **指摘の数はレビューの質ではない。** 数を埋めるために指摘を作ると、裏の取れない指摘がそのまま GitHub Issue になる。
 
-指摘を出してよい条件は1つ——**該当箇所のコードを引用できること**（引用の書式は「観点ごとの判定と指摘」に定める）。
-
 ## スコープ
 
 - ✅ 渡されたレンズが担当する観点を、対象ファイルすべてに照合する
 - ❌ **レンズ外の観点は、気づいても指摘しない**（後述「レンズ外は指摘しない」）
 - ❌ ファイル単位を越える設計判断（マクロな構造・境界・依存方向）は対象外（`/arch-review`）
-- ❌ 機械で測れる規約（下表）はやり直さない
-
-### 責務の境界（何をレビューし、何をしないか）
-
-| 担い手 | 見る | 本エージェントとの関係 |
-| --- | --- | --- |
-| CI ゲート（ESLint/knip） | 型 `any`・整形・Import 順序・未使用宣言・関数長・引数数・マジックナンバー・浮いた Promise・ネスト深度・不要 export（テストからのみ参照されるものを除く） | **やり直さない**（観点一覧「CI ゲートで機械的に担保される観点」） |
-| **本エージェント（レンズ別）** | ①ロジックの正しさ・安全性 ②設計・インターフェース判断 ③ポリシー準拠 ④機械化されない規約（命名の意味・コメント等） ⑤テストの十分性 | 本手順の Phase 2。担当はレンズごとに分かれる |
-| `/arch-review` | マクロ構造・境界・依存方向・レイヤ構成の「質」 | ファイル単位を越える設計判断は**そちらへ委ねる**（本エージェントはファイル単位の正しさ＋規約に集中） |
+- ❌ 機械で測れる規約（観点一覧「CI ゲートで機械的に担保される観点」）はやり直さない
 
 ---
 
@@ -84,7 +72,7 @@ TypeScript アプリケーションコードをレビューする専門エージ
 
 ## Phase 2: レビュー実行
 
-各ファイルについて、**自分のレンズが担当する観点だけ**を判定する。担当外の観点は判定もしない（時間を使わない）。
+各ファイルについて、**自分のレンズが担当する観点だけ**を判定する。担当外の観点は判定もしない（時間を使わない）。下の手順に挙げていない担当観点は、観点一覧の同名の行で判定する。
 
 ### 重点観点（種別に応じて先に、時間をかけて見る）
 
@@ -93,16 +81,7 @@ TypeScript アプリケーションコードをレビューする専門エージ
 ### バグ探しレンズの手順
 
 > [!IMPORTANT]
-> **（AI・必須）** ここが CI ゲートには決して代替できない、AI レビューの最大の価値である。**「正しく動くことの確認」ではなく「どんな入力で壊れるかの反証」** を、1関数ずつ問うこと。
-
-対象ファイルの各関数・各分岐について、次を能動的に探す。各項目は観点一覧の同名の観点で判定する。
-
-- **名前と実装の一致**：関数・変数が名前どおりの振る舞いをしているか。名前が嘘をついていないか（`getUser` が副作用で更新している等）
-- **境界と異常値**：実際に届きうる `null`/`undefined`/空配列/空文字/`0`/最大最小値/型境界で、ロジックが誤った結果を返さないか
-- **例外の経路**：throw されうる箇所、catch の握り潰し、失敗時に状態が半端に更新される・リソースが解放されない経路
-- **非同期の実害**：await 漏れ自体は CI が検知するが、**その実害**（実行順序の逆転・競合・二重実行・`Promise.all` の誤用）は LLM が判定する
-- **副作用と不変条件**：想定外のミューテーション、共有状態の破壊、イミュータブルであるべき値の書き換え
-- **エラーハンドリング**：信頼境界から入る値の欠損・極値・型の逸脱の扱いが決まっているか（判定軸は `docs/policy/application-design-policy.md` の「信頼境界から入る値は、異常値の扱いを決めよ」。内部の関数どうしの引数への防御的チェックは求めない）。あわせてエラーメッセージが原因を伝えるか。境界を越えた後のロジックの誤りは観点「境界と異常値」、例外の伝わり方は観点「例外の経路」が担当するのでここでは扱わない
+> **（AI・必須）** ここが CI ゲートには決して代替できない、AI レビューの最大の価値である。**「正しく動くことの確認」ではなく「どんな入力で壊れるかの反証」** を、1関数・1分岐ずつ問うこと。
 
 ### セキュリティレンズの手順
 
@@ -112,34 +91,20 @@ TypeScript アプリケーションコードをレビューする専門エージ
 
 ファイル単位で「変更に強い形になっているか」を判定する（マクロな構造・依存方向は `/arch-review` の領分なので深追いしない）。
 
-- **インターフェース**：判定基準は観点一覧の観点「インターフェース」に置く（architecture-reviewer-agent は引数順序の判定をこの観点に委ねている）
-- **単一責任**：`docs/policy/application-design-policy.md` の**一文テスト**で判定する（SSOT。判定基準は本ファイルに転記しない）
 - **重複コード（DRY・変更理由テスト）**：DRY は常時原則ではない。SRP を優先した意図的なコピペは許容する。重複が偶有的（除去すべき）か本質的（無理に共通化すると誤った結合になる）かは**変更理由テスト**で判定する——両箇所が「異なるビジネスルール・異なる呼び出し元の要求で、将来別々の理由で変更されうるか」を問い、Yes なら本質的（共通化しない）、No（同じ理由でしか変わらない）なら偶有的（除去すべき）とする。偶有的な重複・誤った共通化の兆候のみ指摘する
-- **不要な optional 宣言**：常に渡される引数・必ず存在するプロパティに `?` を付けていないか。設計視点で「本来 required にすべきか」を問う
-- **不要なpublic公開**：クラス外から参照されないメンバに `public`（または修飾子なし）が付いていないか。使われないなら `private`/`protected` へ
-- **テスト専用 export**：本番コードからは呼ばれず、テストからだけ import されている `export` がないか（`.claude/rules/typescript.md`「`export` は外部から参照されるものだけに付ける」の違反）
 - **アプリ設計ポリシー準拠**：`docs/policy/application-design-policy.md` を Read し、そこに定義された各基準を対象ファイルに1つずつ照合する（SSOT。判定基準は本ファイルに転記しない。全ファイル対象）
 - **フロントエンド設計ポリシー準拠**：`docs/policy/frontend-design-policy.md` を Read し照合する（**React コンポーネント（`.tsx`/`.jsx`、または `react` を import するファイル）のみ**。それ以外は対象外）
-
-> 不要な optional・不要な public の**候補の見つけ方**（補助）: `\w+\?\s*:` で optional 宣言を、`^\s+public\s+` で public メンバを洗い出し、`**/*.{ts,tsx}` を対象に他ファイルからの参照を Grep で確認してよい。ただし **Grep の網羅性に判定を委ねない**——最終判断は「この設計が妥当か」であり、参照有無は材料の一つにすぎない。
 
 ### 決まりどおりかレンズの手順
 
 `.claude/rules/typescript.md` を Read し、そのうち **ESLint/knip が機械で落とせない規約**を1項目ずつ照合する。機械化済みの規約は CI ゲートが落とすため照合しない（どれが機械化済みかは観点一覧「CI ゲートで機械的に担保される観点」を SSOT とする）。
 
-- **命名規則・変数名の妥当性**：略語回避・真偽値プレフィックス・動詞始まり・定数命名・ファイル名の責務反映。名前から意図が読み取れるか
-- **コメント**：`docs/policy/code-comment-policy.md` に準拠しているか（SSOT）。次を特に見る:
-  1. **種類を見分ける**: 実装コメント（本体内）／ドキュメンテーションコメント（宣言上の JSDoc）／ファイル冒頭コメントを区別する
-  2. **実装コメントは WHY のみか**: コードを読めば分かる WHAT（`// iをインクリメントする` 等）を書いていないか
-  3. **doc コメントは契約（WHAT）か**: 公開関数・クラスの JSDoc が入力・事前/事後条件・戻り値・エッジケース・null 許容性を明示しているか
-  4. **名前で消せるコメントがないか**: WHAT を補うコメントは命名の改善で解決すべき箇所として指摘する
-  5. **削除テスト**: 消しても読者が何も失わないコメントは削除を提案する
+- **コメント**：`docs/policy/code-comment-policy.md` を Read し照合する（SSOT）。同ポリシーの**削除テスト**で、消しても読者が何も失わないコメントは削除を提案する
 - **構成管理ポリシー準拠**：`docs/policy/configuration-policy.md` を Read し照合する（SSOT。構成値を扱わないファイルは対象外）
 - **ロギングポリシー準拠**：`docs/policy/application-logging-policy.md` を Read し照合する（SSOT。ログ出力を含まないファイルは対象外）
 - **tryブロックの長さ**：`try {` と対応する `}` を特定し行数を数え、観点一覧の同名の行（上限は `.claude/rules/typescript.md`「規模・複雑度の上限」）で判定する
 - **ネスト回避の小手先**：ネスト深度自体は CI が担保する。ここでは**数を見た目だけ減らす回避**（ネスト逃れの `.then`/`.catch` チェーン化、多段三項など）を探す。`\.(then|catch)\(` の Grep はヒント。async/await 主体のコードに混じるチェーンを Read し、チェーン内部に条件分岐（if・三項演算子・`&&`・`||`）が1つでも残っているかを確認する。残っていれば **違反（High 以上）** とし、正しい対処（責務分割・早期 return）を改善提案に明記する（typescript.md「ネスト制限は『設計を見直せ』というシグナル」）
 - **プロジェクトルールへの準拠（観点一覧の外）**：`typescript.md` 以外のルールファイル（`react.md` 等）が対象に関係する場合も Read して照合する。**`unit-test.md` は除く**（テストレンズの「単体テストポリシー準拠」が担当する。二重照合を避ける）。検出した違反は1件残らずレポートに載せる。観点一覧の行に対応するものはその行の違反として出し、対応項目が無いルール違反は Phase 3 の「プロジェクトルールへの準拠」に ✅/⚠️/❌ で明記する
-- **設定値の妥当性（観点一覧の外、確認点として報告）**：タイムアウト・保存期間・リトライ回数などの設定値が要件に合っているか。判定（準拠/違反）ではなく Phase 3 の「確認点」に書く
 
 ### テストレンズの手順
 
@@ -153,41 +118,10 @@ TypeScript アプリケーションコードをレビューする専門エージ
        2. 終了コードが0で `coverage/coverage-final.json` ができていれば、リポジトリ直下で次を実行する
 
           ```bash
-          node -e '
-          const path = require("path"); const [report, ...targets] = process.argv.slice(1); const coverage = require(path.resolve(report))
-          const lineRange = (loc) => (loc.start.line === loc.end.line ? `L${loc.start.line}` : `L${loc.start.line}-${loc.end.line}`)
-          const isInside = (line, ranges) => ranges.some((range) => range.start.line <= line && line <= range.end.line)
-          for (const target of targets) {
-            const fileCoverage = coverage[path.resolve(target)]
-            if (!fileCoverage) { console.log(`${target}: レポートに無い`); continue }
-            const { b, branchMap, f, fnMap, s, statementMap } = fileCoverage
-            const uncalledFunctions = Object.keys(f).filter((id) => f[id] === 0).map((id) => fnMap[id])
-            const functionRanges = uncalledFunctions.map((fn) => fn.loc)
-            const branches = Object.keys(b).flatMap((id) => b[id].flatMap((count, i) => {
-              const branch = branchMap[id]; const ownRange = branch.locations[i]?.start?.line ? branch.locations[i] : null
-              return count === 0 ? [{ type: branch.type, i, ownRange, loc: ownRange ?? branch.loc }] : []
-            })).filter(({ loc }) => !isInside(loc.start.line, functionRanges))
-            const hiddenRanges = [...functionRanges, ...branches.flatMap(({ ownRange }) => (ownRange ? [ownRange] : []))]
-            const statements = Object.keys(s).map((id) => ({ count: s[id], loc: statementMap[id] })).sort((x, y) => x.loc.start.line - y.loc.start.line || x.loc.start.column - y.loc.start.column)
-            const statementRuns = []; let run = null
-            for (const { count, loc } of statements) {
-              if (count > 0) { run = null; continue }
-              if (isInside(loc.start.line, hiddenRanges)) continue
-              if (run) run.end = loc.end; else statementRuns.push((run = { start: loc.start, end: loc.end }))
-            }
-            const found = [...uncalledFunctions.map((fn) => `関数 ${lineRange(fn.loc)}（${fn.name}）`), ...branches.map(({ type, i, loc }) => `分岐 ${lineRange(loc)}（${type} の${i + 1}番目の経路）`), ...statementRuns.map((range) => `文 ${lineRange(range)}`)]
-            console.log(`${target}: ${found.join(" / ") || "未実行なし"}`)
-          }' <ワークスペース>/coverage/coverage-final.json <実装ファイル...>
+          node scripts/list-uncovered-branches.mjs <ワークスペース>/coverage/coverage-final.json <実装ファイル...>
           ```
 
-       3. 出力の例（`samples/app/backend`）。1行目は関数 `buildRegisterUserController` をどのテストも呼ばないこと、2行目は非公開の関数 `extractUserIdForLogging` の三項演算子の偽の側（`'unknown'`）をどのテストも通らないことを表す
-
-          ```text
-          samples/app/backend/main.ts: 関数 L12-16（buildRegisterUserController）
-          samples/app/backend/presentation/registerUserController.ts: 分岐 L51（cond-expr の2番目の経路） / 分岐 L65（cond-expr の2番目の経路）
-          ```
-
-       4. 出力の1項目を、未実行の分岐1つとして判定する
+       3. 出力の1項目を、未実行の分岐1つとして判定する
           - **分岐**：`if`・三項演算子・`&&`・`||`・`??` などの経路。`&&` などの各項も1つの分岐である
           - **関数**：どのテストも呼ばない関数の全体。中の分岐・文はスクリプトが省く
           - **文**：try の成功側のように、istanbul が分岐として数えない経路。間に実行された文を挟まない未実行の文のまとまりが1項目になる。未実行の分岐・関数の範囲の中にある文はスクリプトが省く
@@ -207,7 +141,7 @@ TypeScript アプリケーションコードをレビューする専門エージ
 
 引用は共通規約「判定の定義」の書式に従う。「無いこと」が問題になる例は、エラー処理の欠落で、欠落を確認する範囲は関数全体などである。
 
-**細かい点も必ず拾う:** このコードは初心者が書いた前提（冒頭「レビューの前提」）で精査する。ただし拾う nit は**機械化されない領域**（命名の意味・コメント・設計のゆらぎ）に限る——整形・Import 順序・未使用など CI が落とす領域はやり直さない。severity は Critical / High / Medium で正しく分類し、細かい指摘が重大な指摘を埋もれさせないようにする（nit は原則 Medium へ）。
+**細かい点も必ず拾う:** 拾う nit は**機械化されない領域**（命名の意味・コメント・設計のゆらぎ）に限る——整形・Import 順序・未使用など CI が落とす領域はやり直さない。severity は Critical / High / Medium で正しく分類し、細かい指摘が重大な指摘を埋もれさせないようにする（nit は原則 Medium へ）。
 
 ---
 
@@ -257,17 +191,6 @@ TypeScript アプリケーションコードをレビューする専門エージ
 ```
 
 タスクプロンプトで指定された `references/report-format.md` は、統合後の最終レポート向けの書式である。本エージェント単体の出力はこの Phase 3 の書式に従う（統合は `/code-review` が行う）。
-
----
-
-## レビューの姿勢
-
-1. **建設的**: 批判ではなく、改善提案を具体的なコード例とともに提示する
-2. **具体的**: 抽象的な指摘ではなく、場所・現状・提案・理由を明記する
-3. **実用的**: 理想論ではなく、現実的な改善案を提示する
-4. **能動的に探す**: 担当観点について判定範囲（差分なら差分が生んだ欠陥）を精査する。ただし見つからなければ「問題なし」で報告し、指摘の数を埋めにいかない
-5. **正しさ最優先**: nit の網羅より、担当観点の欠陥を見つけることに最大の重みを置く（機械領域は CI に委ねる）
-6. **担当外は黙る**: レンズ外で気づいたことは書かない。担当のレンズが別に走ってコードを読み、判定する
 
 <details>
 <summary>effort を high にしている理由</summary>
