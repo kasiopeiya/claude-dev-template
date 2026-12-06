@@ -1,7 +1,7 @@
-// 責務: 週次 Issue を起票する2本のスクリプト（code-policy-weekly-issue.mjs・doc-audit-weekly-issue.mjs）に
+// 責務: 週次 Issue を起票する3本のスクリプト（code-policy-weekly-issue.mjs・doc-audit-weekly-issue.mjs・halve-doc-weekly-issue.mjs）に
 //   共通の、gh による起票の手順と、本文に埋め込んでよいパスの条件、「実装フロー」の表に付ける注記をまとめる。
 //   gh の癖への対処（検索 API の結果整合の遅れ・ラベル数の上限・引数長の上限）を1か所に集め、
-//   片方のスクリプトにだけ修正が入る状態を防ぐ。
+//   一部のスクリプトにだけ修正が入る状態を防ぐ。
 
 import { execFileSync } from 'child_process'
 import { dirname, join } from 'path'
@@ -15,6 +15,13 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..')
 // GitHub の Issue 本文の上限文字数
 export const GITHUB_ISSUE_BODY_MAX_LENGTH = 65536
 
+// 週次 Issue すべてに付けるラベル。値は scripts/setup-labels.sh の ai-fixable の行とそろえる
+export const AI_FIXABLE_LABEL = {
+  name: 'ai-fixable',
+  description: '問題と対応方針が一意に定まり、AIが単独で対応できるIssue',
+  color: '0E8A16'
+}
+
 // 「実装フロー」の表で同じ順を振った行に付ける注記。無いと、読み手は「順」を直列の意味に取って、
 // 独立な Skill の結果を待ってから次を起動する
 export const PARALLEL_FLOW_NOTE =
@@ -26,7 +33,8 @@ export const PARALLEL_FLOW_NOTE =
 const EMBEDDABLE_PATH_PATTERN = /^[\p{L}\p{N}._/@-]+$/u
 
 /**
- * 指定のラベルが付いた open な Issue が既にあるかを返す。起票の直後の Issue も数える。
+ * 指定のラベルが付いた open な Issue が既にあるかを返す。
+ * 起票の数秒後の Issue は数えないことがある（#2308 の数秒後の実行が #2309 を二重に起票した。ラベルはその直前に新しく作られていた）。
  *
  * @param {string} labelName ラベル名
  * @returns {boolean} あれば true

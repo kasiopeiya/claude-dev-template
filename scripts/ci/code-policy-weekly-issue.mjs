@@ -17,6 +17,7 @@ import { fileURLToPath } from 'url'
 
 import { TechnicalError } from '../lib/errors.mjs'
 import {
+  AI_FIXABLE_LABEL,
   GITHUB_ISSUE_BODY_MAX_LENGTH,
   PARALLEL_FLOW_NOTE,
   assertEmbeddablePaths,
@@ -29,8 +30,6 @@ import {
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
 const WEEKLY_ISSUE_LABEL = 'code-policy-weekly'
-const AI_FIXABLE_LABEL = 'ai-fixable'
-
 // レビュー対象のディレクトリ。samples/ は参照実装で AI が書き換えられないため含めない
 const TARGET_DIRECTORIES = ['app']
 
@@ -63,15 +62,11 @@ function main() {
     description: '週次のコード Policy 準拠チェック Issue',
     color: 'B60205'
   })
-  ensureLabelExists({
-    name: AI_FIXABLE_LABEL,
-    description: '問題と対応方針が一意に定まり、AIが単独で対応できるIssue',
-    color: '0E8A16'
-  })
+  ensureLabelExists(AI_FIXABLE_LABEL)
 
   const issueUrl = createIssue({
     title: WEEKLY_ISSUE_TITLE,
-    labelNames: [AI_FIXABLE_LABEL, WEEKLY_ISSUE_LABEL],
+    labelNames: [AI_FIXABLE_LABEL.name, WEEKLY_ISSUE_LABEL],
     body: buildWeeklyIssueBody(targetFiles)
   })
   console.log(issueUrl)

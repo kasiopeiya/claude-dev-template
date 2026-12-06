@@ -37,6 +37,7 @@ readonly EXCLUDE_PATHS=(
 readonly EXCLUDE_EXCEPTIONS=(
   '.github/workflows/doc-consistency-weekly.yml'
   '.github/workflows/code-policy-weekly.yml'
+  '.github/workflows/halve-doc-weekly.yml'
   '.github/workflows/close-human-review-issue.yml'
   'docs/adr/adr-template.md'
 )

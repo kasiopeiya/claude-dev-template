@@ -25,7 +25,7 @@
 
 export const ISSUE_CHECKED_LABEL = 'issue:checked'
 // 週次ワークフローが起票した Issue に付くラベル。表記は docs/policy/issue-policy.md の週次ラベルの行が正
-const WEEKLY_ISSUE_LABELS = ['doc-audit-weekly', 'code-policy-weekly']
+const WEEKLY_ISSUE_LABELS = ['doc-audit-weekly', 'code-policy-weekly', 'halve-doc-weekly']
 export const NEEDS_HUMAN_DECISION_LABEL = 'needs-human-decision'
 // 人間が方針を決める・人間が作業する Issue に付くラベルと、実装を止めるときに記録へ残す判定の言い回し。
 // 子を着手待ちに載せるかの判定も HUMAN_ONLY_LABELS を使い、人間向けのラベルが増えたときに片方だけ直る食い違いを防ぐ
