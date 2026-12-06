@@ -32,7 +32,7 @@ ultrathink
 
 ## 進め方
 
-1. **まず読んで、分析する。** 最初に毎回必ず `/past-decision-search` を Skill ツールで実行し、技術スタック（言語・クラウド・IaC・CI/CD）について過去の決定を引く。引いた決定は、続く仕分け（既に決まっている項目はどれか）に使う。次に要件定義書（`requirements.md` と `requirements-detail.md`。目的・制約・非機能）を読む。必要なら Task（`subagent_type: Explore`）で既存 docs・`docs/adr/`（既存の決定）・組織標準を調べ、「要件・制約から既に決まっている項目はどれか」「人間の判断を要する項目はどれか」を仕分ける。確定済みの項目は問い直さない（遅延もコストなので、確定済み・ドメイン本質は遅らせない）。
+1. **まず読んで、分析する。** 最初に毎回必ず `/past-decision-search` を Skill ツールで実行し、技術スタック（言語・クラウド・IaC・CI/CD）について過去の決定を引く。引いた決定は、続く仕分け（既に決まっている項目はどれか）に使う。次に要件定義書（`requirements.md` と `requirements-detail.md`。目的・制約・非機能）を読む。必要なら Task（`subagent_type: Explore`）で既存 docs・`docs/adr/`（既存の決定）・組織標準を調べ、[explain-before-asking-human](../../rule-bodies/explain-before-asking-human.md) の「問う前に仕分ける段」に従って項目を仕分ける。確定済みの項目は問い直さない（遅延もコストなので、確定済み・ドメイン本質は遅らせない）。
 2. **チェックリストを一項目ずつ潰す。** `references/foundational-decisions.md` の基盤項目を順に、決める/保留を判定しながら進める。
 3. **一度に一問。推奨案を添える。** 二択・少数択（言語・クラウド等）は `AskUserQuestion`（2〜4個、当たり前の選択肢は出さない）。人間に見せる説明は [explain-before-asking-human](../../rule-bodies/explain-before-asking-human.md) に従う。
 4. **理由と区分を必ず引き出す。** 各決定で「なぜこの案か」「却下する案は何か・なぜか」を対話で言語化する——ADR に直行するため。併せて各項目を、次の**外形的な事実**で区分する（技術的な印象で決めない。判定をAIが自分の作文で満たせないようにするため）。
@@ -54,8 +54,7 @@ ultrathink
 
    **戻ったら草案を更新する。** grill-me は候補を人間に提示する工程なので、深掘りの中で候補を提示した項目は事実として区分が「選択」に変わる。変わった区分と選定を草案に反映してから、次の「ADR を書く前に」へ進む——更新しないと、区分が古いまま ADR に凍結される。
 
-6. **コードベース・要件で分かることは問わない。** 人間の判断を要することだけを問う。
-7. **判断の北極星に照らす。** `docs/policy/refined-engineer-judgment-principles.md` に照らし、詳細の早すぎる固定（決定を遅らせる）・投機的追加（YAGNI）・不要な複雑さ（Less is more）は、ADR に凍結される前に原則名を挙げて押し返す。とくに「保留すべき詳細」を今決めようとしていないか監視する。
+6. **判断の北極星に照らす。** `docs/policy/refined-engineer-judgment-principles.md` に照らし、詳細の早すぎる固定（決定を遅らせる）・投機的追加（YAGNI）・不要な複雑さ（Less is more）は、ADR に凍結される前に原則名を挙げて押し返す。とくに「保留すべき詳細」を今決めようとしていないか監視する。
 
 ## ADR を書く前に：新しい技術要素があれば `/premise-check` を提案する
 

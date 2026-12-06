@@ -31,9 +31,9 @@ Ask for an **externally observable state** of what is being built, not a restate
 
 If the caller passed a scope or a stopping condition in the arguments (another Skill may invoke this one), adopt it as the agreed sentence as is — don't cut it down to one path — and ask neither question, nor for the reason: the caller already fixed the scope, and asking the user again only widens it.
 
-**Look up past decisions next — always.** Right after the scope is agreed (or adopted from the caller) and before the first question, run `/past-decision-search` with the Skill tool, passing the mechanisms, paths, and keywords that appear on the agreed sentence, plus those of any solution you kept out of it. When a recommendation would overturn a decision it returned, cite that decision and say why it should be overturned.
+**Look up past decisions next — always.** Right after the scope is agreed (or adopted from the caller) and before the first question, run `/past-decision-search` with the Skill tool, passing the mechanisms, paths, and keywords that appear on the agreed sentence, plus those of any solution you kept out of it.
 
-**Share the big picture next — always.** After the past-decision lookup and before the first question, Read [explain-before-asking-human](../../rule-bodies/explain-before-asking-human.md) and follow its「全体像を共有する段」: show the parts and the flow on the agreed sentence.
+**Share the big picture next — always.** After the past-decision lookup and before the first question, Read [explain-before-asking-human](../../rule-bodies/explain-before-asking-human.md) and follow its「全体像を共有する段」: show the parts and the flow on the agreed sentence. Then, still before the first question, follow its「問う前に仕分ける段」.
 
 **Default: don't ask.** A question is allowed only about an element that actually appears on the agreed sentence. Inside it, grill as relentlessly as ever. An element's error handling and edge cases count as inside it — you may ask about them, but you don't have to.
 
@@ -56,8 +56,6 @@ Back every recommendation with one fact that exists now: an issue number of a re
 Ask the questions one at a time. Every question follows `explain-before-asking-human.md`.
 
 When a question's answer can be narrowed to 3 or more concrete options, present them with the AskUserQuestion tool.
-
-If a question can be answered by exploring the codebase, explore the codebase instead.
 
 Before and during the interview, read the requirements (`docs/requirements.md` and `docs/requirements-detail.md` — the SSOT of requirements, including SLO/SLI), but never in full: they grow large, so locate the headings (`grep -n '^##' docs/requirements.md docs/requirements-detail.md`) and read only the 非機能要件 section of `docs/requirements.md` (which contains SLI/SLO) by line range, plus the specific 機能要件 / スコープ外 subsection (a feature's 機能仕様 and diagrams are in `docs/requirements-detail.md`) whenever the interview touches that feature or boundary (the YAGNI check below needs it). Also list its appendix references (`grep -n '別紙：' docs/requirements.md docs/requirements-detail.md`) and read the appendices (`docs/requirements-appendix/`) for the features and business processes the interview touches: they hold the non-binding drafts and external materials (e.g. a customer's wireframe) left as input for design. Hold each design decision against them. Surface any conflict between the proposed design and the requirements before it freezes into the plan.
 
