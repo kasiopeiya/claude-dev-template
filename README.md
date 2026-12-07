@@ -117,6 +117,7 @@ npm run format       # フォーマット
 - **`docs/requirements-appendix/`（ディレクトリ名）**：要件定義書の別紙の置き場。要件定義書 Rule の本体が置き場として名指しし、スタブ（`.claude/rules/requirements-doc.md`）の `paths` と `requirements-doc-policy.md`・`requirements-doc-review-policy.md` の `applies-to` がこのパスで読み込ませる。中の個別の別紙は自由に追加可
 - **`docs/requirements-img/`（ディレクトリ名）**：要件定義書本体に埋め込む、人間が draw.io で描いた図の置き場。`pr-review-policy.md` が人間レビューを要するパスとして、`pr-ai-triage.yml` が `needs-human-review` を付けるパスとして直接参照する
 - **`docs/project-context/requirements-triage.md`**：要件定義書の仕分け台帳。要件定義書 Rule の本体が置き場として名指しし、スタブ（`.claude/rules/requirements-doc.md`）の `paths` がこのパスで Rule を読ませる
+- **`docs/project-context/requirements-tech-candidates.md`**：有力な技術案とその制約を書く技術案メモ。`/feasibility-check`・要件定義書 Rule の本体・スタブの `paths`・`requirements-doc-policy.md` の `applies-to` が直接参照する。テンプレートには置かず、利用先で作る
 
 ### トップレベル
 
