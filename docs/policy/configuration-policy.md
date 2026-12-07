@@ -64,9 +64,9 @@ AIエージェントが、構成値を「直書きするか設定に出すか」
 ```typescript
 // config.ts — 責務: 外部構成（環境変数）を境界で読み込み・検証・型付けする唯一の場所
 function required(key: string): string {
-  const value = process.env[key]
-  if (!value) throw new Error(`Missing required config: ${key}`) // 起動時に fail-fast
-  return value
+  const configValue = process.env[key]
+  if (!configValue) throw new TechnicalError(`Missing required config: ${key}`) // 起動時に fail-fast
+  return configValue
 }
 
 const config = {
