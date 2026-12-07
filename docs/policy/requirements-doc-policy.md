@@ -14,6 +14,12 @@ hook:
 
 **AIエージェントが、要件定義書（`docs/requirements.md` と `docs/requirements-detail.md`）とその別紙を書く・レビューし、良い要件定義書とは何かを知りたいとき**に参照するドキュメント。`/elicit-requirements` での作成時に使う。**構成の書き方（How）**は [requirements-doc.md](../../.claude/rules/requirements-doc.md)（Rule）が、**レビューでだけ使う判定基準**（レビューチェックリスト・セキュリティの見方・BABOK チェックリスト）は [requirements-doc-review-policy.md](requirements-doc-review-policy.md) が定める。
 
+## 書き尽くさない——縛る事柄は絞り、縛った事柄は精密に書く
+
+**方針**：要件定義書のゴールは、振る舞いを書き尽くすことではない。顧客と合意して縛る事柄を絞り、縛ると決めた事柄は数値・計算式・境界値まで精密に書く。書かなかった場合の振る舞いは、設計・実装が決める。
+
+**理由**（#2388 の人間の指示）：「ゴールは可能な限り詳細にすることではなく、柔軟性との最適なバランスである」。詳しく書くほど、設計・実装は顧客に聞き直さずに進められる。一方、書いた行はすべて凍結され、設計で分かった事情に合わせて変えられなくなる（refined-engineer-judgment-principles「決定を遅らせる」「YAGNI」）。精密さを緩めると曖昧な要件になり、別の手戻りを生む。
+
 ## 要件定義書は読み手別の2ファイルに分ける
 
 **方針**：要件定義書を、顧客が重点的に読む `docs/requirements.md` と、設計・実装が頼りにする詳細 `docs/requirements-detail.md` の2ファイルに分ける。顧客は両方を確認して合意し、重点は `requirements.md` に置く。どの項目をどちらに置くかは、Rule `requirements-doc.md` の項目一覧が決める。「要件定義書」は2つを合わせたものを指し、1つだけを指すときはファイル名で呼ぶ。
