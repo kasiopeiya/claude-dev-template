@@ -30,7 +30,7 @@ effort: high
 - **要件定義書**：引数が無ければ `docs/requirements.md` と `docs/requirements-detail.md`。引数があればそのファイルと、同じディレクトリにあるもう片方（`requirements.md` なら `requirements-detail.md`、逆も同じ）。もう片方が無ければ、ある方だけを照合する。1つも読めなければ「要件定義書がありません: <パス>」とだけ返して終わる
 - **技術案メモ**：対象と同じディレクトリに `requirements-tech-candidates.md` があればそれを使い、無ければ `docs/project-context/requirements-tech-candidates.md` を使う。どちらも無ければ「技術案メモがありません」とだけ返して終わる
 
-技術案メモの各項目の意味は、[要件定義書 Rule の本体](../../rule-bodies/requirements-doc.md)の「技術案メモ」の節を Read して確かめる。
+技術案メモの各項目の意味は、[技術案メモの Rule](../../rules/requirements-tech-candidates.md) を Read して確かめる。
 
 ### 2. 値を全部拾う
 
