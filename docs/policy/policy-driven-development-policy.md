@@ -4,10 +4,12 @@ hook:
     [
       'docs/policy/**/*.md',
       '.claude/rules/*.md',
+      '.claude/rule-bodies/*.md',
       'eslint.config.mjs',
       '**/CLAUDE.md',
       '.claude/agents/**/*.md',
-      '.claude/skills/**/SKILL.md'
+      '.claude/skills/**/SKILL.md',
+      '.claude/skills/**/references/**/*.md'
     ]
 ---
 
@@ -89,6 +91,8 @@ AI が自分で気づけたなら、確率的な検知はその場で働いて�
 3. 選んだ後の「どう書くか・どう作るか」か → 発火点をファイルパスで言えれば Rule（名指しのパスは `paths` でなく `hook.applies-to` に書く）、行為で発火するなら Skill
 4. 独立したコンテキストで評価・実行させたいか → SubAgent
 5. どれでもない常時の立ち回りか → CLAUDE.md
+
+部品を決めたら、どのファイルに足すかを、「この記述を要らない人も、ここを開くと読むことになるか」で決める（判定の仕方は [documentation-policy](documentation-policy.md)「記述は、要る人だけが開く場所に置く（Progressive Disclosure）」）。
 
 ## 「なぜ」は自前で作らず、上位原則から引く
 
