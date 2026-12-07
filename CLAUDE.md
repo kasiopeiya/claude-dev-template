@@ -34,7 +34,7 @@
 - **短く明快に書く**：どの文章も中学生が追える構造で書く（専門用語は可）。書く前に核を一文で決め、削除テスト（消して読者が困らない語・行は消す）を当てる。基準は `docs/policy/documentation-policy.md` と `.claude/rules/document-writing.md`
 - **返事は結論から短く**：第一文で聞かれたことに答え切る（二択ならそう答える）。Skill が冒頭に別の要素を置けと指示していても、答えより先に出さない（読み手が答えを探す羽目になる）。Skill・agent・検索の出力は AI が使う材料で、返事には問いへの答えに要る分だけを載せる。作業中は、重要な発見・方向転換と、長く黙る前の「いま何をしているか」を一行で伝える
 - **SubAgent は決められた場面でだけ使う**：Skill が名指ししたときと、ユーザーが明示的に求めたときだけ
-- **編集・コミットの作業場所は、`decide-workspace` の出力に従う**：別セッションが居る元のフォルダで作業すると、別セッションの `git switch` で自分のコミットが別ブランチに乗るため。着手時（Issue 番号で頼まれたなら `move-issue-card` の直後。`decide-issue-start` と最初の Skill より前）に `npm run --silent decide-workspace` を打ち、出力の1行目に従う
+- **編集・コミットの作業場所は、`decide-workspace` の出力に従う**：空いている固定の worktree を先に使い、空きが無ければ元のフォルダで作業する。元のフォルダを共有の作業場として空けておくため。着手時（Issue 番号で頼まれたなら `move-issue-card` の直後。`decide-issue-start` と最初の Skill より前）に `npm run --silent decide-workspace` を打ち、出力の1行目に従う
 
 ## 開発フロー
 
