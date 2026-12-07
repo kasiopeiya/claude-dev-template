@@ -183,7 +183,7 @@ export class MyS3Bucket extends Construct {
 
   constructor(scope: Construct, id: string, props: MyS3BucketProps) {
     super(scope, id)
-    const bucket = new s3.Bucket(this, 'Bucket', {
+    const bucket = new s3.Bucket(this, 'Resource', {
       autoDeleteObjects: true,
       removalPolicy: props.removalPolicy ?? RemovalPolicy.DESTROY,
       encryption: s3.BucketEncryption.S3_MANAGED,
