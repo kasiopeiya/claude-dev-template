@@ -284,13 +284,11 @@ Edit または Write ツールで実装:
 ```typescript
 /**
  * S3バケットを作成
- * @param {string} bucketName - バケット名
  * @returns {s3.Bucket} - 作成されたS3バケット
  */
-private createS3Bucket(bucketName: string): s3.Bucket {
+private createS3Bucket(): s3.Bucket {
   // 1. S3バケット作成（L2 Construct使用）
   const bucket = new s3.Bucket(this, 'FrontendBucket', {
-    bucketName: bucketName,
     removalPolicy: RemovalPolicy.DESTROY,
     autoDeleteObjects: true,
   })
