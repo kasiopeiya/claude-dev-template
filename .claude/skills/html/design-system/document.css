@@ -150,6 +150,36 @@ h3 {
   margin: 36px 0 12px;
 }
 
+/* 小項目（h3 とその本文）。左の罫線と字下げで、h2 直下の本文より1段下だと示す */
+section.mb-sub {
+  border-left: 3px solid var(--mb-rule);
+  padding-left: 22px;
+  margin: 44px 0;
+}
+
+section.mb-sub > h3 {
+  margin-top: 0;
+}
+
+section.mb-sub > :last-child {
+  margin-bottom: 0;
+}
+
+/* 小項目の番号。見出しと目次の両方で使う */
+.mb-num {
+  font-family: var(--mb-font-mono);
+  font-size: 0.82em;
+  font-weight: 400;
+  color: var(--mb-muted);
+  margin-right: 0.7em;
+}
+
+@media (max-width: 1000px) {
+  section.mb-sub {
+    padding-left: 14px;
+  }
+}
+
 .mb-lede {
   margin: 16px 0 0;
   font-size: 16.5px;
