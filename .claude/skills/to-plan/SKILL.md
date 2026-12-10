@@ -79,7 +79,7 @@ Plan を書き出したら、`/check-plan` の前に、Plan の新しい技術�
 3. 新しい技術要素が無ければ、聞かずに `/check-plan <Planパス>` を実行する
 4. あれば `AskUserQuestion` で、新しい技術要素の名前を挙げて「外部の制約を調べる `/premise-check` を実行するか」を聞く。選択肢は「実行する」「実行しない」の2つ
    - 「実行しない」：`/check-plan <Planパス>` を実行する
-   - 「実行する」：`Skill` ツールで `premise-check` を呼び、引数に Plan の絶対パスを渡す。終わったら、見直す制約が選ばれたときは Plan を直し、選ばれなかったときは直さずに、続けて `/check-plan <Planパス>` を実行する。直し方が複数あり、採る技術が変わるときだけ `AskUserQuestion` で聞く。聞く前の説明は [explain-before-asking-human](../../rule-bodies/explain-before-asking-human.md) に従う
+   - 「実行する」：`Skill` ツールで `premise-check` を呼び、引数に Plan の絶対パスを渡す。終わったら、報告の「見つけた制約」を、「文書の関わる記述」が「記述なし」のものも含めて全件、Plan の `## 外部の制約` 節（無ければ「スコープ」の前に作る）に書き写す。Plan の前提とぶつかる制約があれば、Plan の該当箇所も直す。ぶつかる例：制約が「無料枠は月1,000リクエストまで」で、Plan が「1日100リクエスト送る」と書いている。ぶつからない例：「文書の関わる記述」が「記述なし」で、Plan の数値・手順と食い違わない。続けて `/check-plan <Planパス>` を実行する。直し方が複数あり、採る技術が変わるときだけ `AskUserQuestion` で聞く。聞く前の説明は [explain-before-asking-human](../../rule-bodies/explain-before-asking-human.md) に従う
 
 「実行する」で `/premise-check` の前に `/check-plan` を走らせないのは、`/check-plan` が合格すると `/to-issues` へ進む案内を必ず出し、調べる前に進む道が開くからである。
 
