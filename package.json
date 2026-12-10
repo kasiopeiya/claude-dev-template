@@ -20,6 +20,7 @@
     "auto-programmer:dashboard": "node scripts/auto-programmer/dashboard.mjs",
     "close-issues": "node scripts/close-issues.mjs",
     "claim-worktree-slot": "node scripts/claim-worktree-slot.mjs",
+    "install-worktree-dependencies": "node scripts/install-worktree-dependencies.mjs",
     "perf-report": "node scripts/perf-report.mjs",
     "perf-report-html": "node scripts/perf-report-html.mjs",
     "progress-report": "node scripts/progress-report.mjs",
