@@ -43,7 +43,7 @@ const GATE_TIMEOUT_MS = 180_000
 
 const NOT_INSTALLED_REASON = [
   'この固定の worktree には依存が入っていないので、ターン末ゲート（lint など）を走らせられません。',
-  'この worktree の中で `npm run -s claim-worktree-slot -- <いまのブランチ名>` を打って依存を入れてから終了してください。',
+  'この worktree の中で `npm run -s install-worktree-dependencies` を、Bash ツールに run_in_background: true と timeout: 7200000 を指定して打ってから終了してください。',
   '`npm ci` だけでは導入の印が書かれず、次のターン末でも差し戻されます。',
   '導入コマンドが失敗したら、その理由を人間に知らせてください。'
 ].join('\n')
