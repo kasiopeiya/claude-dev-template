@@ -15,11 +15,11 @@ allowed-tools: Bash(awk *), Bash(npm run --silent human-correction-log *)
 
 ## 人間の指摘の見比べ方とログの足し方（/quick-issue から差し込み）
 
-差し込んだ手順2の「手順1が出した各行」は、下の手順2で打つ `past` の出力を指す。
+差し込んだ `/quick-issue` の手順2にある「手順1が出した各行」は、この Skill の手順2で打つ `past` の出力を指す。
 
-!`awk '/^2\. 今回の人間の発言と/{f=1} /^3\. 同じ種類の close/{f=0} /^ログに1行足すコマンドは次のとおり/{g=1} f||g{print} e{g=0;e=0} g&&/^EOF$/{e=1}' "${CLAUDE_SKILL_DIR}/../quick-issue/SKILL.md"`
+!`awk '/^2\. 今回の人間の発言と/{f=1} /^3\. 同じ種類の close/{f=0} /^ログに1行足すコマンドは次のとおり/{g=1} f{print} g{print} e{g=0;e=0} g&&/^EOF$/{e=1}' "${CLAUDE_SKILL_DIR}/../quick-issue/SKILL.md"`
 
-**上の2つの節のどちらかの下に中身が無ければ**（空、エラー文、`[shell command execution disabled by policy]` のどれでも）、人間の指摘を含めて判定せず、`/file-broken-window-issue` も起動しない。「通す条件を読み込めなかった」と告げて止まる。
+**上の2つの節に、「ハーネスの割れ窓を通す条件」の表・見比べ方の ❌/✅ の例・`human-correction-log -- add` のコマンドのどれかが無ければ**（空、エラー文、`[shell command execution disabled by policy]` のどれでも）、人間の指摘を含めて判定せず、`/file-broken-window-issue` も起動しない。「通す条件を読み込めなかった」と告げて止まる。
 
 ## 手順
 
