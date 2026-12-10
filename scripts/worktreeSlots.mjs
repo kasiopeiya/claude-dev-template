@@ -13,7 +13,8 @@
 //   まだ作っていない番号にも置けない
 // - 依存の導入のロックだけは、その作業ツリー専用の git ディレクトリ（`.git/worktrees/<名前>`）に置く。導入は作業ツリーごとに
 //   走るので、作業ツリーのルートから置き場が1つに決まる。git が管理するディレクトリなので、未追跡のファイルにも見えない
-// - 導入の状態は、ターン末ゲート・Bash 実行前の hook・導入コマンドが同じ判定を使うので、書き写さずここに置く（Issue #2453）。
+// - 導入の状態と、導入のロックの置き場・名前と、印のファイル名は、ターン末ゲート・Bash 実行前の hook・導入コマンド
+//   （install-worktree-dependencies.mjs）が同じものを使うので、書き写さずここに置く（Issue #2453）。
 //   導入中を先に見る。導入の間は印がまだ無いので、印を先に見ると導入中が未導入に見える
 // - 導入中は、目印のファイルの有無でなく、ロックの持ち主が生きているかで決める。導入の処理が殺されて目印だけが残ると、
 //   導入中が続いてしまう
@@ -31,8 +32,8 @@ import { isLockDeadOnThisMachine } from './pidLockFile.mjs'
 const LOCK_DIRECTORY_NAME = 'worktree-slot-locks'
 // 依存の導入のロックの名前（拡張子を除く）。置き場は、その作業ツリー専用の git ディレクトリ
 const DEPENDENCY_INSTALL_LOCK_NAME = 'dependency-install'
-// 成功した npm ci の後に node_modules の中へ書く印のファイル名。claim-worktree-slot.mjs の INSTALL_STAMP_FILE_NAME と同じ値にする
-const INSTALL_STAMP_FILE_NAME = '.claim-worktree-slot-installed'
+// 成功した npm ci の後に node_modules の中へ書く印のファイル名。変えると、既存の固定の worktree が次の導入で依存をすべて入れ直す
+export const INSTALL_STAMP_FILE_NAME = '.claim-worktree-slot-installed'
 // ターン末ゲートなどの hook から同期で呼ばれる。git が応答しないときに、ターンを止め続けないための上限
 const GIT_QUERY_TIMEOUT_MS = 5000
 // git を起動する作業ディレクトリ。Windows は実行ファイルを PATH より先に作業ディレクトリから探すため、
@@ -147,6 +148,25 @@ export function resolveRealPathIfPossible(path) {
  * @throws {Error} git の問い合わせ・元のフォルダと同じ階層の読み出し・ロックファイルの読み出しに失敗したとき
  */
 export function readDependencyInstallState(worktreeRoot) {
+  const dependencyInstallLock = resolveSlotDependencyInstallLock(worktreeRoot)
+  if (dependencyInstallLock === undefined) return DEPENDENCY_INSTALL_STATE.NOT_SLOT
+  if (isDependencyInstallLockHeld(dependencyInstallLock)) {
+    return DEPENDENCY_INSTALL_STATE.INSTALLING
+  }
+  return existsSync(join(worktreeRoot, 'node_modules', INSTALL_STAMP_FILE_NAME))
+    ? DEPENDENCY_INSTALL_STATE.INSTALLED
+    : DEPENDENCY_INSTALL_STATE.NOT_INSTALLED
+}
+
+/**
+ * 固定の worktree の、依存の導入のロックの置き場と名前を返す。固定の worktree でなければ undefined を返す。
+ *
+ * @param {string} worktreeRoot 調べる作業ツリーのルート（絶対パス）
+ * @returns {{ lockDirectory: string, lockName: string } | undefined}
+ *   ロックの置き場（その作業ツリー専用の git ディレクトリ）と、拡張子を除いた名前。pidLockFile.mjs の名前付きのロックに渡せる
+ * @throws {Error} git の問い合わせ・元のフォルダと同じ階層の読み出しに失敗したとき
+ */
+export function resolveSlotDependencyInstallLock(worktreeRoot) {
   const [gitCommonDirectory, gitDirectory] = execFileSync(
     'git',
     [
@@ -170,27 +190,21 @@ export function readDependencyInstallState(worktreeRoot) {
     slots: listWorktreeSlots(gitCommonDirectory),
     workingDirectory: worktreeRoot
   })
-  if (slot === undefined) return DEPENDENCY_INSTALL_STATE.NOT_SLOT
-  if (isDependencyInstallLockHeld(gitDirectory)) return DEPENDENCY_INSTALL_STATE.INSTALLING
-  return existsSync(join(worktreeRoot, 'node_modules', INSTALL_STAMP_FILE_NAME))
-    ? DEPENDENCY_INSTALL_STATE.INSTALLED
-    : DEPENDENCY_INSTALL_STATE.NOT_INSTALLED
+  if (slot === undefined) return undefined
+  return { lockDirectory: gitDirectory, lockName: DEPENDENCY_INSTALL_LOCK_NAME }
 }
 
 /**
  * 依存の導入のロックを、生きている持ち主が持っているかを返す。
  *
- * @param {string} gitDirectory その作業ツリー専用の git ディレクトリ（導入のロックの置き場）
+ * @param {{ lockDirectory: string, lockName: string }} dependencyInstallLock ロックの置き場と、拡張子を除いた名前
  * @returns {boolean} ロックがあり、持ち主が生きていれば true
  * @throws {Error} 無い以外の理由でロックファイルを読めなかったとき
  */
-function isDependencyInstallLockHeld(gitDirectory) {
+function isDependencyInstallLockHeld({ lockDirectory, lockName }) {
   let lockFileContent
   try {
-    lockFileContent = readFileSync(
-      join(gitDirectory, `${DEPENDENCY_INSTALL_LOCK_NAME}.lock`),
-      'utf8'
-    )
+    lockFileContent = readFileSync(join(lockDirectory, `${lockName}.lock`), 'utf8')
   } catch (error) {
     if (error?.code === 'ENOENT') return false
     throw error

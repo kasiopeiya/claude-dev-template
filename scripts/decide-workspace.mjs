@@ -8,7 +8,10 @@
 //   経緯は ADR-015）。claude セッションの数は見ない。別のセッションが元のフォルダに居ても、空きが無ければ元のフォルダへ移る。
 //   別セッションの `git switch` で自分のコミットが別ブランチに乗ることがあるが、人間はそのリスクを示されたうえで、この優先順位での実装を指示した
 // - 固定の worktree の中から打ったときは、取るコマンドに任せる。中で取れなければ止まり、元のフォルダへは移らない。
-//   取るコマンドが、作業ブランチと依存も揃える
+//   取るコマンドが、作業ブランチも揃える
+// - 取るコマンドはフォアグラウンドで打ち、依存の導入（install-worktree-dependencies）は入った後にバックグラウンドで打って、
+//   終了を待たずに作業させる。npm ci に約20分かかる PC があり、導入の終了を待つと着手のたびにその間止まる（Issue #2457）。
+//   Bash ツールのバックグラウンドで打てば、終了・失敗の通知で AI が起き直す。打ち忘れ・失敗は、ターン末ゲートが未導入として差し戻す
 // - 中かは claim-worktree-slot と同じ findSlotContainingDirectory で引く。自前で比べると、シンボリックリンクや大文字・小文字の扱いが
 //   claim-worktree-slot と食い違う（Issue #2077）
 // - 元のフォルダへ移ってよいのは、取るコマンドが終了コード 3（取れる番号が無い）で終わったときだけ。作業ブランチをほかの場所が
@@ -40,14 +43,19 @@ import {
  */
 
 const CLAIM_GUIDANCE_LINES = [
-  '起動済みの subagent は起動時の作業フォルダで動き続け、途中で worktree に入ると、その Bash が隔離ガードに拒まれます。subagent を起動する前に、次の手順を終えてください',
-  '次のコマンドを、Bash ツールに run_in_background: true と timeout: 7200000 を指定して打ち、終了の通知を待ってください（npm ci に約20分かかる PC があり、フォアグラウンドの上限（10分）にも、timeout を省いたバックグラウンドの上限（10分）にも収まりません）。空きの確認、作業ブランチの切り替え、依存の導入は、このコマンドが行います',
+  '起動済みの subagent は起動時の作業フォルダで動き続け、途中で worktree に入ると、その Bash が隔離ガードに拒まれます。subagent を起動する前に、worktree に入るところまでを終えてください',
+  '次の取るコマンドを、Bash ツールでフォアグラウンドで打ってください。空きの確認と作業ブランチの切り替えを行い、すぐ worktree のパスを返します。依存は入れません',
   '  npm run -s claim-worktree-slot -- <作業ブランチ名>',
-  '成功した（終了コード 0）：出力の最後の行が worktree のパスです。そのパスに EnterWorktree（path 指定）で入って作業してください。もとから中に居るなら、入り直しません。cd ではセッションが移らず、ターン末ゲートも worktree を見ません'
+  '取るコマンドが成功した（終了コード 0）：出力の最後の行が worktree のパスです。次の順に進めてください',
+  '  1. そのパスに EnterWorktree（path 指定）で入ります。もとから中に居るなら、入り直しません。cd ではセッションが移らず、ターン末ゲートも worktree を見ません',
+  '  2. 入った worktree で、次の導入コマンドを、Bash ツールに run_in_background: true と timeout: 7200000 を指定して打ちます（npm ci に約20分かかる PC があり、timeout を省いたバックグラウンドの上限（10分）に収まりません）。通知を待たずに、読む・編集するなどの作業を進めてください',
+  '     npm run -s install-worktree-dependencies',
+  '  3. npm script・テスト・コミット・push は、導入コマンドの終了の通知を受けてから打ちます。依存が要る作業しか残っていなければ、ターンを終えて通知を待ちます',
+  '  4. 導入コマンドが失敗した（終了コード 0 以外）：出力された理由を人間に知らせ、依存が要る操作をせずに止まってください'
 ]
 
 const SWITCH_TO_WORK_BRANCH_LINES = [
-  `空きが無い（終了コード ${NO_FREE_SLOT_EXIT_CODE}）：固定の worktree がどれも空いていないので、元のフォルダで進みます。取るコマンドの出力にある、空かない理由を、人間に一行で伝えてください。編集の前に、作業ブランチ（<作業ブランチ名>）へ切り替えます。次の3つの場合のうち、当たるものを1つ打ちます`,
+  `取るコマンドが、空きが無くて終わった（終了コード ${NO_FREE_SLOT_EXIT_CODE}）：固定の worktree がどれも空いていないので、元のフォルダで進みます。取るコマンドの出力にある、空かない理由を、人間に一行で伝えてください。編集の前に、作業ブランチ（<作業ブランチ名>）へ切り替えます。次の3つの場合のうち、当たるものを1つ打ちます`,
   '  同名のローカルブランチがある（`git branch --list <作業ブランチ名>` に出る）：`git switch <作業ブランチ名>`',
   '  origin にだけある（`git ls-remote origin refs/heads/<作業ブランチ名>` に出る）：`git fetch origin <作業ブランチ名>` のあと、`git switch --track -c <作業ブランチ名> refs/remotes/origin/<作業ブランチ名>`',
   '  どちらにも無い：`git fetch origin <デフォルトブランチ名>` のあと、`git switch --no-track -c <作業ブランチ名> refs/remotes/origin/<デフォルトブランチ名>`。デフォルトブランチ名は `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name` で引きます',
@@ -55,12 +63,12 @@ const SWITCH_TO_WORK_BRANCH_LINES = [
 ]
 
 const STOP_LINES_AFTER_FALLBACK = [
-  `止まった（終了コード 0 と ${NO_FREE_SLOT_EXIT_CODE} 以外）：出力された理由を人間に知らせ、編集せずに止まってください。元のフォルダでも編集しません（作業ブランチをほかの場所が使っているときは同じブランチを開けず、そのほかの失敗は原因が分からないためです）。ほかの方法で作業場を作らないでください（例：その場で別の worktree を作る、EnterWorktree を path なしで呼ぶ）`,
+  `取るコマンドが止まった（終了コード 0 と ${NO_FREE_SLOT_EXIT_CODE} 以外）：出力された理由を人間に知らせ、編集せずに止まってください。元のフォルダでも編集しません（作業ブランチをほかの場所が使っているときは同じブランチを開けず、そのほかの失敗は原因が分からないためです）。ほかの方法で作業場を作らないでください（例：その場で別の worktree を作る、EnterWorktree を path なしで呼ぶ）`,
   '固定の worktree は、マージの後も消さずに使い回します'
 ]
 
 const STOP_LINES_WITHOUT_FALLBACK = [
-  '止まった（終了コード 0 以外）：出力された理由を人間に知らせ、編集せずに止まってください。元のフォルダでも編集しません（いまの場所から別の場所へ移ると、ブランチを2つの worktree で開けない・元の番号のロックが残るためです）。ほかの方法で作業場を作らないでください（例：その場で別の worktree を作る、EnterWorktree を path なしで呼ぶ）',
+  '取るコマンドが止まった（終了コード 0 以外）：出力された理由を人間に知らせ、編集せずに止まってください。元のフォルダでも編集しません（いまの場所から別の場所へ移ると、ブランチを2つの worktree で開けない・元の番号のロックが残るためです）。ほかの方法で作業場を作らないでください（例：その場で別の worktree を作る、EnterWorktree を path なしで呼ぶ）',
   '固定の worktree は、マージの後も消さずに使い回します'
 ]
 
@@ -86,7 +94,7 @@ function decideWorkspace() {
   const occupiedSlot = findOccupiedSlot()
   if (occupiedSlot !== undefined) {
     return buildClaimOutput({
-      reason: `${occupiedSlot.slotNumber}番の固定の worktree の中に居ます（中でも、作業ブランチと依存を揃えるために取ります）`,
+      reason: `${occupiedSlot.slotNumber}番の固定の worktree の中に居ます（中でも、作業ブランチを揃えるために取ります）`,
       canFallBackToOriginalFolder: false
     })
   }
