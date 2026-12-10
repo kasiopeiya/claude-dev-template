@@ -1,6 +1,6 @@
 // 責務: 固定の worktree（使い回す追加の作業フォルダ）の置き場の知識（番号と置き場の対応・取るときに作る番号の数・いまある番号・
 //   番号のロックの置き場と名前・ディレクトリがどの番号の中にあるか・取れる番号が無いときと、作業ブランチをほかの場所が使っている
-//   ときの終了コード）のみを担う。
+//   ときの終了コード・依存の導入のロックの置き場と名前・依存の導入の状態）のみを担う。
 //
 // 設計意図（WHY）:
 // - 取るときに作る番号は、1〜4番とする。元のフォルダと合わせて5つの作業場で足りる、という人間の判断による数（9f1a2dd）。
@@ -11,13 +11,43 @@
 //   worktree の中から使ったときに置き場がずれる
 // - ロックは git の共通ディレクトリの下に置く。worktree の中に置くと、自分のロックが未追跡のファイルに見え、
 //   まだ作っていない番号にも置けない
+// - 依存の導入のロックだけは、その作業ツリー専用の git ディレクトリ（`.git/worktrees/<名前>`）に置く。導入は作業ツリーごとに
+//   走るので、作業ツリーのルートから置き場が1つに決まる。git が管理するディレクトリなので、未追跡のファイルにも見えない
+// - 導入の状態は、ターン末ゲート・Bash 実行前の hook・導入コマンドが同じ判定を使うので、書き写さずここに置く（Issue #2453）。
+//   導入中を先に見る。導入の間は印がまだ無いので、印を先に見ると導入中が未導入に見える
+// - 導入中は、目印のファイルの有無でなく、ロックの持ち主が生きているかで決める。導入の処理が殺されて目印だけが残ると、
+//   導入中が続いてしまう
+// - 未導入は、ルートの node_modules の印が無いときだけとし、印がロックファイルより古いかは見ない。依存を足すたびに
+//   npm ci のやり直し（約20分かかる PC がある）を強いないため。ターン末ゲートが走らせる npm script もルートの依存を使う
 
-import { readdirSync, realpathSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 import { isWorkingDirectoryInside } from './liveClaudeSessions.mjs'
+import { isLockDeadOnThisMachine } from './pidLockFile.mjs'
 
 const LOCK_DIRECTORY_NAME = 'worktree-slot-locks'
+// 依存の導入のロックの名前（拡張子を除く）。置き場は、その作業ツリー専用の git ディレクトリ
+const DEPENDENCY_INSTALL_LOCK_NAME = 'dependency-install'
+// 成功した npm ci の後に node_modules の中へ書く印のファイル名。claim-worktree-slot.mjs の INSTALL_STAMP_FILE_NAME と同じ値にする
+const INSTALL_STAMP_FILE_NAME = '.claim-worktree-slot-installed'
+// ターン末ゲートなどの hook から同期で呼ばれる。git が応答しないときに、ターンを止め続けないための上限
+const GIT_QUERY_TIMEOUT_MS = 5000
+// git を起動する作業ディレクトリ。Windows は実行ファイルを PATH より先に作業ディレクトリから探すため、
+// 調べる作業ツリー（信頼できない場所でありうる）ではなく、このモジュールの置き場所に固定する
+const trustedWorkingDirectory = dirname(fileURLToPath(import.meta.url))
+
+export const DEPENDENCY_INSTALL_STATE = Object.freeze({
+  // 固定の worktree でない（元のフォルダなど）
+  NOT_SLOT: 'not-slot',
+  // 導入のロックの持ち主が生きている
+  INSTALLING: 'installing',
+  // ルートの node_modules に印が無い
+  NOT_INSTALLED: 'not-installed',
+  INSTALLED: 'installed'
+})
 
 // 取るときに作る固定の worktree の番号の数（1〜この数）。元のフォルダと合わせて5つの作業場で足りる、という人間の判断による
 export const FIXED_SLOT_COUNT = 4
@@ -107,4 +137,63 @@ export function resolveRealPathIfPossible(path) {
     // まだ作っていない番号や、フォルダを消した worktree のパスは解けないので、そのままのパスで比べる
     return path
   }
+}
+
+/**
+ * 作業ツリーの、依存の導入の状態を返す。
+ *
+ * @param {string} worktreeRoot 調べる作業ツリーのルート（絶対パス）
+ * @returns {typeof DEPENDENCY_INSTALL_STATE[keyof typeof DEPENDENCY_INSTALL_STATE]} 導入の状態
+ * @throws {Error} git の問い合わせ・元のフォルダと同じ階層の読み出し・ロックファイルの読み出しに失敗したとき
+ */
+export function readDependencyInstallState(worktreeRoot) {
+  const [gitCommonDirectory, gitDirectory] = execFileSync(
+    'git',
+    [
+      '-C',
+      worktreeRoot,
+      'rev-parse',
+      '--path-format=absolute',
+      '--git-common-dir',
+      '--absolute-git-dir'
+    ],
+    {
+      cwd: trustedWorkingDirectory,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: GIT_QUERY_TIMEOUT_MS
+    }
+  )
+    .trim()
+    .split('\n')
+  const slot = findSlotContainingDirectory({
+    slots: listWorktreeSlots(gitCommonDirectory),
+    workingDirectory: worktreeRoot
+  })
+  if (slot === undefined) return DEPENDENCY_INSTALL_STATE.NOT_SLOT
+  if (isDependencyInstallLockHeld(gitDirectory)) return DEPENDENCY_INSTALL_STATE.INSTALLING
+  return existsSync(join(worktreeRoot, 'node_modules', INSTALL_STAMP_FILE_NAME))
+    ? DEPENDENCY_INSTALL_STATE.INSTALLED
+    : DEPENDENCY_INSTALL_STATE.NOT_INSTALLED
+}
+
+/**
+ * 依存の導入のロックを、生きている持ち主が持っているかを返す。
+ *
+ * @param {string} gitDirectory その作業ツリー専用の git ディレクトリ（導入のロックの置き場）
+ * @returns {boolean} ロックがあり、持ち主が生きていれば true
+ * @throws {Error} 無い以外の理由でロックファイルを読めなかったとき
+ */
+function isDependencyInstallLockHeld(gitDirectory) {
+  let lockFileContent
+  try {
+    lockFileContent = readFileSync(
+      join(gitDirectory, `${DEPENDENCY_INSTALL_LOCK_NAME}.lock`),
+      'utf8'
+    )
+  } catch (error) {
+    if (error?.code === 'ENOENT') return false
+    throw error
+  }
+  return !isLockDeadOnThisMachine(lockFileContent)
 }
