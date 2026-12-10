@@ -19,7 +19,8 @@
 //   AI が取り返しのつかない操作を「うっかり」実行するのを止めるガードレールである。
 // - 外部状態は持たない。プロジェクトルート（削除先がプロジェクト外かの判定に要る）、デフォルト
 //   ブランチ名を引く関数（ブランチ削除のときだけ呼ぶ）、`--body-file` が指すファイルを読む関数
-//   （本文の空上書きの判定に要る）は、引数で受け取る。
+//   （本文の空上書きの判定に要る）、作業ツリーが依存を導入中かを返す関数（git の問い合わせを伴うので、
+//   npm の導入のコマンドのときだけ呼ぶ。Issue #2454）は、引数で受け取る。
 
 import { detectEmptyGhBodyOverwrite } from './emptyGhBodyOverwriteMatcher.mjs'
 import {
@@ -212,6 +213,19 @@ const RULE_GROUPS = [
     ]
   },
   {
+    category: '依存の導入の重複',
+    why: '導入中の npm ci と同じ node_modules に2本目の導入が重なり、手で打った導入は成功の印も書かない',
+    rules: [
+      {
+        label: '導入中の固定の worktree での npm ci・npm install',
+        command: 'npm',
+        detect: isInstallDuringDependencyInstall,
+        advice:
+          '導入の終了通知を待つ。人間に実行を頼む必要も無い。導入が終われば、ターン末ゲートも npm script も動く'
+      }
+    ]
+  },
+  {
     category: 'ゲートの迂回',
     why: 'このガードレール自体を無効化する',
     rules: [
@@ -242,18 +256,21 @@ const FORBIDDEN_COMMANDS = RULE_GROUPS.flatMap(({ category, why, rules }) =>
  * @param {{
  *   projectDir?: string,
  *   readDefaultBranchName?: () => string | undefined,
- *   readBodyFile?: (path: string) => string | undefined
+ *   readBodyFile?: (path: string) => string | undefined,
+ *   isDependencyInstalling?: () => boolean
  * }} [options]
  *   `projectDir` はプロジェクトルートの絶対パス（削除先がプロジェクト外かの判定に使う。既定は実行時の作業ディレクトリ）。
  *   `readDefaultBranchName` はデフォルトブランチ名を返す関数で、ブランチ削除のときだけ呼ぶ。
  *   省略したとき・undefined を返すときは、`main`・`master` だけを守る。
  *   `readBodyFile` は `--body-file` が指すファイルの中身を返す関数で、読めないときは undefined を返す。
- *   省略したときは、ファイルの中身による本文の空上書きを判定しない
+ *   省略したときは、ファイルの中身による本文の空上書きを判定しない。
+ *   `isDependencyInstalling` は作業ツリーが固定の worktree で依存を導入中なら true を返す関数で、
+ *   `npm ci`・`npm install`・`npm i` のときだけ呼ぶ。省略したときは、導入の重複を判定しない
  * @returns {string | null} 該当したルールの説明。該当しなければ null
  */
 export function detectForbiddenCommand(
   command,
-  { projectDir = process.cwd(), readDefaultBranchName, readBodyFile } = {}
+  { projectDir = process.cwd(), readDefaultBranchName, readBodyFile, isDependencyInstalling } = {}
 ) {
   if (typeof command !== 'string' || command.trim() === '') return null
 
@@ -266,7 +283,11 @@ export function detectForbiddenCommand(
   const stages = splitStatements(commandText).flatMap(splitPipeStages)
 
   for (const stage of stages) {
-    const violation = detectInStage(stage, { projectDir, readDefaultBranchName })
+    const violation = detectInStage(stage, {
+      projectDir,
+      readDefaultBranchName,
+      isDependencyInstalling
+    })
     if (violation) return violation
   }
 
@@ -379,6 +400,36 @@ function isAgentBypassInvocation(tokens) {
   if (!AGENT_CLIS.has(tokens[0])) return false
   if (tokens.some((token) => AGENT_BYPASS_FLAGS.has(token))) return true
   return findFlagValue(tokens, '--permission-mode') === 'bypassPermissions'
+}
+
+// 依存を導入する npm のサブコマンドと、npm が受け付けるその別名（`npm help ci`・`npm help install` の aliases）
+const NPM_INSTALL_SUBCOMMANDS = new Set([
+  'ci',
+  'clean-install',
+  'ic',
+  'install-clean',
+  'isntall-clean',
+  'install',
+  'i',
+  'add',
+  'in',
+  'ins',
+  'inst',
+  'insta',
+  'instal',
+  'isnt',
+  'isnta',
+  'isntal',
+  'isntall'
+])
+
+function isInstallDuringDependencyInstall(tokens, { isDependencyInstalling }) {
+  // `npm --silent ci` のようにフラグが挟まっても、最初の非フラグがサブコマンド
+  const subcommand = tokens.slice(1).find((token) => !token.startsWith('-'))
+  if (subcommand === undefined || !NPM_INSTALL_SUBCOMMANDS.has(stripQuotes(subcommand))) {
+    return false
+  }
+  return isDependencyInstalling?.() === true
 }
 
 // npm のスクリプト名と、それが実行する本体。どちらの経路で打っても同じ起動になる
@@ -546,9 +597,9 @@ function describeViolation(rule, detail) {
 }
 
 /** コマンド1段分を全ルールに掛け、最初に該当したルールの説明を返す。該当しなければ null。 */
-function detectInStage(stage, { projectDir, readDefaultBranchName }) {
+function detectInStage(stage, { projectDir, readDefaultBranchName, isDependencyInstalling }) {
   const tokens = normalizeCommandStart(tokenize(stage))
-  const context = { stage, projectDir, readDefaultBranchName }
+  const context = { stage, projectDir, readDefaultBranchName, isDependencyInstalling }
 
   for (const rule of FORBIDDEN_COMMANDS) {
     if (rule.detectWholeCommand) continue
