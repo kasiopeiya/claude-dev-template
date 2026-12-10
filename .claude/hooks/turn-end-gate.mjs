@@ -14,12 +14,21 @@
 //   （CLAUDE_PROJECT_DIR）はセッションを起動した元のフォルダのままで、EnterWorktree で
 //   worktree に入っても変わらない。置き場所で決めると、worktree の変更が検査されず素通りする。
 // - 判定できない・実行できない場合はブロックしない（fail-open）。
+// - 固定の worktree では、依存の導入の状態を先に見る。
+//   依存が無いと npm script が終了コード 127 で落ち、実行できない扱い（fail-open）にならずに、誤って差し戻すため。
+//   - 導入中は通す。AI は導入を待つためにターンを終え、バックグラウンドの終了通知で起き直し、次のターン末でゲートが走る
+//   - 未導入（印が無い）は、lint を走らせずに導入コマンドを打つよう差し戻す。打ち忘れ・失敗を文章でなく機械で拾うため
+//   - 状態を判定できないときは、今までどおりゲートを走らせる。判定の失敗で元のフォルダのゲートまで消さないため
 
 import { readFileSync } from 'node:fs'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 
+import {
+  DEPENDENCY_INSTALL_STATE,
+  readDependencyInstallState
+} from '../../scripts/worktreeSlots.mjs'
 import { findSessionWorktreeRoot } from './sessionWorktreeRoot.mjs'
 import { selectTurnEndGates } from './turnEndGateMatcher.mjs'
 
@@ -32,6 +41,13 @@ const MAX_OUTPUT_CHARS = 3000
 // ゲートが固まってもターンを永久に止めない。
 const GATE_TIMEOUT_MS = 180_000
 
+const NOT_INSTALLED_REASON = [
+  'この固定の worktree には依存が入っていないので、ターン末ゲート（lint など）を走らせられません。',
+  'この worktree の中で `npm run -s claim-worktree-slot -- <いまのブランチ名>` を打って依存を入れてから終了してください。',
+  '`npm ci` だけでは導入の印が書かれず、次のターン末でも差し戻されます。',
+  '導入コマンドが失敗したら、その理由を人間に知らせてください。'
+].join('\n')
+
 function main() {
   // Claude Code の hook 契約（外部仕様）：Stop フックはイベント情報を JSON として
   // 子プロセスの標準入力（fd 0）経由で渡す。stop_hook_active は本フック起点の継続かを示す。
@@ -41,6 +57,13 @@ function main() {
   if (input?.stop_hook_active) return
 
   const gateRoot = findSessionWorktreeRoot(input?.cwd, hookProjectRoot) ?? hookProjectRoot
+  const installState = readDependencyInstallStateOrNull(gateRoot)
+  if (installState === DEPENDENCY_INSTALL_STATE.INSTALLING) return
+  if (installState === DEPENDENCY_INSTALL_STATE.NOT_INSTALLED) {
+    process.stdout.write(JSON.stringify({ decision: 'block', reason: NOT_INSTALLED_REASON }))
+    return
+  }
+
   const failures = selectTurnEndGates(collectChangedPaths(gateRoot))
     .map((npmScript) => ({ npmScript, output: collectGateFailure(npmScript, gateRoot) }))
     .filter(({ output }) => output !== null)
@@ -53,6 +76,20 @@ function main() {
 
   // Stop フックの契約：decision: "block" にすると reason がモデルに渡り、ターンを継続する。
   process.stdout.write(JSON.stringify({ decision: 'block', reason }))
+}
+
+/**
+ * 作業ツリーの、依存の導入の状態を返す。判定できなければ null を返し、呼び出し側は今までどおりゲートを走らせる。
+ *
+ * @param {string} gateRoot 検査する作業ツリーのルート
+ * @returns {string | null} DEPENDENCY_INSTALL_STATE のどれか。判定できなければ null
+ */
+function readDependencyInstallStateOrNull(gateRoot) {
+  try {
+    return readDependencyInstallState(gateRoot)
+  } catch {
+    return null
+  }
 }
 
 /**
