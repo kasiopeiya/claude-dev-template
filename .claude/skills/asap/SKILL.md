@@ -43,7 +43,7 @@ CLAUDE.md と他の規定を、この Skill の中では次のとおり読み替
 
 - 着手時の `npm run close-issues`・`npm run prune-merged-branches-and-worktrees`・`npm run move-issue-card`。数秒で終わり、`move-issue-card` は時間を測り始める点でもある
 - 着手時の作業場所の判定（`npm run --silent decide-workspace`）
-- 本筋外の課題と人間からの指摘の `/broken-window-issue` での起票。裏で走るので本筋を待たせない
+- 本筋外の課題と人間からの指摘の `/broken-window-issue` での起票。裏で走るのは起票の本体だけで、通す条件の判定は本筋で短く済む
 - 不可逆な操作（削除・公開・本番操作）の前の確認
 - コミットから push までの手順（`/git-commit`、CLAUDE.md「Issue 作業の共通ルール」の取り込みと `gen:adr-index`）と `/pr-body`。速さに効かず、`/pr-body` が PR を待つ時間（`pipeline.yml` の PR 作成 job の timeout まで）は、急いでも縮まない
 - Issue の「対応方針」の採る案と、「今回作らないこと」。方針を決め直さない
