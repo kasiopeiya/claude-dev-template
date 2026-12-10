@@ -11,11 +11,17 @@
 //   作業ツリーで決める。CLAUDE_PROJECT_DIR は EnterWorktree の後も元のフォルダのままで、これで決めると
 //   worktree 内の絶対パスが「外」、元のフォルダ内の絶対パスが「内」と判定されるため。
 //   決められないとき（cwd が無い・git の外・別のリポジトリ）だけ CLAUDE_PROJECT_DIR に戻す。
+// - 依存の導入の状態は、#2453 の判定（scripts/worktreeSlots.mjs）を projectDir に掛けて引く。判定できなければ
+//   導入中とみなさない（fail-open）。判定の失敗で、元のフォルダの `npm install` まで止めないため。
 
 import { readFileSync, statSync } from 'node:fs'
 import { dirname, isAbsolute, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import {
+  DEPENDENCY_INSTALL_STATE,
+  readDependencyInstallState
+} from '../../scripts/worktreeSlots.mjs'
 import { detectForbiddenCommand } from './forbiddenCommandMatcher.mjs'
 import { readOriginDefaultBranchName } from './originDefaultBranch.mjs'
 import { findSessionWorktreeRoot } from './sessionWorktreeRoot.mjs'
@@ -48,6 +54,15 @@ function readBodyFile(path, sessionWorkingDirectory) {
   }
 }
 
+/** 作業ツリーが、固定の worktree で依存を導入中かを返す。判定できなければ false。 */
+function isDependencyInstalling(worktreeRoot) {
+  try {
+    return readDependencyInstallState(worktreeRoot) === DEPENDENCY_INSTALL_STATE.INSTALLING
+  } catch {
+    return false
+  }
+}
+
 function main() {
   // Claude Code の hook 契約（外部仕様）：type: "command" の PreToolUse フックは、
   // イベント情報（tool_input 等）を JSON として子プロセスの標準入力（fd 0）経由で渡す。
@@ -63,7 +78,8 @@ function main() {
   const violation = detectForbiddenCommand(command, {
     projectDir,
     readDefaultBranchName: () => readOriginDefaultBranchName(projectDir),
-    readBodyFile: (path) => readBodyFile(path, input?.cwd)
+    readBodyFile: (path) => readBodyFile(path, input?.cwd),
+    isDependencyInstalling: () => isDependencyInstalling(projectDir)
   })
   if (!violation) return
 
