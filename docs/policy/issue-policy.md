@@ -20,6 +20,7 @@ hook:
       '.claude/agents/issue-auditor-agent/*.md',
       '.claude/skills/quick-issue/**/*.md',
       '.claude/skills/broken-window-issue/**/*.md',
+      '.claude/skills/file-broken-window-issue/**/*.md',
       '.claude/skills/link-root-issue/**/*.md',
       'docs/project-context/issue-destinations.md',
       '.claude/skills/to-issues/**/*.md',
