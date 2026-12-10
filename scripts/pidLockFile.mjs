@@ -129,9 +129,9 @@ function readCurrentBootId() {
  * ロックが死んでいるかを、このマシンのいまの PID の状態と起動で決める。
  *
  * @param {string} lockFileContent ロックファイルの中身
- * @returns {boolean} 死んでいれば true
+ * @returns {boolean} 死んでいれば true（読めない中身も死んだとみなす）
  */
-function isLockDeadOnThisMachine(lockFileContent) {
+export function isLockDeadOnThisMachine(lockFileContent) {
   return isLockDead({
     lockFileContent,
     isProcessAlive,
