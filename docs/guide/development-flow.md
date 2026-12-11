@@ -39,7 +39,9 @@ stateDiagram-v2
 
 ### ポリシー駆動開発（この template 独自）
 
-AI に任せて開発スピードを上げるほど、判断はぶれ、品質は人間のレビューだけが頼りになる。速さと品質を両立させるために、**判断の基準を Policy に、品質の合否をガードレール（静的解析・テスト・メトリクス）に**先に固める——これがこの template 独自のポリシー駆動開発である。
+ポリシー駆動開発とは、正解を定義してハーネスに組み込み、AI に自律的に判断させる開発である（[スライド](policy-driven-development.drawio)）。正解とは「どう判断するか」の答えで、Policy に書く。
+
+AI が速く書いても、人間のレビューが追いつかなければ開発は速くならない。そこで、先に正解を示して指摘を減らし、PR を小さくし、重要な変更だけを人間がレビューする。
 
 ## 最初にどのパターンで始めるか
 
@@ -71,11 +73,11 @@ AI の提案が違うと思ったら、「`/grill-me` で始めて」「直接�
 4. **設計書更新（AI）**：`/design <Issue番号>` — 設計書更新→レビュー→修正までを自律実行
 5. **アプリ実装（AI）**：`/code-dev <Issue番号>` — TDD実装→コードレビュー→静的解析/単体テスト→設計書整合性チェックまでを自律実行
 6. **CDK実装（AI）**：`/cdk-dev <Issue番号>` — 実装→レビュー→静的解析/snapshotテスト/cdk synth までを自律実行（※CDKはTDD対象外）
-7. **コードレビュー（人間/AI）**：開発エディタ上で実装差分（アプリ・CDK）を確認
+7. **コードレビュー（AI）**：5・6 の Skill の中で、レビューと修正まで済む。Skill を使わずに直接編集したファイルは、`npm run --silent select-flow-skills -- <パス>` の「直接編集」に出る Skill でレビューする
 8. **コミット（人間/AI）**：`/git-commit` でコミット
 9. **push・CI（人間/AI→CI自動）**：リモートブランチに push すると CI が検査を回し、PR を自動生成する。AI の範囲はトピックブランチの作成と push までで、`gh pr create` は使わない（hook が拒否する）。AI が push したときは、続けて `/pr-body <Issue番号>` で PR のタイトルと本文を差し替える。AI が push した後は、hook が裏で CI を待ち、落ちたときだけセッションを起こして `/auto-fix-ci` で直させる。Issue はマージで閉じ、AI は push の後に閉じない。人間が push したときは、マージで Issue を閉じたいときなど本文が要るときだけでよい。dev への cdk deploy と結合テストは main へマージした後に自動実行される
-10. **Pull Requestのチェック（AI）**：`/pr-label` で変更種別と人間レビュー要否のラベルを付け、`/pr-check` でレビューを受け付けてよい前提条件（サイズ）を満たすか判定する（結果を PR にコメント）
-11. **Pull Requestのレビュー（人間）**：10 でレビューが必要と判定された場合のみ、PR の実装差分を確認する
+10. **Pull Requestのチェック（CI自動）**：CI が通ると、`pr-ai-triage` ワークフローが、人間のレビューが要る PR に `needs-human-review` ラベルを付け、レビュー用の Issue を起票する。それ以外の PR は自動でマージする
+11. **Pull Requestのレビュー（人間）**：`needs-human-review` の PR（Policy・振る舞い・CI/CD を変える PR など。条件は [pr-review-policy](../policy/pr-review-policy.md) が定める）だけ、実装差分を確認してマージする。レビュー用の Issue は、PR が閉じると自動で閉じる
 12. **PRR（AI＋人間）**：`/sre-prr [対象]` で本番投入レディネスを SRE 観点で審査し、**go / 条件付きgo / no-go** を助言する。実行は任意（本番リリース直前など条件による）
 
 このフローで Issue を起票したら、[`/link-root-issue`](../../.claude/skills/link-root-issue/SKILL.md) の手順に従って親の sub-issue にする。
@@ -118,7 +120,7 @@ Issue 番号を人間が渡して 4〜9 を回す代わりに、ボードに積�
 
 1. **カードを Ready へ動かし、担当者を付ける（人間）**：対象は `ai-fixable` が付いた open な Issue。拾うのは担当者のマシンの auto-programmer だけなので、担当者の無い Issue は誰にも拾われない。本文の「ブロッカー」に並ぶ Issue が全部 closed になるまでは拾われない。open な sub-issue を持つ親のうち、ルート直下（第2階層）の親は `tracking-issue` のカードで見分けられ、親のカードだけ動かせばよい。第3階層以下の親にはこのラベルが付かないが、そのカードを動かしても、スクリプトが子へ引き継ぐので害は無い。スクリプトは親を実装せず、子を Ready に載せて自分を担当者にする
 2. **起動する（人間）**：`npm run auto-programmer` を打つ。1件終えると次の1件へ進み、着手できる Issue が無い状態が一定の回数続くと止まる。並列に片付けたいときは、端末を分けて同じコマンドを打つ。同じマシンなら、同じ Issue を2本が拾うことはない。AI のセッションからは起動できない
-3. **実装して push する（AI）**：スクリプトが AI 専用 clone にブランチを切る。`issue:checked` の無い Issue は、先に `/issue-check` で監査する。見込み行数が WANT の線以上で割れる Issue（MUST の線以上は、割らない例外を除くすべて）は、ここで `/issue-split` が sub-issue に割る。MUST の線以上で割れない Issue は、人間判断で止める（線の値と例外は [pr-review-policy](../policy/pr-review-policy.md)「見積もりで割る線」）。それ以外は `/auto-dev <Issue番号>` を起動する。`/auto-dev` は Issue の「実装フロー（使用するSkill）」に並ぶ Skill で実装し、検証・コミット・push と、`/pr-body` による PR 本文の差し替えまで確認なしで進める。リポジトリの差分が出ない Issue（GitHub 上の操作だけで完了するもの）は、PR を作らずに `/auto-dev` が閉じる
+3. **実装して push する（AI）**：スクリプトが AI 専用 clone にブランチを切る。`issue:checked` の無い Issue は、先に `/issue-check` で監査する。見込み行数が WANT の線以上で割れる Issue（MUST の線以上は、割らない例外を除くすべて）は、ここで `/issue-split` が sub-issue に割る。MUST の線以上で割れない Issue は、人間判断で止める（線の値と例外は pr-review-policy「見積もりで割る線」）。それ以外は `/auto-dev <Issue番号>` を起動する。`/auto-dev` は Issue の「実装フロー（使用するSkill）」に並ぶ Skill で実装し、検証・コミット・push と、`/pr-body` による PR 本文の差し替えまで確認なしで進める。リポジトリの差分が出ない Issue（GitHub 上の操作だけで完了するもの）は、PR を作らずに `/auto-dev` が閉じる
 4. **CI が通るまで直す（AI）**：スクリプトが push 後の CI を待ち、落ちていれば `/auto-fix-ci` に直させる。CI の結果が出てから次の1件へ進む。CI が通った後に、先にマージされた別の PR と衝突して止まった PR は、スクリプトが次の Issue より先に `/auto-resolve-conflict` で解かせ、もう一度 CI を待つ
 5. **PR 以降は 10〜11 と同じ**：PR が Issue に紐づくとカードは In Review へ動くので、その列の PR をレビューする。自動マージされた PR の Issue は、スクリプトが次の Issue を選ぶ前に閉じる。スクリプトを止めているときも、対話の作業で AI が着手の直前に打つ `npm run close-issues` が閉じる
 
