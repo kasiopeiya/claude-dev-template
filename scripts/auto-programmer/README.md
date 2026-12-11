@@ -6,7 +6,7 @@
 
 ## 仕組み
 
-スライド [ai-driven-development-practices.drawio](../../docs/guide/ai-driven-development-practices.drawio) の、名前が `auto-programmer-` で始まるページにまとめている。
+スライド [development-flow.drawio](../../docs/guide/development-flow.drawio) の、名前が `auto-programmer-` で始まるページにまとめている。
 
 GitHub の画面では図として表示されない。clone して、draw.io のデスクトップ版か VS Code の Draw.io Integration 拡張で開く。
 
