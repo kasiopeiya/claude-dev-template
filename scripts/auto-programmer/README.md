@@ -2,11 +2,11 @@
 
 ボードの Ready に積んだ Issue を、AI が1件ずつ PR にしていくツール。自分のマシンで動かしたい人が、使い方を知るために読む。
 
-![Auto Programmer とは：Ready に積んだ Issue を、選ぶ・/issue-check・/auto-dev・CI を待つ、の順に1件ずつ PR にして回り続ける](../../docs/guide/img/ai-driven-development-practices-auto-programmer-loop.drawio.png)
+![Auto Programmer とは：Ready に積んだ Issue を、選ぶ・/issue-check・/auto-dev・CI を待つ、の順に1件ずつ PR にして回り続ける](../../docs/guide/img/development-guide-auto-programmer-loop.drawio.png)
 
 ## 仕組み
 
-スライド [development-flow.drawio](../../docs/guide/development-flow.drawio) の、名前が `auto-programmer-` で始まるページにまとめている。
+スライド [development-guide.drawio](../../docs/guide/development-guide.drawio) の、名前が `auto-programmer-` で始まるページにまとめている。
 
 GitHub の画面では図として表示されない。clone して、draw.io のデスクトップ版か VS Code の Draw.io Integration 拡張で開く。
 

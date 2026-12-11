@@ -282,7 +282,7 @@ find docs/adr -maxdepth 1 -name '[0-9][0-9][0-9]-*.md' -print -delete && npm run
 
 次を人間に伝える。
 
-- 新規に立ち上げるなら、`/elicit-requirements <入力資料のパス>` を打ち、要件定義から始める。流れは[開発フローのスライド](../../../docs/guide/development-flow.drawio)の `project-start` ページにある
+- 新規に立ち上げるなら、`/elicit-requirements <入力資料のパス>` を打ち、要件定義から始める。流れは[開発フローのスライド](../../../docs/guide/development-guide.drawio)の `project-start` ページにある
 - 要件定義書（`docs/requirements.md` と `docs/requirements-detail.md`）と設計書（`docs/design/`）は、空から書く
 - 実装は `app/`・`infra/` に書く。どちらも空なので、`samples/` の参照実装を手本にして写す（`samples/` 自体は書き換えない）
 
