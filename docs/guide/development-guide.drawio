@@ -170,7 +170,7 @@
         <mxCell id="psa-14" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="/elicit-requirements" vertex="1">
           <mxGeometry height="36" width="280" x="357" y="376" as="geometry" />
         </mxCell>
-        <mxCell id="psa-15" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=0;" value="AI が質問を重ねて書く。&lt;br&gt;8段階に分け、&lt;br&gt;段階ごとに PR にする" vertex="1">
+        <mxCell id="psa-15" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=0;" value="AI が質問を&lt;br&gt;重ねて書く" vertex="1">
           <mxGeometry height="96" width="280" x="357" y="418" as="geometry" />
         </mxCell>
         <mxCell id="psa-16" parent="psa-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="顧客の言う「解決策」を&lt;br&gt;「目的」に戻し、&lt;br&gt;「制約」を疑う" vertex="1">
@@ -200,85 +200,79 @@
         <mxCell id="psa-23" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=0;" value="顧客に全体を見せる。&lt;br&gt;合意したら凍結&lt;br&gt;（以降は変えない）" vertex="1">
           <mxGeometry height="96" width="280" x="657" y="418" as="geometry" />
         </mxCell>
-        <mxCell id="psa-24" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;fontColor=#555555;fontStyle=0;" value="/requirements-review&lt;br&gt;直した後の品質を AI が判定" vertex="1">
-          <mxGeometry height="60" width="280" x="657" y="520" as="geometry" />
-        </mxCell>
-        <mxCell id="psa-25" parent="psa-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="ここで要件を固定する。&lt;br&gt;後の工程は、すべて&lt;br&gt;この上に載る" vertex="1">
+        <mxCell id="psa-24" parent="psa-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="ここで要件を固定する。&lt;br&gt;後の工程は、すべて&lt;br&gt;この上に載る" vertex="1">
           <mxGeometry height="150" width="280" x="657" y="596" as="geometry" />
         </mxCell>
-        <mxCell id="psa-26" parent="psa-1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=16;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+        <mxCell id="psa-25" parent="psa-1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=16;fillColor=#000000;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
           <mxGeometry height="78" width="62" x="766.0" y="800" as="geometry" />
         </mxCell>
-        <mxCell id="psa-27" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=1;" value="凍結した&lt;br&gt;要件定義書" vertex="1">
+        <mxCell id="psa-26" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=1;" value="凍結した&lt;br&gt;要件定義書" vertex="1">
           <mxGeometry height="64" width="260" x="667" y="884" as="geometry" />
         </mxCell>
-        <mxCell id="psa-28" edge="1" parent="psa-1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;endSize=8;" value="">
+        <mxCell id="psa-27" edge="1" parent="psa-1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;endSize=8;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="849" y="839" as="sourcePoint" />
             <mxPoint x="1045" y="839" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="psa-29" parent="psa-1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=30;fillColor=#000000;strokeColor=#F5F5F5;strokeWidth=2;fontColor=#FFFFFF;fontSize=24;fontStyle=1;" value="4　基盤技術を決める" vertex="1">
+        <mxCell id="psa-28" parent="psa-1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=30;fillColor=#000000;strokeColor=#F5F5F5;strokeWidth=2;fontColor=#FFFFFF;fontSize=24;fontStyle=1;" value="4　基盤技術を決める" vertex="1">
           <mxGeometry height="76" width="320" x="937" y="212" as="geometry" />
         </mxCell>
-        <mxCell id="psa-30" parent="psa-1" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+        <mxCell id="psa-29" parent="psa-1" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
           <mxGeometry height="60" width="69" x="1062.5" y="312" as="geometry" />
         </mxCell>
-        <mxCell id="psa-31" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="/decide-tech-stack" vertex="1">
+        <mxCell id="psa-30" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="/decide-tech-stack" vertex="1">
           <mxGeometry height="36" width="280" x="957" y="376" as="geometry" />
         </mxCell>
-        <mxCell id="psa-32" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=0;" value="足場（CI・デプロイ）に&lt;br&gt;要る技術だけを選び、&lt;br&gt;ADR に残す" vertex="1">
+        <mxCell id="psa-31" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=0;" value="足場（CI・デプロイ）に&lt;br&gt;要る技術だけを選び、&lt;br&gt;ADR に残す" vertex="1">
           <mxGeometry height="96" width="280" x="957" y="418" as="geometry" />
         </mxCell>
-        <mxCell id="psa-33" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;fontColor=#555555;fontStyle=0;" value="/premise-check&lt;br&gt;初めて使う技術の制約を確かめる" vertex="1">
-          <mxGeometry height="60" width="280" x="957" y="520" as="geometry" />
-        </mxCell>
-        <mxCell id="psa-34" parent="psa-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="FW・DB は、&lt;br&gt;あえて決めない。&lt;br&gt;要るときまで遅らせる" vertex="1">
+        <mxCell id="psa-32" parent="psa-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="FW・DB は、&lt;br&gt;あえて決めない。&lt;br&gt;要るときまで遅らせる" vertex="1">
           <mxGeometry height="150" width="280" x="957" y="596" as="geometry" />
         </mxCell>
-        <mxCell id="psa-35" parent="psa-1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=16;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+        <mxCell id="psa-33" parent="psa-1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=16;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
           <mxGeometry height="78" width="62" x="1066.0" y="800" as="geometry" />
         </mxCell>
-        <mxCell id="psa-36" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=1;" value="技術スタック&lt;br&gt;ADR" vertex="1">
+        <mxCell id="psa-34" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=1;" value="技術スタック&lt;br&gt;ADR" vertex="1">
           <mxGeometry height="64" width="260" x="967" y="884" as="geometry" />
         </mxCell>
-        <mxCell id="psa-37" edge="1" parent="psa-1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;endSize=8;" value="">
+        <mxCell id="psa-35" edge="1" parent="psa-1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=2;strokeColor=#666666;endSize=8;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1149" y="839" as="sourcePoint" />
             <mxPoint x="1345" y="839" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="psa-38" parent="psa-1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=30;fillColor=#000000;strokeColor=#F5F5F5;strokeWidth=2;fontColor=#FFFFFF;fontSize=24;fontStyle=1;" value="5　起点Issue を作る" vertex="1">
+        <mxCell id="psa-36" parent="psa-1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=30;fillColor=#000000;strokeColor=#F5F5F5;strokeWidth=2;fontColor=#FFFFFF;fontSize=24;fontStyle=1;" value="5　起点Issue を作る" vertex="1">
           <mxGeometry height="76" width="320" x="1237" y="212" as="geometry" />
         </mxCell>
-        <mxCell id="psa-39" parent="psa-1" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+        <mxCell id="psa-37" parent="psa-1" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
           <mxGeometry height="60" width="69" x="1362.5" y="312" as="geometry" />
         </mxCell>
-        <mxCell id="psa-40" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="/seed-issues" vertex="1">
+        <mxCell id="psa-38" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="/seed-issues" vertex="1">
           <mxGeometry height="36" width="280" x="1257" y="376" as="geometry" />
         </mxCell>
-        <mxCell id="psa-41" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=0;" value="起点Issue（最初に作る&lt;br&gt;親Issue）を、&lt;br&gt;依存順に起票する" vertex="1">
+        <mxCell id="psa-39" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=0;" value="起点Issue（最初に作る&lt;br&gt;親Issue）を、&lt;br&gt;依存順に起票する" vertex="1">
           <mxGeometry height="96" width="280" x="1257" y="418" as="geometry" />
         </mxCell>
-        <mxCell id="psa-42" parent="psa-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="最初に通す曳光弾&lt;br&gt;（入口から出口まで動く&lt;br&gt;薄い1経路）を選ぶ" vertex="1">
+        <mxCell id="psa-40" parent="psa-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="最初に通す曳光弾&lt;br&gt;（入口から出口まで動く&lt;br&gt;薄い1経路）を選ぶ" vertex="1">
           <mxGeometry height="150" width="280" x="1257" y="596" as="geometry" />
         </mxCell>
-        <mxCell id="psa-43" parent="psa-1" style="sketch=0;outlineConnect=0;gradientColor=none;fillColor=#666666;strokeColor=none;dashed=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="" vertex="1">
+        <mxCell id="psa-41" parent="psa-1" style="sketch=0;outlineConnect=0;gradientColor=none;fillColor=#666666;strokeColor=none;dashed=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="" vertex="1">
           <mxGeometry height="78" width="60.1" x="1366.95" y="800" as="geometry" />
         </mxCell>
-        <mxCell id="psa-44" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=1;" value="起点Issue" vertex="1">
+        <mxCell id="psa-42" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=22;fontColor=#000000;fontStyle=1;" value="起点Issue" vertex="1">
           <mxGeometry height="64" width="260" x="1267" y="884" as="geometry" />
         </mxCell>
-        <mxCell id="psa-45" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontColor=#555555;fontStyle=0;" value="できるもの" vertex="1">
+        <mxCell id="psa-43" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontColor=#555555;fontStyle=0;" value="できるもの" vertex="1">
           <mxGeometry height="30" width="200" x="37" y="760" as="geometry" />
         </mxCell>
-        <mxCell id="psa-46" edge="1" parent="psa-1" style="endArrow=none;html=1;rounded=0;strokeWidth=1;strokeColor=#BBBBBB;" value="">
+        <mxCell id="psa-44" edge="1" parent="psa-1" style="endArrow=none;html=1;rounded=0;strokeWidth=1;strokeColor=#BBBBBB;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="150" y="775" as="sourcePoint" />
             <mxPoint x="1557" y="775" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="psa-47" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=28;fontColor=#000000;fontStyle=0;" value="起点Issue は1つずつ仕様を詰め、割ってから実装する（次ページから）" vertex="1">
+        <mxCell id="psa-45" parent="psa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=28;fontColor=#000000;fontStyle=0;" value="起点Issue は1つずつ仕様を詰め、割ってから実装する（次ページから）" vertex="1">
           <mxGeometry height="50" width="1520" x="37" y="1010" as="geometry" />
         </mxCell>
       </root>
@@ -755,7 +749,7 @@
         <mxCell id="psc2-44" parent="psc2-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=24;fontColor=#000000;fontStyle=1;" value="人間の作業" vertex="1">
           <mxGeometry height="40" width="440" x="1097" y="574" as="geometry" />
         </mxCell>
-        <mxCell id="psc2-45" parent="psc2-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=24;fontColor=#000000;fontStyle=0;" value="顧客に全体を見せ、合意を取る。&lt;br&gt;&lt;font color=&quot;#555555&quot;&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;指摘は直し、/requirements-review で&lt;br&gt;品質を AI に判定し直させる&lt;/span&gt;&lt;/font&gt;" vertex="1">
+        <mxCell id="psc2-45" parent="psc2-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=24;fontColor=#000000;fontStyle=0;" value="顧客に全体を見せ、合意を取る" vertex="1">
           <mxGeometry height="130" width="420" x="1107" y="620" as="geometry" />
         </mxCell>
         <mxCell id="psc2-46" parent="psc2-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=26;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="合意したら凍結。&lt;br&gt;ここから先、要件は変えない" vertex="1">
@@ -785,10 +779,10 @@
           <mxGeometry height="64" width="740" x="817" y="212" as="geometry" />
         </mxCell>
         <mxCell id="psc3-6" parent="psc3-1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#FFFFFF;fontColor=#000000;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="" vertex="1">
-          <mxGeometry height="850" width="740" x="37" y="290" as="geometry" />
+          <mxGeometry height="720" width="740" x="37" y="290" as="geometry" />
         </mxCell>
         <mxCell id="psc3-7" parent="psc3-1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#FFFFFF;fontColor=#000000;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="" vertex="1">
-          <mxGeometry height="850" width="740" x="817" y="290" as="geometry" />
+          <mxGeometry height="720" width="740" x="817" y="290" as="geometry" />
         </mxCell>
         <mxCell id="psc3-8" parent="psc3-1" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
           <mxGeometry height="56" width="65" x="74.5" y="312" as="geometry" />
@@ -829,80 +823,71 @@
         <mxCell id="psc3-18" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=20;fontColor=#555555;fontStyle=0;" value="要る Issue が来たときに選ぶ" vertex="1">
           <mxGeometry height="36" width="340" x="412" y="870" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-19" parent="psc3-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=22;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="&lt;b&gt;/premise-check&lt;/b&gt;&lt;br&gt;初めて使う技術は、申請・上限などの制約を&lt;br&gt;一次資料で確かめてから決める" vertex="1">
-          <mxGeometry height="150" width="660" x="77" y="950" as="geometry" />
-        </mxCell>
-        <mxCell id="psc3-20" parent="psc3-1" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
+        <mxCell id="psc3-19" parent="psc3-1" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;" value="" vertex="1">
           <mxGeometry height="56" width="65" x="854.5" y="312" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-21" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontColor=#000000;fontStyle=1;" value="/seed-issues" vertex="1">
+        <mxCell id="psc3-20" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontColor=#000000;fontStyle=1;" value="/seed-issues" vertex="1">
           <mxGeometry height="36" width="400" x="937" y="308" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-22" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontColor=#555555;fontStyle=0;" value="要件定義書と ADR から、起点Issue を依存順に起票する" vertex="1">
+        <mxCell id="psc3-21" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontColor=#555555;fontStyle=0;" value="要件定義書と ADR から、起点Issue を依存順に起票する" vertex="1">
           <mxGeometry height="32" width="600" x="937" y="344" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-23" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=0;" value="起点Issue ＝ 要件定義書から最初に作る親Issue" vertex="1">
-          <mxGeometry height="36" width="660" x="857" y="410" as="geometry" />
-        </mxCell>
-        <mxCell id="psc3-24" parent="psc3-1" style="sketch=0;outlineConnect=0;gradientColor=none;fillColor=#666666;strokeColor=none;dashed=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="" vertex="1">
+        <mxCell id="psc3-22" parent="psc3-1" style="sketch=0;outlineConnect=0;gradientColor=none;fillColor=#666666;strokeColor=none;dashed=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="" vertex="1">
           <mxGeometry height="84" width="64.8" x="884.6" y="500" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-25" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="全体構造設計" vertex="1">
+        <mxCell id="psc3-23" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="全体構造設計" vertex="1">
           <mxGeometry height="34" width="180" x="827" y="592" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-26" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;fontColor=#555555;fontStyle=0;" value="境界の置き方を&lt;br&gt;決める" vertex="1">
+        <mxCell id="psc3-24" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;fontColor=#555555;fontStyle=0;" value="境界の置き方を&lt;br&gt;決める" vertex="1">
           <mxGeometry height="60" width="180" x="827" y="626" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-27" edge="1" parent="psc3-1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=3;strokeColor=#000000;endSize=8;" value="">
+        <mxCell id="psc3-25" edge="1" parent="psc3-1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=3;strokeColor=#000000;endSize=8;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="961" y="552" as="sourcePoint" />
             <mxPoint x="1053" y="572" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="psc3-28" parent="psc3-1" style="sketch=0;outlineConnect=0;gradientColor=none;fillColor=#666666;strokeColor=none;dashed=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="" vertex="1">
+        <mxCell id="psc3-26" parent="psc3-1" style="sketch=0;outlineConnect=0;gradientColor=none;fillColor=#666666;strokeColor=none;dashed=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="" vertex="1">
           <mxGeometry height="84" width="64.8" x="1064.6" y="540" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-29" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="足場" vertex="1">
+        <mxCell id="psc3-27" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="足場" vertex="1">
           <mxGeometry height="34" width="180" x="1007" y="632" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-30" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;fontColor=#555555;fontStyle=0;" value="CI・デプロイの&lt;br&gt;経路を組む" vertex="1">
+        <mxCell id="psc3-28" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;fontColor=#555555;fontStyle=0;" value="CI・デプロイの&lt;br&gt;経路を組む" vertex="1">
           <mxGeometry height="60" width="180" x="1007" y="666" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-31" edge="1" parent="psc3-1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=3;strokeColor=#000000;endSize=8;" value="">
+        <mxCell id="psc3-29" edge="1" parent="psc3-1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=3;strokeColor=#000000;endSize=8;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1141" y="592" as="sourcePoint" />
             <mxPoint x="1233" y="612" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="psc3-32" parent="psc3-1" style="sketch=0;outlineConnect=0;gradientColor=none;fillColor=#000000;strokeColor=none;dashed=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="" vertex="1">
+        <mxCell id="psc3-30" parent="psc3-1" style="sketch=0;outlineConnect=0;gradientColor=none;fillColor=#000000;strokeColor=none;dashed=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="" vertex="1">
           <mxGeometry height="84" width="64.8" x="1244.6" y="580" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-33" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="曳光弾" vertex="1">
+        <mxCell id="psc3-31" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="曳光弾" vertex="1">
           <mxGeometry height="34" width="180" x="1187" y="672" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-34" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;fontColor=#555555;fontStyle=0;" value="入口から出口まで&lt;br&gt;動く薄い1経路" vertex="1">
+        <mxCell id="psc3-32" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;fontColor=#555555;fontStyle=0;" value="入口から出口まで&lt;br&gt;動く薄い1経路" vertex="1">
           <mxGeometry height="60" width="180" x="1187" y="706" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-35" edge="1" parent="psc3-1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=3;strokeColor=#000000;endSize=8;" value="">
+        <mxCell id="psc3-33" edge="1" parent="psc3-1" style="endArrow=block;endFill=1;html=1;rounded=0;strokeWidth=3;strokeColor=#000000;endSize=8;" value="">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1321" y="632" as="sourcePoint" />
             <mxPoint x="1413" y="652" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="psc3-36" parent="psc3-1" style="sketch=0;outlineConnect=0;gradientColor=none;fillColor=#666666;strokeColor=none;dashed=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="" vertex="1">
+        <mxCell id="psc3-34" parent="psc3-1" style="sketch=0;outlineConnect=0;gradientColor=none;fillColor=#666666;strokeColor=none;dashed=0;html=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="" vertex="1">
           <mxGeometry height="84" width="64.8" x="1424.6" y="620" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-37" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="機能" vertex="1">
+        <mxCell id="psc3-35" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontColor=#000000;fontStyle=1;" value="機能" vertex="1">
           <mxGeometry height="34" width="180" x="1367" y="712" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-38" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;fontColor=#555555;fontStyle=0;" value="曳光弾に&lt;br&gt;肉付けする" vertex="1">
+        <mxCell id="psc3-36" parent="psc3-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=18;fontColor=#555555;fontStyle=0;" value="曳光弾に&lt;br&gt;肉付けする" vertex="1">
           <mxGeometry height="60" width="180" x="1367" y="746" as="geometry" />
         </mxCell>
-        <mxCell id="psc3-39" parent="psc3-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="最初に通す経路（曳光弾）を、ここで選ぶ" vertex="1">
+        <mxCell id="psc3-37" parent="psc3-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="最初に通す経路（曳光弾）を、ここで選ぶ" vertex="1">
           <mxGeometry height="110" width="660" x="857" y="870" as="geometry" />
-        </mxCell>
-        <mxCell id="psc3-40" parent="psc3-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=0;fillColor=#E6E4DD;fontColor=#000000;fontSize=24;fontStyle=0;align=center;verticalAlign=middle;spacing=12;" value="起点Issue は親。1つずつ仕様を詰め、&lt;br&gt;割ってから実装する（次ページから）" vertex="1">
-          <mxGeometry height="110" width="660" x="857" y="1000" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
