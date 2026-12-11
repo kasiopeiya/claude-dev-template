@@ -64,7 +64,7 @@ disable-model-invocation: true
    - **失敗した**：gh が無い・未認証・origin が無い・`TEMPLATE_URL` を引けない、のどれか。エラーを見せ、人間の手作業として扱う（gh を入れる・`gh auth login` する・自分のリポジトリを origin に足す・`scripts/sync-template.sh` の `readonly TEMPLATE_URL='…'` の行をテンプレートの形に戻す）。認証は `gh auth status` で確かめない（どれか1つのホストのトークンが切れているだけで失敗する）。zip を展開しただけで、まだ git リポジトリでなければ、`git init -b main` して全ファイルをコミットし、自分の GitHub リポジトリを origin に足して `main` を push するよう案内する
    - **2行が同じ**：テンプレート本体のリポジトリである。何もせずに止め、自分のリポジトリを作って origin をそこへ向けてから流し直すよう案内する
 
-2. `node_modules` が無ければ `npm ci` を流す。「テンプレートの ADR を消す」の `npm run gen:adr-index` と、コミット時の git hook が prettier を使う
+2. `node_modules` が無いか、`git config core.hooksPath` が `.githooks` でなければ、`npm ci` を流す。「テンプレートの ADR を消す」の `npm run gen:adr-index` と、コミット時の git hook が prettier を使う。`core.hooksPath` も見るのは、git リポジトリにする前の `npm install` が途中で失敗し、`node_modules` だけが残って git hook が入らないためである
 
 ### ラベルを作る
 
