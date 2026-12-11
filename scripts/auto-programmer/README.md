@@ -10,17 +10,6 @@
 
 GitHub の画面では図として表示されない。clone して、draw.io のデスクトップ版か VS Code の Draw.io Integration 拡張で開く。
 
-## 準備
-
-初めて使うときだけ行う。
-
-1. リポジトリを設定する。ルートの [README](../../README.md) の「セットアップ」を、チームの誰かが1回済ませればよい
-2. 自分のマシンで、ボードを操作する権限を `gh` に足す
-
-   ```bash
-   gh auth refresh -s project
-   ```
-
 ## 使い方
 
 ### Issue を Ready に積む
