@@ -115,4 +115,4 @@ ultrathink
 
 ## 完了後
 
-初期技術スタックADRが決まれば、足場（静的解析・CI・デプロイ）と最初の曳光弾を組める。次は起点Issue を作る（`docs/guide/new-development-guide.md`「起票する起点Issue」）。後で個別の選択を変えるときは、この ADR を直接書き換えず、その変更だけを扱う supersede ADR を新規に起こす。
+初期技術スタックADRが決まれば、足場（静的解析・CI・デプロイ）と最初の曳光弾を組める。次は起点Issue を作るので、人間に `/seed-issues <requirements.md のパス>` を打つよう案内する。後で個別の選択を変えるときは、この ADR を直接書き換えず、その変更だけを扱う supersede ADR を新規に起こす。
