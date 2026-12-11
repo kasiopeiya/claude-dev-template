@@ -1,0 +1,66 @@
+# 責務: 手動で起動されたときに、このテンプレートの zip を作り、新しい Release に添付する。
+#   配る相手に元のリポジトリを知らせないため、zip にはリポジトリの情報（持ち主名・リポジトリ名・コミット ID）を入れない。
+#   GitHub が Release に自動で付ける「Source code」にはその情報が残り、付けるのを止められない。配るのは添付した zip だけである。
+
+name: release-template
+run-name: release-template
+
+on:
+  workflow_dispatch: {}
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release-template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      # gh release create に必要
+      contents: write
+    env:
+      PACKAGE_NAME: policy-driven-development-template
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      # git archive に zip を作らせないのは、zip のコメント欄にコミット ID が入るため。
+      # 除くのは、元のリポジトリから更新を取り込む sync-template.sh と、受け取った側では使わないこのワークフロー。
+      - name: Collect the files to distribute
+        run: |
+          mkdir "$RUNNER_TEMP/$PACKAGE_NAME"
+          git archive --format=tar HEAD -- . \
+            ':!scripts/sync-template.sh' \
+            ':!.github/workflows/release-template.yml' |
+            tar -x -C "$RUNNER_TEMP/$PACKAGE_NAME"
+
+      - name: Replace the repository identity and create the zip
+        working-directory: ${{ runner.temp }}
+        run: |
+          owner=$GITHUB_REPOSITORY_OWNER
+          repository=${GITHUB_REPOSITORY#*/}
+
+          grep -rlIF --null -e "$owner" -e "$repository" "$PACKAGE_NAME" |
+            xargs -0 sed -i -e "s/$owner/your-organization/g" -e "s/$repository/your-repository/g"
+
+          # 配った zip は取り戻せない。置き換えで拾えない所（大文字小文字の違い・バイナリ・ファイル名）に
+          # 残っていたら、公開する前に止める。
+          if grep -rliF -e "$owner" -e "$repository" "$PACKAGE_NAME" ||
+            find "$PACKAGE_NAME" | grep -iF -e "$owner" -e "$repository"; then
+            echo "::error::上のファイルに、持ち主名かリポジトリ名が残っています"
+            exit 1
+          fi
+
+          zip -qr "$PACKAGE_NAME.zip" "$PACKAGE_NAME"
+
+      - name: Create a release with the zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="template-$(TZ=Asia/Tokyo date +%Y%m%d)-$GITHUB_RUN_NUMBER"
+          gh release create "$tag" "$RUNNER_TEMP/$PACKAGE_NAME.zip" \
+            --target "$GITHUB_SHA" \
+            --title "$tag" \
+            --notes "配布には $PACKAGE_NAME.zip を使う。Source code (zip / tar.gz) には元のリポジトリの情報が残るので配らない。"
