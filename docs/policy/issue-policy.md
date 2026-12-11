@@ -45,14 +45,13 @@ hook:
       '.claude/skills/requirements-review/**/*.md',
       '.claude/skills/elicit-requirements/SKILL.md',
       '.claude/skills/seed-issues/**/*.md',
-      'docs/policy/review-subagent-lens-policy.md',
-      'docs/guide/development-flow.md'
+      'docs/policy/review-subagent-lens-policy.md'
     ]
 ---
 
 # Issue ポリシー（起票時のラベル・階層・ルート）
 
-AIエージェントが、Issue を起票する・Issue の親を決める・ラベルや Issue の親子の規則を説明する文書を書くときに参照する。Issue のラベル・ボード Status・階層の立場は、このポリシーと [issue-lifecycle-policy](issue-lifecycle-policy.md) の2本だけが持ち、同じ規定を両方に書かない。起票で使う規定（付けるラベルと条件・階層・ルート）はこちらが、起票した後に使う規定（ラベルの移し先・`needs-human-check`・ボードの Status・`tracking-issue` を重ねる理由）は issue-lifecycle-policy が持つ。Skill・SubAgent・Policy は条件の文を書き写さず、条件の名前（例：「不可逆・外部に出る」）とこのポリシーの節名で参照する。
+AIエージェントが、Issue を起票する・Issue の親を決める・ラベルや Issue の親子の規則を説明する文書を書くときに参照する。Issue のラベル・ボード Status・階層の立場は、このポリシーと [issue-lifecycle-policy](issue-lifecycle-policy.md) の2本だけが持ち、同じ規定を両方に書かない。起票で使う規定（付けるラベルと条件・階層・ルート）はこちらが、起票した後に使う規定（ラベルの移し先・`needs-human-check`・ボードの Status・`tracking-issue` を重ねる理由・セッションのモデルの選び方）は issue-lifecycle-policy が持つ。Skill・SubAgent・Policy は条件の文を書き写さず、条件の名前（例：「不可逆・外部に出る」）とこのポリシーの節名で参照する。
 
 置き場が Skill やガイドに散ると、変えるたびにどこを直せば全体が変わるのか分からなくなり、直し漏れで判断が食い違う（#996）。一方、起票は Issue を作るたびに走り、そのたびにこのポリシーを全文で読む。起票で使わない規定まで読ませないために、使う時点で2本に分けた（#2211）。#996 が防いだのは Skill やガイドへの散らばりで、2本のポリシーに重ならず分けることはその理由を崩さない。階層の立場は #1055 の決定どおり、このポリシーに残す。
 
@@ -116,7 +115,7 @@ PR に付く `needs-human-review` などのラベルの意味は `pr-review-poli
 
 ## `opus` を付ける条件
 
-`opus` の無い Issue は既定のモデルで回す。印は1つで足りるので、`sonnet`・`haiku` のラベルは作らない。人間はこのラベルを見て、セッションのモデルを選ぶ（選び方は [development-flow](../guide/development-flow.md)「フェーズごとにどのモデルで回すか」）。
+`opus` の無い Issue は既定のモデルで回す。印は1つで足りるので、`sonnet`・`haiku` のラベルは作らない。人間はこのラベルを見て、セッションのモデルを選ぶ（選び方は issue-lifecycle-policy「フェーズごとにどのモデルで回すか」）。
 
 次のどれかに当たる Issue に付ける。
 

@@ -37,7 +37,7 @@
 
 ## 開発フロー
 
-仕様駆動で開発する（`docs/guide/development-flow.md`）。
+仕様駆動で開発する。
 
 > [!IMPORTANT]
 > **（AI・必須）** **issue番号だけで開発フローを自動追従する**：「issue 111 対応して」と番号だけ渡されたら、`gh issue view 111` の「実装フロー（使用するSkill）」の Skill を記載順に実行する。同セクションが無ければ `npm run --silent select-flow-skills -- <変更するパス>` の出力で決める。実装フローの Skill が終わったら、コミット・push・`/pr-body` まで確認せずに進める。

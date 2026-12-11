@@ -5,7 +5,7 @@ description: grill-me の対話や事前調査の結果を Plan ファイルに�
 
 # To Plan
 
-`/grill-me` の対話・Plan モードでの調査結果を、後続の `/check-plan` → `/to-issues` に渡せる **Plan ファイル** に構造化して書き出す。開発フロー（`docs/guide/development-flow.md`）の「Plan作成＋チェック」工程に対応する。
+`/grill-me` の対話・Plan モードでの調査結果を、後続の `/check-plan` → `/to-issues` に渡せる **Plan ファイル** に構造化して書き出す。
 
 ## 出力先
 
@@ -13,7 +13,7 @@ description: grill-me の対話や事前調査の結果を Plan ファイルに�
 
 - ディレクトリが無ければ作成する。
 - `<slug>` はトピックを表すケバブケース（例: `oauth-session-revocation`）。
-- 起点 Issue（フロー0）が会話に登場している場合は `<issue番号>-<slug>.md`（例: `42-oauth-session-revocation.md`）。
+- 起点 Issue が会話に登場している場合は `<issue番号>-<slug>.md`（例: `42-oauth-session-revocation.md`）。
 
 ## 貫く原則：コールドスタート再現性
 
