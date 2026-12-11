@@ -12,7 +12,7 @@ AI が主体で開発を進めるためのリポジトリテンプレート。�
 
 スライド [ai-driven-development-practices.drawio](docs/guide/ai-driven-development-practices.drawio) にまとめている。
 
-どちらのスライドも、GitHub の画面では図として表示されない。clone して、draw.io のデスクトップ版か VS Code の Draw.io Integration 拡張で開く。
+スライド（`.drawio`）は、GitHub の画面では図として表示されない。clone して、draw.io のデスクトップ版か VS Code の Draw.io Integration 拡張で開く。
 
 ## 前提と制約
 
@@ -32,6 +32,6 @@ AI が主体で開発を進めるためのリポジトリテンプレート。�
 
 ## ガイド
 
-- [開発フローガイド](docs/guide/development-flow.md)：1つの Issue を、設計から CI までどう進めるか
+- [開発フローのスライド](docs/guide/development-flow.drawio)：計画からマージまで、開発をどう進めるか
 - [新規開発ガイド](docs/guide/new-development-guide.md)：新しいシステムを、要件定義書からどの順で作り始めるか
 - [Policy Hub](docs/policy-hub.md)：判断の種類ごとに、どの Policy があるか
