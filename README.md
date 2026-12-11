@@ -2,15 +2,15 @@
 
 AI が主体で開発を進めるためのリポジトリテンプレート。このテンプレートを自分のプロジェクトの土台にしようとしている人が、考え方と始め方を掴むために読む。
 
-![ポリシー駆動開発とは：Policy を中心に、Rule・ガードレール・hooks・Skill・SubAgent・CLAUDE.md でハーネスを組む](docs/guide/img/policy-driven-development-pdd.drawio.png)
+![ポリシー駆動開発とは：Policy を中心に、Rule・ガードレール・hooks・Skill・SubAgent・CLAUDE.md でハーネスを組む](docs/guide/img/policy-driven-development-guide-pdd.drawio.png)
 
 ## ポリシー駆動開発とハーネスの設計思想
 
-スライド [policy-driven-development.drawio](docs/guide/policy-driven-development.drawio) にまとめている。上の図はその1ページである。
+スライド [policy-driven-development-guide.drawio](docs/guide/policy-driven-development-guide.drawio) にまとめている。上の図はその1ページである。
 
 ## ハーネスの工夫点
 
-スライド [ai-driven-development-practices.drawio](docs/guide/ai-driven-development-practices.drawio) にまとめている。
+スライド [aidd-practices-guide.drawio](docs/guide/aidd-practices-guide.drawio) にまとめている。
 
 スライド（`.drawio`）は、GitHub の画面では図として表示されない。clone して、draw.io のデスクトップ版か VS Code の Draw.io Integration 拡張で開く。
 
@@ -32,6 +32,6 @@ AI が主体で開発を進めるためのリポジトリテンプレート。�
 
 ## ガイド
 
-- [開発フローのスライド](docs/guide/development-flow.drawio)：立ち上げからマージまで、開発をどう進めるか
+- [開発フローのスライド](docs/guide/development-guide.drawio)：立ち上げからマージまで、開発をどう進めるか
 - [Auto Programmer](scripts/auto-programmer/README.md)：ボードに積んだ Issue を、AI に無人で PR にさせるツールの使い方
 - [Policy Hub](docs/policy-hub.md)：判断の種類ごとに、どの Policy があるか
