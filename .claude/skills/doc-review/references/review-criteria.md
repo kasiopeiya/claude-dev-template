@@ -280,7 +280,7 @@ documentation-policy-for-humans.md「詳細と理由はトグルに畳む」に�
 
 ### 配置と言語
 
-- 置き場所：対象読者ごとの置き場所は `docs/reference/docs-directory-definitions.md`、リネーム禁止パスは README「変更してはならないパス」で引く
+- 置き場所：対象読者ごとの置き場所は `docs/reference/docs-directory-definitions.md` で引く
 - 言語：日本語で書かれているか（CLAUDE.md「回答は日本語」）
 
 ### 要件定義書との照合
