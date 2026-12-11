@@ -55,7 +55,13 @@ disable-model-invocation: true
    template=$(sed -n "s/^readonly TEMPLATE_URL='\(.*\)'$/\1/p" scripts/sync-template.sh) && { test -n "$template" || { echo 'scripts/sync-template.sh から TEMPLATE_URL を引けない' >&2; false; }; } && origin=$(git remote get-url origin) && gh repo view "$template" --json nameWithOwner --jq .nameWithOwner && gh repo view "$origin" --json nameWithOwner --jq .nameWithOwner
    ```
 
-   - **失敗した**：gh が無い・未認証・origin が無い・`TEMPLATE_URL` を引けない、のどれか。エラーを見せ、人間の手作業として扱う（gh を入れる・`gh auth login` する・自分のリポジトリを origin に足す・`scripts/sync-template.sh` の `readonly TEMPLATE_URL='…'` の行をテンプレートの形に戻す）。認証は `gh auth status` で確かめない（どれか1つのホストのトークンが切れているだけで失敗する）
+   `scripts/sync-template.sh` が無ければ、zip で受け取ったテンプレートである。本体かを確かめる要は無いので、代わりに次を流す。1行出れば先へ進む。
+
+   ```bash
+   gh repo view "$(git remote get-url origin)" --json nameWithOwner --jq .nameWithOwner
+   ```
+
+   - **失敗した**：gh が無い・未認証・origin が無い・`TEMPLATE_URL` を引けない、のどれか。エラーを見せ、人間の手作業として扱う（gh を入れる・`gh auth login` する・自分のリポジトリを origin に足す・`scripts/sync-template.sh` の `readonly TEMPLATE_URL='…'` の行をテンプレートの形に戻す）。認証は `gh auth status` で確かめない（どれか1つのホストのトークンが切れているだけで失敗する）。zip を展開しただけで、まだ git リポジトリでなければ、`git init -b main` して全ファイルをコミットし、自分の GitHub リポジトリを origin に足して `main` を push するよう案内する
    - **2行が同じ**：テンプレート本体のリポジトリである。何もせずに止め、自分のリポジトリを作って origin をそこへ向けてから流し直すよう案内する
 
 2. `node_modules` が無ければ `npm ci` を流す。「テンプレートの ADR を消す」の `npm run gen:adr-index` と、コミット時の git hook が prettier を使う
