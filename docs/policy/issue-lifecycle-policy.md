@@ -42,7 +42,7 @@ AIエージェントが、起票した後の Issue のラベルを付け替え�
 | 起票した後のラベルの移し先 | ラベルの意味と起票時に付ける条件（issue-policy） |
 | `needs-human-check` を付ける条件と外す場面 | 付ける手順（`/auto-dev`・`/auto-fix-ci`・`/auto-resolve-conflict`） |
 | `tracking-issue` を3択に重ねる理由 | `tracking-issue` を付ける条件・Issue の階層の形・親の決め方（issue-policy） |
-| ボードの Status の意味 | Status を動かす手順と、ボードの表記の設定（`scripts/auto-programmer/README.md`） |
+| ボードの Status の意味 | Status を動かす手順と、ボードの表記の設定（`scripts/auto-programmer/config.mjs`） |
 
 ## `tracking-issue` を3択に重ねる理由
 
