@@ -1,4 +1,4 @@
-<mxfile host="Electron" pages="5">
+<mxfile host="Electron" pages="9">
   <diagram name="dev-flow" id="LId1gZZWrcA0g5Csnq6B">
     <mxGraphModel dx="1607" dy="1205" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
@@ -448,6 +448,467 @@
         </mxCell>
         <mxCell id="fjA7jdkFW7r3S9Chdk58-1" parent="fvNxn7bBToVHfW3Z0eMn-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);fontSize=20;" value="&lt;span style=&quot;font-size: 26px;&quot;&gt;ターミナルで動作し&lt;/span&gt;&lt;br style=&quot;font-size: 26px;&quot;&gt;&lt;span style=&quot;font-size: 26px;&quot;&gt;Issueを監視、自動でタスクを実行してPRを出してくれる&lt;/span&gt;" vertex="1">
           <mxGeometry height="90" width="413" x="87.00000000000001" y="1002.9" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="auto-programmer-loop" id="autoProgrammerALoop01">
+    <mxGraphModel dx="1634" dy="1225" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="apl-0" />
+        <mxCell id="apl-1" parent="apl-0" />
+        <mxCell id="apl-h-bar" parent="apl-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="90" width="6.6" x="37" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-h-title" parent="apl-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="Auto Programmer とは" vertex="1">
+          <mxGeometry height="100" width="1500" x="49" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-h-band" parent="apl-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="Ready に積んだ Issue を、1件ずつ PR にして回り続ける" vertex="1">
+          <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-ring" parent="apl-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=5;" value="" vertex="1">
+          <mxGeometry height="500" width="720" x="440" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-head1" parent="apl-1" style="triangle;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;rotation=-34.8;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="525.4" y="483.2" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-head2" parent="apl-1" style="triangle;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;rotation=34.8;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1034.6" y="483.2" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-head3" parent="apl-1" style="triangle;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;rotation=145.2;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1034.6" y="836.8" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-head4" parent="apl-1" style="triangle;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;rotation=214.8;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="525.4" y="836.8" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-pick" parent="apl-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;Issue を1件選ぶ&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;clone にブランチを作る&lt;/span&gt;" vertex="1">
+          <mxGeometry height="120" width="300" x="290" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-check" parent="apl-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;/issue-check&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;着手前に方針を監査&lt;/span&gt;" vertex="1">
+          <mxGeometry height="120" width="300" x="650" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-dev" parent="apl-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;/auto-dev&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;実装・検証・push&lt;/span&gt;" vertex="1">
+          <mxGeometry height="120" width="300" x="1010" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-ci" parent="apl-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;CI を待つ&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;落ちたら /auto-fix-ci&lt;/span&gt;" vertex="1">
+          <mxGeometry height="120" width="300" x="650" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-core" parent="apl-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 27px;&quot;&gt;npm run&lt;br&gt;auto-programmer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #CCCCCC;&quot;&gt;1回打つだけ&lt;/span&gt;" vertex="1">
+          <mxGeometry height="280" width="280" x="660" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-in-label" parent="apl-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=28;fontStyle=1;" value="ボードの Ready" vertex="1">
+          <mxGeometry height="44" width="220" x="20" y="578" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-in1" parent="apl-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="" vertex="1">
+          <mxGeometry height="70" width="150" x="65" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-in2" parent="apl-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="" vertex="1">
+          <mxGeometry height="70" width="150" x="55" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-in3" parent="apl-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 28px;&quot;&gt;Issue&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="150" x="45" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-in-note" parent="apl-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=24;" value="人間がカードを置く" vertex="1">
+          <mxGeometry height="40" width="250" x="10" y="734" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-in-arrow" edge="1" parent="apl-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="222" y="680" as="sourcePoint" />
+            <mxPoint x="284" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apl-out-arrow" edge="1" parent="apl-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1316" y="680" as="sourcePoint" />
+            <mxPoint x="1378" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apl-out1" parent="apl-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="" vertex="1">
+          <mxGeometry height="70" width="150" x="1410" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-out2" parent="apl-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="" vertex="1">
+          <mxGeometry height="70" width="150" x="1400" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-out3" parent="apl-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 28px;&quot;&gt;PR&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="150" x="1390" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-out-label" parent="apl-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=28;fontStyle=1;" value="PR ができる" vertex="1">
+          <mxGeometry height="44" width="230" x="1360" y="578" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-next-note" parent="apl-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=24;" value="記録して次の1件へ" vertex="1">
+          <mxGeometry height="40" width="300" x="250" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="apl-closing" parent="apl-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="着手できる Issue が無ければ、待って見直す" vertex="1">
+          <mxGeometry height="50" width="1000" x="300" y="1050" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="auto-programmer-recovery" id="autoProgrammerARecovery01">
+    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="apr-0" />
+        <mxCell id="apr-1" parent="apr-0" />
+        <mxCell id="apr-h-bar" parent="apr-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="90" width="6.6" x="37" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-h-title" parent="apr-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="Auto Programmer の特徴" vertex="1">
+          <mxGeometry height="100" width="1500" x="49" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-h-band" parent="apr-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="つまずいても自分で立て直し、直せなければ人間に渡して次へ" vertex="1">
+          <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-start" parent="apr-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;Issue&lt;/b&gt;" vertex="1">
+          <mxGeometry height="90" width="160" x="50" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-track" edge="1" parent="apr-1" style="endArrow=block;endFill=1;html=1;strokeWidth=8;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="560" as="sourcePoint" />
+            <mxPoint x="1384" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apr-goal" parent="apr-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;PR&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #CCCCCC;&quot;&gt;CI が通った&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="170" x="1390" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-stumble1" parent="apr-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;fontStyle=1;" value="使用制限に当たる" vertex="1">
+          <mxGeometry height="50" width="320" x="280" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-loop1" parent="apr-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=5;fontColor=#000000;" value="&lt;b style=&quot;font-size: 38px;&quot;&gt;待つ&lt;/b&gt;" vertex="1">
+          <mxGeometry height="160" width="160" x="360" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-loophead1" parent="apr-1" style="triangle;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;rotation=180;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="420" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-how1" parent="apr-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;リセットを待つ&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px; color: #4D4D4D;&quot;&gt;解除されたら自動で再開&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="300" x="290" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-stumble2" parent="apr-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;fontStyle=1;" value="CI が落ちる" vertex="1">
+          <mxGeometry height="50" width="320" x="600" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-loop2" parent="apr-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=5;fontColor=#000000;" value="&lt;b style=&quot;font-size: 38px;&quot;&gt;直す&lt;/b&gt;" vertex="1">
+          <mxGeometry height="160" width="160" x="680" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-loophead2" parent="apr-1" style="triangle;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;rotation=180;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="740" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-how2" parent="apr-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;/auto-fix-ci&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px; color: #4D4D4D;&quot;&gt;直して push し直す&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="300" x="610" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-stumble3" parent="apr-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;fontStyle=1;" value="PR が衝突する" vertex="1">
+          <mxGeometry height="50" width="320" x="920" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-loop3" parent="apr-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=5;fontColor=#000000;" value="&lt;b style=&quot;font-size: 38px;&quot;&gt;解く&lt;/b&gt;" vertex="1">
+          <mxGeometry height="160" width="160" x="1000" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-loophead3" parent="apr-1" style="triangle;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;rotation=180;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1060" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-how3" parent="apr-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;/auto-resolve-conflict&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px; color: #4D4D4D;&quot;&gt;解いて push し直す&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="300" x="930" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="apr-giveup1" edge="1" parent="apr-1" style="endArrow=block;endFill=1;html=1;strokeWidth=3;endSize=8;strokeColor=#000000;dashed=1;dashPattern=8 8;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="760" y="710" as="sourcePoint" />
+            <mxPoint x="760" y="838" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apr-giveup2" edge="1" parent="apr-1" style="endArrow=block;endFill=1;html=1;strokeWidth=3;endSize=8;strokeColor=#000000;dashed=1;dashPattern=8 8;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="710" as="sourcePoint" />
+            <mxPoint x="1080" y="838" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apr-handoff" parent="apr-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 30px;&quot;&gt;直せなければ needs-human-check を付ける&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;人間を待たずに、次の Issue へ進む&lt;/span&gt;" vertex="1">
+          <mxGeometry height="130" width="720" x="560" y="844" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="auto-programmer-parallel" id="autoProgrammerBParallel01">
+    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="app-0" />
+        <mxCell id="app-1" parent="app-0" />
+        <mxCell id="app-h-bar" parent="app-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="90" width="6.6" x="37" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="app-h-title" parent="app-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="Auto Programmer を複数人で動かす" vertex="1">
+          <mxGeometry height="100" width="1500" x="49" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="app-h-band" parent="app-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="拾うのは Ready・ai-fixable・担当者が自分の Issue だけ。だから取り合わない" vertex="1">
+          <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="app-board" parent="app-1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#E6E4DD;" value="" vertex="1">
+          <mxGeometry height="790" width="430" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="app-board-label" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=left;fontSize=30;fontStyle=1;" value="ボードの Ready" vertex="1">
+          <mxGeometry height="50" width="370" x="70" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue1" parent="app-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="" vertex="1">
+          <mxGeometry height="100" width="370" x="70" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue1-no" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;fontStyle=1;" value="#101" vertex="1">
+          <mxGeometry height="50" width="84" x="84" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue1-label" parent="app-1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#E6E4DD;fontColor=#000000;fontSize=20;" value="ai-fixable" vertex="1">
+          <mxGeometry height="40" width="130" x="170" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue1-owner" parent="app-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=3;fontColor=#FFFFFF;fontStyle=1;fontSize=26;" value="A" vertex="1">
+          <mxGeometry height="52" width="52" x="376" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue2" parent="app-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="" vertex="1">
+          <mxGeometry height="100" width="370" x="70" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue2-no" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;fontStyle=1;" value="#102" vertex="1">
+          <mxGeometry height="50" width="84" x="84" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue2-label" parent="app-1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#E6E4DD;fontColor=#000000;fontSize=20;" value="ai-fixable" vertex="1">
+          <mxGeometry height="40" width="130" x="170" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue2-owner" parent="app-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=3;fontColor=#FFFFFF;fontStyle=1;fontSize=26;" value="A" vertex="1">
+          <mxGeometry height="52" width="52" x="376" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue3" parent="app-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="" vertex="1">
+          <mxGeometry height="100" width="370" x="70" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue3-no" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;fontStyle=1;" value="#103" vertex="1">
+          <mxGeometry height="50" width="84" x="84" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue3-label" parent="app-1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#E6E4DD;fontColor=#000000;fontSize=20;" value="ai-fixable" vertex="1">
+          <mxGeometry height="40" width="130" x="170" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue3-owner" parent="app-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontColor=#000000;fontStyle=1;fontSize=26;" value="B" vertex="1">
+          <mxGeometry height="52" width="52" x="376" y="644" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue4" parent="app-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;dashed=1;fillColor=#F5F5F5;" value="" vertex="1">
+          <mxGeometry height="100" width="370" x="70" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue4-no" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#777777;align=center;fontSize=30;fontStyle=1;" value="#104" vertex="1">
+          <mxGeometry height="50" width="84" x="84" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue4-label" parent="app-1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;strokeColor=#D32F2F;strokeWidth=2;fillColor=none;fontColor=#D32F2F;fontSize=20;" value="ready-for-human" vertex="1">
+          <mxGeometry height="40" width="190" x="170" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue4-owner" parent="app-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=3;fontColor=#FFFFFF;fontStyle=1;fontSize=26;" value="A" vertex="1">
+          <mxGeometry height="52" width="52" x="376" y="824" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue5" parent="app-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;dashed=1;fillColor=#F5F5F5;" value="" vertex="1">
+          <mxGeometry height="100" width="370" x="70" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue5-no" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#777777;align=center;fontSize=30;fontStyle=1;" value="#105" vertex="1">
+          <mxGeometry height="50" width="84" x="84" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue5-label" parent="app-1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#E6E4DD;fontColor=#000000;fontSize=20;" value="ai-fixable" vertex="1">
+          <mxGeometry height="40" width="130" x="170" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="app-issue5-owner" parent="app-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#D32F2F;strokeWidth=3;dashed=1;fontSize=26;" value="" vertex="1">
+          <mxGeometry height="52" width="52" x="376" y="934" as="geometry" />
+        </mxCell>
+        <mxCell id="app-pc-a" parent="app-1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#E6E4DD;" value="" vertex="1">
+          <mxGeometry height="280" width="800" x="760" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="app-pc-b" parent="app-1" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#E6E4DD;" value="" vertex="1">
+          <mxGeometry height="160" width="800" x="760" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="app-pc-a-owner" parent="app-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;strokeWidth=3;fontColor=#FFFFFF;fontStyle=1;fontSize=40;" value="A" vertex="1">
+          <mxGeometry height="84" width="84" x="1420" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="app-pc-a-label" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=26;fontStyle=1;" value="A さんの PC" vertex="1">
+          <mxGeometry height="44" width="184" x="1370" y="442" as="geometry" />
+        </mxCell>
+        <mxCell id="app-pc-b-owner" parent="app-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontColor=#000000;fontStyle=1;fontSize=34;" value="B" vertex="1">
+          <mxGeometry height="72" width="72" x="1426" y="606" as="geometry" />
+        </mxCell>
+        <mxCell id="app-pc-b-label" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=26;fontStyle=1;" value="B さんの PC" vertex="1">
+          <mxGeometry height="44" width="184" x="1370" y="686" as="geometry" />
+        </mxCell>
+        <mxCell id="app-term1" parent="app-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=28;fontStyle=1;" value="ターミナル 1" vertex="1">
+          <mxGeometry height="100" width="320" x="790" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="app-pick1" edge="1" parent="app-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="370" as="sourcePoint" />
+            <mxPoint x="784" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app-term2" parent="app-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=28;fontStyle=1;" value="ターミナル 2" vertex="1">
+          <mxGeometry height="100" width="320" x="790" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="app-pick2" edge="1" parent="app-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="490" as="sourcePoint" />
+            <mxPoint x="784" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app-term3" parent="app-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=28;fontStyle=1;" value="ターミナル 1" vertex="1">
+          <mxGeometry height="100" width="320" x="790" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="app-pick3" edge="1" parent="app-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="670" as="sourcePoint" />
+            <mxPoint x="784" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app-pick-a-label" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=24;" value="担当者が A さん" vertex="1">
+          <mxGeometry height="44" width="280" x="476" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="app-pick-b-label" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=24;" value="担当者が B さん" vertex="1">
+          <mxGeometry height="44" width="280" x="476" y="622" as="geometry" />
+        </mxCell>
+        <mxCell id="app-lock-brace" parent="app-1" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;flipH=1;strokeWidth=3;strokeColor=#000000;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="200" width="30" x="1122" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="app-lock-label" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=left;fontSize=24;" value="🔒 Issue ごとに&lt;br&gt;ロックを取る" vertex="1">
+          <mxGeometry height="80" width="220" x="1160" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="app-stop1" edge="1" parent="app-1" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#999999;dashed=1;dashPattern=6 6;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="850" as="sourcePoint" />
+            <mxPoint x="520" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app-stop1-x" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#D32F2F;align=center;fontSize=44;fontStyle=1;" value="✕" vertex="1">
+          <mxGeometry height="60" width="56" x="524" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="app-stop1-reason" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=left;fontSize=26;" value="ai-fixable が無い" vertex="1">
+          <mxGeometry height="50" width="300" x="590" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="app-stop2" edge="1" parent="app-1" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#999999;dashed=1;dashPattern=6 6;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="960" as="sourcePoint" />
+            <mxPoint x="520" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app-stop2-x" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#D32F2F;align=center;fontSize=44;fontStyle=1;" value="✕" vertex="1">
+          <mxGeometry height="60" width="56" x="524" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="app-stop2-reason" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=left;fontSize=26;" value="担当者がいない" vertex="1">
+          <mxGeometry height="50" width="300" x="590" y="935" as="geometry" />
+        </mxCell>
+        <mxCell id="app-stop-brace" parent="app-1" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;flipH=1;strokeWidth=3;strokeColor=#000000;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="190" width="30" x="900" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="app-stop-label" parent="app-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=left;fontSize=34;fontStyle=1;" value="誰も拾わない" vertex="1">
+          <mxGeometry height="60" width="400" x="945" y="875" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="auto-programmer-roles" id="autoProgrammerCRoles01">
+    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="apc-0" />
+        <mxCell id="apc-1" parent="apc-0" />
+        <mxCell id="apc-h-bar" parent="apc-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="90" width="6.6" x="37" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-h-title" parent="apc-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="Auto Programmer の役割分担" vertex="1">
+          <mxGeometry height="100" width="1500" x="49" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-h-band" parent="apc-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="人間の出番は最初と最後だけ。あいだは無人で進む" vertex="1">
+          <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-lane1" parent="apc-1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#E6E4DD;" value="" vertex="1">
+          <mxGeometry height="190" width="1520" x="40" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-lane1-label" parent="apc-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="&lt;b style=&quot;font-size: 30px;&quot;&gt;人間&lt;/b&gt;" vertex="1">
+          <mxGeometry height="190" width="200" x="56" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-lane2" parent="apc-1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#E6E4DD;" value="" vertex="1">
+          <mxGeometry height="230" width="1520" x="40" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-lane2-label" parent="apc-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="&lt;b style=&quot;font-size: 30px;&quot;&gt;Auto&lt;br&gt;Programmer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px; color: #4D4D4D;&quot;&gt;このツール&lt;/span&gt;" vertex="1">
+          <mxGeometry height="230" width="200" x="56" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-lane3" parent="apc-1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#E6E4DD;" value="" vertex="1">
+          <mxGeometry height="200" width="1520" x="40" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-lane3-label" parent="apc-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="&lt;b style=&quot;font-size: 30px;&quot;&gt;claude&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px; color: #4D4D4D;&quot;&gt;AI のセッション&lt;/span&gt;" vertex="1">
+          <mxGeometry height="200" width="200" x="56" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-ready" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 24px;&quot;&gt;Ready に積み&lt;br&gt;起動する&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="270" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-see" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;結果を見る&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="1370" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-unattended" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#999999;strokeWidth=2;dashed=1;dashPattern=8 8;fillColor=none;align=center;verticalAlign=middle;" value="&lt;span style=&quot;font-size: 30px; color: #777777;&quot;&gt;この間、人間は付き添わない&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="840" x="490" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-pick" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;1件選び&lt;br&gt;clone を準備&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="490" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-ci" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;CI を待つ&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="1150" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-log" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;結果を記録&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="1370" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-check" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 24px;&quot;&gt;/issue-check&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px; color: #4D4D4D;&quot;&gt;監査&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="710" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-dev" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 24px;&quot;&gt;/auto-dev&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px; color: #4D4D4D;&quot;&gt;実装・push&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="930" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-fix" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 24px;&quot;&gt;/auto-fix-ci&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px; color: #4D4D4D;&quot;&gt;落ちたら直す&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="180" x="1150" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="apc-e1" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="575" />
+            </Array>
+            <mxPoint x="360" y="400" as="sourcePoint" />
+            <mxPoint x="484" y="575" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apc-e2" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="810" />
+            </Array>
+            <mxPoint x="580" y="630" as="sourcePoint" />
+            <mxPoint x="704" y="810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apc-e3" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="890" y="810" as="sourcePoint" />
+            <mxPoint x="924" y="810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apc-e4" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="575" />
+            </Array>
+            <mxPoint x="1020" y="755" as="sourcePoint" />
+            <mxPoint x="1144" y="575" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apc-e5-down" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1205" y="630" as="sourcePoint" />
+            <mxPoint x="1205" y="749" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apc-e5-up" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1275" y="755" as="sourcePoint" />
+            <mxPoint x="1275" y="636" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apc-e6" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1330" y="575" as="sourcePoint" />
+            <mxPoint x="1364" y="575" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="apc-e7" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1460" y="520" as="sourcePoint" />
+            <mxPoint x="1460" y="406" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
