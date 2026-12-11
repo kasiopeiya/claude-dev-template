@@ -2770,8 +2770,8 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="auto-programmer-a-loop" id="autoProgrammerALoop01">
-    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+  <diagram name="auto-programmer-loop" id="autoProgrammerALoop01">
+    <mxGraphModel dx="1634" dy="1225" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="apl-0" />
         <mxCell id="apl-1" parent="apl-0" />
@@ -2862,8 +2862,8 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="auto-programmer-a-recovery" id="autoProgrammerARecovery01">
-    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+  <diagram name="auto-programmer-recovery" id="autoProgrammerARecovery01">
+    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="apr-0" />
         <mxCell id="apr-1" parent="apr-0" />
@@ -2942,8 +2942,8 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="auto-programmer-b-parallel" id="autoProgrammerBParallel01">
-    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+  <diagram name="auto-programmer-parallel" id="autoProgrammerBParallel01">
+    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="app-0" />
         <mxCell id="app-1" parent="app-0" />
@@ -3112,8 +3112,8 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="auto-programmer-c-roles" id="autoProgrammerCRoles01">
-    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+  <diagram name="auto-programmer-roles" id="autoProgrammerCRoles01">
+    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="apc-0" />
         <mxCell id="apc-1" parent="apc-0" />
@@ -3173,35 +3173,35 @@
         </mxCell>
         <mxCell id="apc-e1" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="360.0" y="400" as="sourcePoint" />
-            <mxPoint x="484" y="575.0" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="360.0" y="575.0" />
+              <mxPoint x="360" y="575" />
             </Array>
+            <mxPoint x="360" y="400" as="sourcePoint" />
+            <mxPoint x="484" y="575" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="apc-e2" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="580.0" y="630" as="sourcePoint" />
-            <mxPoint x="704" y="810.0" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="580.0" y="810.0" />
+              <mxPoint x="580" y="810" />
             </Array>
+            <mxPoint x="580" y="630" as="sourcePoint" />
+            <mxPoint x="704" y="810" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="apc-e3" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="890" y="810.0" as="sourcePoint" />
-            <mxPoint x="924" y="810.0" as="targetPoint" />
+            <mxPoint x="890" y="810" as="sourcePoint" />
+            <mxPoint x="924" y="810" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="apc-e4" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1020.0" y="755" as="sourcePoint" />
-            <mxPoint x="1144" y="575.0" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="1020.0" y="575.0" />
+              <mxPoint x="1020" y="575" />
             </Array>
+            <mxPoint x="1020" y="755" as="sourcePoint" />
+            <mxPoint x="1144" y="575" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="apc-e5-down" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
@@ -3218,14 +3218,14 @@
         </mxCell>
         <mxCell id="apc-e6" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1330" y="575.0" as="sourcePoint" />
-            <mxPoint x="1364" y="575.0" as="targetPoint" />
+            <mxPoint x="1330" y="575" as="sourcePoint" />
+            <mxPoint x="1364" y="575" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="apc-e7" edge="1" parent="apc-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1460.0" y="520" as="sourcePoint" />
-            <mxPoint x="1460.0" y="406" as="targetPoint" />
+            <mxPoint x="1460" y="520" as="sourcePoint" />
+            <mxPoint x="1460" y="406" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>
