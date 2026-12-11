@@ -1,4 +1,4 @@
-<mxfile host="Electron" pages="12">
+<mxfile host="Electron" pages="13">
   <diagram name="dev-flow" id="LId1gZZWrcA0g5Csnq6B">
     <mxGraphModel dx="1607" dy="1205" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
@@ -116,6 +116,130 @@
         </mxCell>
         <mxCell id="UcEs89pxkK5Q5NqgFq-a-22" parent="UcEs89pxkK5Q5NqgFq-a-1" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;flipH=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;legacyAnchorPoints=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#000000,#000000);strokeWidth=3;" value="" vertex="1">
           <mxGeometry height="638" width="20" x="850" y="312" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="project-start" id="projectStart01">
+    <mxGraphModel dx="1634" dy="1225" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="pst-0" />
+        <mxCell id="pst-1" parent="pst-0" />
+        <mxCell id="pst-h-bar" parent="pst-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="90" width="6.6" x="37" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-h-title" parent="pst-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="開発の流れ：立ち上げ" vertex="1">
+          <mxGeometry height="100" width="1500" x="49" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-h-band" parent="pst-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="立ち上げは1回だけ。人間が3つのコマンドを順に打つ" vertex="1">
+          <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-step1" parent="pst-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;入力資料&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="140" x="50" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-step2" parent="pst-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;/elicit-requirements&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;要件定義書を書く&lt;/span&gt;" vertex="1">
+          <mxGeometry height="100" width="320" x="230" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-step3" parent="pst-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;顧客レビュー&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="190" x="590" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-step4" parent="pst-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;/decide-tech-stack&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;基盤技術を決める&lt;/span&gt;" vertex="1">
+          <mxGeometry height="100" width="290" x="820" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-step5" parent="pst-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;/seed-issues&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;Issue を作る&lt;/span&gt;" vertex="1">
+          <mxGeometry height="100" width="190" x="1150" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-step6" parent="pst-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;起点Issue&lt;/b&gt;" vertex="1">
+          <mxGeometry height="100" width="170" x="1380" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-step6-gloss" parent="pst-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=right;fontSize=22;" value="要件定義書から最初に作る親Issue" vertex="1">
+          <mxGeometry height="34" width="500" x="1050" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-flow1" edge="1" parent="pst-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="194" y="380" as="sourcePoint" />
+            <mxPoint x="225" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pst-flow2" edge="1" parent="pst-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="554" y="380" as="sourcePoint" />
+            <mxPoint x="585" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pst-flow3" edge="1" parent="pst-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="784" y="380" as="sourcePoint" />
+            <mxPoint x="815" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pst-flow4" edge="1" parent="pst-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1114" y="380" as="sourcePoint" />
+            <mxPoint x="1145" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pst-flow5" edge="1" parent="pst-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1344" y="380" as="sourcePoint" />
+            <mxPoint x="1375" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pst-loop1" edge="1" parent="pst-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="326" as="sourcePoint" />
+            <mxPoint x="310" y="322" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="470" y="260" />
+              <mxPoint x="310" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pst-loop2" edge="1" parent="pst-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="735" y="326" as="sourcePoint" />
+            <mxPoint x="635" y="322" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="735" y="260" />
+              <mxPoint x="635" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pst-card1" parent="pst-1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#E6E4DD;" value="" vertex="1">
+          <mxGeometry height="420" width="740" x="50" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-card1-name" parent="pst-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=34;fontStyle=1;" value="/elicit-requirements" vertex="1">
+          <mxGeometry height="46" width="740" x="50" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-card1-read" parent="pst-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=22;" value="繰り返し" vertex="1">
+          <mxGeometry height="34" width="740" x="50" y="611" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-card1-what" parent="pst-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="記載段階を1つずつ進める" vertex="1">
+          <mxGeometry height="50" width="710" x="65" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-card1-gloss" parent="pst-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=22;" value="記載段階＝要件定義書を書く1〜8の区切り" vertex="1">
+          <mxGeometry height="34" width="710" x="65" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-card1-merge" parent="pst-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="段階ごとに、人間が PR をマージする" vertex="1">
+          <mxGeometry height="50" width="710" x="65" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-card2" parent="pst-1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#E6E4DD;" value="" vertex="1">
+          <mxGeometry height="420" width="740" x="810" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-card2-name" parent="pst-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=34;fontStyle=1;" value="顧客レビュー" vertex="1">
+          <mxGeometry height="46" width="740" x="810" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-card2-read" parent="pst-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=22;" value="戻り道" vertex="1">
+          <mxGeometry height="34" width="740" x="810" y="611" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-card2-what" parent="pst-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="顧客の指摘は、直して&lt;br&gt;/requirements-review を打ち直す" vertex="1">
+          <mxGeometry height="90" width="710" x="825" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-card2-freeze" parent="pst-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="顧客が合意したら、要件を凍結する" vertex="1">
+          <mxGeometry height="50" width="710" x="825" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="pst-closing" parent="pst-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="3つとも、打てるのは人間だけ" vertex="1">
+          <mxGeometry height="50" width="1500" x="50" y="1040" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
