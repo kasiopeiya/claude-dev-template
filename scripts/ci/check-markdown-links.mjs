@@ -3,6 +3,7 @@
 //   リンク切れはレビューで拾う欠陥ではなく機械が判定できる事実であり、放置すると静かに溜まる（Issue #107）。
 //   加えて、テンプレート同期で利用先へ届く Markdown から docs/adr/NNN-*.md への相対リンクも落とす。
 //   docs/adr/ は同期対象外（sync-template.sh）なので、相対リンクのまま届くと利用先でリンク切れになる（Issue #726）。
+//   zip で受け取った利用先には sync-template.sh が無く、そこから同期する先も無いので、ADR リンクの検査は飛ばす。
 
 import { existsSync, readFileSync } from 'fs'
 import { dirname, join, relative, resolve, sep } from 'path'
@@ -12,6 +13,7 @@ import { TechnicalError } from '../lib/errors.mjs'
 import { listWorkingTreeFiles } from './list-working-tree-files.mjs'
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..')
+const syncScriptPath = join(repoRoot, 'scripts/sync-template.sh')
 
 // [text](path) と ![alt](path) の両方。タイトル付き（"..."）も許す。
 const LINK_PATTERN = /!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g
@@ -26,7 +28,7 @@ function main() {
   // 検査対象は Git が無視しないものだけ。node_modules や生成物を除外する設定を持たずに済む。
   // まだ追跡されていない新規 Markdown も含める（Issue #321）。
   const markdownPaths = listWorkingTreeFiles(repoRoot, ['*.md'])
-  const syncExclude = readSyncExcludeConfig()
+  const syncExclude = existsSync(syncScriptPath) ? readSyncExcludeConfig() : null
   const broken = []
   const adrLinks = []
 
@@ -36,12 +38,15 @@ function main() {
       readFileSync(join(repoRoot, markdownPath), 'utf8')
     )
     broken.push(...findBrokenLinks(links))
-    if (isSyncedMarkdown(markdownPath, syncExclude)) adrLinks.push(...findAdrLinks(links))
+    if (syncExclude && isSyncedMarkdown(markdownPath, syncExclude)) {
+      adrLinks.push(...findAdrLinks(links))
+    }
   }
 
   if (broken.length === 0 && adrLinks.length === 0) {
     console.log(
-      `Markdown ${markdownPaths.length} 本の相対リンクはすべて実在し、ADR への相対リンクもありません。`
+      `Markdown ${markdownPaths.length} 本の相対リンクはすべて実在します。` +
+        (syncExclude ? 'ADR への相対リンクもありません。' : '')
     )
     return
   }
@@ -57,7 +62,7 @@ function main() {
  * @returns {{ excludePaths: string[], excludeExceptions: string[] }}
  */
 function readSyncExcludeConfig() {
-  const scriptSource = readFileSync(join(repoRoot, 'scripts/sync-template.sh'), 'utf8')
+  const scriptSource = readFileSync(syncScriptPath, 'utf8')
   return {
     excludePaths: readBashArray(scriptSource, 'EXCLUDE_PATHS'),
     excludeExceptions: readBashArray(scriptSource, 'EXCLUDE_EXCEPTIONS')
