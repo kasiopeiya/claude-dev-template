@@ -202,7 +202,7 @@ GitHub Projects のボードを API で作る。Auto-Programmer が拾う `Ready
 3ファイルごとに、`AskUserQuestion` で次を聞いて書く。聞く前の説明は `explain-before-asking-human.md` に従う。
 
 - **`project-claude.md`**：何を作るシステムか（一文）と、いまのフェーズ（立ち上げ段階など）。「このシステムは何か」と「現在のプロジェクトのフェーズ・状況」に書く
-- **`issue-destinations.md`**：新規開発ガイドの流れで立ち上げるか（`/elicit-requirements` と `/seed-issues` が、標準のルートの下に Issue を作る）。立ち上げるなら、表の代わりに「issue-policy の標準のルートを使う」と書く。そうでなければ、ルートと振り分け条件を聞いて表に書く
+- **`issue-destinations.md`**：`/elicit-requirements` で要件定義から立ち上げるか（`/elicit-requirements` と `/seed-issues` が、標準のルートの下に Issue を作る）。立ち上げるなら、表の代わりに「issue-policy の標準のルートを使う」と書く。そうでなければ、ルートと振り分け条件を聞いて表に書く
 - **`core-parts.md`**：コア部分（壊れると全体が回らなくなる部分）が決まっていれば表に書く。まだなら表を空にする
 
 答えられない項目は、空にして進む。Issue にはしない。「すべての手順に効く決まり」の「人間の手作業は、済まなければ Issue にして進む」は、この手順には当てない。質問への答えは人間の手作業ではなく、空でもハーネスは止まらないためである（`core-parts.md` には、空でも ADR の判定ができると書いてある）。
@@ -282,7 +282,7 @@ find docs/adr -maxdepth 1 -name '[0-9][0-9][0-9]-*.md' -print -delete && npm run
 
 次を人間に伝える。
 
-- 新規に立ち上げるなら、[新規開発ガイド](../../../docs/guide/new-development-guide.md) に従い、要件定義から始める
+- 新規に立ち上げるなら、`/elicit-requirements <入力資料のパス>` を打ち、要件定義から始める。流れは[開発フローのスライド](../../../docs/guide/development-flow.drawio)の `project-start` ページにある
 - 要件定義書（`docs/requirements.md` と `docs/requirements-detail.md`）と設計書（`docs/design/`）は、空から書く
 - 実装は `app/`・`infra/` に書く。どちらも空なので、`samples/` の参照実装を手本にして写す（`samples/` 自体は書き換えない）
 
