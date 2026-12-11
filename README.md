@@ -32,7 +32,6 @@ AI が主体で開発を進めるためのリポジトリテンプレート。�
 
 ## ガイド
 
-- [開発フローのスライド](docs/guide/development-flow.drawio)：計画からマージまで、開発をどう進めるか
+- [開発フローのスライド](docs/guide/development-flow.drawio)：立ち上げからマージまで、開発をどう進めるか
 - [Auto Programmer](scripts/auto-programmer/README.md)：ボードに積んだ Issue を、AI に無人で PR にさせるツールの使い方
-- [新規開発ガイド](docs/guide/new-development-guide.md)：新しいシステムを、要件定義書からどの順で作り始めるか
 - [Policy Hub](docs/policy-hub.md)：判断の種類ごとに、どの Policy があるか
