@@ -97,15 +97,13 @@ AI の提案が違うと思ったら、「`/grill-me` で始めて」「直接�
 
 毎回読まれる文書（`CLAUDE.md`・各ハブなど）が前回処理以降に変わった週は、同じ Issue に `/slim-always-loaded-docs`（その減量候補を Issue に起票する Skill）も載る。どちらの結果も、同じ「実行結果」コメントに書く。
 
-open な週次 Issue が残っている間は、次の週のワークフローは新しく起票しない（未処理が積み上がるのを防ぐため）。実行そのものを GitHub Actions が行わない理由を含む設計判断は [auto-programmer の README](../../scripts/auto-programmer/README.md#週次スクリプトが-issue-を供給する)を参照。
+open な週次 Issue が残っている間は、次の週のワークフローは新しく起票しない（未処理が積み上がるのを防ぐため）。
 
 ## 週次のコード Policy 準拠チェック Issue が届く
 
 `code-policy-weekly` ワークフローが週1回、`app/` のコードに `/code-review` を実行するよう依頼する Issue を自動起票する（ラベル：`code-policy-weekly` と `ai-fixable`）。Policy を変えたときに違反になった既存コードは、コードに差分が出ないので差分レビューでは拾えない。それをこの週次チェックで拾う。
 
 Issue 本文に書かれた `/code-review` を実行し、**指摘は直さず `/quick-issue` で起票する**。捌き方（直接指示するか、ボードで Ready に動かすか）と、open な週次 Issue が残っている間は次を起票しない点は、docs 用と同じである。
-
-実行するレンズと、`samples/` を対象にしない理由などの設計判断は `scripts/auto-programmer/README.md` の「週次スクリプトが Issue を供給する」を参照。
 
 ## 週次の /halve-doc 選定 Issue が届く
 

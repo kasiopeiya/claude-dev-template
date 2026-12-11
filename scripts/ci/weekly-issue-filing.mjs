@@ -2,6 +2,7 @@
 //   共通の、gh による起票の手順と、本文に埋め込んでよいパスの条件、「実装フロー」の表に付ける注記をまとめる。
 //   gh の癖への対処（検索 API の結果整合の遅れ・ラベル数の上限・引数長の上限）を1か所に集め、
 //   一部のスクリプトにだけ修正が入る状態を防ぐ。
+//   3本とも起票だけを行い、頼む作業の実行を GitHub Actions に持たせないのは、Actions で Claude Code を使えない利用先でも動かすため。
 
 import { execFileSync } from 'child_process'
 import { dirname, join } from 'path'

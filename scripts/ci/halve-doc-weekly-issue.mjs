@@ -4,7 +4,7 @@
 //   数える・選ぶ・起票するのは、この Issue を処理するローカルの AI である（会話記録は端末にしか無いため）。
 //   ラベルの作成から起票まで自分で行い、呼び出し側の GitHub Actions
 //   （.github/workflows/halve-doc-weekly.yml）にはこのファイルを1回呼ぶことだけを残す。
-//   設計判断の理由は scripts/auto-programmer/README.md「週次スクリプトが Issue を供給する」を参照。
+//   docs 用の週次 Issue に相乗りしないのは、文書が変わらない週は起票されず、週1回を保てないため。
 //
 // 使い方:
 //   node scripts/ci/halve-doc-weekly-issue.mjs   起票したら、その URL を標準出力に返す。

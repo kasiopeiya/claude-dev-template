@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // 責務: open な週次 docs/・.claude/・CLAUDE.md の横断整合性チェック Issue が無いときだけ、その Issue を起票する。
 //   起点は、実行結果コメントが付いた直近の週次 Issue の HEAD SHA から今回の HEAD までに
-//   変わった、docs/ と .claude/ の Skill・agent・Rule とルートの CLAUDE.md の *.md に絞る（設計判断は
-//   scripts/auto-programmer/README.md 「週次スクリプトが Issue を供給する」を参照）。
+//   変わった、docs/ と .claude/ の Skill・agent・Rule とルートの CLAUDE.md の *.md に絞る
+//   （2文書間の重複・矛盾は、どちらかが変わったときにしか生まれないため）。
+//   open な週次 Issue があれば起票しないのは、起点が前回の処理以降なので、1週遅れても次の回で取りこぼさないため。
 //   毎回読まれる文書（ALWAYS_LOADED_DOC_PATHS）が対象に含まれる週は、同じ Issue に減量チェック
 //   （/slim-always-loaded-docs）も載せる。
 //   ラベルの作成から起票まで自分で行い、呼び出し側の GitHub Actions
