@@ -149,7 +149,7 @@
             <mxPoint x="938" y="300" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hts-entry1" parent="hts-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;直接指示する&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;AI がそのまま着手する&lt;/span&gt;" vertex="1">
+        <mxCell id="hts-entry1" parent="hts-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;直接指示する&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;AI は進め方を提案しない&lt;/span&gt;" vertex="1">
           <mxGeometry height="120" width="585" x="955" y="240" as="geometry" />
         </mxCell>
         <mxCell id="hts-actor2" parent="hts-1" style="shape=actor;whiteSpace=wrap;html=1;" value="" vertex="1">
@@ -375,7 +375,7 @@
         <mxCell id="ssp-h-title" parent="ssp-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="開発の流れ：相談と実装を分ける" vertex="1">
           <mxGeometry height="100" width="1500" x="49" y="13" as="geometry" />
         </mxCell>
-        <mxCell id="ssp-h-band" parent="ssp-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="相談したセッションでは実装しない。新しいセッションに Issue だけを渡す" vertex="1">
+        <mxCell id="ssp-h-band" parent="ssp-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="相談したセッションでは実装しない。Issue を渡して、新しいセッションで始める" vertex="1">
           <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
         </mxCell>
         <mxCell id="ssp-l-name" parent="ssp-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=34;fontStyle=1;" value="相談のセッション" vertex="1">
