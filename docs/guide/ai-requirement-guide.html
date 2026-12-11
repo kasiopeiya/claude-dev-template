@@ -877,24 +877,25 @@ pre.mb-diff .ctx::before {
             <li><a href="#features">AI 要件定義の特徴</a></li>
             <li><a href="#goal">ゴール：詳しさの最適ゾーン</a></li>
             <li><a href="#overview">全体構成図</a></li>
+            <li><a href="#context">はじめる前に：AI に渡すコンテキストを整える</a></li>
             <li><a href="#flow">流れ：8つの記載段階と二段構えの凍結</a></li>
             <li><a href="#devices">工夫したこと</a>
               <ol>
-                <li><span class="num">5-1</span><a href="#standards">標準の知見を土台にする：IPA・BABOK・SRE</a></li>
-                <li><span class="num">5-2</span><a href="#scope">最初に作る範囲を縛る：制約と前提・スコープ外</a></li>
-                <li><span class="num">5-3</span><a href="#structure">文書の構造：本体と3つの置き場</a></li>
-                <li><span class="num">5-4</span><a href="#traceability">トレーサビリティ：ID と追跡列で表をつなぐ</a></li>
-                <li><span class="num">5-5</span><a href="#policy">書き分け：What を書き、How は書かない</a></li>
-                <li><span class="num">5-6</span><a href="#review">レビュー：5つのレンズ</a></li>
-                <li><span class="num">5-7</span><a href="#feasibility">実現できない値を防ぐ：技術案との照合</a></li>
-                <li><span class="num">5-8</span><a href="#readability">顧客が読める形にする</a></li>
+                <li><span class="num">6-1</span><a href="#standards">標準の知見を土台にする：IPA・BABOK・SRE</a></li>
+                <li><span class="num">6-2</span><a href="#scope">最初に作る範囲を縛る：制約と前提・スコープ外</a></li>
+                <li><span class="num">6-3</span><a href="#structure">文書の構造：本体と3つの置き場</a></li>
+                <li><span class="num">6-4</span><a href="#traceability">トレーサビリティ：ID と追跡列で表をつなぐ</a></li>
+                <li><span class="num">6-5</span><a href="#policy">書き分け：What を書き、How は書かない</a></li>
+                <li><span class="num">6-6</span><a href="#review">レビュー：5つのレンズ</a></li>
+                <li><span class="num">6-7</span><a href="#feasibility">実現できない値を防ぐ：技術案との照合</a></li>
+                <li><span class="num">6-8</span><a href="#readability">顧客が読める形にする</a></li>
               </ol>
             </li>
             <li><a href="#problems">起きた問題とその対策</a>
               <ol>
-                <li><span class="num">6-1</span><a href="#problem-how">How を書いてしまう</a></li>
-                <li><span class="num">6-2</span><a href="#problem-volume">記載量が多すぎて、可読性が落ちる</a></li>
-                <li><span class="num">6-3</span><a href="#problem-infeasible">具体的に書きすぎて、実現できないことを書いてしまう</a></li>
+                <li><span class="num">7-1</span><a href="#problem-how">How を書いてしまう</a></li>
+                <li><span class="num">7-2</span><a href="#problem-volume">記載量が多すぎて、可読性が落ちる</a></li>
+                <li><span class="num">7-3</span><a href="#problem-infeasible">具体的に書きすぎて、実現できないことを書いてしまう</a></li>
               </ol>
             </li>
           </ol>
@@ -905,6 +906,7 @@ pre.mb-diff .ctx::before {
             <li>仕組みの中身は、AI に読ませる決まりの文書と、AI に手順を実行させるコマンドです。まとめて<strong>ハーネス</strong>と呼びます。</li>
             <li>核は AI に推測で埋めさせないことです。事実は AI が調べ、判断は必ず人間に聞きます。</li>
             <li>狙うのは最大限の詳しさではなく、AI が自動で回せて、設計・実装の柔軟性も残る詳しさです。</li>
+            <li>はじめる前に、背景情報・用語集・入力資料・議事録を、AI が読めるファイルに整えます。</li>
             <li>8つの段階に分けて書き、AI の判定と顧客の合意の二段構えで確定（凍結）します。</li>
             <li>使うつもりの製品で実現できない値は、顧客に渡す前に照合して見つけます。</li>
             <li>項目と観点は、IPA の非機能要求グレード・BABOK・SRE の考え方を土台にしています。</li>
@@ -1122,6 +1124,26 @@ pre.mb-diff .ctx::before {
             <tr><td class="mb-rowlabel">顧客に確認</td><td>顧客や外部しか知らない値と、あとから揉めそうな行（人間が指定した行を含む）を、Issue で顧客に個別に確認する</td><td>回答が証跡になる。未決の Issue の番号が本体に残る間は、凍結判定に通らない</td></tr>
           </table>
 
+          <h2 id="context">はじめる前に：AI に渡すコンテキストを整える</h2>
+          <p class="key">AI はプロジェクトの事情を知らない。先にファイルにして渡す。</p>
+          <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 288" width="860" role="img" aria-label="背景情報・用語集・入力資料と議事録を先にファイルに整えて AI に渡すと、AI が要件定義書のドラフトを書く">
+<rect x="10" y="10" width="330" height="268" rx="12" fill="none" stroke="#a5a5a5" stroke-width="1.5"/>
+<text x="26" y="33" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="start" font-weight="700">先に整えるファイル</text>
+<circle cx="60" cy="78" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(45.5 63.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h7.5l4 4v14h-11.5z"/><path d="M14 3v4h4"/><path d="M9.2 12h6M9.2 15.5h6"/></g><text x="98" y="74" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="start" font-weight="700">プロジェクトの背景情報</text><text x="98" y="93" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">何を作るシステムか</text>
+<circle cx="60" cy="156" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(45.5 141.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6c-2-1.3-4.6-1.8-8.2-1.5v13c3.6-.3 6.2.2 8.2 1.5 2-1.3 4.6-1.8 8.2-1.5v-13c-3.6-.3-6.2.2-8.2 1.5z"/><path d="M12 6.6v13"/></g><text x="98" y="152" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="start" font-weight="700">用語集</text><text x="98" y="171" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">社内用語・業務用語</text>
+<circle cx="60" cy="234" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(45.5 219.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5h7l3.5 3.5v10h-10.5z"/><path d="M11.5 7.5V11H15"/><path d="M7.2 7.5V5.2h7l3.5 3.5v10H15"/><path d="M10 5.2V3h7l3.3 3.3v10.2h-2.8"/></g><text x="98" y="230" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="start" font-weight="700">入力資料・議事録</text><text x="98" y="249" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">RFC などと、打ち合わせの記録</text>
+<circle cx="520" cy="144" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(505.5 129.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11.5" rx="2.6"/><path d="M12 8V5.2"/><circle cx="12" cy="4" r="1.2" fill="#111110" stroke="none"/><circle cx="9.3" cy="12.6" r="1.25" fill="#111110" stroke="none"/><circle cx="14.7" cy="12.6" r="1.25" fill="#111110" stroke="none"/><path d="M9.5 16.2h5"/><path d="M2.8 12.2v3.6M21.2 12.2v3.6"/></g><text x="520" y="188" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">AI</text><text x="520" y="205.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">読んで書く</text>
+<circle cx="760" cy="144" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(745.5 129.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h7.5l4 4v14h-11.5z"/><path d="M14 3v4h4"/><path d="M9.2 12h6M9.2 15.5h6"/></g><text x="760" y="188" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">要件定義書のドラフト</text>
+<polyline points="340,144 488,144" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M480 149 L488 144 L480 139 Z" fill="#111110"/>
+<polyline points="552,144 728,144" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M720 149 L728 144 L720 139 Z" fill="#111110"/>
+</svg></div><figcaption>fig.5 AI に渡すコンテキスト。AI は、渡されたファイルを元に要件定義書のドラフトを書く</figcaption></figure>
+          <table>
+            <tr><th class="mb-rowlabel">整えるもの</th><th>置き場</th><th>要点</th></tr>
+            <tr><td class="mb-rowlabel">プロジェクトの背景情報</td><td><code>docs/project-context/project-claude.md</code></td><td>何を作るシステムか。<code>/setup</code> が聞いて書く</td></tr>
+            <tr><td class="mb-rowlabel">社内用語・業務用語</td><td><code>docs/project-context/glossary.md</code></td><td>AI が一般知識だけでは正しく読めない語だけ。<code>/setup</code> は書かないので、人間が用意する</td></tr>
+            <tr><td class="mb-rowlabel">入力資料（RFC など）・議事録</td><td>リポジトリの中</td><td>入力資料は、パスを <code>/elicit-requirements</code> に渡す。議事録は、打ち合わせのたびに AI が読める場所に置く</td></tr>
+          </table>
+
           <h2 id="flow">流れ：8つの記載段階と二段構えの凍結</h2>
           <p class="key">一度に書かない。8つの段階に分け、1段階ずつ書いてレビューする。</p>
           <p>1つの段階は、GitHub の Issue 1件と PR 1件で進めます。前の段階の出力が、次の段階の入力になります。</p>
@@ -1141,7 +1163,7 @@ pre.mb-diff .ctx::before {
 <circle cx="749" cy="196" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(734.5 181.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11.5" rx="2.6"/><path d="M12 8V5.2"/><circle cx="12" cy="4" r="1.2" fill="#111110" stroke="none"/><circle cx="9.3" cy="12.6" r="1.25" fill="#111110" stroke="none"/><circle cx="14.7" cy="12.6" r="1.25" fill="#111110" stroke="none"/><path d="M9.5 16.2h5"/><path d="M2.8 12.2v3.6M21.2 12.2v3.6"/></g><circle cx="730.3" cy="177.3" r="9.5" fill="#111110" stroke="#ffffff" stroke-width="1.5"/><text x="730.3" y="181.3" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">8</text><text x="749.0" y="240.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">凍結判定</text><text x="749.0" y="257.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">実現できる値か、凍結してよいか</text>
 <polyline points="568,196 717,196" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M709.0 201.0 L717.0 196.0 L709.0 191.0 Z" fill="#111110"/>
 <polyline points="749,118 749,136 110,136 110,166" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M105.0 158.0 L110.0 166.0 L115.0 158.0 Z" fill="#111110"/>
-</svg></div><figcaption>fig.5 8つの記載段階。業務要件と機能要件を2つに割るのは、1段階の PR を人間がレビューできる大きさに収めるため</figcaption></figure>
+</svg></div><figcaption>fig.6 8つの記載段階。業務要件と機能要件を2つに割るのは、1段階の PR を人間がレビューできる大きさに収めるため</figcaption></figure>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 958" width="860" role="img" aria-label="入力資料をリポジトリに置き、段階ごとのIssueを起票し、段階1から7を繰り返し、段階8で照合と凍結判定をして、顧客レビュー、真の凍結、基盤技術の決定へ進む">
 <circle cx="430" cy="40" r="24" fill="#111110"/><g transform="translate(415.5 25.5) scale(1.208)" fill="none" stroke="#ffffff" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5h7l3.5 3.5v10h-10.5z"/><path d="M11.5 7.5V11H15"/><path d="M7.2 7.5V5.2h7l3.5 3.5v10H15"/><path d="M10 5.2V3h7l3.3 3.3v10.2h-2.8"/></g><text x="430.0" y="84.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">入力資料を置く</text><text x="430.0" y="101.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">RFC・議事録などを、リポジトリに</text>
 <polyline points="430,112 430,134" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M425.0 126.0 L430.0 134.0 L435.0 126.0 Z" fill="#111110"/>
@@ -1175,14 +1197,53 @@ pre.mb-diff .ctx::before {
 <polyline points="462,632 804,632 804,503 645,503" fill="none" stroke="#111110" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M653.0 498.0 L645.0 503.0 L653.0 508.0 Z" fill="#111110"/>
 <text x="836.0" y="654.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="end">指摘を直し、判定を打ち直す</text>
 <text x="836.0" y="672.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="end">値を直したら、先に照合する</text>
-</svg></div><figcaption>fig.6 入力資料から真の凍結まで。点線は手戻り</figcaption></figure>
+</svg></div><figcaption>fig.7 入力資料から真の凍結まで。点線は手戻り</figcaption></figure>
           <p><strong>凍結</strong>は、顧客の合意で要件定義書の内容を確定することです。凍結した後は更新しません。<strong>凍結判定</strong>は、凍結してよい品質かを AI が見る判定です。<strong>真の凍結</strong>は、顧客が文書全体に合意した時点です。AI の判定だけで技術選定へ進むと、顧客の指摘で要件が変わったときに選定をやり直すことになるので、2つを分けています。</p>
+          <p class="key sub">1つの記載段階の中では、開発者・AI・顧客が次の順で動く。</p>
+          <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 850" width="860" role="img" aria-label="1つの記載段階で、開発者が Issue 番号を渡し、AI が資料を読み、未決が無くなるまで一問ずつ聞いて書き、顧客に Issue で確認し、レビューして PR にし、開発者がマージして次の段階へ進む">
+<rect x="20" y="176" width="552" height="152" rx="10" fill="#eceae3"/>
+<rect x="10" y="10" width="252" height="830" rx="12" fill="none" stroke="#a5a5a5" stroke-width="1.5"/><g transform="translate(25.5 19.0) scale(0.792)" fill="none" stroke="#111110" stroke-width="2.02" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.5c0-4 3.2-7.2 7.2-7.2s7.2 3.2 7.2 7.2"/></g><text x="51" y="33" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="start" font-weight="700">開発者・有識者</text>
+<rect x="298" y="10" width="284" height="830" rx="12" fill="none" stroke="#a5a5a5" stroke-width="1.5"/><g transform="translate(313.5 19.0) scale(0.792)" fill="none" stroke="#111110" stroke-width="2.02" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11.5" rx="2.6"/><path d="M12 8V5.2"/><circle cx="12" cy="4" r="1.2" fill="#111110" stroke="none"/><circle cx="9.3" cy="12.6" r="1.25" fill="#111110" stroke="none"/><circle cx="14.7" cy="12.6" r="1.25" fill="#111110" stroke="none"/><path d="M9.5 16.2h5"/><path d="M2.8 12.2v3.6M21.2 12.2v3.6"/></g><text x="339" y="33" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="start" font-weight="700">AI</text>
+<rect x="618" y="10" width="232" height="830" rx="12" fill="none" stroke="#a5a5a5" stroke-width="1.5"/><g transform="translate(633.5 19.0) scale(0.792)" fill="none" stroke="#111110" stroke-width="2.02" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M2.8 20c0-3.4 2.8-6.2 6.2-6.2s6.2 2.8 6.2 6.2"/><path d="M15.3 5.6a3.2 3.2 0 0 1 0 5.8"/><path d="M17.3 14.3c2.3.9 3.9 3.1 3.9 5.7"/></g><text x="659" y="33" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="start" font-weight="700">顧客</text>
+<text x="30" y="197" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#111110" text-anchor="start" font-weight="700">未決が無くなるまで繰り返す</text>
+<circle cx="136" cy="78" r="24" fill="#111110"/><g transform="translate(121.5 63.5) scale(1.208)" fill="none" stroke="#ffffff" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.3" fill="#ffffff" stroke="none"/></g><circle cx="117.3" cy="59.3" r="9.5" fill="#111110" stroke="#ffffff" stroke-width="1.5"/><text x="117.3" y="63.3" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">1</text><text x="136" y="122" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">記載段階の Issue 番号を渡す</text><text x="136" y="139.5" font-family="Ubuntu Mono, monospace" font-size="12.5" fill="#595959" text-anchor="middle">/elicit-requirements &lt;番号&gt;</text>
+<polyline points="168,78 408,78" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M400 83 L408 78 L400 73 Z" fill="#111110"/>
+<circle cx="440" cy="78" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(425.5 63.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5h7l3.5 3.5v10h-10.5z"/><path d="M11.5 7.5V11H15"/><path d="M7.2 7.5V5.2h7l3.5 3.5v10H15"/><path d="M10 5.2V3h7l3.3 3.3v10.2h-2.8"/></g><circle cx="421.3" cy="59.3" r="9.5" fill="#111110" stroke="#ffffff" stroke-width="1.5"/><text x="421.3" y="63.3" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">2</text><text x="440" y="122" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">資料を読む</text><text x="440" y="139.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">段階1：入力資料の全文、背景情報・用語集</text><text x="440" y="157.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">段階2以降：仕分け台帳、書き終えた節</text>
+<polyline points="440,168 440,204" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M435 196 L440 204 L445 196 Z" fill="#111110"/>
+<circle cx="440" cy="236" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(425.5 221.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10.5h-8.2L7.5 19.5v-4H4z"/><path d="M8 9h8M8 12h5"/></g><circle cx="421.3" cy="217.3" r="9.5" fill="#111110" stroke="#ffffff" stroke-width="1.5"/><text x="421.3" y="221.3" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">3</text><text x="440" y="280" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">一問ずつ聞く</text><text x="440" y="297.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">推奨案を添えて</text>
+<circle cx="136" cy="236" r="24" fill="#111110"/><g transform="translate(121.5 221.5) scale(1.208)" fill="none" stroke="#ffffff" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.5c0-4 3.2-7.2 7.2-7.2s7.2 3.2 7.2 7.2"/></g><text x="136" y="280" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">答える</text><text x="136" y="297.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">分からないことは有識者に確認し、</text><text x="136" y="315.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">議事録を置いて AI に読ませる</text>
+<polyline points="410,228 166,228" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M174 233 L166 228 L174 223 Z" fill="#111110"/>
+<text x="280" y="220" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">質問</text>
+<polyline points="166,244 410,244" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M402 249 L410 244 L402 239 Z" fill="#111110"/>
+<text x="280" y="262" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">回答</text>
+<polyline points="472,236 734,236 734,474" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M729 466 L734 474 L739 466 Z" fill="#111110"/>
+<text x="630" y="208" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">顧客や外部しか知らない値を</text>
+<text x="630" y="226" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">Issue にする</text>
+<polyline points="440,308 440,356" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M435 348 L440 356 L445 348 Z" fill="#111110"/>
+<circle cx="440" cy="388" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(425.5 373.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.6L15.6 4.8l3.6 3.6L8.6 19z"/><path d="M13.4 7l3.6 3.6"/></g><circle cx="421.3" cy="369.3" r="9.5" fill="#111110" stroke="#ffffff" stroke-width="1.5"/><text x="421.3" y="373.3" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">4</text><text x="440" y="432" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">その段階の節を書く</text>
+<polyline points="440,442 440,474" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M435 466 L440 474 L445 466 Z" fill="#111110"/>
+<circle cx="440" cy="506" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(425.5 491.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.3" fill="#111110" stroke="none"/></g><circle cx="421.3" cy="487.3" r="9.5" fill="#111110" stroke="#ffffff" stroke-width="1.5"/><text x="421.3" y="491.3" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">5</text><text x="440" y="550" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">あとから揉めそうな行を Issue にする</text>
+<polyline points="472,506 702,506" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M694 511 L702 506 L694 501 Z" fill="#111110"/>
+<circle cx="734" cy="506" r="24" fill="#111110"/><g transform="translate(719.5 491.5) scale(1.208)" fill="none" stroke="#ffffff" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M2.8 20c0-3.4 2.8-6.2 6.2-6.2s6.2 2.8 6.2 6.2"/><path d="M15.3 5.6a3.2 3.2 0 0 1 0 5.8"/><path d="M17.3 14.3c2.3.9 3.9 3.1 3.9 5.7"/></g><text x="734" y="550" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">Issue で答える</text>
+<polyline points="440,560 440,594" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M435 586 L440 594 L445 586 Z" fill="#111110"/>
+<circle cx="440" cy="626" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(425.5 611.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.1 15.1l5.4 5.4"/></g><circle cx="421.3" cy="607.3" r="9.5" fill="#111110" stroke="#ffffff" stroke-width="1.5"/><text x="421.3" y="611.3" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">6</text><text x="440" y="670" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">レビューして直し、PR にする</text>
+<polyline points="408,626 168,626" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M176 631 L168 626 L176 621 Z" fill="#111110"/>
+<circle cx="136" cy="626" r="24" fill="#111110"/><g transform="translate(121.5 611.5) scale(1.208)" fill="none" stroke="#ffffff" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M6 7.7v8.6"/><path d="M18 16.3V10a3 3 0 0 0-3-3h-3"/><path d="M14.3 4.5L11.8 7l2.5 2.5"/></g><circle cx="117.3" cy="607.3" r="9.5" fill="#111110" stroke="#ffffff" stroke-width="1.5"/><text x="117.3" y="611.3" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">7</text><text x="136" y="670" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">PR をレビューしてマージする</text>
+<polyline points="136,682 136,758 408,758" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M400 763 L408 758 L400 753 Z" fill="#111110"/>
+<text x="146" y="718" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">次の段階へ</text>
+<text x="146" y="736" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">段階7まで繰り返す</text>
+<circle cx="440" cy="758" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(425.5 743.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11.5" rx="2.6"/><path d="M12 8V5.2"/><circle cx="12" cy="4" r="1.2" fill="#111110" stroke="none"/><circle cx="9.3" cy="12.6" r="1.25" fill="#111110" stroke="none"/><circle cx="14.7" cy="12.6" r="1.25" fill="#111110" stroke="none"/><path d="M9.5 16.2h5"/><path d="M2.8 12.2v3.6M21.2 12.2v3.6"/></g><text x="440" y="802" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">凍結判定</text><text x="440" y="819.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">段階8</text>
+<polyline points="734,562 734,758 472,758" fill="none" stroke="#111110" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M480 763 L472 758 L480 753 Z" fill="#111110"/>
+<text x="744" y="652" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">Issue の番号が</text>
+<text x="744" y="670" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">残る間は、</text>
+<text x="744" y="688" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">原則、通らない</text>
+</svg></div><figcaption>fig.8 1つの記載段階の中で、誰が何をするか。数字は順番、黒い丸は人間。顧客の回答を待たずに次の段階へ進めるが、原則、Issue の番号が要件定義書に残る間は、段階8の凍結判定に通らない（点線）</figcaption></figure>
 
           <h2 id="devices">工夫したこと</h2>
           <p class="key">要件定義書の質を保つために、8つの工夫をしている。</p>
 
           <section class="sub">
-          <h3 id="standards"><span class="num">5-1</span>標準の知見を土台にする：IPA・BABOK・SRE</h3>
+          <h3 id="standards"><span class="num">6-1</span>標準の知見を土台にする：IPA・BABOK・SRE</h3>
           <p class="key sub">項目と観点を一から考えない。広く使われている知見を借りる。</p>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 292" width="860" role="img" aria-label="IPA の非機能要求グレード、BABOK、SRE の考え方が、要件定義書の非機能要件と業務要件のレビューに入っている">
 <text x="34.0" y="22.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="start" font-weight="700">土台にした知見</text>
@@ -1202,7 +1263,7 @@ pre.mb-diff .ctx::before {
 <text x="80.0" y="263.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">SLI・SLO・エラーバジェット</text>
 <polyline points="350,248 410,248" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M402.0 253.0 L410.0 248.0 L402.0 243.0 Z" fill="#111110"/>
 <rect x="410" y="215" width="440" height="66" rx="10" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(427.0 233.0) scale(1.250)" fill="none" stroke="#111110" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17a8.5 8.5 0 0 1 17 0z"/><path d="M12 17l4.2-5.6"/></g><text x="651.0" y="243.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">非機能要件の SLI・SLO・SLA</text><text x="651.0" y="262.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">指標の計算式、目標値と評価期間、合意の順に決める</text>
-</svg></div><figcaption>fig.7 土台にした知見と、要件定義書で使っている場所。非機能要件の項目カタログ（<code>docs/reference/non-functional-requirement-items.md</code>）は、IPA の6大項目から、要件に書く What だけを抜き出している</figcaption></figure>
+</svg></div><figcaption>fig.9 土台にした知見と、要件定義書で使っている場所。非機能要件の項目カタログ（<code>docs/reference/non-functional-requirement-items.md</code>）は、IPA の6大項目から、要件に書く What だけを抜き出している</figcaption></figure>
           <p><strong>IPA の6分類</strong>
             <span class="mb-chip">A. 可用性</span> <span class="mb-chip">B. 性能・拡張性</span> <span class="mb-chip">C. 運用・保守性</span>
             <span class="mb-chip">D. 移行性</span> <span class="mb-chip">E. セキュリティ</span> <span class="mb-chip">F. システム環境・エコロジー</span>
@@ -1223,7 +1284,7 @@ pre.mb-diff .ctx::before {
 
           </section>
           <section class="sub">
-          <h3 id="scope"><span class="num">5-2</span>最初に作る範囲を縛る：制約と前提・スコープ外</h3>
+          <h3 id="scope"><span class="num">6-2</span>最初に作る範囲を縛る：制約と前提・スコープ外</h3>
           <p class="key sub">段階1で、作る範囲を先に決める。後の段階は、その範囲の中で書く。</p>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 318" width="860" role="img" aria-label="記載段階1で、制約と前提とスコープ外を入力資料から書いて判定し、記載段階2から7はその範囲の中で書く">
 <circle cx="70" cy="145" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(55.5 130.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5h7l3.5 3.5v10h-10.5z"/><path d="M11.5 7.5V11H15"/><path d="M7.2 7.5V5.2h7l3.5 3.5v10H15"/><path d="M10 5.2V3h7l3.3 3.3v10.2h-2.8"/></g><text x="70.0" y="189.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">入力資料</text><text x="70.0" y="206.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">RFC・議事録など</text>
@@ -1235,13 +1296,13 @@ pre.mb-diff .ctx::before {
 <circle cx="744" cy="145" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(729.5 130.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.6L15.6 4.8l3.6 3.6L8.6 19z"/><path d="M13.4 7l3.6 3.6"/></g><text x="744.0" y="189.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">記載段階2〜7</text><text x="744.0" y="206.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">この範囲の中で書く</text>
 <polyline points="744,222 744,304 395,304 395,280" fill="none" stroke="#111110" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M400.0 288.0 L395.0 280.0 L390.0 288.0 Z" fill="#111110"/>
 <text x="570.0" y="297.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">判定を変えるなら、段階1の Issue を開き直す</text>
-</svg></div><figcaption>fig.8 段階1で作る範囲を縛る。制約は「社内標準で AWS 上に構築する」のように、前提として持ち込まれた条件。本当に動かせないものだけを、真の制約として残す</figcaption></figure>
+</svg></div><figcaption>fig.10 段階1で作る範囲を縛る。制約は「社内標準で AWS 上に構築する」のように、前提として持ち込まれた条件。本当に動かせないものだけを、真の制約として残す</figcaption></figure>
           <p>この2つを段階1に置くのは、入力資料だけから書けて、判定まで済むからです。後の段階で判定を変えるときは、追記で済ませず、段階1の Issue を開き直します。段階1に確定点を置くためです。</p>
           <p>AI が考える範囲を最初に限定できるので、全体の効率化につながっていると見ています。これは見立てで、測った結果ではありません。</p>
 
           </section>
           <section class="sub">
-          <h3 id="structure"><span class="num">5-3</span>文書の構造：本体と3つの置き場</h3>
+          <h3 id="structure"><span class="num">6-3</span>文書の構造：本体と3つの置き場</h3>
           <p class="key sub">読み手で2ファイルに分け、固めないものは本体の外に置く。</p>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 320" width="860" role="img" aria-label="要件定義書の本体2ファイルと、本体の外にある仕分け台帳・別紙・技術案メモ">
 <rect x="10" y="10" width="480" height="300" rx="12" fill="none" stroke="#a5a5a5" stroke-width="1.5"/><g transform="translate(25.5 19.0) scale(0.792)" fill="none" stroke="#111110" stroke-width="2.02" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.2" fill="#111110" stroke="none"/></g><text x="51.0" y="33.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="start" font-weight="700">本体：顧客と合意して凍結する（2ファイル同時）</text>
@@ -1257,11 +1318,11 @@ pre.mb-diff .ctx::before {
 <text x="538.0" y="166.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">1行で指す</text>
 <polyline points="490,263 586,263" fill="none" stroke="#a5a5a5" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="538.0" y="256.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">参照しない</text>
-</svg></div><figcaption>fig.9 本体の2ファイルと、本体の外の3つの置き場。点線の紙は凍結しない</figcaption></figure>
+</svg></div><figcaption>fig.11 本体の2ファイルと、本体の外の3つの置き場。点線の紙は凍結しない</figcaption></figure>
 
           </section>
           <section class="sub">
-          <h3 id="traceability"><span class="num">5-4</span>トレーサビリティ：ID と追跡列で表をつなぐ</h3>
+          <h3 id="traceability"><span class="num">6-4</span>トレーサビリティ：ID と追跡列で表をつなぐ</h3>
           <p class="key sub">入力資料の一文から受入基準まで、ID で端まで追えるようにする。</p>
           <p>機能・ルール・入出力情報などに ID を振り、各表に「どこに紐づくか」の列を持たせます。この列を<strong>追跡列</strong>と呼びます。対応だけを並べた別の表は、二重管理になるので作りません。</p>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 306" width="860" role="img" aria-label="表どうしの追跡列のつながり。業務一覧がつなぎ目になる">
@@ -1286,7 +1347,7 @@ pre.mb-diff .ctx::before {
 <polyline points="634,157 634,67 660,67" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M652.0 72.0 L660.0 67.0 L652.0 62.0 Z" fill="#111110"/>
 <polyline points="634,157 634,197 660,197" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M652.0 202.0 L660.0 197.0 L652.0 192.0 Z" fill="#111110"/>
 <text x="644.0" y="137.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">関連ルールID</text>
-</svg></div><figcaption>fig.10 表どうしのつながり。矢印の文字は、矢印の元の表が持つ列。太枠は、つなぎ目になる表</figcaption></figure>
+</svg></div><figcaption>fig.12 表どうしのつながり。矢印の文字は、矢印の元の表が持つ列。太枠は、つなぎ目になる表</figcaption></figure>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 166" width="860" role="img" aria-label="付与率の要求が、台帳、ビジネスルール、業務、機能、受入基準へとIDでつながる">
 <g transform="translate(3.0 8.0) scale(0.833)" fill="none" stroke="#111110" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7.5h7l3.5 3.5v10h-10.5z"/><path d="M11.5 7.5V11H15"/><path d="M7.2 7.5V5.2h7l3.5 3.5v10H15"/><path d="M10 5.2V3h7l3.3 3.3v10.2h-2.8"/></g>
 <text x="30.0" y="23.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="start">入力資料の一文：「ポイントは税抜購入金額100円につき1ポイントとする。」</text>
@@ -1299,11 +1360,11 @@ pre.mb-diff .ctx::before {
 <polyline points="460,76 572,76" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M564.0 81.0 L572.0 76.0 L564.0 71.0 Z" fill="#111110"/>
 <circle cx="774" cy="76" r="22" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(761.0 63.0) scale(1.083)" fill="none" stroke="#111110" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5l1.9 1.9L9.2 6M12.5 7.8h7.5"/><path d="M4 15.5l1.9 1.9L9.2 14M12.5 15.8h7.5"/></g><text x="774.0" y="118.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">受入基準</text><text x="774.0" y="135.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">検証対象は F-01</text><text x="774.0" y="153.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">BR-01 を ID で参照</text>
 <polyline points="632,76 744,76" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M736.0 81.0 L744.0 76.0 L736.0 71.0 Z" fill="#111110"/>
-</svg></div><figcaption>fig.11 1つの要求を端まで追う例（手本の会員ポイント管理システム）。99円と100円の境界値は、そのままテストの期待値になる</figcaption></figure>
+</svg></div><figcaption>fig.13 1つの要求を端まで追う例（手本の会員ポイント管理システム）。99円と100円の境界値は、そのままテストの期待値になる</figcaption></figure>
 
           </section>
           <section class="sub">
-          <h3 id="policy"><span class="num">5-5</span>書き分け：What を書き、How は書かない</h3>
+          <h3 id="policy"><span class="num">6-5</span>書き分け：What を書き、How は書かない</h3>
           <p class="key sub">分かれ目は、顧客と合意しておく必要があるかどうか。</p>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 394" width="860" role="img" aria-label="How（実装の手段）は書かず、What（満たすべき基準）を書く。種類ごとの対応">
 <text x="285.0" y="24.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="middle" font-weight="700">書かない</text>
@@ -1332,11 +1393,11 @@ pre.mb-diff .ctx::before {
 <rect x="120" y="338" width="330" height="48" rx="10" fill="#ffffff" stroke="#a5a5a5" stroke-width="1.5" stroke-dasharray="5 4"/><text x="285.0" y="366.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#595959" text-anchor="middle">月額◯円、◯人日</text>
 <polyline points="450,362 500,362" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M492.0 367.0 L500.0 362.0 L492.0 357.0 Z" fill="#111110"/>
 <rect x="500" y="338" width="350" height="48" rx="10" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><text x="675.0" y="366.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="middle">なし（見積書・契約で扱う）</text>
-</svg></div><figcaption>fig.12 書かないものと、代わりに書くもの。上の4行は、How を書かずに What を書く例。例外は「制約と前提」の表で、「社内標準で AWS 上に構築する」のような持ち込まれた条件は How でも書ける</figcaption></figure>
+</svg></div><figcaption>fig.14 書かないものと、代わりに書くもの。上の4行は、How を書かずに What を書く例。例外は「制約と前提」の表で、「社内標準で AWS 上に構築する」のような持ち込まれた条件は How でも書ける</figcaption></figure>
 
           </section>
           <section class="sub">
-          <h3 id="review"><span class="num">5-6</span>レビュー：5つのレンズ</h3>
+          <h3 id="review"><span class="num">6-6</span>レビュー：5つのレンズ</h3>
           <p class="key sub">1体では見きれない。観点を5つに割り、レビュー専用の AI 5体を同時に走らせる。</p>
           <p>割った観点のまとまりを<strong>レンズ</strong>と呼び、L1〜L5 の番号を振っています。</p>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 332" width="860" role="img" aria-label="対象を決め、5つのレンズのAIが並列にレビューし、統合して合否を決める">
@@ -1372,7 +1433,7 @@ pre.mb-diff .ctx::before {
 <circle cx="720" cy="96" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(705.5 81.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h3c3 0 3.5 7 7 7h6M4 19h3c3 0 3.5-7 7-7M4 12h10"/><path d="M17 9l3 3-3 3"/></g><text x="720.0" y="140.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">統合する</text><text x="720.0" y="157.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">重複と、見ていない観点</text>
 <polyline points="720,172 720,206" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M715.0 198.0 L720.0 206.0 L725.0 198.0 Z" fill="#111110"/>
 <circle cx="720" cy="238" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(705.5 223.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.8L16 9.6"/></g><text x="720.0" y="282.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">合否を決める</text><text x="720.0" y="299.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">Critical が残れば不合格</text>
-</svg></div><figcaption>fig.13 レビューの動き。5体は同時に走り、担当の外は指摘しない</figcaption></figure>
+</svg></div><figcaption>fig.15 レビューの動き。5体は同時に走り、担当の外は指摘しない</figcaption></figure>
           <table>
             <tr><th class="mb-rowlabel">比べる点</th><th>段階の途中のレビュー</th><th>凍結判定のレビュー</th></tr>
             <tr><td class="mb-rowlabel">見る範囲</td><td>その段階までの項目</td><td>2ファイル全体</td></tr>
@@ -1384,7 +1445,7 @@ pre.mb-diff .ctx::before {
 
           </section>
           <section class="sub">
-          <h3 id="feasibility"><span class="num">5-7</span>実現できない値を防ぐ：技術案との照合</h3>
+          <h3 id="feasibility"><span class="num">6-7</span>実現できない値を防ぐ：技術案との照合</h3>
           <p class="key sub">問題：使うつもりの製品では実現できない値を、要件定義書に書いてしまう。</p>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 240" width="860" role="img" aria-label="要件定義書の値と、使うつもりの技術案の制約がぶつかるが、本体だけを読んでも気づけない">
 <path d="M10 24H316L330 38V144H10Z" fill="#ffffff" stroke="#111110" stroke-width="1.5" stroke-linejoin="round"/><path d="M316 24V38H330" fill="#ffffff" stroke="#111110" stroke-width="1.5" stroke-linejoin="round"/><g transform="translate(27.0 69.0) scale(1.250)" fill="none" stroke="#111110" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h7.5l4 4v14h-11.5z"/><path d="M14 3v4h4"/><path d="M9.2 12h6M9.2 15.5h6"/></g><text x="191.0" y="70.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">要件定義書（本体）</text><text x="191.0" y="89.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#111110" text-anchor="middle">「入力は 10 MB まで」</text><text x="191.0" y="107.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#111110" text-anchor="middle">製品名は書かない決まり</text>
@@ -1397,7 +1458,7 @@ pre.mb-diff .ctx::before {
 <circle cx="324" cy="208" r="20" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(312.0 196.0) scale(1.000)" fill="none" stroke="#111110" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11.5" rx="2.6"/><path d="M12 8V5.2"/><circle cx="12" cy="4" r="1.2" fill="#111110" stroke="none"/><circle cx="9.3" cy="12.6" r="1.25" fill="#111110" stroke="none"/><circle cx="14.7" cy="12.6" r="1.25" fill="#111110" stroke="none"/><path d="M9.5 16.2h5"/><path d="M2.8 12.2v3.6M21.2 12.2v3.6"/></g>
 <text x="358.0" y="203.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="start" font-weight="700">本体だけを読んでも、誰も気づけない</text>
 <text x="358.0" y="222.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">実現できない値のまま、顧客と合意してしまう</text>
-</svg></div><figcaption>fig.14 実プロジェクトで何度か起きた問題。要件定義書には原則として製品名を書かないので、レビュー専用の AI も技術案を知らない</figcaption></figure>
+</svg></div><figcaption>fig.16 実プロジェクトで何度か起きた問題。要件定義書には原則として製品名を書かないので、レビュー専用の AI も技術案を知らない</figcaption></figure>
           <p class="key sub">対策：技術案を本体の外のメモに書き、本体の値と1つずつ照合する。</p>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 298" width="860" role="img" aria-label="段階1で技術案を聞き、制約を調べて技術案メモに書き、段階8で本体の値と照合し、ぶつかったら人間が選ぶ">
 <circle cx="95" cy="84" r="24" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(80.5 69.5) scale(1.208)" fill="none" stroke="#111110" stroke-width="1.32" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10.5h-8.2L7.5 19.5v-4H4z"/><path d="M8 9h8M8 12h5"/></g><text x="95.0" y="128.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">段階1：聞く</text><text x="95.0" y="145.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">使うつもりの製品と</text><text x="95.0" y="163.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">使い方の前提を人間に聞く</text>
@@ -1416,7 +1477,7 @@ pre.mb-diff .ctx::before {
 <text x="328.0" y="205.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">出典付きで写す</text>
 <polyline points="541,226 541,174" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M546.0 182.0 L541.0 174.0 L536.0 182.0 Z" fill="#111110"/>
 <text x="551.0" y="205.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="start">読む</text>
-</svg></div><figcaption>fig.15 対策の流れ。<code>/premise-check</code> は製品の制約を一次資料で調べる Skill、<code>/feasibility-check</code> は照合する Skill。技術案が無ければメモを作らず、照合も飛ばす</figcaption></figure>
+</svg></div><figcaption>fig.17 対策の流れ。<code>/premise-check</code> は製品の制約を一次資料で調べる Skill、<code>/feasibility-check</code> は照合する Skill。技術案が無ければメモを作らず、照合も飛ばす</figcaption></figure>
           <div class="mb-grid-3">
             <div class="mb-card">
               <div class="mb-card-label">判定：ぶつかる</div>
@@ -1441,7 +1502,7 @@ pre.mb-diff .ctx::before {
 
           </section>
           <section class="sub">
-          <h3 id="readability"><span class="num">5-8</span>顧客が読める形にする</h3>
+          <h3 id="readability"><span class="num">6-8</span>顧客が読める形にする</h3>
           <p class="key sub">詳しさは要件定義書が持ち、分かりやすさは可視化ガイドが補う。</p>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 214" width="860" role="img" aria-label="詳しさは要件定義書が持ち、分かりやすさは可視化ガイドが補って、顧客レビューに渡す">
 <circle cx="40" cy="58" r="28" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(23.0 41.0) scale(1.417)" fill="none" stroke="#111110" stroke-width="1.13" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h7l3.5 3.5v11h-10.5z"/><path d="M11.5 6.5V10H15"/><path d="M7 14h5.5M7 17.2h5.5"/><path d="M8.5 6.5V3h7l4 4v11.5H15"/></g>
@@ -1457,14 +1518,14 @@ pre.mb-diff .ctx::before {
 <polyline points="356,178 545,178 545,128 691,128" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M683.0 133.0 L691.0 128.0 L683.0 123.0 Z" fill="#111110"/>
 <text x="450.0" y="198.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">読むのを助ける</text>
 <circle cx="722" cy="118" r="30" fill="#111110"/><g transform="translate(704.0 100.0) scale(1.500)" fill="none" stroke="#ffffff" stroke-width="1.07" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M2.8 20c0-3.4 2.8-6.2 6.2-6.2s6.2 2.8 6.2 6.2"/><path d="M15.3 5.6a3.2 3.2 0 0 1 0 5.8"/><path d="M17.3 14.3c2.3.9 3.9 3.1 3.9 5.7"/></g><text x="722.0" y="168.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="14" fill="#111110" text-anchor="middle" font-weight="700">顧客レビュー</text><text x="722.0" y="185.5" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12.5" fill="#595959" text-anchor="middle">文書全体を確かめて合意する</text>
-</svg></div><figcaption>fig.16 詳しい文書ほど読みにくくなる。実プロジェクトでは、要件定義書の内容を図にしたガイドを、顧客レビューの補助資料にしている</figcaption></figure>
+</svg></div><figcaption>fig.18 詳しい文書ほど読みにくくなる。実プロジェクトでは、要件定義書の内容を図にしたガイドを、顧客レビューの補助資料にしている</figcaption></figure>
 
           </section>
           <h2 id="problems">起きた問題とその対策</h2>
           <p class="key">AI に書かせると、AI 要件定義ならではの問題が起きた。3つの問題に、仕組みで手を打った。</p>
 
           <section class="sub">
-          <h3 id="problem-how"><span class="num">6-1</span>How を書いてしまう</h3>
+          <h3 id="problem-how"><span class="num">7-1</span>How を書いてしまう</h3>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 342" width="860" role="img" aria-label="AI が How まで書いてしまう問題と、その原因の推測と、対策">
 <polyline points="40,64 40,100" fill="none" stroke="#111110" stroke-width="1.5"/>
 <polyline points="40,148 40,176" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M35.0 168.0 L40.0 176.0 L45.0 168.0 Z" fill="#111110"/>
@@ -1480,12 +1541,12 @@ pre.mb-diff .ctx::before {
 <circle cx="156.66666666666666" cy="234" r="22" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(143.7 221.0) scale(1.083)" fill="none" stroke="#111110" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6c-2-1.3-4.6-1.8-8.2-1.5v13c3.6-.3 6.2.2 8.2 1.5 2-1.3 4.6-1.8 8.2-1.5v-13c-3.6-.3-6.2.2-8.2 1.5z"/><path d="M12 6.6v13"/></g><text x="156.7" y="275.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="middle" font-weight="700">ポリシーと Rule に書く</text><text x="156.7" y="292.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">What を書き、How は書かない</text>
 <circle cx="430.0" cy="234" r="22" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(417.0 221.0) scale(1.083)" fill="none" stroke="#111110" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="1.6"/><path d="M3.5 9.7h17M3.5 14.3h17M9.5 5v14"/></g><text x="430.0" y="275.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="middle" font-weight="700">How の種類を表で挙げる</text><text x="430.0" y="292.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">例：再送の回数、画面遷移図</text><text x="430.0" y="309.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">代わりに書く What を隣に並べる</text>
 <circle cx="703.3333333333333" cy="234" r="22" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(690.3 221.0) scale(1.083)" fill="none" stroke="#111110" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11.5" rx="2.6"/><path d="M12 8V5.2"/><circle cx="12" cy="4" r="1.2" fill="#111110" stroke="none"/><circle cx="9.3" cy="12.6" r="1.25" fill="#111110" stroke="none"/><circle cx="14.7" cy="12.6" r="1.25" fill="#111110" stroke="none"/><path d="M9.5 16.2h5"/><path d="M2.8 12.2v3.6M21.2 12.2v3.6"/></g><text x="703.3" y="275.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="middle" font-weight="700">レビューの観点に入れる</text><text x="703.3" y="292.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">レビュー専用の AI が</text><text x="703.3" y="309.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">How の混入を探す</text>
-</svg></div><figcaption>fig.17 How を書いてしまう問題。対策は、書く側（ポリシーと Rule）と、見る側（レビュー）の両方に置いた</figcaption></figure>
+</svg></div><figcaption>fig.19 How を書いてしまう問題。対策は、書く側（ポリシーと Rule）と、見る側（レビュー）の両方に置いた</figcaption></figure>
           <p>技術名が出てこない How もあります。再送の回数や処理の順序がその例です。製品名を探すだけのレビューでは捕まえられなかったので、How の種類を表で挙げました。レビューでは、L1 が「What / How の切り分け」「設計で決まる詳細の決め打ち」「処理のやり方の決め打ち」の3つの観点で見ます。書き分けの中身は「<a href="#policy">書き分け：What を書き、How は書かない</a>」にあります。</p>
 
           </section>
           <section class="sub">
-          <h3 id="problem-volume"><span class="num">6-2</span>記載量が多すぎて、可読性が落ちる</h3>
+          <h3 id="problem-volume"><span class="num">7-2</span>記載量が多すぎて、可読性が落ちる</h3>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 342" width="860" role="img" aria-label="記載量が多すぎて可読性が落ちる問題と、その原因と、対策">
 <polyline points="40,64 40,100" fill="none" stroke="#111110" stroke-width="1.5"/>
 <polyline points="40,148 40,176" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M35.0 168.0 L40.0 176.0 L45.0 168.0 Z" fill="#111110"/>
@@ -1503,12 +1564,12 @@ pre.mb-diff .ctx::before {
 <circle cx="430.0" cy="234" r="22" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(417.0 221.0) scale(1.083)" fill="none" stroke="#111110" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l8.5 4.2L12 12.4 3.5 8.2z"/><path d="M3.5 12.2l8.5 4.2 8.5-4.2"/><path d="M3.5 16.2l8.5 4.2 8.5-4.2"/></g><text x="430.0" y="275.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="middle" font-weight="700">詳細をトグルに畳む</text><text x="430.0" y="292.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">表から出した詳細は</text><text x="430.0" y="309.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">折りたたんで隠す</text>
 <circle cx="594.0" cy="234" r="22" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(581.0 221.0) scale(1.083)" fill="none" stroke="#111110" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="11.5" rx="1.2"/><path d="M12 16v3.6M8.5 20h7"/><path d="M8 13v-2M12 13V8M16 13V9.8"/></g><text x="594.0" y="275.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="middle" font-weight="700">可視化ガイドを作る</text><text x="594.0" y="292.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">図にしたスライドで</text><text x="594.0" y="309.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">顧客レビューを助ける</text>
 <circle cx="758.0" cy="234" r="22" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(745.0 221.0) scale(1.083)" fill="none" stroke="#111110" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11.5" rx="2.6"/><path d="M12 8V5.2"/><circle cx="12" cy="4" r="1.2" fill="#111110" stroke="none"/><circle cx="9.3" cy="12.6" r="1.25" fill="#111110" stroke="none"/><circle cx="14.7" cy="12.6" r="1.25" fill="#111110" stroke="none"/><path d="M9.5 16.2h5"/><path d="M2.8 12.2v3.6M21.2 12.2v3.6"/></g><text x="758.0" y="275.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="middle" font-weight="700">レビューで可読性を見る</text><text x="758.0" y="292.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">L5 が、表の崩れと</text><text x="758.0" y="309.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">文章・構造を見る</text>
-</svg></div><figcaption>fig.18 記載量が多すぎる問題。減らす対策（削る・畳む）と、読みやすくする対策（分ける・図にする・レビューで見る）を重ねた</figcaption></figure>
+</svg></div><figcaption>fig.20 記載量が多すぎる問題。減らす対策（削る・畳む）と、読みやすくする対策（分ける・図にする・レビューで見る）を重ねた</figcaption></figure>
           <p>要らない記述は、L1 が「消しても要件が変わらない記述は書かない」の観点で見つけます。例は、図を描いた理由の文や、表の読み方の説明です。畳む先は詳細トグル（クリックで開く折りたたみ）に固定しています。2ファイルは「<a href="#structure">文書の構造</a>」、L5 は「<a href="#review">レビュー</a>」、可視化ガイドは「<a href="#readability">顧客が読める形にする</a>」にあります。</p>
 
           </section>
           <section class="sub">
-          <h3 id="problem-infeasible"><span class="num">6-3</span>具体的に書きすぎて、実現できないことを書いてしまう</h3>
+          <h3 id="problem-infeasible"><span class="num">7-3</span>具体的に書きすぎて、実現できないことを書いてしまう</h3>
           <figure class="mb-figure"><div class="mb-figure-frame"><svg viewBox="0 0 860 342" width="860" role="img" aria-label="具体的に書きすぎて実現できない値を書いてしまう問題と、その原因と、対策">
 <polyline points="40,64 40,100" fill="none" stroke="#111110" stroke-width="1.5"/>
 <polyline points="40,148 40,176" fill="none" stroke="#111110" stroke-width="1.5"/><path d="M35.0 168.0 L40.0 176.0 L45.0 168.0 Z" fill="#111110"/>
@@ -1525,7 +1586,7 @@ pre.mb-diff .ctx::before {
 <circle cx="327.5" cy="234" r="22" fill="#ffffff" stroke="#111110" stroke-width="1.5" stroke-dasharray="5 4"/><g transform="translate(314.5 221.0) scale(1.083)" fill="none" stroke="#111110" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5h9.5a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7 9.3a4.62 4.62 0 0 0 .5 9.2z"/></g><text x="327.5" y="275.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="middle" font-weight="700">技術案メモを作る</text><text x="327.5" y="292.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">使うつもりの製品と制約を</text><text x="327.5" y="309.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">本体の外に書く</text>
 <circle cx="532.5" cy="234" r="22" fill="#ffffff" stroke="#111110" stroke-width="1.5"/><g transform="translate(519.5 221.0) scale(1.083)" fill="none" stroke="#111110" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.8 6.5h5.6z"/><path d="M19 7l-2.8 6.5h5.6z"/><path d="M2.2 13.5a2.8 2.8 0 0 0 5.6 0M16.2 13.5a2.8 2.8 0 0 0 5.6 0"/></g><text x="532.5" y="275.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="middle" font-weight="700">/feasibility-check</text><text x="532.5" y="292.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">段階8で、本体の値を</text><text x="532.5" y="309.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">メモの制約と照合する</text>
 <circle cx="737.5" cy="234" r="22" fill="#111110"/><g transform="translate(724.5 221.0) scale(1.083)" fill="none" stroke="#ffffff" stroke-width="1.48" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.5c0-4 3.2-7.2 7.2-7.2s7.2 3.2 7.2 7.2"/></g><text x="737.5" y="275.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="13" fill="#111110" text-anchor="middle" font-weight="700">ぶつかったら人間が選ぶ</text><text x="737.5" y="292.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">値・使い方・技術案の</text><text x="737.5" y="309.0" font-family="Ubuntu Sans, Noto Sans JP, sans-serif" font-size="12" fill="#595959" text-anchor="middle">どれを変えるか</text>
-</svg></div><figcaption>fig.19 実現できないことを書いてしまう問題。黒い丸は人間。照合は何も書き換えず、どれを変えるかは人間が選ぶ</figcaption></figure>
+</svg></div><figcaption>fig.21 実現できないことを書いてしまう問題。黒い丸は人間。照合は何も書き換えず、どれを変えるかは人間が選ぶ</figcaption></figure>
           <p>書きすぎを抑える決まりと、書いた値を確かめる照合の、2段で防ぎます。照合の流れと判定は「<a href="#feasibility">実現できない値を防ぐ：技術案との照合</a>」にあります。</p>
           </section>
         </main>
