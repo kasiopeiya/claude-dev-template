@@ -4,15 +4,12 @@ AI が主体で開発を進めるためのリポジトリテンプレート。�
 
 ![ポリシー駆動開発とは：Policy を中心に、Rule・ガードレール・hooks・Skill・SubAgent・CLAUDE.md でハーネスを組む](docs/guide/img/policy-driven-development-guide-pdd.drawio.png)
 
-## ポリシー駆動開発とハーネスの設計思想
+## ガイド
 
-スライド [policy-driven-development-guide.drawio](docs/guide/policy-driven-development-guide.drawio) にまとめている。上の図はその1ページである。
-
-## ハーネスの工夫点
-
-スライド [aidd-practices-guide.drawio](docs/guide/aidd-practices-guide.drawio) にまとめている。
-
-スライド（`.drawio`）は、GitHub の画面では図として表示されない。clone して、draw.io のデスクトップ版か VS Code の Draw.io Integration 拡張で開く。
+- [ポリシー駆動開発とハーネスの設計思想](docs/guide/policy-driven-development-guide.drawio)： 今に至る経緯、AI駆動開発のレビューボトルネック問題とその対策
+- [ハーネスの考え方とプラクティス集](docs/guide/aidd-practices-guide.drawio)：うまくいったハーネスの仕組みや考え方を紹介
+- [開発ガイド](docs/guide/development-guide.drawio)：立ち上げからマージまで、開発をどう進めるか
+- [Auto Programmer README](scripts/auto-programmer/README.md)：ボードに積んだ Issue を、AI に無人で PR にさせるツールの使い方
 
 ## 前提と制約
 
@@ -29,9 +26,3 @@ AI が主体で開発を進めるためのリポジトリテンプレート。�
 3. リポジトリのルートで Claude Code を起動し、`/setup` を実行する
 
 `/setup` が、ラベル・リポジトリ設定・ボード・Claude の認証までを順に進め、人間の手作業が要るところを案内する。
-
-## ガイド
-
-- [開発フローのスライド](docs/guide/development-guide.drawio)：立ち上げからマージまで、開発をどう進めるか
-- [Auto Programmer](scripts/auto-programmer/README.md)：ボードに積んだ Issue を、AI に無人で PR にさせるツールの使い方
-- [Policy Hub](docs/policy-hub.md)：判断の種類ごとに、どの Policy があるか
