@@ -124,4 +124,4 @@
 
 ### [issue-lifecycle-policy.md](policy/issue-lifecycle-policy.md)
 
-**参照タイミング**: 起票した後の Issue のラベルを付け替える前・ボードの Status を動かす前
+**参照タイミング**: 起票した後の Issue のラベルを付け替える前・ボードの Status を動かす前・セッションのモデルを選ぶか案内する前

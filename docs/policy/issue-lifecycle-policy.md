@@ -17,14 +17,13 @@ hook:
       '.claude/skills/auto-resolve-conflict/**/*.md',
       '.claude/skills/asap/SKILL.md',
       '.claude/skills/elicit-requirements/SKILL.md',
-      '.claude/skills/seed-issues/**/*.md',
-      'docs/guide/development-flow.md'
+      '.claude/skills/seed-issues/**/*.md'
     ]
 ---
 
-# Issue ライフサイクルポリシー（ラベルの移し先・ボード Status）
+# Issue ライフサイクルポリシー（ラベルの移し先・ボード Status・セッションのモデル）
 
-AIエージェントが、起票した後の Issue のラベルを付け替える・`needs-human-check` を付け外しする・ボードの Status を動かす・`tracking-issue` を付けるときと、それらの規則を説明する文書を書くときに参照する。起票時の規定（付けるラベルと条件・階層・ルート）は [issue-policy](issue-policy.md) が持つ。Issue のラベル・ボード Status・階層の立場は、この2本だけが持ち、同じ規定を両方に書かない（分けた理由は issue-policy の冒頭にある）。「3択」「人間が決めるべき Issue の条件」「人間しかできない作業の条件」「Auto-Programmer」は、issue-policy の同名の節（Auto-Programmer は「3択の例外は…」）で定める。
+AIエージェントが、起票した後の Issue のラベルを付け替える・`needs-human-check` を付け外しする・ボードの Status を動かす・`tracking-issue` を付ける・セッションのモデルを選ぶか案内するときと、それらの規則を説明する文書を書くときに参照する。起票時の規定（付けるラベルと条件・階層・ルート）は [issue-policy](issue-policy.md) が持つ。Issue のラベル・ボード Status・階層の立場は、この2本だけが持ち、同じ規定を両方に書かない（分けた理由は issue-policy の冒頭にある）。「3択」「人間が決めるべき Issue の条件」「人間しかできない作業の条件」「Auto-Programmer」は、issue-policy の同名の節（Auto-Programmer は「3択の例外は…」）で定める。
 
 > [!IMPORTANT]
 > **TL;DR（このポリシーの決定事項）**
@@ -33,6 +32,7 @@ AIエージェントが、起票した後の Issue のラベルを付け替え�
 > - **無人実行が予定した終わり方以外で止まったら、`needs-human-check` を重ねる。** 人間が確かめたら外す
 > - **`tracking-issue` を第2階層の親に限る理由と、付け外ししない理由は、このポリシーが持つ。** 付ける条件は issue-policy のラベル表が持つ
 > - **`In Review` は「PR が出た」で、「CI が通った」ではない。** CI が通らなかった Issue は `needs-human-check` で引く
+> - **Issue を実行するセッションのモデルは、`opus` ラベルの有無で選ぶ。** 仕様を決める段階は、いつも最も性能の良いモデルで回す
 > - **手順・書式・状態図はこのポリシーに置かない。** 選んだ後の How は各 Skill が持つ
 
 ## このポリシーが決めること
@@ -43,6 +43,7 @@ AIエージェントが、起票した後の Issue のラベルを付け替え�
 | `needs-human-check` を付ける条件と外す場面 | 付ける手順（`/auto-dev`・`/auto-fix-ci`・`/auto-resolve-conflict`） |
 | `tracking-issue` を3択に重ねる理由 | `tracking-issue` を付ける条件・Issue の階層の形・親の決め方（issue-policy） |
 | ボードの Status の意味 | Status を動かす手順と、ボードの表記の設定（`scripts/auto-programmer/config.mjs`） |
+| 人間が開いたセッションのモデルと effort | `opus` を付ける条件（issue-policy）、SubAgent の値（`.claude/agents/` の定義）、Auto-Programmer の値（`scripts/auto-programmer/config.mjs`） |
 
 ## `tracking-issue` を3択に重ねる理由
 
@@ -89,6 +90,24 @@ AIエージェントが、起票した後の Issue のラベルを付け替え�
 | `Done` | 完了した | 組み込みワークフロー「Item closed」 |
 
 `In Review` の意味は「CI が通った」ではない。CI の結果でカードを動かす手は2つしかなく、どちらも割に合わないためである（#995）。1つは GitHub Actions に classic の個人アクセストークンを持たせる手、もう1つは AI が CI の結果を見届けてカードを動かす手である。対話では hook が CI を見張るが、起こすのは落ちたときだけで、通った結果は AI に届かない。通ったときも起こすと、通るたびに寝ているセッションを起こすことになり、人間が push した分は見られない。CI が通らなかった Issue は、列ではなく `needs-human-check` で引く（#1000）。
+
+## フェーズごとにどのモデルで回すか
+
+仕様を決める段階は最も性能の良いモデルで回し、Issue を実行する段階は、`opus` ラベルが無ければ Sonnet / xhigh に落とす。判断の重さと、後戻りしたときの損の大きさが、段階と Issue で違うためである。
+
+| 段階 | モデル・effort | なぜ |
+| --- | --- | --- |
+| 立ち上げ（要件定義・基盤技術の決定・起点Issue の起票） | 使える中で最も性能の良いモデル・effort 最大 | ここでの切り分けが以降すべての Issue の土台になり、誤ると Issue が丸ごと作り直しになる |
+| 仕様を詰める（`/grill-me`・`/to-plan`・`/to-issues`・`/design`） | 使える中で最も性能の良いモデル・effort 最大 | 仕様と設計の判断はここで確定し、間違えたまま進むと実装ごと捨てることになる |
+| Issue を実行する（実装・レビュー・コミット・PR）。`opus` が無い | Sonnet / xhigh | 仕様は Issue に書き下された後なので、実装品質を保ちながら時間とトークンを節約できる。effort を medium に落とすと多段の手順で取りこぼしが出る |
+| Issue を実行する。`opus` がある | 使える中で最も性能の良いモデル・effort 最大 | 実行の中にも仕様の判断が残り、誤ると作り直しになる |
+
+表が決めるのは、人間が開いたセッションの値である。SubAgent は、段階によらず agent 定義の値で動く。
+
+- **対話**：モデルの切り替えは人間が `/model` で行う。Issue を実行するセッションは、`opus` ラベルを見て選んだモデルで始め、途中で切り替えない。Skill の `model` に書くと、切り替えのたびに会話を読み直し、軽い Skill ほど遅くなる
+- **Auto-Programmer の無人セッション**：`/model` ではなく `scripts/auto-programmer/config.mjs` の `sessionModel`・`sessionEffort` で決まり、`opus` ラベルを読まない。`opus` の Issue は、この2つを上の表の値に変えて回すか、人間が対話で回す
+
+この表をポリシーに置くのは、読み手がモデルを案内する AI だからである。人間向けのガイドに置くと決めた #475 は、人間がそのガイドを見ていなかったので覆した（人間の決定、#2494）。
 
 ## 適用範囲
 
