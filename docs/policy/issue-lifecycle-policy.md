@@ -17,8 +17,8 @@ hook:
       '.claude/skills/auto-resolve-conflict/**/*.md',
       '.claude/skills/asap/SKILL.md',
       '.claude/skills/elicit-requirements/SKILL.md',
-      'docs/guide/development-flow.md',
-      'docs/guide/new-development-guide.md'
+      '.claude/skills/seed-issues/**/*.md',
+      'docs/guide/development-flow.md'
     ]
 ---
 

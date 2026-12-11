@@ -44,9 +44,9 @@ hook:
       '.claude/skills/actions-review/**/*.md',
       '.claude/skills/requirements-review/**/*.md',
       '.claude/skills/elicit-requirements/SKILL.md',
+      '.claude/skills/seed-issues/**/*.md',
       'docs/policy/review-subagent-lens-policy.md',
-      'docs/guide/development-flow.md',
-      'docs/guide/new-development-guide.md'
+      'docs/guide/development-flow.md'
     ]
 ---
 
@@ -150,7 +150,7 @@ PR に付く `needs-human-review` などのラベルの意味は `pr-review-poli
 - **比較に実測が要り、その手段が今ない**：性能・コストのトレードオフ
 - **恒久的に保守が要る資産を新設する**：新規スクリプト・hook・CI ジョブ・外部依存の追加
 - **書くべき設計書がまだ無い**：内容の書き先のどれにも当たらない。書き先の一覧と、上から当てる手順は、`/quick-issue` の `destination-rules` が持つ
-- **着手前に仕様を詰める対話が要る**：`/grill-me` で詰めてから sub-issue に割る親Issue（新規開発ガイドの起点Issue）
+- **着手前に仕様を詰める対話が要る**：`/grill-me` で詰めてから sub-issue に割る親Issue（`/seed-issues` が作る起点Issue）
 - **割り方が決まらない**：見込み行数が MUST の線（[pr-review-policy](pr-review-policy.md)「見積もりで割る線」）以上で、割らない例外に当たらず、単体で検証できる片に割れない Issue。割らずに実装すると最終防衛ラインを超えやすく、割り方を人間が決める方が、大きい PR を読むより安い
 - **理由の書かれた過去の決定を覆すかを決める**：対応方針が、理由の書かれた過去の決定を本文で触れずに覆す Issue のうち、`/issue-check` が理由の前提は崩れたと示せず、決定を守る案にも差し替えなかったもの。決定が定めた値や結果を変えず、書き方だけを変える直しは、覆すに当たらない。AI が覆すと、理由を持って決めたことが誰にも向き合われないまま捨てられる。見分け方（手順）は、`/issue-check` の規約照合レンズの当て方（`.claude/skills/issue-check/references/lens-policy.md`）の「過去の決定との整合の当て方」が持つ
 - **外部依存の制約を受けて、計画や対応方針を見直すかを決める**：`/issue-check` が、本文にまだ示していない外部の製品・サービスの制約のうち、対応方針を確実に実行できなくするものを、一次資料で見つけた Issue。確実かどうかの見分け方（手順）は、`/issue-check` の「外部依存の前提の報告を判定に変える」が持つ
@@ -250,7 +250,7 @@ Issue は GitHub のネイティブ sub-issue で階層にする。sub-issue の
 次の優先順位で、最初に決まったものを使う。
 
 1. **分解元の Issue があるなら、それが親である。** スライス Issue（`/to-issues` 産）は起点 Issue の子にする。起点 Issue が無いまま `/to-issues` が2件以上を割ったときは、まとめ用の親 Issue を作ってスライス Issue の親にする（作り方は `/to-issues` が持つ）
-2. **起点 Issue は、種別でルートが決まる**（新規開発ガイド「起票する起点Issue」の種別表）
+2. **起点 Issue は、種別でルートが決まる**（`/seed-issues`「起点Issueの種別」の表）
 3. **分解元の無い Issue——まとめ用の親 Issue、起点 Issue が無い1件だけのスライス Issue、単発 Issue（`/quick-issue` 産）——は、起票先ファイルの条件でルートを決める**
 
 2と3で決まったルートへの紐付けは、`/link-root-issue` が行う。
