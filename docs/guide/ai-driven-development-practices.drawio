@@ -2885,7 +2885,7 @@
             <mxPoint x="1384" y="560" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="apr-goal" parent="apr-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;PR&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #CCCCCC;&quot;&gt;マージできる&lt;/span&gt;" vertex="1">
+        <mxCell id="apr-goal" parent="apr-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;PR&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #CCCCCC;&quot;&gt;CI が通った&lt;/span&gt;" vertex="1">
           <mxGeometry height="110" width="170" x="1390" y="505" as="geometry" />
         </mxCell>
         <mxCell id="apr-stumble1" parent="apr-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;fontStyle=1;" value="使用制限に当たる" vertex="1">
@@ -3197,7 +3197,7 @@
         <mxCell id="apc-lane3-label" parent="apc-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="&lt;b style=&quot;font-size: 30px;&quot;&gt;claude&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 22px; color: #4D4D4D;&quot;&gt;AI のセッション&lt;/span&gt;" vertex="1">
           <mxGeometry height="200" width="200" x="56" y="710" as="geometry" />
         </mxCell>
-        <mxCell id="apc-ready" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;カードを&lt;br&gt;Ready へ&lt;/b&gt;" vertex="1">
+        <mxCell id="apc-ready" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 24px;&quot;&gt;Ready に積み&lt;br&gt;起動する&lt;/b&gt;" vertex="1">
           <mxGeometry height="110" width="180" x="270" y="290" as="geometry" />
         </mxCell>
         <mxCell id="apc-see" parent="apc-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 26px;&quot;&gt;結果を見る&lt;/b&gt;" vertex="1">
