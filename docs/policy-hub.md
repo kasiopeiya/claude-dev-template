@@ -14,6 +14,10 @@
 
 **参照タイミング**: 新しい判断基準を書き足す前・ポリシーや Rule、Skill の参照文書を作成／編集する前・CLAUDE.md に追記する前・Skill・SubAgent・hooks の置き場を決める前・Skill・agent の description を書く前・既存の規定が守られていない状態を見つけたとき
 
+### [skill-policy.md](policy/skill-policy.md)
+
+**参照タイミング**: Skill を作る・手順を足す前、それを Issue や Plan に書く・監査する前
+
 ### [pr-review-policy.md](policy/pr-review-policy.md)
 
 **参照タイミング**: PRレビューを行う前・レビューコメントを書く前・PRをマージする前・Issue を起票・分割する前（見込み行数で割るか決めるとき）
