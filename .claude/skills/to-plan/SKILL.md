@@ -65,17 +65,8 @@ Plan は **会話履歴を一切持たない別セッション** が読む前提
 
 Plan を書き出したら、`/check-plan` の前に、Plan の新しい技術要素を照合する。`/check-plan` は外部の制約を調べないので、これまで使っていない外部の製品・サービス・ツールの制約を、Issue 化の前に調べる。
 
-**新しい技術要素**：Plan に名前が出た外部の製品・サービス・ツールのうち、`docs/adr/`・`docs/design/`・各 `package.json`・`README.md`・`.claude/` 配下（追跡されたファイル）のどこにも同じ名前が出てこないもの。npm などのライブラリと社内システムの名前は取り出さない。すでに使っている製品の機能・変数・コマンド・設定項目の名前（例：`github.ref_name`）も取り出さない。
-
-1. Plan から、外部の製品・サービス・ツールの名前を取り出す
-2. 名前ごとに、大文字小文字を区別しない文字列検索で照合する。どこにもヒットしなければ新しい
-
-   ```bash
-   git grep -liF -- "<名前>" -- docs/adr docs/design 'package.json' '*/package.json' README.md .claude
-   ```
-
-   `git grep` は追跡されたファイルだけを探すので、端末ごとに作られる `.claude/settings.local.json` は混ざらない（混ぜると、同じ名前の判定が端末で変わる）。`$(git ls-files ...)` を使わないのは、worktree に入ったセッションで、git を含む複合コマンドが止められるためである。
-
+1. [`/issue-check`](../issue-check/SKILL.md)「外部依存の前提を調べる」を Read し、「新しい技術要素」の定義に従って、Plan から外部の製品・サービス・ツールの名前を取り出す（定義の「Issue 本文」は Plan に読み替える）
+2. 取り出した名前を、同じ節の `git grep` の手順で照合する
 3. 新しい技術要素が無ければ、聞かずに `/check-plan <Planパス>` を実行する
 4. あれば `AskUserQuestion` で、新しい技術要素の名前を挙げて「外部の制約を調べる `/premise-check` を実行するか」を聞く。選択肢は「実行する」「実行しない」の2つ
    - 「実行しない」：`/check-plan <Planパス>` を実行する
