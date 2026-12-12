@@ -832,7 +832,7 @@
       <root>
         <mxCell id="I3GbDNRI49tS_aD0q2j9-0" />
         <mxCell id="I3GbDNRI49tS_aD0q2j9-1" parent="I3GbDNRI49tS_aD0q2j9-0" />
-        <mxCell id="I3GbDNRI49tS_aD0q2j9-5" parent="I3GbDNRI49tS_aD0q2j9-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="計画フロー：対話 → Plan → Issue、Issueドリブンで開発" vertex="1">
+        <mxCell id="I3GbDNRI49tS_aD0q2j9-5" parent="I3GbDNRI49tS_aD0q2j9-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="やりたいことを話せば、/start が 対話 → Plan → Issue と進める" vertex="1">
           <mxGeometry height="64" width="1383" x="37" y="124" as="geometry" />
         </mxCell>
         <mxCell id="I3GbDNRI49tS_aD0q2j9-6" connectable="0" parent="I3GbDNRI49tS_aD0q2j9-1" style="group" value="" vertex="1">
@@ -874,13 +874,13 @@
           <mxGeometry height="80" width="50" x="5" as="geometry" />
         </mxCell>
         <mxCell id="jORnYPtm5GE599_AWOW6-7" parent="I3GbDNRI49tS_aD0q2j9-1" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;/grill-me&lt;br&gt;AIからの質問攻め&lt;br&gt;仕様を決める&lt;/font&gt;" vertex="1">
-          <mxGeometry height="85" width="98" x="170" y="720" as="geometry" />
+          <mxGeometry height="85" width="98" x="170" y="915" as="geometry" />
         </mxCell>
         <mxCell id="jORnYPtm5GE599_AWOW6-8" parent="I3GbDNRI49tS_aD0q2j9-1" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;/check-plan&lt;br&gt;Planを厳しくレビュー&lt;/font&gt;" vertex="1">
-          <mxGeometry height="85" width="98" x="716" y="720" as="geometry" />
+          <mxGeometry height="85" width="98" x="716" y="915" as="geometry" />
         </mxCell>
         <mxCell id="jORnYPtm5GE599_AWOW6-9" parent="I3GbDNRI49tS_aD0q2j9-1" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;" value="&lt;span style=&quot;font-size: 20px;&quot;&gt;/to-plan&lt;/span&gt;&lt;br&gt;&lt;div&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;AIと人間の合意事項を&lt;br&gt;Planファイルに書き出す&lt;/span&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="85" width="98" x="450" y="720" as="geometry" />
+          <mxGeometry height="85" width="98" x="450" y="915" as="geometry" />
         </mxCell>
         <mxCell id="jORnYPtm5GE599_AWOW6-10" parent="I3GbDNRI49tS_aD0q2j9-1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#666666;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;Issue&lt;br&gt;結合テストの足場作成&lt;/font&gt;" vertex="1">
           <mxGeometry height="110" width="84.8" x="1069.6" y="472.5" as="geometry" />
@@ -889,7 +889,7 @@
           <mxGeometry height="110" width="84.8" x="1069.6" y="652.5" as="geometry" />
         </mxCell>
         <mxCell id="jORnYPtm5GE599_AWOW6-17" parent="I3GbDNRI49tS_aD0q2j9-1" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;/to-issues&lt;br&gt;タスクに分解する&lt;br&gt;&lt;/font&gt;" vertex="1">
-          <mxGeometry height="85" width="98" x="1120" y="860" as="geometry" />
+          <mxGeometry height="85" width="98" x="1120" y="915" as="geometry" />
         </mxCell>
         <mxCell id="jORnYPtm5GE599_AWOW6-20" edge="1" parent="I3GbDNRI49tS_aD0q2j9-1" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;startSize=12;strokeWidth=2;endSize=12;" target="jORnYPtm5GE599_AWOW6-2" value="">
           <mxGeometry relative="1" width="100" as="geometry">
@@ -904,36 +904,6 @@
         <mxCell id="jORnYPtm5GE599_AWOW6-22" parent="I3GbDNRI49tS_aD0q2j9-1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#000000;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.robotics;" value="" vertex="1">
           <mxGeometry height="50" width="50" x="910" y="370" as="geometry" />
         </mxCell>
-        <mxCell id="jORnYPtm5GE599_AWOW6-24" edge="1" parent="I3GbDNRI49tS_aD0q2j9-1" source="jORnYPtm5GE599_AWOW6-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;dashed=1;exitX=0.509;exitY=0.995;exitDx=0;exitDy=0;exitPerimeter=0;" target="jORnYPtm5GE599_AWOW6-0">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1254.19" y="347.5" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="jORnYPtm5GE599_AWOW6-25" edge="1" parent="I3GbDNRI49tS_aD0q2j9-1" source="jORnYPtm5GE599_AWOW6-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;dashed=1;" target="jORnYPtm5GE599_AWOW6-10">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1256.63" y="527.5" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="jORnYPtm5GE599_AWOW6-26" edge="1" parent="I3GbDNRI49tS_aD0q2j9-1" source="jORnYPtm5GE599_AWOW6-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;endFill=0;dashed=1;" target="jORnYPtm5GE599_AWOW6-11">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1256" y="703.5" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="jORnYPtm5GE599_AWOW6-23" parent="I3GbDNRI49tS_aD0q2j9-1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#000000;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="" vertex="1">
-          <mxGeometry height="110" width="84.8" x="1211" y="207.5" as="geometry" />
-        </mxCell>
-        <mxCell id="jORnYPtm5GE599_AWOW6-27" parent="I3GbDNRI49tS_aD0q2j9-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(35, 47, 62); font-size: 20px; white-space: nowrap;&quot;&gt;Parent Issue&lt;/span&gt;&lt;br style=&quot;color: rgb(35, 47, 62); font-size: 20px; white-space: nowrap;&quot;&gt;&lt;span style=&quot;color: rgb(35, 47, 62); font-size: 20px; white-space: nowrap;&quot;&gt;ファイルアップロード&lt;/span&gt;&lt;br style=&quot;color: rgb(35, 47, 62); font-size: 20px; white-space: nowrap;&quot;&gt;&lt;span style=&quot;color: rgb(35, 47, 62); font-size: 20px; white-space: nowrap;&quot;&gt;実装&lt;/span&gt;" vertex="1">
-          <mxGeometry height="30" width="60" x="1371" y="260" as="geometry" />
-        </mxCell>
-        <mxCell id="jORnYPtm5GE599_AWOW6-28" parent="I3GbDNRI49tS_aD0q2j9-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=20;" value="sub-issueとして作成" vertex="1">
-          <mxGeometry height="30" width="190" x="1281" y="427" as="geometry" />
-        </mxCell>
         <mxCell id="jORnYPtm5GE599_AWOW6-29" parent="I3GbDNRI49tS_aD0q2j9-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=20;" value="対話" vertex="1">
           <mxGeometry height="30" width="60" x="260" y="500" as="geometry" />
         </mxCell>
@@ -944,31 +914,10 @@
           <mxGeometry height="80" width="170" x="112" y="538" as="geometry" />
         </mxCell>
         <mxCell id="jORnYPtm5GE599_AWOW6-34" parent="I3GbDNRI49tS_aD0q2j9-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;font-size: 20px; white-space: nowrap;&quot;&gt;・タスクの抜け漏れチェック&lt;/span&gt;&lt;br style=&quot;font-size: 20px; white-space: nowrap;&quot;&gt;&lt;span style=&quot;font-size: 20px; white-space: nowrap;&quot;&gt;・影響範囲の確認&lt;/span&gt;&lt;br style=&quot;font-size: 20px; white-space: nowrap;&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;font-size: 20px; white-space: nowrap; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;など&lt;/span&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="70" width="272" x="650" y="880" as="geometry" />
+          <mxGeometry height="70" width="272" x="650" y="1062" as="geometry" />
         </mxCell>
         <mxCell id="jORnYPtm5GE599_AWOW6-36" parent="I3GbDNRI49tS_aD0q2j9-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;font-size: 20px; white-space: nowrap;&quot;&gt;・垂直スライス型でそれぞれ完結するように分割&lt;/span&gt;&lt;br style=&quot;font-size: 20px; white-space: nowrap;&quot;&gt;&lt;span style=&quot;font-size: 20px; white-space: nowrap;&quot;&gt;・PRの想定サイズを考慮して分割&lt;/span&gt;&lt;br style=&quot;font-size: 20px; white-space: nowrap;&quot;&gt;&lt;span style=&quot;font-size: 20px; white-space: nowrap;&quot;&gt;　（トランクベース開発）&lt;/span&gt;" vertex="1">
-          <mxGeometry height="90" width="430" x="967" y="1007" as="geometry" />
-        </mxCell>
-        <mxCell id="kHda1y_LzT-ZNw_oR7Ze-0" connectable="0" parent="I3GbDNRI49tS_aD0q2j9-1" style="group" value="" vertex="1">
-          <mxGeometry height="131.5" width="281.5" x="40.5" y="207.5" as="geometry" />
-        </mxCell>
-        <mxCell id="jORnYPtm5GE599_AWOW6-40" parent="kHda1y_LzT-ZNw_oR7Ze-0" style="rounded=1;whiteSpace=wrap;html=1;labelBackgroundColor=#B3B3B3;fillColor=#B3B3B3;" value="" vertex="1">
-          <mxGeometry height="131.5" width="281.5" as="geometry" />
-        </mxCell>
-        <mxCell id="I3GbDNRI49tS_aD0q2j9-13" connectable="0" parent="kHda1y_LzT-ZNw_oR7Ze-0" style="group" value="" vertex="1">
-          <mxGeometry height="100" width="50" x="118.5" y="16.5" as="geometry" />
-        </mxCell>
-        <mxCell id="I3GbDNRI49tS_aD0q2j9-14" parent="I3GbDNRI49tS_aD0q2j9-13" style="shape=actor;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="66.66666666666667" width="41.66666666666667" x="4.166666666666667" as="geometry" />
-        </mxCell>
-        <mxCell id="I3GbDNRI49tS_aD0q2j9-15" parent="I3GbDNRI49tS_aD0q2j9-13" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=20;" value="人間" vertex="1">
-          <mxGeometry height="25" width="50" y="75" as="geometry" />
-        </mxCell>
-        <mxCell id="I3GbDNRI49tS_aD0q2j9-19" parent="kHda1y_LzT-ZNw_oR7Ze-0" style="shape=mxgraph.signs.healthcare.brain;html=1;pointerEvents=1;fillColor=#000000;strokeColor=none;verticalLabelPosition=bottom;verticalAlign=top;align=center;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;Agent Skills&lt;/font&gt;" vertex="1">
-          <mxGeometry height="64" width="73.79" x="21.5" y="21.5" as="geometry" />
-        </mxCell>
-        <mxCell id="jORnYPtm5GE599_AWOW6-39" parent="kHda1y_LzT-ZNw_oR7Ze-0" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#000000;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.robotics;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;AI&lt;/font&gt;" vertex="1">
-          <mxGeometry height="60" width="60" x="191.5" y="23.5" as="geometry" />
+          <mxGeometry height="90" width="430" x="967" y="1057" as="geometry" />
         </mxCell>
         <mxCell id="BOzDBG-OxMxBQf4nMAjS-0" parent="I3GbDNRI49tS_aD0q2j9-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=30;" value="&lt;span style=&quot;text-align: left;&quot;&gt;&lt;font&gt;新機能開発時のフロー&lt;/font&gt;&lt;/span&gt;" vertex="1">
           <mxGeometry height="30" width="420" x="320" y="240" as="geometry" />
@@ -978,6 +927,9 @@
         </mxCell>
         <mxCell id="_0wBPr40p6XFarvPDiEA-0" parent="I3GbDNRI49tS_aD0q2j9-1" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#000000;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="&lt;font style=&quot;font-size: 20px;&quot;&gt;起点Issue&lt;/font&gt;" vertex="1">
           <mxGeometry height="70" width="53.96" x="392" y="317.5" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-session-start" parent="I3GbDNRI49tS_aD0q2j9-1" style="shape=singleArrow;direction=east;arrowWidth=0.7;arrowSize=0.04;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;fontColor=#FFFFFF;fontSize=28;align=center;verticalAlign=middle;" value="&lt;b&gt;/start&lt;/b&gt; が、4つの Skill を順に呼ぶ" vertex="1">
+          <mxGeometry height="80" width="1340" x="100" y="823" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
@@ -1173,83 +1125,108 @@
         <mxCell id="hts-h-title" parent="hts-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="開発の流れ：始め方" vertex="1">
           <mxGeometry height="100" width="1500" x="49" y="13" as="geometry" />
         </mxCell>
-        <mxCell id="hts-h-band" parent="hts-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="頼む作業の種類で、始め方が変わる" vertex="1">
+        <mxCell id="hts-h-band" parent="hts-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="やりたいことを頼むだけ。/start が Issue までの道を選ぶ" vertex="1">
           <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
         </mxCell>
         <mxCell id="hts-actor1" parent="hts-1" style="shape=actor;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="80" width="50" x="45" y="320" as="geometry" />
+          <mxGeometry height="80" width="50" x="45" y="345" as="geometry" />
         </mxCell>
-        <mxCell id="hts-say1" parent="hts-1" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=40.33;dy=13;size=10.33;boundedLbl=1;flipH=0;legacyAnchorPoints=0;fontSize=28;" value="「この誤字を直して」" vertex="1">
-          <mxGeometry height="115" width="470" x="125" y="245" as="geometry" />
+        <mxCell id="hts-say1" parent="hts-1" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=40.33;dy=13;size=10.33;boundedLbl=1;flipH=0;legacyAnchorPoints=0;fontSize=28;" value="「この機能を&lt;br&gt;作りたい」" vertex="1">
+          <mxGeometry height="125" width="300" x="115" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="hts-kind1" parent="hts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=24;" value="小さな修正・調査" vertex="1">
-          <mxGeometry height="40" width="345" x="600" y="247" as="geometry" />
-        </mxCell>
-        <mxCell id="hts-arrow1" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+        <mxCell id="hts-ask1" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="612" y="300" as="sourcePoint" />
-            <mxPoint x="938" y="300" as="targetPoint" />
+            <mxPoint x="430" y="340" as="sourcePoint" />
+            <mxPoint x="592" y="530" as="targetPoint" />
           </mxGeometry>
-        </mxCell>
-        <mxCell id="hts-entry1" parent="hts-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;直接指示する&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;AI は進め方を提案しない&lt;/span&gt;" vertex="1">
-          <mxGeometry height="120" width="585" x="955" y="240" as="geometry" />
         </mxCell>
         <mxCell id="hts-actor2" parent="hts-1" style="shape=actor;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="80" width="50" x="45" y="520" as="geometry" />
+          <mxGeometry height="80" width="50" x="45" y="625" as="geometry" />
         </mxCell>
-        <mxCell id="hts-say2" parent="hts-1" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=40.33;dy=13;size=10.33;boundedLbl=1;flipH=0;legacyAnchorPoints=0;fontSize=28;" value="「この機能を作りたい」" vertex="1">
-          <mxGeometry height="115" width="470" x="125" y="445" as="geometry" />
+        <mxCell id="hts-say2" parent="hts-1" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=40.33;dy=13;size=10.33;boundedLbl=1;flipH=0;legacyAnchorPoints=0;fontSize=28;" value="「この処理を&lt;br&gt;読みやすくしたい」" vertex="1">
+          <mxGeometry height="125" width="300" x="115" y="560" as="geometry" />
         </mxCell>
-        <mxCell id="hts-kind2" parent="hts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=24;" value="新しい機能・仕組み" vertex="1">
-          <mxGeometry height="40" width="345" x="600" y="447" as="geometry" />
-        </mxCell>
-        <mxCell id="hts-arrow2" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+        <mxCell id="hts-ask2" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="612" y="500" as="sourcePoint" />
-            <mxPoint x="938" y="500" as="targetPoint" />
+            <mxPoint x="430" y="620" as="sourcePoint" />
+            <mxPoint x="556" y="620" as="targetPoint" />
           </mxGeometry>
-        </mxCell>
-        <mxCell id="hts-entry2" parent="hts-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;/grill-me&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;質問を重ねて仕様を詰める&lt;/span&gt;" vertex="1">
-          <mxGeometry height="120" width="585" x="955" y="440" as="geometry" />
         </mxCell>
         <mxCell id="hts-actor3" parent="hts-1" style="shape=actor;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="80" width="50" x="45" y="720" as="geometry" />
+          <mxGeometry height="80" width="50" x="45" y="905" as="geometry" />
         </mxCell>
-        <mxCell id="hts-say3" parent="hts-1" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=40.33;dy=13;size=10.33;boundedLbl=1;flipH=0;legacyAnchorPoints=0;fontSize=28;" value="「この処理を読みやすくしたい」" vertex="1">
-          <mxGeometry height="115" width="470" x="125" y="645" as="geometry" />
+        <mxCell id="hts-say3" parent="hts-1" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=40.33;dy=13;size=10.33;boundedLbl=1;flipH=0;legacyAnchorPoints=0;fontSize=28;" value="「この誤字を&lt;br&gt;直して」" vertex="1">
+          <mxGeometry height="125" width="300" x="115" y="840" as="geometry" />
         </mxCell>
-        <mxCell id="hts-kind3" parent="hts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=24;" value="既存の改善" vertex="1">
-          <mxGeometry height="40" width="345" x="600" y="647" as="geometry" />
-        </mxCell>
-        <mxCell id="hts-arrow3" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+        <mxCell id="hts-ask3" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="612" y="700" as="sourcePoint" />
-            <mxPoint x="938" y="700" as="targetPoint" />
+            <mxPoint x="430" y="900" as="sourcePoint" />
+            <mxPoint x="592" y="710" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hts-entry3" parent="hts-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;Plan モード&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;編集せずに調べて計画を書く&lt;/span&gt;" vertex="1">
-          <mxGeometry height="120" width="585" x="955" y="640" as="geometry" />
+        <mxCell id="hts-start" parent="hts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 48px;&quot;&gt;/start&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px;&quot;&gt;作業の種類を&lt;br&gt;見分ける&lt;/span&gt;" vertex="1">
+          <mxGeometry height="250" width="250" x="565" y="495" as="geometry" />
         </mxCell>
-        <mxCell id="hts-actor4" parent="hts-1" style="shape=actor;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="80" width="50" x="45" y="920" as="geometry" />
-        </mxCell>
-        <mxCell id="hts-say4" parent="hts-1" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=40.33;dy=13;size=10.33;boundedLbl=1;flipH=0;legacyAnchorPoints=0;fontSize=28;" value="「何を作るか一緒に考えて」" vertex="1">
-          <mxGeometry height="115" width="470" x="125" y="845" as="geometry" />
-        </mxCell>
-        <mxCell id="hts-kind4" parent="hts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=24;" value="何を作るかも未定" vertex="1">
-          <mxGeometry height="40" width="345" x="600" y="847" as="geometry" />
-        </mxCell>
-        <mxCell id="hts-arrow4" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+        <mxCell id="hts-route1" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="612" y="900" as="sourcePoint" />
-            <mxPoint x="938" y="900" as="targetPoint" />
+            <mxPoint x="690" y="495" as="sourcePoint" />
+            <mxPoint x="990" y="340" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="690" y="340" />
+            </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="hts-entry4" parent="hts-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;相談から始める&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;人間が最初から相談として頼む&lt;/span&gt;" vertex="1">
-          <mxGeometry height="120" width="585" x="955" y="840" as="geometry" />
+        <mxCell id="hts-route2" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="815" y="620" as="sourcePoint" />
+            <mxPoint x="990" y="620" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="hts-closing" parent="hts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="AI が /grill-me や Plan モードを提案してくる。違うと思ったら「直接やって」と言ってよい" vertex="1">
-          <mxGeometry height="50" width="1500" x="50" y="1055" as="geometry" />
+        <mxCell id="hts-route3" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="690" y="745" as="sourcePoint" />
+            <mxPoint x="1472" y="725" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="690" y="900" />
+              <mxPoint x="1472" y="900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hts-kind1" parent="hts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=24;" value="新しい機能・仕組み" vertex="1">
+          <mxGeometry height="40" width="280" x="700" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="hts-kind2" parent="hts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=24;" value="既存の改善" vertex="1">
+          <mxGeometry height="40" width="165" x="815" y="572" as="geometry" />
+        </mxCell>
+        <mxCell id="hts-kind3" parent="hts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#4D4D4D;align=center;fontSize=24;" value="それ以外" vertex="1">
+          <mxGeometry height="40" width="280" x="700" y="852" as="geometry" />
+        </mxCell>
+        <mxCell id="hts-entry1" parent="hts-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;/grill-me&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;質問に答えて&lt;br&gt;仕様を決める&lt;/span&gt;" vertex="1">
+          <mxGeometry height="150" width="300" x="1000" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="hts-entry2" parent="hts-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontColor=#000000;align=center;verticalAlign=middle;" value="&lt;b style=&quot;font-size: 32px;&quot;&gt;Plan モード&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: #4D4D4D;&quot;&gt;計画を読んで&lt;br&gt;承認する&lt;/span&gt;" vertex="1">
+          <mxGeometry height="150" width="300" x="1000" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="hts-out1" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1300" y="340" as="sourcePoint" />
+            <mxPoint x="1472" y="555" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1472" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hts-out2" edge="1" parent="hts-1" style="endArrow=block;endFill=1;html=1;strokeWidth=4;endSize=8;strokeColor=#000000;rounded=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1300" y="620" as="sourcePoint" />
+            <mxPoint x="1420" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hts-issue" parent="hts-1" style="sketch=0;outlineConnect=0;fontColor=#000000;gradientColor=none;fillColor=#000000;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=28;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.ecs_task;" value="Issue" vertex="1">
+          <mxGeometry height="110" width="84.8" x="1429.6" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="hts-closing" parent="hts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#000000;align=center;fontSize=30;" value="/grill-me と Plan モードは断ってよい。断ると、そのまま Issue になる" vertex="1">
+          <mxGeometry height="50" width="1500" x="50" y="1010" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
