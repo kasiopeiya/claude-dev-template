@@ -30,6 +30,8 @@ AI は文章と同じく、網羅性と具体性を求めて細かい記載を�
 
 描く前に `samples/slides/` の見本を読み、`style`（色・字の大きさ・配置）を写す。要素の量は、見本のうち役割の近いページ（表紙なら `title`）を上限の目安にする。
 
+アイコンを自作するときは、`samples/slides/slide-sample.drawio` のページ `icons` に線と色を揃え、draw.io のステンシルで描く。
+
 見た目は `npm run export-drawio-page` で PNG にして確かめる。drawio は XML の文字として読めるだけで、混み具合は絵にしないと分からないためである。
 
 ```bash
