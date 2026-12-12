@@ -46,6 +46,12 @@
 // - `監査する：` を返すときも、同じ相談の条件に当たる Issue では、監査を打たずに相談を始めてよい例外を載せる。
 //   相談で本文の中身が変わるので、相談の前の監査は無駄になる。相談を終えて打ち直したときは例外に当てず監査させ、
 //   実装の前に #1231 の関所を通す。無人の経路（auto-programmer）は相談できないので変えない（Issue #2327）。
+// - 相談を始めさせる2つの例外と、旗なしの `進む：` に、「実装フローに `/to-plan` の行があれば `/start` で始める」案内を足す。
+//   相談から起票までの順番は `/start` が持ち、`/to-plan` は `/check-plan` を呼ばない。実装フローの行だけを順に打つと、
+//   行に無い Plan の監査が抜ける。行を `/start` に書き換えさせないのは、add-opus-label.yml が行の Skill の名前を見て
+//   `opus` を付けるためと、利用先の既存の Issue は書き換えられないためである。実装フローの表はコードで読まず、
+//   条件を文で渡す（表を機械で読む結合を増やさない。Issue #1940 と同じ理由）。`--skip-issue-check` の `進む：` には足さない。
+//   旗つきの経路には、相談を始めさせる例外をもともと出していないため（Issue #2548）。
 // - 対象ラベルは config.mjs の targetIssueLabel から読み、このファイルには持たない。
 // - `進む：` の1行目に、実装フローの表の「順」の読み方（同じ順の Skill は並行して起動してよい）を載せる。
 //   CLAUDE.md は「記載順に実行する」と書くだけで、従わせるのはこの1行目だけである。CLAUDE.md を変えずに、
@@ -113,6 +119,12 @@ const CONSULTATION_FIRST_CONDITION =
 
 // needs-human-decision で止めるとき、止める案内の行と差し替える
 const GRILL_ME_EXCEPTION_GUIDANCE = `${CONSULTATION_FIRST_CONDITION}、止まらず相談を始めてください。それ以外は、この Issue には着手せず、理由を人間に伝えて止まってください`
+
+const ENTER_VIA_START_SKILL_GUIDANCE =
+  '実装フローに `/to-plan` の行があれば、実装フローの行は打たず、`/start <この Issue の番号>` だけを打ってください（`/start` が Plan の監査を挟んで起票まで進めます）'
+
+// 止める案内・監査させる案内は、相談を始めない Issue にも出る。そこで /start を打たせないよう、相談を始めるときに限る
+const ENTER_VIA_START_SKILL_WHEN_CONSULTING_GUIDANCE = `相談を始めるとき、${ENTER_VIA_START_SKILL_GUIDANCE}`
 
 // 監査させるときに足す。相談を終えても本文の表とタスク一覧は変わらず、条件が真のまま残るので、打ち直しでは当てさせない
 const CONSULT_BEFORE_ISSUE_CHECK_GUIDANCE = `${CONSULTATION_FIRST_CONDITION}、/issue-check を打たずに相談を始めてください。相談を終えてこのコマンドを打ち直したときは、この例外に当てず /issue-check を打ってください`
@@ -354,7 +366,7 @@ function buildStopOutput(reason) {
 /**
  * ラベルの状態から実装を止めるときの出力を組む。今回 /issue-check を打っていなければ、注記を足す。
  *
- * `needs-human-decision` で止めるときは、`--skip-issue-check` が無ければ案内の行を相談の例外つきに差し替える。
+ * `needs-human-decision` で止めるときは、`--skip-issue-check` が無ければ案内の行を、相談の例外と `/start` の案内に差し替える。
  *
  * @param {{ reason: string, humanOnlyLabel: string | null }} skipDecision findSkipImplementationDecision が返した、止める理由と人間向けのラベル
  * @param {{ hasRunIssueCheck: boolean, isIssueCheckSkipped: boolean }} context 今回 /issue-check を打った後か・監査を飛ばすか
@@ -364,7 +376,13 @@ function buildSkipOutput({ reason, humanOnlyLabel }, { hasRunIssueCheck, isIssue
   const baseOutput = buildStopOutput(reason)
   const stopOutput =
     humanOnlyLabel === NEEDS_HUMAN_DECISION_LABEL && !isIssueCheckSkipped
-      ? { ...baseOutput, guidanceLines: [GRILL_ME_EXCEPTION_GUIDANCE] }
+      ? {
+          ...baseOutput,
+          guidanceLines: [
+            GRILL_ME_EXCEPTION_GUIDANCE,
+            ENTER_VIA_START_SKILL_WHEN_CONSULTING_GUIDANCE
+          ]
+        }
       : baseOutput
   if (hasRunIssueCheck) return stopOutput
   return {
@@ -384,7 +402,8 @@ function buildRunIssueCheckOutput(issueNumber) {
     headline: `監査する：#${issueNumber} は /issue-check を通していません。人間に確認せずに /issue-check #${issueNumber} を1回だけ打ってください`,
     guidanceLines: [
       `打ち終えたら、${DECIDE_ISSUE_START_COMMAND} ${issueNumber} ${AFTER_ISSUE_CHECK_FLAG} を打ち直し、その1行目の指示に従ってください`,
-      CONSULT_BEFORE_ISSUE_CHECK_GUIDANCE
+      CONSULT_BEFORE_ISSUE_CHECK_GUIDANCE,
+      ENTER_VIA_START_SKILL_WHEN_CONSULTING_GUIDANCE
     ]
   }
 }
@@ -393,7 +412,7 @@ function buildRunIssueCheckOutput(issueNumber) {
  * 実装へ進ませるときの出力を組む。
  *
  * @param {number} issueNumber 着手する Issue の番号
- * @param {boolean} isIssueCheckSkipped 監査を飛ばして進むか（`--skip-issue-check`）。true なら、`/asap` から打ったときの案内の行を足す
+ * @param {boolean} isIssueCheckSkipped 監査を飛ばして進むか（`--skip-issue-check`）。true なら `/asap` から打ったときの案内の行を、false なら `/start` の案内の行を足す
  * @returns {DecisionOutput} 判定の出力
  */
 function buildProceedOutput(issueNumber, isIssueCheckSkipped) {
@@ -403,7 +422,7 @@ function buildProceedOutput(issueNumber, isIssueCheckSkipped) {
       ? [
           '/asap から打ったときは /asap の手順で進めてください（Issue の「実装フロー（使用するSkill）」の Skill は呼びません）'
         ]
-      : []
+      : [ENTER_VIA_START_SKILL_GUIDANCE]
   }
 }
 
