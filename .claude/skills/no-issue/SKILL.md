@@ -22,7 +22,7 @@ disable-model-invocation: true
 
 CLAUDE.md の起票ルールを、この会話では次のとおり読み替える。
 
-- **起票しない**：作業指示を `/quick-issue` でも `/to-issues` でも Issue にしない。`/grill-me` や Plan モードで相談したあとも Issue にせず、人間が実装を指示したら着手する
+- **起票しない**：作業指示を `/quick-issue` でも `/to-issues` でも Issue にしない。`/grill-me` や Plan モードで相談したあとも Issue にせず、人間が実装を指示したら着手する。`/start` の経路でも、起票の部品（`/to-issues`・`/quick-issue`）だけは呼ばず、その手前は同じに進める
 - **起票に連なる手順を行わない**：着手時の `npm run close-issues` と `npm run move-issue-card`、タスク一覧のチェック、`/pr-body` と `Closes` 行
 - **コミットの件名に `(#番号)` を付けない**：番号を確認することもしない。代わりに、コミット本文に「なぜ」を必ず書く（`/git-commit` の規定）
 - **PR 本文は自分で書かない**：push すれば `pipeline.yml` が PR を作る。本文はコミットメッセージから生成される
