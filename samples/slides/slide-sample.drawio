@@ -1,4 +1,4 @@
-<mxfile host="Electron" pages="12">
+<mxfile host="Electron" pages="13">
   <diagram name="title" id="t2Hn5QwE8rUyB4kM7cXa">
     <mxGraphModel dx="1530" dy="1148" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
@@ -746,6 +746,35 @@
         </mxCell>
         <mxCell id="cb-say" parent="c2Kq7ZtW4mXp-1" style="whiteSpace=wrap;html=1;shape=mxgraph.basic.roundRectCallout;dx=30;dy=15;size=5;boundedLbl=1;flipH=1;legacyAnchorPoints=0;fontSize=20;" value="&lt;font style=&quot;font-size: 30px;&quot;&gt;&lt;b&gt;ニンゲン、セイカイ、シメセ&lt;/b&gt;&lt;/font&gt;" vertex="1">
           <mxGeometry height="105" width="450" x="940" y="835" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="icons" id="i7Cn4KsQ9wTzB2xLm6Pd">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="i7Cn4KsQ9wTz-0" />
+        <mxCell id="i7Cn4KsQ9wTz-1" parent="i7Cn4KsQ9wTz-0" />
+        <mxCell id="i7Cn4KsQ9wTz-2" parent="i7Cn4KsQ9wTz-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="90" width="6" x="37" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="i7Cn4KsQ9wTz-3" parent="i7Cn4KsQ9wTz-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="自作アイコンの見本" vertex="1">
+          <mxGeometry height="100" width="1372" x="48" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="i7Cn4KsQ9wTz-4" parent="i7Cn4KsQ9wTz-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="線の太さと色をこの4つに揃え、ステンシルで描く" vertex="1">
+          <mxGeometry height="64" width="1383" x="37" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="i7Cn4KsQ9wTz-5" parent="i7Cn4KsQ9wTz-1" style="shape=stencil(rVZdd4IwDP01vO5APwCfnfsfiN3skVFPYbr9+xXbIckwx4o+IGlvk5ukvSXh625fHVXC0n3CXxPGMpa6p7PPwU6DXXVHVfd+8FRZXW0b5We63pqDOutdH3zodq+s7odZvkn4ujZt69Zq03YJe/Nj26o+fFjz1e68bQfnLP32HkLMH2BhRohxcOxesO93YxWwddN40uOqrjpNjElCLuw1sexFTkMdq2FiePs0w/I/9hLS54Bfo9sJVOQAmuW3oVLMFOWa9JUMSu0WywL6EwTLEkKZuA0duzOb0SM8UfCcKNGKAWhBpIR55ot55rCVKyJ4AXlmKVHQvITY5Y3n0GMo2mxwjpqZEsXn4tlEs/LudiIkQRNmVLClJBlMOxR3fs+hY3Q3S7aYZYTOoFpmjyb0hLNOCc0KlkhQUEoWHpLOiPNbIlkgKv9PO9O7mVrV9e6WG+3hiqtNY6zz5v8vHhN3oi+/J19jsoDNIJKMuHaQokrCa8QlkUMopSoRki7RHqOEMkJ/ka4R0AixREotiRMeoW4CVgDugboxnZrfycNWnc7grzU35L9R+eYX);fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;html=1;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;fontSize=30;fontColor=light-dark(#000000,#000000);" value="割れ窓" vertex="1">
+          <mxGeometry height="168" width="140" x="170" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="i7Cn4KsQ9wTz-6" parent="i7Cn4KsQ9wTz-1" style="shape=stencil(pVPLDoMgEPwaro0u2PRu7X+g0kq0YJBq+/fFQFSoGpNeyM4+ZiYLIJx2FW0ZgqhC+IoAYojMafDgcOQw7VpWaJvsqeI0b5itdFrJmg281I6Di4oprscqzhBOCymEmeVSdAhuNpfTon4o+RKlxWokh+htGZzmx0Oho8CxIzZByH2XinmYN401PU21dDQ/Rk/Zs9lIsubEzTRcbHf+upolDmr7hOcd7Wklq7172su7Mxue7zA+JUuOLY8x8YQx2TaJSbCgf/cD4BES2NG+eK1AjmqbIHw9JmX/DM6+);fillColor=#FFFFFF;strokeColor=#999999;strokeWidth=2;html=1;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;fontSize=30;fontColor=light-dark(#000000,#000000);" value="割れていない窓" vertex="1">
+          <mxGeometry height="168" width="140" x="543" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="i7Cn4KsQ9wTz-7" parent="i7Cn4KsQ9wTz-1" style="shape=stencil(rVTRcoMgEPwa3hGQ2Oc0+Q+qpDKh4IBp0n59QKwKkYzT1ge8O45dbncGgPe2ZR0HCLYAvwKECgjd6vJrkjPb8boPxZO48SaUbW/0mV9F048AQrXciN7v4gPA+1or5Q4KrSxAx1B7Y/X53eiLakI+hMbDI3gLMCPrV5Sld0rvzExtxTcP1WqojYwuSElP2vAoF1JO/WGsWkttHG74D6gA4ePwLdH90a29S8HcRLNwZNnVMV/20Yf+5LMsZawLjg5JofKtPo70mCnClaY9LqXo7AKJlBFSgRM3EjNSZaZkxWa0Os8PNI2hCV2xGcFHdfOjYBzxkeqXozwAl7v/Ac4ZT2Kh6EveePqs9ZnxOe4CRYAlzHMnrZT8lbuqNnMnrdu5XZA+Bq4UHkZ8uAM=);fillColor=#000000;strokeColor=none;html=1;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;fontSize=30;fontColor=light-dark(#000000,#000000);" value="ロボット" vertex="1">
+          <mxGeometry height="100" width="100" x="936" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="i7Cn4KsQ9wTz-8" parent="i7Cn4KsQ9wTz-1" style="shape=stencil(dVJdE4IgEPw1vCvXhz5b/Q9TTCYCB7Ts3wdzlwpTL8zt7bG7njCoXF8PgvGsZ3BinOdZ5k+PXwmu3SCaEZudnEWLbTdacxcv2Y4kIHUvrBwDC2cGVWO09hel0Y7xC/audXO/WTPpFrFQSg4upJhRBMj0jfAQRdoR2UeQpH2RqnfGighLpZb5oQ7BQ/Uwz02CPE5QFluTZrI4myfDhA8UeOaIeUE84f2OeCD8vQ8R/8ftyGO3RY3Uyyx2W9JAwsPPb1Mm/Il1neuGosX5Il2sb+FrgvMH);fillColor=#D32F2F;strokeColor=none;html=1;verticalLabelPosition=bottom;verticalAlign=top;labelPosition=center;align=center;fontSize=30;fontColor=light-dark(#000000,#000000);" value="人" vertex="1">
+          <mxGeometry height="100" width="100" x="1309" y="468" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
