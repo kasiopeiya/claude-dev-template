@@ -31,9 +31,9 @@ Phase 3 では、Phase 2 のレビュー結果をもとに、再度 `update-desi
 
 - Phase 2 の出力（レビュー結果）をそのまま含める
 - Phase 0 で取得したIssue情報を含める
-- **「Issueの意図に反する修正は行わないこと。レビュー指摘がIssueの計画と矛盾する場合は、Issueの意図を優先し、該当指摘はスキップすること」** という指示を明記する。**ただしスキップする指摘が Critical のときは、スキップする前にその1件を `.claude/skills/quick-issue/SKILL.md` の書式で `gh issue create` により起票する。ラベルは [issue-policy](../../../docs/policy/issue-policy.md) に従う**（ai-review-gate-policy が定める残してよい例外の1つ。起票せずに直さず残すことは禁止）。起票の前後は `.claude/skills/link-root-issue/SKILL.md` を Read して従う。段番号は、起票前に「ルートを決める」段で決めたグループから数える。起票した Issue 番号は、指摘の観点名・引用とあわせて「スキップ一覧」として保持する
+- **「Issueの意図に反する修正は行わないこと。レビュー指摘がIssueの計画と矛盾する場合は、Issueの意図を優先し、該当指摘はスキップすること」** という指示を明記する。**ただしスキップする指摘は、重大度にかかわらず、スキップする前に1件ずつ `.claude/skills/quick-issue/SKILL.md` の書式で `gh issue create` により起票する。ラベルは [issue-policy](../../../docs/policy/issue-policy.md) に従う**（ai-review-gate-policy が定める残してよい例外の1つ。起票せずに直さず残すことは禁止）。起票の前後は `.claude/skills/link-root-issue/SKILL.md` を Read して従う。段番号は、起票前に「ルートを決める」段で決めたグループから数える。起票した Issue 番号は、指摘の観点名・引用とあわせて「スキップ一覧」として保持する
 - 再レビューは、修正後 Phase 2 へ戻り `doc-review` を再起動する。スキップ一覧も渡さない。同じ指摘が再度出たら、新しく Issue を作らず、スキップ一覧の既存の Issue 番号のまま数える。同じ指摘かどうかは、スキップ一覧の観点名・引用と突き合わせ、ai-review-gate-policy の「再レビューで同じ指摘が出たら、既存の Issue 番号で数える」で決める
-- この Skill の残してよい例外は、`needs-human-decision` に回した食い違いと、上でスキップして Issue 化した Critical
+- この Skill の残してよい例外は、`needs-human-decision` に回した食い違いと、上でスキップして Issue 化した指摘
 - 次へ進む先は完了。完了時、最終報告に「スキップ一覧」（Issue 番号・観点名・引用・指摘の概要）を含める
 
 ## エラーハンドリング
