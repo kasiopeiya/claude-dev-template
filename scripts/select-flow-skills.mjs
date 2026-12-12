@@ -123,6 +123,12 @@ const FLOW_SKILL_RULES = [
     newOrMajorAdditionSkill: '/prune-slide'
   },
   {
+    kind: 'Skill',
+    isTarget: isSkillDefinition,
+    directEditSkill: `/quick-doc-review と /skill-review ${PATH_PLACEHOLDER}`,
+    newOrMajorAdditionSkill: `/doc-review と /skill-review ${PATH_PLACEHOLDER}`
+  },
+  {
     kind: 'その他の文書',
     isTarget: isMarkdown,
     directEditSkill: '/quick-doc-review',
@@ -233,6 +239,17 @@ function isOtherCode(normalizedPath) {
  */
 function isSlide(normalizedPath) {
   return /^docs\/guide\/[^/]+\.drawio$/.test(normalizedPath)
+}
+
+/**
+ * Skill の定義（`.claude/skills/<名前>/SKILL.md`）かを判定する。
+ * `references/` など Skill の配下のほかの文書は当てず、その他の文書に落とす（設計を見るのは SKILL.md だけと決めた。#2455）。
+ *
+ * @param {string} normalizedPath 正規化したパス
+ * @returns {boolean} 当たれば true
+ */
+function isSkillDefinition(normalizedPath) {
+  return /^\.claude\/skills\/[^/]+\/SKILL\.md$/.test(normalizedPath)
 }
 
 /**
