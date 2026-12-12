@@ -1,6 +1,6 @@
 ---
 name: requirements-reviewer-agent
-description: 要件定義書（docs/requirements.md と docs/requirements-detail.md の2ファイル）を requirements-doc-review-policy.md の判定基準でレビューする専門エージェント。
+description: 要件定義書を requirements-doc-review-policy.md の判定基準でレビューする専門エージェント。
 tools: Read, Grep, Glob, Bash
 model: opus
 effort: high

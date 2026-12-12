@@ -1,6 +1,6 @@
 ---
 name: requirements-review
-description: 要件定義書（docs/requirements.md と docs/requirements-detail.md の2ファイル）をレビューし、凍結してよい品質かを合否判定する。「requirements-review」「要件定義書をレビューして」と指示されたとき。
+description: 要件定義書をレビューし、凍結してよい品質かを合否判定する。「requirements-review」「要件定義書をレビューして」と指示されたとき。
 argument-hint: '[--stage <記載段階の番号>] [file-path] [input-materials...]（省略時は docs/requirements.md と docs/requirements-detail.md を文書全体・全レンズで判定する。パスを渡すと、同じディレクトリの requirements-detail.md も対象にする。--stage で、その記載段階までの項目だけを判定する。入力資料パスを追加で渡せる）'
 allowed-tools: Task, Bash, Read, Edit
 ---
