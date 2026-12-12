@@ -5,9 +5,9 @@ description: 確認不要で手早く GitHub Issue を起票する。思いつ�
 
 # Quick Issue
 
-正式な開発フロー（`/grill-me` → `/to-plan` → `/to-issues`）を経由せず、**確認なしで即座に** GitHub Issue を1件起票するスキル。スライス分割・依存関係の整理・ユーザーへの確認は行わない。
+相談も Plan も挟まず、**確認なしで即座に** GitHub Issue を1件起票するスキル。スライス分割・依存関係の整理・ユーザーへの確認は行わない。
 
-正式フローでまとまった作業を Issue 化したい場合は `/to-issues` を使うこと。
+相談から始めてまとまった作業を Issue 化したい場合は `/start` を、監査（`/check-plan`）済みの Plan を Issue に分ける場合は `/to-issues` を使うこと。
 
 本スキルは、Issue の書き方（本文テンプレート・起票前セルフチェック・段番号）の正典でもある。Issue を起票するほかの Skill も、書き方はここを読む。
 
