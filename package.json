@@ -34,6 +34,7 @@
     "count-claude-sessions-in-worktree": "node scripts/count-claude-sessions-in-worktree.mjs",
     "export-standalone-html": "node scripts/export-standalone-html.mjs",
     "export-drawio-page": "node scripts/export-drawio-page.mjs",
+    "embed-drawio-stencils": "node scripts/embed-drawio-stencils.mjs",
     "list-uncovered-branches": "node scripts/list-uncovered-branches.mjs",
     "rank-harness-docs": "node scripts/rank-harness-docs.mjs",
     "gen:adr-index": "node scripts/generate-adr-index.mjs",
