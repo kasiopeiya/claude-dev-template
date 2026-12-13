@@ -69,9 +69,9 @@ function buildWeeklyIssueBody() {
 
 ## タスク一覧
 
-- [ ] \`npm run --silent rank-harness-docs\` を打つ（\`/halve-doc\` 用の Issue がある文書を外した、正味の字数の上位10が出る。読み込み回数は、出ていれば参考にする）
+- [ ] \`npm run --silent rank-harness-docs\` を打つ（\`/halve-doc\` 用の Issue がある文書を外した、正味の字数の上位10が出る。ただし、Issue を閉じた後に太った文書は、\`復帰\` の印付きで出る。条件は出力の見出しにある。読み込み回数は、出ていれば参考にする）
 - [ ] 候補の見出しと本文の一部を読み、削れそうな1つを選ぶ。候補を全文読まない。SubAgent を起動しない
-- [ ] 選んだ文書の \`/halve-doc\` 用 Issue を、下の「起票する Issue の要素」どおりに \`/quick-issue\` で起票する
+- [ ] 選んだ文書の \`/halve-doc\` 用 Issue を、下の「起票する Issue の要素」どおりに \`/quick-issue\` で起票する。\`復帰\` の付いた文書は、行に出ている前回の Issue を重複と数えずに起票する
 - [ ] 実行結果を \`${RESULT_COMMENT_HEADING}\` から始まるコメントとして残す（順位・選んだ文書・選んだ理由・起票した Issue の番号）
 - [ ] この Issue を閉じる（リポジトリに差分が出ない作業である）
 

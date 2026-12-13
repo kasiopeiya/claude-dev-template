@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 責務: ハーネス部品（Skill・SubAgent・Rule・Policy の Markdown）の正味の字数を数える。
-//   引数が無ければ、全部品を字数の多い順に並べ、`/halve-doc` 用の Issue がすでにある文書を外した上位と、外した文書（Issue 番号つき）を出す。
+//   引数が無ければ、全部品を字数の多い順に並べ、`/halve-doc` 用の Issue がある文書を外した上位と、外した文書（Issue 番号つき）を出す。
+//   ただし、Issue を閉じてから RETURN_WAIT_DAYS 日以上たち、字数が閉じた時の RETURN_GROWTH_RATIO 倍以上に増えた文書は、`復帰` の印を付けて上位の候補に戻す。
 //   各行には、会話記録から数えた直近の読み込み回数を添える。
 //   `--count` でパスを渡せば、その文書（`--lines` があればその行範囲）の正味の字数だけを出す（`/halve-doc` 手順1が使う）。
 //
@@ -11,8 +12,13 @@
 //     sed -E '/^\|[-|: ]+\|$/d; s/[[:space:]]{2,}/ /g; s/^[[:space:]]//; s/[[:space:]]$//' | tr -d '\n' | wc -m
 //   罫線行は詰める前の行で判定する（字下げした罫線行は sed でも消えない）。行頭・行末は1文字だけ削る（詰めた後なので足りる）。
 // - `/halve-doc` 用の Issue がある文書を外す処理もスクリプトに置く。AI に文章で外させると、退けた候補を再び起票した（#2063）。
-//   open も closed も外す。open だけを外すと、削り終えた文書がまた選ばれる。
+//   open の Issue がある文書は必ず外す。closed だけの文書も、上の「責務」の条件を満たすまでは外す。すぐ戻すと、削り終えた文書がまた選ばれる。
 //   gh が失敗したら止める。外す文書が無いものとして続けると、削り中の文書が上位に出る。
+// - 日数だけでは戻さない。削り終えた文書が上位を占め、人間が「残す」と決めた行の判断を繰り返させる（#2564）。
+//   閉じた理由（COMPLETED・NOT_PLANNED）では分けない。見送った文書も、太れば見送った時と前提が変わっている。
+// - 閉じた時の字数は、その文書を変えたコミットのうち、閉じた時刻より前の最後のものから数える。`main` の履歴を閉じた時刻で切ると、
+//   Issue を閉じた後にマージされた削減を拾えない（#2250 では、削る前の字数が返った）。
+//   数えられないときは外したままにし、「閉じた時の字数不明」と出す。増えたと確かめられない文書を戻さず、失敗も隠さないため。
 // - Issue の見分け方は、タイトルが `/halve-doc で` を含み、本文に `/halve-doc <対象のパス>` を持つこと。
 //   GitHub の検索は語に区切って当てるので、検索で絞った後にタイトルを文字列で当て直す。
 //   GitHub の検索は1000件までしか返さないので、上限に届いたら取りこぼしとして止める。
@@ -50,6 +56,8 @@ const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 const TOP_COUNT = 10
 const READ_COUNT_PERIOD_DAYS = 28
+const RETURN_WAIT_DAYS = 60
+const RETURN_GROWTH_RATIO = 1.1
 const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000
 const ISSUE_SEARCH_LIMIT = 1000
 const HALVE_DOC_TITLE_MARKER = '/halve-doc で'
@@ -145,19 +153,76 @@ function runCli() {
  * @throws {TechnicalError} gh が失敗したとき
  */
 function printRanking(configDirectory) {
-  const issueNumbersByPath = findHalveDocIssueNumbersByPath()
+  const halveDocIssuesByPath = findHalveDocIssuesByPath()
   const readCountOf = countDocumentReads(configDirectory)
   const rankedDocs = rankByNetCharacters(
     listWorkingTreeFiles(
       repositoryRoot,
       HARNESS_DOC_KINDS.map(({ pathspec }) => pathspec)
     )
-  ).map((doc) => ({ ...doc, readCount: readCountOf(doc.path) }))
-  const excludedDocs = rankedDocs.filter(({ path }) => issueNumbersByPath.has(path))
-  const remainingDocs = rankedDocs.filter(({ path }) => !issueNumbersByPath.has(path))
-  printTopDocs(remainingDocs, rankedDocs.length)
+  ).map((doc) => ({
+    ...doc,
+    readCount: readCountOf(doc.path),
+    ...judgeExclusion(doc, halveDocIssuesByPath.get(doc.path) ?? [])
+  }))
+  printTopDocs(
+    rankedDocs.filter(({ isExcluded }) => !isExcluded),
+    rankedDocs.length
+  )
   console.log('')
-  printExcludedDocs(excludedDocs, issueNumbersByPath)
+  printExcludedDocs(
+    rankedDocs.filter(({ isExcluded }) => isExcluded),
+    halveDocIssuesByPath
+  )
+}
+
+/**
+ * 文書を候補から外すか、戻すかを決める。
+ *
+ * @param {{ path: string, netCharacters: number }} doc 文書のパスと、いまの正味の字数
+ * @param {HalveDocIssue[]} issues その文書の `/halve-doc` 用の Issue。無ければ空配列
+ * @returns {ExclusionJudgment} 判定
+ */
+function judgeExclusion({ path, netCharacters }, issues) {
+  if (issues.length === 0) return { isExcluded: false }
+  if (issues.some(({ state }) => state === 'OPEN')) return { isExcluded: true }
+
+  const lastClosedIssue = issues.reduce((latest, issue) =>
+    Date.parse(issue.closedAt) > Date.parse(latest.closedAt) ? issue : latest
+  )
+  const elapsedMs = Date.now() - Date.parse(lastClosedIssue.closedAt)
+  if (elapsedMs < RETURN_WAIT_DAYS * MILLISECONDS_PER_DAY) return { isExcluded: true }
+
+  const netCharactersAtClose = countNetCharactersAt(path, lastClosedIssue.closedAt)
+  if (netCharactersAtClose === undefined) {
+    return { isExcluded: true, isCharactersAtCloseUnknown: true }
+  }
+  // 掛け算で比べると、小数の誤差でちょうど境界の字数が外れる（10000 * 1.1 は 11000 を超える）
+  return netCharacters / netCharactersAtClose >= RETURN_GROWTH_RATIO
+    ? { isExcluded: false, returnedFromIssueNumber: lastClosedIssue.number }
+    : { isExcluded: true }
+}
+
+/**
+ * ある時刻での文書の正味の字数を、git の履歴から数える。
+ *
+ * @param {string} docPath リポジトリ直下からのパス
+ * @param {string} timestamp 時刻（ISO 8601）
+ * @returns {number | undefined} 正味の字数。その時刻より前のコミットが無い、または中身を取り出せないときは undefined
+ */
+function countNetCharactersAt(docPath, timestamp) {
+  const commitHash = readGitOutput(repositoryRoot, [
+    'log',
+    '-1',
+    `--before=${timestamp}`,
+    '--format=%H',
+    '--',
+    docPath
+  ])
+  if (!commitHash) return undefined
+  // readGitOutput が落とす前後の空白は、正味の字数に数えないので結果は変わらない
+  const markdownText = readGitOutput(repositoryRoot, ['show', `${commitHash}:${docPath}`])
+  return markdownText === undefined ? undefined : countNetCharacters(markdownText)
 }
 
 /**
@@ -241,7 +306,18 @@ function readGitOutput(directoryPath, args) {
 }
 
 /**
- * @typedef {{ path: string, netCharacters: number, readCount: number | undefined }} RankedDoc
+ * @typedef {{ number: number, state: 'OPEN' | 'CLOSED', closedAt: string | null }} HalveDocIssue
+ *   closedAt は閉じた時刻（ISO 8601）。open なら null
+ */
+
+/**
+ * @typedef {{ isExcluded: boolean, returnedFromIssueNumber?: number, isCharactersAtCloseUnknown?: boolean }} ExclusionJudgment
+ *   returnedFromIssueNumber は、戻した文書だけが持つ、最後に閉じた Issue の番号。
+ *   isCharactersAtCloseUnknown は、閉じた時の字数を数えられずに外したときだけ true
+ */
+
+/**
+ * @typedef {{ path: string, netCharacters: number, readCount: number | undefined } & ExclusionJudgment} RankedDoc
  *   readCount は直近 READ_COUNT_PERIOD_DAYS 日の読み込み回数。数えられなければ undefined
  */
 
@@ -264,29 +340,34 @@ function rankByNetCharacters(relativePaths) {
  */
 function printTopDocs(remainingDocs, totalDocCount) {
   console.log(
-    `正味の字数の上位${TOP_COUNT}（/halve-doc 用の Issue がある文書を除く。対象 ${totalDocCount}本。読み込みは直近${READ_COUNT_PERIOD_DAYS}日）`
+    `正味の字数の上位${TOP_COUNT}（/halve-doc 用の Issue がある文書を除く。「復帰」は、Issue を閉じて${RETURN_WAIT_DAYS}日以上たち、閉じた時の${RETURN_GROWTH_RATIO}倍以上に増えた文書。対象 ${totalDocCount}本。読み込みは直近${READ_COUNT_PERIOD_DAYS}日）`
   )
-  remainingDocs.slice(0, TOP_COUNT).forEach(({ path, netCharacters, readCount }, index) => {
+  remainingDocs.slice(0, TOP_COUNT).forEach((doc, index) => {
+    const returnMark =
+      doc.returnedFromIssueNumber === undefined ? '' : `（復帰：#${doc.returnedFromIssueNumber}）`
     console.log(
-      `${index + 1}. ${formatCharacters(netCharacters)} ${path} ${formatReadCount(readCount)}`
+      `${index + 1}. ${formatCharacters(doc.netCharacters)} ${doc.path} ${formatReadCount(doc.readCount)}${returnMark}`
     )
   })
 }
 
 /**
  * @param {RankedDoc[]} excludedDocs 外した文書（字数の多い順）
- * @param {Map<string, number[]>} issueNumbersByPath 対象のパスから Issue 番号への対応
+ * @param {Map<string, HalveDocIssue[]>} halveDocIssuesByPath 対象のパスから Issue への対応
  */
-function printExcludedDocs(excludedDocs, issueNumbersByPath) {
-  console.log(`外した文書（/halve-doc 用の Issue がある。${excludedDocs.length}本）`)
+function printExcludedDocs(excludedDocs, halveDocIssuesByPath) {
+  console.log(
+    `外した文書（/halve-doc 用の Issue があり、「復帰」の条件を満たさない。${excludedDocs.length}本）`
+  )
   if (excludedDocs.length === 0) console.log('なし')
-  for (const { path, netCharacters, readCount } of excludedDocs) {
-    const issueReferences = issueNumbersByPath
+  for (const { path, netCharacters, readCount, isCharactersAtCloseUnknown } of excludedDocs) {
+    const issueReferences = halveDocIssuesByPath
       .get(path)
-      .map((issueNumber) => `#${issueNumber}`)
+      .map((issue) => `#${issue.number}`)
       .join('・')
+    const unknownMark = isCharactersAtCloseUnknown ? '。閉じた時の字数不明' : ''
     console.log(
-      `- ${formatCharacters(netCharacters)} ${path} ${formatReadCount(readCount)}（${issueReferences}）`
+      `- ${formatCharacters(netCharacters)} ${path} ${formatReadCount(readCount)}（${issueReferences}${unknownMark}）`
     )
   }
 }
@@ -364,12 +445,12 @@ function readTargetFile(targetPath) {
 }
 
 /**
- * `/halve-doc` 用の Issue を open も closed も引き、対象のパスごとに Issue 番号を集める。
+ * `/halve-doc` 用の Issue を open も closed も引き、対象のパスごとに集める。
  *
- * @returns {Map<string, number[]>} 対象のパスから、Issue 番号（小さい順）への対応
+ * @returns {Map<string, HalveDocIssue[]>} 対象のパスから、Issue（番号の小さい順）への対応
  * @throws {TechnicalError} gh が失敗したとき、または取りこぼしうる件数が返ったとき
  */
-function findHalveDocIssueNumbersByPath() {
+function findHalveDocIssuesByPath() {
   const issues = runJson('gh', [
     'issue',
     'list',
@@ -378,7 +459,7 @@ function findHalveDocIssueNumbersByPath() {
     '--search',
     `"${HALVE_DOC_TITLE_MARKER}" in:title`,
     '--json',
-    'number,title,body',
+    'number,title,body,state,closedAt',
     '--limit',
     String(ISSUE_SEARCH_LIMIT)
   ])
@@ -389,19 +470,19 @@ function findHalveDocIssueNumbersByPath() {
     )
   }
 
-  const issueNumbersByPath = new Map()
-  for (const { number: issueNumber, title, body } of issues) {
+  const issuesByPath = new Map()
+  for (const { number, title, body, state, closedAt } of issues) {
     if (!title.includes(HALVE_DOC_TITLE_MARKER)) continue
     const targetPaths = new Set(
       [...(body ?? '').matchAll(HALVE_DOC_TARGET_PATTERN)].map((match) => match[1])
     )
     for (const targetPath of targetPaths) {
-      issueNumbersByPath.set(targetPath, [
-        ...(issueNumbersByPath.get(targetPath) ?? []),
-        issueNumber
+      issuesByPath.set(targetPath, [
+        ...(issuesByPath.get(targetPath) ?? []),
+        { number, state, closedAt }
       ])
     }
   }
-  for (const issueNumbers of issueNumbersByPath.values()) issueNumbers.sort((a, b) => a - b)
-  return issueNumbersByPath
+  for (const docIssues of issuesByPath.values()) docIssues.sort((a, b) => a.number - b.number)
+  return issuesByPath
 }
