@@ -1,6 +1,6 @@
-<mxfile host="Electron" pages="26">
+<mxfile host="Electron" pages="28">
   <diagram name="AIDDvsAIAD" id="avaPage01">
-    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="avaPage01-r0" />
         <mxCell id="avaPage01-r1" parent="avaPage01-r0" />
@@ -10,7 +10,7 @@
         <mxCell id="avaPage01-2" parent="avaPage01-r1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
           <mxGeometry height="90" width="6" x="37" y="18" as="geometry" />
         </mxCell>
-        <mxCell id="avaPage01-3" parent="avaPage01-r1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="ドライバーが変わると、走る道（開発手法）も変わる" vertex="1">
+        <mxCell id="avaPage01-3" parent="avaPage01-r1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="AIにハンドルを握らせるには、イテレーティブ型の開発が必要" vertex="1">
           <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
         </mxCell>
         <mxCell id="avaPage01-4" parent="avaPage01-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=38;fontStyle=1;fontColor=#000000;spacing=0;" value="AI支援開発" vertex="1">
@@ -223,7 +223,7 @@
         <mxCell id="avaPage01-69" parent="avaPage01-r1" style="shape=stencil(jVHRDoMgDPwaXo3Ciz479x+IbDIdEEDd/n7FmknMlvhC2+vd0bSE1b7nVhKa94RdCKVFmbESIiDLF6EVItxbKQLCM3eKt6PEjg/ODHJRXdh8lO6lUyF2WUNYLYzWoFVGe0KviLVcDHdnJt1hbXlUx+xp5jjTC71y/OOdVpsFJLsKiqPlzTiZ1qPS8mGUBrs1rI7YT1wjS3ALpPj+5pwbdl9nYr2Tk91ugiorqv/8s5vAc6S94yIAwsuz5gM=);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#FFFFFF;strokeWidth=5;" value="" vertex="1">
           <mxGeometry height="18.38" width="18.29" x="1047.81" y="610.81" as="geometry" />
         </mxCell>
-        <mxCell id="avaPage01-70" parent="avaPage01-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=38;fontStyle=1;fontColor=#000000;spacing=0;" value="何周も" vertex="1">
+        <mxCell id="avaPage01-70" parent="avaPage01-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=38;fontStyle=1;fontColor=#000000;spacing=0;" value="ループ" vertex="1">
           <mxGeometry height="60" width="180" x="967" y="738" as="geometry" />
         </mxCell>
         <mxCell id="avaPage01-71" parent="avaPage01-r1" style="shape=stencil(fZTdmoIgEIavxsOdBwZCO27b+yCjjc0VU/u7+x2CNuEpTwS+YV4+x8FCrIa97kyBbF+IzwIROSwVjaRcolIC50HRQ2fqMchn3Vu9aUyIDGPvDuZit2Pk2HZvejv6qFgXYlW7tqVc69qhwK+gbXR9+O7dqd2Gdad9tp/9urP3dA0sFs64TVcRQZNnFi1y5M71ZrpubGt+nG0Jdx/uxBCfUP2uWne0yT9f73lnlktgIjFMJa3kNPV40lufwENcQbWMCVFBBBVLfsUgCWBRuUWFV6BmqB8MKpViydqiSrEMUKbYCpZiBstBiJQqADOoAoWZV8ByDkpNl0LJfSlTKr0vqhTLQM4VFuXTyL99JVIsuZVlilXA59xSifIacLKbfTA6vFxkVVg8vvQbMH8c/OwEDqzM6jBpMHzTYXXjBvP6kuxs00wj+Q0hKfwSxPoP);html=1;whiteSpace=wrap;fillColor=#D32F2F;strokeColor=none;strokeWidth=0;" value="" vertex="1">
@@ -379,12 +379,12 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="if-not-review" id="nraPage01">
-    <mxGraphModel dx="2537" dy="1903" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+  <diagram name="garbage-in-out" id="nraPage01">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="nraPage01-r0" />
         <mxCell id="nraPage01-r1" parent="nraPage01-r0" />
-        <mxCell id="nraPage01-1" parent="nraPage01-r1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="AIは増幅器：Garbage in, garbage out" vertex="1">
+        <mxCell id="nraPage01-1" parent="nraPage01-r1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="AIはゴミの増幅器：Garbage in, garbage out" vertex="1">
           <mxGeometry height="100" width="1500" x="48" y="13" as="geometry" />
         </mxCell>
         <mxCell id="nraPage01-2" parent="nraPage01-r1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
@@ -742,11 +742,11 @@
     </mxGraphModel>
   </diagram>
   <diagram name="refactoring1" id="3a_xlk6q3OiWvM0tFdb3">
-    <mxGraphModel dx="1407" dy="1110" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+    <mxGraphModel dx="1867" dy="1130" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="1mqaH3cE9mNgl4A60z0a-0" />
         <mxCell id="1mqaH3cE9mNgl4A60z0a-1" parent="1mqaH3cE9mNgl4A60z0a-0" />
-        <mxCell id="1mqaH3cE9mNgl4A60z0a-2" parent="1mqaH3cE9mNgl4A60z0a-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="AIハーネスにも定期的な掃除が必要だ" vertex="1">
+        <mxCell id="1mqaH3cE9mNgl4A60z0a-2" parent="1mqaH3cE9mNgl4A60z0a-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="AIハーネスにも定期的な掃除が必要" vertex="1">
           <mxGeometry height="64" width="1383" x="37" y="124" as="geometry" />
         </mxCell>
         <mxCell id="1mqaH3cE9mNgl4A60z0a-3" connectable="0" parent="1mqaH3cE9mNgl4A60z0a-1" style="group" value="" vertex="1">
@@ -774,7 +774,7 @@
     </mxGraphModel>
   </diagram>
   <diagram name="refactoring2" id="rf2APage01">
-    <mxGraphModel dx="1580" dy="1185" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="rf2APage01-0" />
         <mxCell id="rf2APage01-1" parent="rf2APage01-0" />
@@ -841,7 +841,7 @@
         <mxCell id="rf2APage01-22" parent="rf2APage01-1" style="shape=stencil(rZZBbsMgEEVPw7Yagx1ln6b3IA6tUVywsJs0tw8I2thI/YtqNtYMmPfmb7CFOsyDnoyQNAj1KqRsujY+Y3/LvSqtnifTL3ntqoPVp9HknXkJ/mJu9rwUhHWDCXZJu+oo1KH3zsWz1rtZyLe8dtL95SP4L3fOfUhwSd+ZQJl833TVQNW8hRuLGv3ug9n0dhzzzL+n1hGi6BlFvnRr+qTTRqo+/dXgecuR0brViz/DlzdTvZn9Kagm/MtcAYGamM2IB0O3LXNo5CZmNeLB1Lsdc2rkJmY14sHU+z1zauQmZjXiwdRNQ8yxkZy43RCIgyvuCw3aiVsOgTh5x32rQTv9Vx6L+nsYl/I/gDo+AA==);html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=4;" value="" vertex="1">
           <mxGeometry height="154" width="34" x="275" y="322" as="geometry" />
         </mxCell>
-        <mxCell id="rf2APage01-23" parent="rf2APage01-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#000000;" value="AI 1次レビュー" vertex="1">
+        <mxCell id="rf2APage01-23" parent="rf2APage01-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#000000;" value="AI レビュー" vertex="1">
           <mxGeometry height="44" width="230" x="177" y="274" as="geometry" />
         </mxCell>
         <mxCell id="rf2APage01-24" parent="rf2APage01-1" style="shape=stencil(rZZBbsMgEEVPw7Yagx1ln6b3IA6tUVywsJs0tw8I2thI/YtqNtYMmPfmb7CFOsyDnoyQNAj1KqRsujY+Y3/LvSqtnifTL3ntqoPVp9HknXkJ/mJu9rwUhHWDCXZJu+oo1KH3zsWz1rtZyLe8dtL95SP4L3fOfUhwSd+ZQJl833TVQNW8hRuLGv3ug9n0dhzzzL+n1hGi6BlFvnRr+qTTRqo+/dXgecuR0brViz/DlzdTvZn9Kagm/MtcAYGamM2IB0O3LXNo5CZmNeLB1Lsdc2rkJmY14sHU+z1zauQmZjXiwdRNQ8yxkZy43RCIgyvuCw3aiVsOgTh5x32rQTv9Vx6L+nsYl/I/gDo+AA==);html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=4;" value="" vertex="1">
@@ -959,7 +959,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="rf2APage01-55" parent="rf2APage01-1" style="shape=stencil(rVPLcsMgDPwa7kQknvScxv9BCK2ZUOQB5/X3FZaTGCf1tDPlYGvFaoWEEGqTGt1aAbIR6l0ALGBNX8JnxgCSsU6tNR07Tzo6vfOWd1IX8WDPbt8NGi40Nrou76qtUBuDIVCsw5AE1OzbaXP4jHgMe8atztHZ+sJTPs9lOM+Q/sqwYjiIeBfG1NXvuVRnwV0AzAhX8g/k5YQsqxnyLNd4TPaOyHg0icC0gx8YbYGd93w1d4nsMugxUkr+92kFqLpf4+Qc+pot+/XM5hmg2XnMwmrMst67No2vYVnUv66K2bt1silg/WN5T/Jv8J/yZEx7TC5+P2r7DQ==);html=1;whiteSpace=wrap;fillColor=#000000;strokeColor=#000000;strokeWidth=5;" value="" vertex="1">
-          <mxGeometry height="128" width="220" x="1060" y="874" as="geometry" />
+          <mxGeometry height="128" width="221" x="1060" y="874" as="geometry" />
         </mxCell>
         <mxCell id="rf2APage01-56" parent="rf2APage01-1" style="shape=stencil(rVTRcoMgEPwa3hGQ2Oc0+Q+qpDKh4IBp0n59QKwKkYzT1ge8O45dbncGgPe2ZR0HCLYAvwKECgjd6vJrkjPb8boPxZO48SaUbW/0mV9F048AQrXciN7v4gPA+1or5Q4KrSxAx1B7Y/X53eiLakI+hMbDI3gLMCPrV5Sld0rvzExtxTcP1WqojYwuSElP2vAoF1JO/WGsWkttHG74D6gA4ePwLdH90a29S8HcRLNwZNnVMV/20Yf+5LMsZawLjg5JofKtPo70mCnClaY9LqXo7AKJlBFSgRM3EjNSZaZkxWa0Os8PNI2hCV2xGcFHdfOjYBzxkeqXozwAl7v/Ac4ZT2Kh6EveePqs9ZnxOe4CRYAlzHMnrZT8lbuqNnMnrdu5XZA+Bq4UHkZ8uAM=);html=1;whiteSpace=wrap;fillColor=#000000;strokeColor=none;strokeWidth=2;" value="" vertex="1">
           <mxGeometry height="100" width="100" x="1084" y="838" as="geometry" />
@@ -989,7 +989,7 @@
     </mxGraphModel>
   </diagram>
   <diagram name="self-improvement" id="siaPage01">
-    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+    <mxGraphModel dx="1867" dy="1130" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="siaPage01-0" />
         <mxCell id="siaPage01-1" parent="siaPage01-0" />
@@ -1119,7 +1119,7 @@
         <mxCell id="siaPage01-40" parent="siaPage01-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=30;fontStyle=0;fontColor=#666666;" value="条件に合わない → 直さずに流す" vertex="1">
           <mxGeometry height="46" width="727" x="830" y="846" as="geometry" />
         </mxCell>
-        <mxCell id="siaPage01-41" parent="siaPage01-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=0;fontColor=#666666;" value="&lt;font color=&quot;#D32F2F&quot;&gt;人間の指摘&lt;/font&gt;はログに残し、2回目は&lt;font color=&quot;#D32F2F&quot;&gt;「再発した」&lt;/font&gt;で通す" vertex="1">
+        <mxCell id="siaPage01-41" parent="siaPage01-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=0;fontColor=#666666;" value="&lt;font color=&quot;#D32F2F&quot;&gt;人間の指摘&lt;/font&gt;はログに残し、2回目は&lt;font color=&quot;#D32F2F&quot;&gt;「再発した」&lt;/font&gt;でIssueにする" vertex="1">
           <mxGeometry height="40" width="727" x="830" y="892" as="geometry" />
         </mxCell>
         <mxCell id="6LDJWvrR3Lx3NnNfQFA9-0" parent="siaPage01-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;" value="AI は割れ窓も手本にする&lt;br&gt;放置すると増え、精度が落ちる" vertex="1">
@@ -1129,7 +1129,7 @@
     </mxGraphModel>
   </diagram>
   <diagram name="periodic-refactoring" id="prfAPage01">
-    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+    <mxGraphModel dx="1732" dy="1048" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="prfAPage01-0" />
         <mxCell id="prfAPage01-1" parent="prfAPage01-0" />
@@ -1145,7 +1145,7 @@
         <mxCell id="prfAPage01-5" parent="prfAPage01-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=36;fontStyle=1;fontColor=#000000;" value="ふだん：PR のレビュー" vertex="1">
           <mxGeometry height="52" width="740" x="37" y="212" as="geometry" />
         </mxCell>
-        <mxCell id="prfAPage01-6" parent="prfAPage01-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#666666;" value="変わった行しか見えない" vertex="1">
+        <mxCell id="prfAPage01-6" parent="prfAPage01-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#666666;" value="変更差分しか見えない" vertex="1">
           <mxGeometry height="46" width="740" x="37" y="264" as="geometry" />
         </mxCell>
         <mxCell id="prfAPage01-7" parent="prfAPage01-1" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#111111;fontSize=24;fontStyle=0;fontColor=#000000;" value="" vertex="1">
@@ -1202,7 +1202,7 @@
         <mxCell id="prfAPage01-24" parent="prfAPage01-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=36;fontStyle=1;fontColor=#000000;" value="週1回：定期リファクタリング" vertex="1">
           <mxGeometry height="52" width="740" x="817" y="212" as="geometry" />
         </mxCell>
-        <mxCell id="prfAPage01-25" parent="prfAPage01-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#666666;" value="リポジトリ全体が見える" vertex="1">
+        <mxCell id="prfAPage01-25" parent="prfAPage01-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#666666;" value="リポジトリ全体が見る" vertex="1">
           <mxGeometry height="46" width="740" x="817" y="264" as="geometry" />
         </mxCell>
         <mxCell id="prfAPage01-26" parent="prfAPage01-1" style="rounded=0;arcSize=8;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#E6E3DB;fontSize=24;fontStyle=0;fontColor=#000000;" value="" vertex="1">
@@ -1306,115 +1306,6 @@
         </mxCell>
         <mxCell id="prfAPage01-54" parent="prfAPage01-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#000000;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="見つけた問題を&lt;br&gt;Issue にする" vertex="1">
           <mxGeometry height="94" width="253" x="1304" y="930" as="geometry" />
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="human-role" id="zSG63CEj6xi9ZXTzDw1V">
-    <mxGraphModel dx="1530" dy="1148" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
-      <root>
-        <mxCell id="0w0zNO3XVD4p1xrtiatR-0" />
-        <mxCell id="0w0zNO3XVD4p1xrtiatR-1" parent="0w0zNO3XVD4p1xrtiatR-0" />
-        <mxCell id="0w0zNO3XVD4p1xrtiatR-2" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="AI駆動開発では人間に要求される能力も高くなる" vertex="1">
-          <mxGeometry height="64" width="1383" x="37" y="124" as="geometry" />
-        </mxCell>
-        <mxCell id="0w0zNO3XVD4p1xrtiatR-3" connectable="0" parent="0w0zNO3XVD4p1xrtiatR-1" style="group" value="" vertex="1">
-          <mxGeometry height="100" width="1383" x="37" y="13" as="geometry" />
-        </mxCell>
-        <mxCell id="0w0zNO3XVD4p1xrtiatR-4" parent="0w0zNO3XVD4p1xrtiatR-3" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="人間とAIと機械の役割" vertex="1">
-          <mxGeometry height="100" width="1371.8949969116738" x="11.105003088326129" as="geometry" />
-        </mxCell>
-        <mxCell id="0w0zNO3XVD4p1xrtiatR-5" parent="0w0zNO3XVD4p1xrtiatR-3" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
-          <mxGeometry height="90" width="5.979617047560223" y="5" as="geometry" />
-        </mxCell>
-        <mxCell id="lc5Tw5XQZ0uaEOKpJ3J--13" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="&lt;font&gt;人間&lt;/font&gt;" vertex="1">
-          <mxGeometry height="30" width="179" x="214" y="245" as="geometry" />
-        </mxCell>
-        <mxCell id="wEsZEeTa36l7sq8WMm-a-1" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="&lt;font&gt;AI&lt;/font&gt;" vertex="1">
-          <mxGeometry height="30" width="179" x="713" y="239.5" as="geometry" />
-        </mxCell>
-        <mxCell id="wEsZEeTa36l7sq8WMm-a-2" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="&lt;font&gt;機械&lt;/font&gt;" vertex="1">
-          <mxGeometry height="30" width="179" x="1211" y="246" as="geometry" />
-        </mxCell>
-        <mxCell id="wEsZEeTa36l7sq8WMm-a-3" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;rounded=0;fontSize=30;" value="&lt;font&gt;仕様の決定&lt;br&gt;&lt;br&gt;レビュー&lt;br&gt;（理解と責任）&lt;br&gt;&lt;/font&gt;&lt;div&gt;&lt;font&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font&gt;&lt;b&gt;&lt;font style=&quot;font-size: 31px;&quot;&gt;仕組みの整備&lt;br&gt;（正解の定義）&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;/font&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="392" width="332" x="144" y="328" as="geometry" />
-        </mxCell>
-        <mxCell id="wEsZEeTa36l7sq8WMm-a-5" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;rounded=0;fontSize=30;" value="&lt;font&gt;仕様の提示&lt;br&gt;&lt;br&gt;設計・実装&lt;br&gt;&lt;br&gt;レビュー&lt;br&gt;&lt;/font&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;font&gt;タスクの管理&lt;br&gt;（起票・実施要否・依存管理）&lt;/font&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="290" width="410" x="561" y="328" as="geometry" />
-        </mxCell>
-        <mxCell id="wEsZEeTa36l7sq8WMm-a-6" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;rounded=0;fontSize=30;" value="&lt;span&gt;品質の合否判定&lt;br&gt;&lt;br&gt;決定論的な自動化&lt;br&gt;（静的解析・テスト・CI/CD）&lt;/span&gt;" vertex="1">
-          <mxGeometry height="290" width="410" x="1033" y="333" as="geometry" />
-        </mxCell>
-        <mxCell id="or5ocVt4FL3iIvWind_P-7" edge="1" parent="0w0zNO3XVD4p1xrtiatR-1" style="endArrow=none;html=1;rounded=0;strokeWidth=5;" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="538" y="241.0000000000009" as="sourcePoint" />
-            <mxPoint x="538" y="681" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="or5ocVt4FL3iIvWind_P-9" edge="1" parent="0w0zNO3XVD4p1xrtiatR-1" style="endArrow=none;html=1;rounded=0;strokeWidth=5;" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="990" y="241.0000000000009" as="sourcePoint" />
-            <mxPoint x="990" y="681" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="Nfcg6-raPxRlchpkJpJw-0" parent="0w0zNO3XVD4p1xrtiatR-1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#000000;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.robotics;" value="" vertex="1">
-          <mxGeometry height="77" width="77" x="689" y="216" as="geometry" />
-        </mxCell>
-        <mxCell id="m_KY6uGxTJTf0FGKIuAf-0" parent="0w0zNO3XVD4p1xrtiatR-1" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.concepts.settings;" value="" vertex="1">
-          <mxGeometry height="83" width="83" x="1160" y="219" as="geometry" />
-        </mxCell>
-        <mxCell id="GvC4MJpikea0s5_TlBa4-0" parent="0w0zNO3XVD4p1xrtiatR-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=top;spacingLeft=0;spacingTop=18;fillColor=#FFFFFF;" value="&lt;span style=&quot;font-size: 30px;&quot;&gt;仕様の決定&lt;/span&gt;" vertex="1">
-          <mxGeometry height="83" width="283" x="128" y="764" as="geometry" />
-        </mxCell>
-        <mxCell id="NFHuRyC5M7bwXzZO8V0m-2" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="幅広い技術的知見と、トレードオフを判断する力" vertex="1">
-          <mxGeometry height="30" width="1017" x="415" y="790.5" as="geometry" />
-        </mxCell>
-        <mxCell id="NFHuRyC5M7bwXzZO8V0m-3" parent="0w0zNO3XVD4p1xrtiatR-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=top;spacingLeft=0;spacingTop=18;fillColor=#FFFFFF;" value="&lt;span style=&quot;font-size: 30px;&quot;&gt;レビュー&lt;/span&gt;" vertex="1">
-          <mxGeometry height="83" width="283" x="128" y="903" as="geometry" />
-        </mxCell>
-        <mxCell id="NFHuRyC5M7bwXzZO8V0m-4" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="扱う技術の基礎知識と批判的思考" vertex="1">
-          <mxGeometry height="30" width="1017" x="415" y="929.5" as="geometry" />
-        </mxCell>
-        <mxCell id="NFHuRyC5M7bwXzZO8V0m-5" parent="0w0zNO3XVD4p1xrtiatR-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=top;spacingLeft=0;spacingTop=18;fillColor=#FFFFFF;" value="&lt;span style=&quot;font-size: 30px;&quot;&gt;仕組みの整備&lt;/span&gt;" vertex="1">
-          <mxGeometry height="83" width="283" x="128" y="1030" as="geometry" />
-        </mxCell>
-        <mxCell id="NFHuRyC5M7bwXzZO8V0m-6" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="AIの特性理解と構造的・仕組みで解決する力" vertex="1">
-          <mxGeometry height="30" width="1017" x="415" y="1056.5" as="geometry" />
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="harness-slimming-map" id="harnessSlimMap01">
-    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
-      <root>
-        <mxCell id="hsm-r0" />
-        <mxCell id="hsm-r1" parent="hsm-r0" />
-        <mxCell id="hsm-1" parent="hsm-r1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="ハーネスの記載量を削減する仕組み" vertex="1">
-          <mxGeometry height="100" width="1500" x="48" y="13" as="geometry" />
-        </mxCell>
-        <mxCell id="hsm-2" parent="hsm-r1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
-          <mxGeometry height="90" width="6" x="37" y="18" as="geometry" />
-        </mxCell>
-        <mxCell id="hsm-3" parent="hsm-r1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="AIは指摘を受けるたびに書き足す。削る仕組みを、効くタイミング別に置く" vertex="1">
-          <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
-        </mxCell>
-        <mxCell id="hsm-5" parent="hsm-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;rounded=1;" value="&lt;font style=&quot;font-size: 36px;&quot;&gt;&lt;b&gt;書いた直後&lt;/b&gt;&lt;/font&gt;" vertex="1">
-          <mxGeometry height="70" width="460" x="60" y="250" as="geometry" />
-        </mxCell>
-        <mxCell id="hsm-6" parent="hsm-r1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;" value="&lt;font style=&quot;font-size: 28px;&quot;&gt;&lt;b&gt;deletion-advocate-agent&lt;br&gt;/prune-slide&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 26px;&quot;&gt;足した行・要素だけに&lt;br&gt;「要らなくない？」を当てる&lt;/font&gt;" vertex="1">
-          <mxGeometry height="260" width="460" x="60" y="340" as="geometry" />
-        </mxCell>
-        <mxCell id="hsm-7" parent="hsm-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;rounded=1;" value="&lt;font style=&quot;font-size: 36px;&quot;&gt;&lt;b&gt;毎回読まれる文書&lt;/b&gt;&lt;/font&gt;" vertex="1">
-          <mxGeometry height="70" width="460" x="570" y="250" as="geometry" />
-        </mxCell>
-        <mxCell id="hsm-8" parent="hsm-r1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;" value="&lt;font style=&quot;font-size: 28px;&quot;&gt;&lt;b&gt;/slim-always-loaded-docs&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 26px;&quot;&gt;CLAUDE.md・ハブの&lt;br&gt;減量候補を Issue にする&lt;/font&gt;" vertex="1">
-          <mxGeometry height="260" width="460" x="570" y="340" as="geometry" />
-        </mxCell>
-        <mxCell id="hsm-9" parent="hsm-r1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;rounded=1;" value="&lt;font style=&quot;font-size: 36px;&quot;&gt;&lt;b&gt;週1回&lt;/b&gt;&lt;/font&gt;" vertex="1">
-          <mxGeometry height="70" width="460" x="1080" y="250" as="geometry" />
-        </mxCell>
-        <mxCell id="hsm-10" parent="hsm-r1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;" value="&lt;font style=&quot;font-size: 28px;&quot;&gt;&lt;b&gt;rank-harness-docs&lt;br&gt;→ /halve-doc&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 26px;&quot;&gt;字数の多い部品を1本選ぶ&lt;/font&gt;" vertex="1">
-          <mxGeometry height="260" width="460" x="1080" y="340" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
@@ -1842,286 +1733,672 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="default-and-flip" id="dafPage01">
-    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+  <diagram name="default-and-flip" id="dafTPage">
+    <mxGraphModel dx="1753" dy="1315" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
-        <mxCell id="daf-0" />
-        <mxCell id="daf-1" parent="daf-0" />
-        <mxCell id="daf-2" parent="daf-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="AIへの指示の書き方" vertex="1">
-          <mxGeometry x="48" y="13" width="1500" height="100" as="geometry" />
+        <mxCell id="dafT-0" />
+        <mxCell id="dafT-1" parent="dafT-0" />
+        <mxCell id="dafT-2" parent="dafT-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="AIへの指示の書き方" vertex="1">
+          <mxGeometry height="100" width="1500" x="48" y="13" as="geometry" />
         </mxCell>
-        <mxCell id="daf-3" parent="daf-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
-          <mxGeometry x="37" y="18" width="6" height="90" as="geometry" />
+        <mxCell id="dafT-3" parent="dafT-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="90" width="6" x="37" y="18" as="geometry" />
         </mxCell>
-        <mxCell id="daf-4" parent="daf-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="「必要に応じて」は働かない。既定値と、それが反転する事実だけを書く" vertex="1">
-          <mxGeometry x="37" y="124" width="1520" height="64" as="geometry" />
+        <mxCell id="dafT-4" parent="dafT-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="倒したい方を既定値にする" vertex="1">
+          <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
         </mxCell>
-        <mxCell id="daf-5" parent="daf-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=30;" value="LLM はどんな結論にも、もっともらしい理由を作れる&lt;br&gt;　→ 条件を AI の評価に任せると、AI は好きな方へ進める" vertex="1">
-          <mxGeometry x="61" y="205" width="1480" height="100" as="geometry" />
+        <mxCell id="dafT-5" parent="dafT-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=38;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="❌ &lt;font color=&quot;#D32F2F&quot;&gt;&lt;b&gt;不要な&lt;/b&gt;&lt;/font&gt;記述は削除する" vertex="1">
+          <mxGeometry height="56" width="900" x="61" y="204" as="geometry" />
         </mxCell>
-        <mxCell id="daf-6" parent="daf-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#999999;strokeWidth=2;fillColor=#FFFFFF;fontSize=26;align=center;verticalAlign=middle;" value="❌ &lt;font style=&quot;font-size: 26px; color: #D32F2F;&quot;&gt;&lt;b&gt;必要に応じて&lt;/b&gt;&lt;/font&gt;、Issue を起票する" vertex="1">
-          <mxGeometry x="61" y="690" width="660" height="90" as="geometry" />
+        <mxCell id="dafT-6" parent="dafT-1" style="rounded=0;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#000000;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry height="14" width="1520" x="37" y="468" as="geometry" />
         </mxCell>
-        <mxCell id="daf-7" edge="1" parent="daf-1" style="endArrow=none;html=1;rounded=0;strokeWidth=8;strokeColor=#000000;" value="">
+        <mxCell id="dafT-7" parent="dafT-1" style="shape=stencil(jVHRDsIgDPwaXhcHZvF9zv/ArXONSBfATf9eSHFOY4wvpHe9a65FqNoPegQhN7NQeyFlud3EN+Ih47JirP0IbWBy0g710QB3fHB0hhm7kD1oB3AYUlc1QtUtWRu9SNYLeWCuJwcnR1fbMR51cqfqQlPKc+NZOc19jfIIg3YlXIL/IZWqkG/i55bf5VWx+6VuDXlYUCxeu/RoDJ9n3f/cPVL8C6p5AA==);html=1;fillColor=#000000;strokeColor=none;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="116" width="140" x="75" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-8" parent="dafT-1" style="rounded=1;arcSize=8;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#000000;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry height="18" width="164" x="63" y="336" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-9" parent="dafT-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=36;fontStyle=1;fontColor=#FFFFFF;spacing=0;rotation=0;" value="消す" vertex="1">
+          <mxGeometry height="116" width="140" x="75" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-10" parent="dafT-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=0;fontColor=#666666;spacing=0;rotation=0;" value="平らだと、AI が好きな方へ流せる" vertex="1">
+          <mxGeometry height="50" width="420" x="270" y="392" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-11" edge="1" parent="dafT-1" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeWidth=4;strokeColor=#999999;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="80" y="500" as="sourcePoint" />
-            <mxPoint x="300" y="500" as="targetPoint" />
+            <mxPoint x="706" y="398" as="sourcePoint" />
+            <mxPoint x="742" y="398" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="daf-8" edge="1" parent="daf-1" style="endArrow=none;html=1;rounded=0;strokeWidth=8;strokeColor=#999999;" value="">
+        <mxCell id="dafT-12" edge="1" parent="dafT-1" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeWidth=4;strokeColor=#999999;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="300" y="500" as="sourcePoint" />
-            <mxPoint x="500" y="400" as="targetPoint" />
-            <Array as="points">
-              <mxPoint x="300" y="400" />
-            </Array>
+            <mxPoint x="692" y="422" as="sourcePoint" />
+            <mxPoint x="742" y="422" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="daf-9" edge="1" parent="daf-1" style="endArrow=none;html=1;rounded=0;strokeWidth=8;strokeColor=#999999;" value="">
+        <mxCell id="dafT-13" edge="1" parent="dafT-1" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeWidth=4;strokeColor=#999999;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="300" y="500" as="sourcePoint" />
-            <mxPoint x="500" y="600" as="targetPoint" />
-            <Array as="points">
-              <mxPoint x="300" y="600" />
-            </Array>
+            <mxPoint x="706" y="446" as="sourcePoint" />
+            <mxPoint x="742" y="446" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="daf-10" parent="daf-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=26;fontStyle=1;" value="起票する" vertex="1">
-          <mxGeometry x="500" y="365" width="220" height="70" as="geometry" />
+        <mxCell id="dafT-14" parent="dafT-1" style="shape=stencil(rVTRcoMgEPwa3hGQ2Oc0+Q+qpDKh4IBp0n59QKwKkYzT1ge8O45dbncGgPe2ZR0HCLYAvwKECgjd6vJrkjPb8boPxZO48SaUbW/0mV9F048AQrXciN7v4gPA+1or5Q4KrSxAx1B7Y/X53eiLakI+hMbDI3gLMCPrV5Sld0rvzExtxTcP1WqojYwuSElP2vAoF1JO/WGsWkttHG74D6gA4ePwLdH90a29S8HcRLNwZNnVMV/20Yf+5LMsZawLjg5JofKtPo70mCnClaY9LqXo7AKJlBFSgRM3EjNSZaZkxWa0Os8PNI2hCV2xGcFHdfOjYBzxkeqXozwAl7v/Ac4ZT2Kh6EveePqs9ZnxOe4CRYAlzHMnrZT8lbuqNnMnrdu5XZA+Bq4UHkZ8uAM=);fillColor=#000000;strokeColor=none;html=1;rotation=0;" value="" vertex="1">
+          <mxGeometry height="92" width="92" x="754" y="376" as="geometry" />
         </mxCell>
-        <mxCell id="daf-11" parent="daf-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=26;fontStyle=1;" value="起票しない" vertex="1">
-          <mxGeometry x="500" y="565" width="220" height="70" as="geometry" />
+        <mxCell id="dafT-15" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="補足" vertex="1">
+          <mxGeometry height="66" width="124" x="852" y="400" as="geometry" />
         </mxCell>
-        <mxCell id="daf-12" parent="daf-1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#000000;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.robotics;" value="" vertex="1">
-          <mxGeometry x="264" y="464" width="72" height="72" as="geometry" />
+        <mxCell id="dafT-16" parent="dafT-1" style="shape=callout;whiteSpace=wrap;html=1;perimeter=calloutPerimeter;rounded=1;arcSize=12;size=22;position=0.47;position2=0.5;base=24;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;fontSize=28;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;" value="念のため、残します" vertex="1">
+          <mxGeometry height="84" width="320" x="640" y="268" as="geometry" />
         </mxCell>
-        <mxCell id="daf-13" parent="daf-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#D32F2F;" value="「必要か」を&lt;br&gt;決めるのは AI" vertex="1">
-          <mxGeometry x="61" y="385" width="215" height="80" as="geometry" />
+        <mxCell id="dafT-17" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="背景" vertex="1">
+          <mxGeometry height="66" width="124" x="1028" y="400" as="geometry" />
         </mxCell>
-        <mxCell id="daf-14" parent="daf-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=70;" value="→" vertex="1">
-          <mxGeometry x="740" y="455" width="120" height="90" as="geometry" />
+        <mxCell id="dafT-18" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="経緯" vertex="1">
+          <mxGeometry height="66" width="124" x="1158" y="400" as="geometry" />
         </mxCell>
-        <mxCell id="daf-15" parent="daf-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#999999;strokeWidth=2;fillColor=#FFFFFF;fontSize=26;align=center;verticalAlign=middle;" value="✅ 既定は&lt;b&gt;起票する&lt;/b&gt;&lt;br&gt;人間が /no-issue と打ったときだけ起票しない" vertex="1">
-          <mxGeometry x="880" y="690" width="660" height="90" as="geometry" />
+        <mxCell id="dafT-19" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="豆知識" vertex="1">
+          <mxGeometry height="66" width="124" x="1288" y="400" as="geometry" />
         </mxCell>
-        <mxCell id="daf-16" edge="1" parent="daf-1" style="endArrow=none;html=1;rounded=0;strokeWidth=4;strokeColor=#666666;" value="">
+        <mxCell id="dafT-20" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="言い換え" vertex="1">
+          <mxGeometry height="66" width="124" x="1093" y="331" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-21" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="前置き" vertex="1">
+          <mxGeometry height="66" width="124" x="1223" y="331" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-22" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="まとめ" vertex="1">
+          <mxGeometry height="66" width="124" x="1158" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-23" parent="dafT-1" style="rounded=0;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#000000;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry height="64" width="12" x="1483" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-24" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=34;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="残す" vertex="1">
+          <mxGeometry height="64" width="128" x="1425" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-25" parent="dafT-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=44;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="✅ 迷ったら消す" vertex="1">
+          <mxGeometry height="60" width="900" x="61" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-26" parent="dafT-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=34;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="ただし、&lt;u&gt;手順&lt;/u&gt;と&lt;u&gt;仕様&lt;/u&gt;は消さない" vertex="1">
+          <mxGeometry height="52" width="700" x="128" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-27" parent="dafT-1" style="shape=stencil(nVFLEsIgDD0NewzO1H2t98CW2oxIOoCt3l4w1VZHXbgi75NAHkKVodO9ESBHobYCYAVQpCMRHROqkIx16E0dmRy0R723hpUQPR3NiE2cetB1xmPMqqqEKmtyLvUiuSBgx1xL3hw8nV3DuNe5O1cnGvKDLjxruv3KCFbrO56GWHQLa7F5Ncvv1nnNP7yPSD665S9rbSmYJ0rFvHWL1nKQS/09pUTxh6nqBg==);html=1;fillColor=#D4D2CD;strokeColor=none;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="370" width="1227" x="330" y="706" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-28" parent="dafT-1" style="rounded=0;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#D4D2CD;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry height="14" width="293" x="37" y="1062" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-29" parent="dafT-1" style="shape=stencil(nZLdEoIgEIWfhnuEzOna7D1IMZkIHCCttw9aMnX6cbyCc/Zb2J1dRHPbsJYjgntE94iQJCXYH95owKBZ1My2vHRgdswIdpQcItYZfea9qFzMEarhRrgQpQWieamV8rlCK4vIAbxaG34y+qoq0C0L2eF20V0o6AZvkR2FX+5RJ5unjs9IoUZwgrMpjX+wQ6cr2D9FpIthirNpeyRdDr9m8xHGq9F0+x2dj2MGl1JbPih/eY+1FlLCpozj8zXwFmwkLR4=);html=1;fillColor=#000000;strokeColor=none;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="370" width="1520" x="37" y="706" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-30" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=-38;" value="豆知識" vertex="1">
+          <mxGeometry height="66" width="124" x="174" y="851" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-31" parent="dafT-1" style="shape=stencil(jVHNDsIgDH4arosDNbvP+R64da4R6QK46dsLKZnTw+KF9PsrLQhV+0GPIORuFuokpCyrXTwjHjKWGWs/QhuYnLRDfTHAig+ObjBjF3IG7QAOQ1JVI1TdkrUxi2S9kGfmenJwdfSwHeNRp3Sq7jSleZ7cK9/+WqPcwqBdGZfB/7AeqmL/ZS637LIsjlvu1pCHBcXis0uPxvDzrPXf3SPFv6CaNw==);html=1;fillColor=#000000;strokeColor=none;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="120" width="180" x="95" y="942" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-32" parent="dafT-1" style="rounded=1;arcSize=8;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#000000;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry height="18" width="204" x="83" y="926" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-33" parent="dafT-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=36;fontStyle=1;fontColor=#FFFFFF;spacing=0;rotation=0;" value="消す" vertex="1">
+          <mxGeometry height="120" width="180" x="95" y="942" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-34" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=-15.3;" value="経緯" vertex="1">
+          <mxGeometry height="66" width="124" x="403.9" y="815.5" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-35" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=-15.3;" value="背景" vertex="1">
+          <mxGeometry height="66" width="124" x="548.6" y="775.8" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-36" edge="1" parent="dafT-1" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeWidth=12;strokeColor=#D32F2F;endSize=7;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1100" y="500" as="sourcePoint" />
-            <mxPoint x="1340" y="400" as="targetPoint" />
-            <Array as="points">
-              <mxPoint x="1100" y="400" />
-            </Array>
+            <mxPoint x="772.7" y="757.1" as="sourcePoint" />
+            <mxPoint x="690.7" y="779.6" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="daf-17" edge="1" parent="daf-1" style="endArrow=none;html=1;rounded=0;strokeWidth=14;strokeColor=#000000;" value="">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="900" y="500" as="sourcePoint" />
-            <mxPoint x="1340" y="500" as="targetPoint" />
-          </mxGeometry>
+        <mxCell id="dafT-37" parent="dafT-1" style="shape=stencil(rVTRcoMgEPwa3hGQ2Oc0+Q+qpDKh4IBp0n59QKwKkYzT1ge8O45dbncGgPe2ZR0HCLYAvwKECgjd6vJrkjPb8boPxZO48SaUbW/0mV9F048AQrXciN7v4gPA+1or5Q4KrSxAx1B7Y/X53eiLakI+hMbDI3gLMCPrV5Sld0rvzExtxTcP1WqojYwuSElP2vAoF1JO/WGsWkttHG74D6gA4ePwLdH90a29S8HcRLNwZNnVMV/20Yf+5LMsZawLjg5JofKtPo70mCnClaY9LqXo7AKJlBFSgRM3EjNSZaZkxWa0Os8PNI2hCV2xGcFHdfOjYBzxkeqXozwAl7v/Ac4ZT2Kh6EveePqs9ZnxOe4CRYAlzHMnrZT8lbuqNnMnrdu5XZA+Bq4UHkZ8uAM=);fillColor=#000000;strokeColor=none;html=1;rotation=-15.3;" value="" vertex="1">
+          <mxGeometry height="92" width="92" x="821.5" y="678.8" as="geometry" />
         </mxCell>
-        <mxCell id="daf-18" parent="daf-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=26;fontStyle=1;" value="起票しない" vertex="1">
-          <mxGeometry x="1340" y="365" width="200" height="70" as="geometry" />
+        <mxCell id="dafT-38" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=-15.3;" value="補足" vertex="1">
+          <mxGeometry height="66" width="124" x="918.9" y="674.2" as="geometry" />
         </mxCell>
-        <mxCell id="daf-19" parent="daf-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;fontSize=26;fontStyle=1;" value="起票する" vertex="1">
-          <mxGeometry x="1340" y="465" width="200" height="70" as="geometry" />
+        <mxCell id="dafT-39" parent="dafT-1" style="shape=callout;whiteSpace=wrap;html=1;perimeter=calloutPerimeter;rounded=1;arcSize=12;size=22;position=0.7007692307692307;position2=0.7307692307692307;base=24;strokeColor=#000000;strokeWidth=2;fillColor=#FFFFFF;fontSize=28;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;" value="念のため…" vertex="1">
+          <mxGeometry height="84" width="260" x="677.5" y="578.8" as="geometry" />
         </mxCell>
-        <mxCell id="daf-20" parent="daf-1" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;strokeColor=#D32F2F;strokeWidth=3;fillColor=#FFFFFF;fontColor=#D32F2F;fontSize=22;fontStyle=1;" value="/no-issue がある？" vertex="1">
-          <mxGeometry x="1104" y="372" width="216" height="56" as="geometry" />
+        <mxCell id="dafT-40" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontSize=28;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;rotation=0;" value="手順" vertex="1">
+          <mxGeometry height="66" width="124" x="1124" y="638" as="geometry" />
         </mxCell>
-        <mxCell id="daf-21" parent="daf-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#D32F2F;" value="反転条件＝外から見える事実" vertex="1">
-          <mxGeometry x="1010" y="320" width="430" height="40" as="geometry" />
+        <mxCell id="dafT-41" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontSize=28;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;rotation=0;" value="仕様" vertex="1">
+          <mxGeometry height="66" width="124" x="1256" y="638" as="geometry" />
         </mxCell>
-        <mxCell id="daf-22" parent="daf-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;" value="既定値" vertex="1">
-          <mxGeometry x="900" y="514" width="180" height="40" as="geometry" />
+        <mxCell id="dafT-42" parent="dafT-1" style="rounded=0;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#000000;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry height="64" width="12" x="1469" y="642" as="geometry" />
         </mxCell>
-        <mxCell id="daf-23" parent="daf-1" style="text;whiteSpace=wrap;html=1;fontSize=35;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;" value="検算：その条件を、AIは作文だけで満たせるか？" vertex="1">
-          <mxGeometry x="100" y="830" width="1440" height="60" as="geometry" />
+        <mxCell id="dafT-43" parent="dafT-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=34;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="残す" vertex="1">
+          <mxGeometry height="64" width="150" x="1400" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-44" parent="dafT-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=40;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="倒したい方へ傾ける ＝ 既定値" vertex="1">
+          <mxGeometry height="70" width="660" x="440" y="944" as="geometry" />
+        </mxCell>
+        <mxCell id="dafT-45" parent="dafT-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=36;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="坂の上に残す ＝ 例外" vertex="1">
+          <mxGeometry height="60" width="430" x="1120" y="764" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="default-and-flip-diff" id="dfdPage01">
+  <diagram name="default-and-flip-condition" id="dafNPage">
     <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
-        <mxCell id="dfd-0" />
-        <mxCell id="dfd-1" parent="dfd-0" />
-        <mxCell id="dfd-2" parent="dfd-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="AIへの指示の書き方" vertex="1">
+        <mxCell id="dafN-0" />
+        <mxCell id="dafN-1" parent="dafN-0" />
+        <mxCell id="dafN-2" parent="dafN-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="AIへの指示の書き方" vertex="1">
           <mxGeometry x="48" y="13" width="1500" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-3" parent="dfd-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+        <mxCell id="dafN-3" parent="dafN-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
           <mxGeometry x="37" y="18" width="6" height="90" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-4" parent="dfd-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="あいまいな述語を、既定値と外から見える事実に書き換える" vertex="1">
+        <mxCell id="dafN-4" parent="dafN-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="条件は、数と名前で具体的に書く" vertex="1">
           <mxGeometry x="37" y="124" width="1520" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-5" parent="dfd-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=30;" value="「重要」「必要」「適切」を判定するのは AI 自身。AI はどんな結論にも理由を作れる" vertex="1">
-          <mxGeometry x="61" y="205" width="1480" height="100" as="geometry" />
+        <mxCell id="dafN-5" parent="dafN-1" style="rounded=0;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=22;fontStyle=0;fontColor=#666666;align=center;verticalAlign=middle;rotation=0;" value="AI への指示" vertex="1">
+          <mxGeometry x="37" y="210" width="190" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-6" parent="dfd-1" style="whiteSpace=wrap;html=1;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=24;fontSize=26;fillColor=#E6E4DD;" value="&lt;font style=&quot;font-size: 26px; color: #D32F2F;&quot;&gt;&lt;b&gt;−&lt;/b&gt;&lt;/font&gt;　&lt;font style=&quot;font-size: 26px; color: #D32F2F;&quot;&gt;&lt;b&gt;重要な&lt;/b&gt;&lt;/font&gt;作業は着手前に人間へ確認する" vertex="1">
-          <mxGeometry x="61" y="310" width="1060" height="66" as="geometry" />
+        <mxCell id="dafN-6" parent="dafN-1" style="rounded=0;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry x="37" y="246" width="700" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-7" parent="dfd-1" style="whiteSpace=wrap;html=1;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=24;fontSize=26;fillColor=#FFFFFF;" value="&lt;b&gt;＋&lt;/b&gt;　既定は着手しない。着手するのは「やって」「直して」の指示があるときだけ" vertex="1">
-          <mxGeometry x="61" y="376" width="1060" height="66" as="geometry" />
+        <mxCell id="dafN-7" parent="dafN-1" style="rounded=0;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#FFFFFF;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry x="38.5" y="242" width="187" height="12" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-8" parent="dfd-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;" value="既定値＋外から見える事実" vertex="1">
-          <mxGeometry x="1150" y="310" width="400" height="132" as="geometry" />
+        <mxCell id="dafN-8" parent="dafN-1" style="rounded=1;arcSize=14;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#111111;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry x="830" y="210" width="727" height="216" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-9" parent="dfd-1" style="whiteSpace=wrap;html=1;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=24;fontSize=26;fillColor=#E6E4DD;" value="&lt;font style=&quot;font-size: 26px; color: #D32F2F;&quot;&gt;&lt;b&gt;−&lt;/b&gt;&lt;/font&gt;　&lt;font style=&quot;font-size: 26px; color: #D32F2F;&quot;&gt;&lt;b&gt;必要に応じて&lt;/b&gt;&lt;/font&gt; Issue 化する" vertex="1">
-          <mxGeometry x="61" y="490" width="1060" height="66" as="geometry" />
+        <mxCell id="dafN-9" parent="dafN-1" style="shape=stencil(rVTRUsMgEPwa3gkQjM+1/gcSapgiZCDa6tcLISaBhk5GzQO5O45dbncGgA+uY70ACHYAPwGEKgj96vNLljPXCz7E4kleRRvLbrDmLC6yHSYAqTth5RB28RHgAzda+4PSaAfQc6y9MH5+teZdtzEfQxvgEbxGmIn1M8nyO+V3ZpY7+SVitRlrE6MPctKTsSLJpVJzfxyLG2Wsx43/ERUgXI3fGj0c3du7FsxPtAhH1l09C+UQvZkPschSp7rg5JCSutwa4kSPhSJead4TSsnerZBInSBVOHMjMyNXZk42bEab8/xA0xSa0A2bEbxVtzwKxgkfaX45yg1w/fA/wCXjSSoUfSwbT++13jO+xF2hBLCGZe6slZK/cjfNbu6sdT+3D/LHwJfiw4iP3w==);fillColor=#FFFFFF;strokeColor=none;html=1;rotation=0;" value="" vertex="1">
+          <mxGeometry x="1473" y="228" width="64" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-10" parent="dfd-1" style="whiteSpace=wrap;html=1;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=24;fontSize=26;fillColor=#FFFFFF;" value="&lt;b&gt;＋&lt;/b&gt;　迷ったら起票する。「小さいから」は起票しない理由にならない" vertex="1">
-          <mxGeometry x="61" y="556" width="1060" height="66" as="geometry" />
+        <mxCell id="dafN-10" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=40;fontStyle=0;fontColor=#000000;spacing=0;rotation=0;" value="❌" vertex="1">
+          <mxGeometry x="61" y="246" width="60" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-11" parent="dfd-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;" value="言い訳を名指しで塞ぐ" vertex="1">
-          <mxGeometry x="1150" y="490" width="400" height="132" as="geometry" />
+        <mxCell id="dafN-11" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=44;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="&lt;font color=&quot;#D32F2F&quot;&gt;&lt;b&gt;大きすぎる&lt;/b&gt;&lt;/font&gt; PR は、&lt;br&gt;分割する" vertex="1">
+          <mxGeometry x="130" y="246" width="580" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-12" parent="dfd-1" style="whiteSpace=wrap;html=1;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=24;fontSize=26;fillColor=#E6E4DD;" value="&lt;font style=&quot;font-size: 26px; color: #D32F2F;&quot;&gt;&lt;b&gt;−&lt;/b&gt;&lt;/font&gt;　&lt;font style=&quot;font-size: 26px; color: #D32F2F;&quot;&gt;&lt;b&gt;適切な&lt;/b&gt;&lt;/font&gt;ラベルを付ける" vertex="1">
-          <mxGeometry x="61" y="670" width="1060" height="66" as="geometry" />
+        <mxCell id="dafN-12" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#FFFFFF;spacing=0;rotation=0;" value="480行ですが、密に関連しているので、" vertex="1">
+          <mxGeometry x="866" y="230" width="600" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-13" parent="dfd-1" style="whiteSpace=wrap;html=1;strokeColor=none;align=left;verticalAlign=middle;spacingLeft=24;fontSize=26;fillColor=#FFFFFF;" value="&lt;b&gt;＋&lt;/b&gt;　必ずいずれかのラベルを付ける。どれも付いていない状態を許さない" vertex="1">
-          <mxGeometry x="61" y="736" width="1060" height="66" as="geometry" />
+        <mxCell id="dafN-13" parent="dafN-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#D32F2F;fontSize=36;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;rotation=0;" value="大きすぎません" vertex="1">
+          <mxGeometry x="866" y="288" width="300" height="62" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-14" parent="dfd-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;" value="「どちらでもない」を残さない" vertex="1">
-          <mxGeometry x="1150" y="670" width="400" height="132" as="geometry" />
+        <mxCell id="dafN-14" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#FFFFFF;spacing=0;rotation=0;" value="1つの PR で出します" vertex="1">
+          <mxGeometry x="866" y="364" width="667" height="44" as="geometry" />
         </mxCell>
-        <mxCell id="dfd-15" parent="dfd-1" style="text;whiteSpace=wrap;html=1;fontSize=35;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;" value="検算：その条件を、AIは作文だけで満たせるか？" vertex="1">
-          <mxGeometry x="100" y="870" width="1440" height="60" as="geometry" />
+        <mxCell id="dafN-15" edge="1" parent="dafN-1" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeWidth=9;strokeColor=#D32F2F;endSize=6;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="319" as="sourcePoint" />
+            <mxPoint x="826" y="319" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dafN-16" parent="dafN-1" style="rounded=0;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=22;fontStyle=0;fontColor=#666666;align=center;verticalAlign=middle;rotation=0;" value="AI への指示" vertex="1">
+          <mxGeometry x="37" y="474" width="190" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-17" parent="dafN-1" style="rounded=0;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry x="37" y="510" width="700" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-18" parent="dafN-1" style="rounded=0;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#FFFFFF;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry x="38.5" y="506" width="187" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-19" parent="dafN-1" style="rounded=1;arcSize=14;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#111111;fontSize=26;fontStyle=0;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry x="830" y="474" width="727" height="506" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-20" parent="dafN-1" style="shape=stencil(rVTRUsMgEPwa3gkQjM+1/gcSapgiZCDa6tcLISaBhk5GzQO5O45dbncGgA+uY70ACHYAPwGEKgj96vNLljPXCz7E4kleRRvLbrDmLC6yHSYAqTth5RB28RHgAzda+4PSaAfQc6y9MH5+teZdtzEfQxvgEbxGmIn1M8nyO+V3ZpY7+SVitRlrE6MPctKTsSLJpVJzfxyLG2Wsx43/ERUgXI3fGj0c3du7FsxPtAhH1l09C+UQvZkPschSp7rg5JCSutwa4kSPhSJead4TSsnerZBInSBVOHMjMyNXZk42bEab8/xA0xSa0A2bEbxVtzwKxgkfaX45yg1w/fA/wCXjSSoUfSwbT++13jO+xF2hBLCGZe6slZK/cjfNbu6sdT+3D/LHwJfiw4iP3w==);fillColor=#FFFFFF;strokeColor=none;html=1;rotation=0;" value="" vertex="1">
+          <mxGeometry x="1473" y="492" width="64" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-21" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=40;fontStyle=0;fontColor=#000000;spacing=0;rotation=0;" value="✅" vertex="1">
+          <mxGeometry x="61" y="528" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-22" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=40;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="&lt;u&gt;300行以上&lt;/u&gt;の PR は、" vertex="1">
+          <mxGeometry x="130" y="528" width="410" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-23" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#D32F2F;spacing=0;rotation=0;" value="数で示す" vertex="1">
+          <mxGeometry x="556" y="528" width="176" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-24" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=40;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="次の3つを除いて、" vertex="1">
+          <mxGeometry x="130" y="614" width="560" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-25" parent="dafN-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#E6E3DB;fontSize=28;fontStyle=0;fontColor=#000000;align=left;verticalAlign=middle;rotation=0;spacingLeft=14;" value="一括リネーム" vertex="1">
+          <mxGeometry x="130" y="674" width="400" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-26" parent="dafN-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#E6E3DB;fontSize=28;fontStyle=0;fontColor=#000000;align=left;verticalAlign=middle;rotation=0;spacingLeft=14;" value="自動生成されたコード" vertex="1">
+          <mxGeometry x="130" y="726" width="400" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-27" parent="dafN-1" style="rounded=1;arcSize=6;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#E6E3DB;fontSize=28;fontStyle=0;fontColor=#000000;align=left;verticalAlign=middle;rotation=0;spacingLeft=14;" value="ロックファイルの更新" vertex="1">
+          <mxGeometry x="130" y="778" width="400" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-28" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#D32F2F;spacing=0;rotation=0;" value="名前で挙げる" vertex="1">
+          <mxGeometry x="556" y="700" width="176" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-29" parent="dafN-1" style="rounded=1;arcSize=10;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#000000;fontSize=52;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;rotation=0;" value="分割する" vertex="1">
+          <mxGeometry x="130" y="856" width="400" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-30" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=32;fontStyle=0;fontColor=#FFFFFF;spacing=0;rotation=0;" value="480行なので、&lt;b&gt;300行以上&lt;/b&gt;" vertex="1">
+          <mxGeometry x="866" y="528" width="560" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-31" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=32;fontStyle=0;fontColor=#FFFFFF;spacing=0;rotation=0;" value="3つのどれかに当たるか？" vertex="1">
+          <mxGeometry x="866" y="614" width="667" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-32" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#BBBBBB;spacing=0;rotation=0;" value="✕　一括リネーム" vertex="1">
+          <mxGeometry x="866" y="674" width="667" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-33" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#BBBBBB;spacing=0;rotation=0;" value="✕　自動生成されたコード" vertex="1">
+          <mxGeometry x="866" y="726" width="667" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-34" parent="dafN-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#BBBBBB;spacing=0;rotation=0;" value="✕　ロックファイルの更新" vertex="1">
+          <mxGeometry x="866" y="778" width="667" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-35" parent="dafN-1" style="rounded=1;arcSize=10;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#FFFFFF;fontSize=52;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="分割します" vertex="1">
+          <mxGeometry x="866" y="856" width="400" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dafN-36" edge="1" parent="dafN-1" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeWidth=9;strokeColor=#000000;endSize=6;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="558" as="sourcePoint" />
+            <mxPoint x="826" y="558" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dafN-37" edge="1" parent="dafN-1" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeWidth=9;strokeColor=#000000;endSize=6;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="748" as="sourcePoint" />
+            <mxPoint x="826" y="748" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dafN-38" edge="1" parent="dafN-1" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeWidth=9;strokeColor=#000000;endSize=6;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="906" as="sourcePoint" />
+            <mxPoint x="826" y="906" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="human-role" id="zSG63CEj6xi9ZXTzDw1V">
+    <mxGraphModel dx="1530" dy="1148" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="0w0zNO3XVD4p1xrtiatR-0" />
+        <mxCell id="0w0zNO3XVD4p1xrtiatR-1" parent="0w0zNO3XVD4p1xrtiatR-0" />
+        <mxCell id="0w0zNO3XVD4p1xrtiatR-2" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="AI駆動開発では人間に要求される能力も高くなる" vertex="1">
+          <mxGeometry height="64" width="1383" x="37" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="0w0zNO3XVD4p1xrtiatR-3" connectable="0" parent="0w0zNO3XVD4p1xrtiatR-1" style="group" value="" vertex="1">
+          <mxGeometry height="100" width="1383" x="37" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="0w0zNO3XVD4p1xrtiatR-4" parent="0w0zNO3XVD4p1xrtiatR-3" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="人間とAIと機械の役割" vertex="1">
+          <mxGeometry height="100" width="1371.8949969116738" x="11.105003088326129" as="geometry" />
+        </mxCell>
+        <mxCell id="0w0zNO3XVD4p1xrtiatR-5" parent="0w0zNO3XVD4p1xrtiatR-3" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="90" width="5.979617047560223" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="lc5Tw5XQZ0uaEOKpJ3J--13" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="&lt;font&gt;人間&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="179" x="214" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="wEsZEeTa36l7sq8WMm-a-1" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="&lt;font&gt;AI&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="179" x="713" y="239.5" as="geometry" />
+        </mxCell>
+        <mxCell id="wEsZEeTa36l7sq8WMm-a-2" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="&lt;font&gt;機械&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="179" x="1211" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="wEsZEeTa36l7sq8WMm-a-3" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;rounded=0;fontSize=30;" value="&lt;font&gt;仕様の決定&lt;br&gt;&lt;br&gt;レビュー&lt;br&gt;（理解と責任）&lt;br&gt;&lt;/font&gt;&lt;div&gt;&lt;font&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font&gt;&lt;b&gt;&lt;font style=&quot;font-size: 31px;&quot;&gt;仕組みの整備&lt;br&gt;（正解の定義）&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;/font&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="392" width="332" x="144" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="wEsZEeTa36l7sq8WMm-a-5" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;rounded=0;fontSize=30;" value="&lt;font&gt;仕様の提示&lt;br&gt;&lt;br&gt;設計・実装&lt;br&gt;&lt;br&gt;レビュー&lt;br&gt;&lt;/font&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;font&gt;タスクの管理&lt;br&gt;（起票・実施要否・依存管理）&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="290" width="410" x="561" y="328" as="geometry" />
+        </mxCell>
+        <mxCell id="wEsZEeTa36l7sq8WMm-a-6" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;rounded=0;fontSize=30;" value="&lt;span&gt;品質の合否判定&lt;br&gt;&lt;br&gt;決定論的な自動化&lt;br&gt;（静的解析・テスト・CI/CD）&lt;/span&gt;" vertex="1">
+          <mxGeometry height="290" width="410" x="1033" y="333" as="geometry" />
+        </mxCell>
+        <mxCell id="or5ocVt4FL3iIvWind_P-7" edge="1" parent="0w0zNO3XVD4p1xrtiatR-1" style="endArrow=none;html=1;rounded=0;strokeWidth=5;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="538" y="241.0000000000009" as="sourcePoint" />
+            <mxPoint x="538" y="681" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="or5ocVt4FL3iIvWind_P-9" edge="1" parent="0w0zNO3XVD4p1xrtiatR-1" style="endArrow=none;html=1;rounded=0;strokeWidth=5;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="990" y="241.0000000000009" as="sourcePoint" />
+            <mxPoint x="990" y="681" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Nfcg6-raPxRlchpkJpJw-0" parent="0w0zNO3XVD4p1xrtiatR-1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#000000;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.robotics;" value="" vertex="1">
+          <mxGeometry height="77" width="77" x="689" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="m_KY6uGxTJTf0FGKIuAf-0" parent="0w0zNO3XVD4p1xrtiatR-1" style="sketch=0;pointerEvents=1;shadow=0;dashed=0;html=1;strokeColor=none;fillColor=#505050;labelPosition=center;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;align=center;shape=mxgraph.office.concepts.settings;" value="" vertex="1">
+          <mxGeometry height="83" width="83" x="1160" y="219" as="geometry" />
+        </mxCell>
+        <mxCell id="GvC4MJpikea0s5_TlBa4-0" parent="0w0zNO3XVD4p1xrtiatR-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=top;spacingLeft=0;spacingTop=18;fillColor=#FFFFFF;" value="&lt;span style=&quot;font-size: 30px;&quot;&gt;仕様の決定&lt;/span&gt;" vertex="1">
+          <mxGeometry height="83" width="283" x="128" y="764" as="geometry" />
+        </mxCell>
+        <mxCell id="NFHuRyC5M7bwXzZO8V0m-2" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="幅広い技術的知見と、トレードオフを判断する力" vertex="1">
+          <mxGeometry height="30" width="1017" x="415" y="790.5" as="geometry" />
+        </mxCell>
+        <mxCell id="NFHuRyC5M7bwXzZO8V0m-3" parent="0w0zNO3XVD4p1xrtiatR-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=top;spacingLeft=0;spacingTop=18;fillColor=#FFFFFF;" value="&lt;span style=&quot;font-size: 30px;&quot;&gt;レビュー&lt;/span&gt;" vertex="1">
+          <mxGeometry height="83" width="283" x="128" y="903" as="geometry" />
+        </mxCell>
+        <mxCell id="NFHuRyC5M7bwXzZO8V0m-4" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="扱う技術の基礎知識と批判的思考" vertex="1">
+          <mxGeometry height="30" width="1017" x="415" y="929.5" as="geometry" />
+        </mxCell>
+        <mxCell id="NFHuRyC5M7bwXzZO8V0m-5" parent="0w0zNO3XVD4p1xrtiatR-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=top;spacingLeft=0;spacingTop=18;fillColor=#FFFFFF;" value="&lt;span style=&quot;font-size: 30px;&quot;&gt;仕組みの整備&lt;/span&gt;" vertex="1">
+          <mxGeometry height="83" width="283" x="128" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="NFHuRyC5M7bwXzZO8V0m-6" parent="0w0zNO3XVD4p1xrtiatR-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=40;" value="AIの特性理解と構造的・仕組みで解決する力" vertex="1">
+          <mxGeometry height="30" width="1017" x="415" y="1056.5" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram name="deterministic-steps" id="dtsPage01">
-    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="dts-0" />
         <mxCell id="dts-1" parent="dts-0" />
         <mxCell id="dts-2" parent="dts-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="確率論より決定論" vertex="1">
-          <mxGeometry x="48" y="13" width="1500" height="100" as="geometry" />
+          <mxGeometry height="100" width="1500" x="48" y="13" as="geometry" />
         </mxCell>
         <mxCell id="dts-3" parent="dts-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
-          <mxGeometry x="37" y="18" width="6" height="90" as="geometry" />
+          <mxGeometry height="90" width="6" x="37" y="18" as="geometry" />
         </mxCell>
-        <mxCell id="dts-4" parent="dts-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="数える・選ぶ・待つは、AIに頼まずスクリプトに置く" vertex="1">
-          <mxGeometry x="37" y="124" width="1520" height="64" as="geometry" />
+        <mxCell id="dts-4" parent="dts-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="数える・選ぶ・待つなどの機械的作業は、AIに頼まずスクリプトに置く" vertex="1">
+          <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
         </mxCell>
         <mxCell id="dts-5" parent="dts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=34;fontStyle=1;" value="AIに頼む" vertex="1">
-          <mxGeometry x="200" y="230" width="400" height="50" as="geometry" />
+          <mxGeometry height="50" width="400" x="200" y="230" as="geometry" />
         </mxCell>
         <mxCell id="dts-6" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=3;" value="" vertex="1">
-          <mxGeometry x="230" y="305" width="340" height="340" as="geometry" />
+          <mxGeometry height="340" width="340" x="230" y="305" as="geometry" />
         </mxCell>
         <mxCell id="dts-7" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=3;" value="" vertex="1">
-          <mxGeometry x="290" y="365" width="220" height="220" as="geometry" />
+          <mxGeometry height="220" width="220" x="290" y="365" as="geometry" />
         </mxCell>
         <mxCell id="dts-8" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=3;" value="" vertex="1">
-          <mxGeometry x="350" y="425" width="100" height="100" as="geometry" />
+          <mxGeometry height="100" width="100" x="350" y="425" as="geometry" />
         </mxCell>
         <mxCell id="dts-9" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#FFFFFF;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry x="261" y="391" width="28" height="28" as="geometry" />
+          <mxGeometry height="28" width="28" x="261" y="391" as="geometry" />
         </mxCell>
         <mxCell id="dts-10" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#FFFFFF;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry x="481" y="336" width="28" height="28" as="geometry" />
+          <mxGeometry height="28" width="28" x="481" y="336" as="geometry" />
         </mxCell>
         <mxCell id="dts-11" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#FFFFFF;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry x="536" y="521" width="28" height="28" as="geometry" />
+          <mxGeometry height="28" width="28" x="536" y="521" as="geometry" />
         </mxCell>
         <mxCell id="dts-12" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#FFFFFF;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry x="331" y="596" width="28" height="28" as="geometry" />
+          <mxGeometry height="28" width="28" x="331" y="596" as="geometry" />
         </mxCell>
         <mxCell id="dts-13" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#FFFFFF;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry x="416" y="451" width="28" height="28" as="geometry" />
+          <mxGeometry height="28" width="28" x="416" y="451" as="geometry" />
         </mxCell>
         <mxCell id="dts-14" parent="dts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;" value="打つたびに答えがぶれる" vertex="1">
-          <mxGeometry x="200" y="660" width="400" height="40" as="geometry" />
+          <mxGeometry height="40" width="400" x="200" y="660" as="geometry" />
         </mxCell>
         <mxCell id="dts-15" parent="dts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontColor=#666666;" value="←　同じ手順を5回　→" vertex="1">
-          <mxGeometry x="600" y="450" width="400" height="50" as="geometry" />
+          <mxGeometry height="50" width="400" x="600" y="450" as="geometry" />
         </mxCell>
         <mxCell id="dts-16" parent="dts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=34;fontStyle=1;" value="スクリプトに置く" vertex="1">
-          <mxGeometry x="1000" y="230" width="400" height="50" as="geometry" />
+          <mxGeometry height="50" width="400" x="1000" y="230" as="geometry" />
         </mxCell>
         <mxCell id="dts-17" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=3;" value="" vertex="1">
-          <mxGeometry x="1030" y="305" width="340" height="340" as="geometry" />
+          <mxGeometry height="340" width="340" x="1030" y="305" as="geometry" />
         </mxCell>
         <mxCell id="dts-18" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=3;" value="" vertex="1">
-          <mxGeometry x="1090" y="365" width="220" height="220" as="geometry" />
+          <mxGeometry height="220" width="220" x="1090" y="365" as="geometry" />
         </mxCell>
         <mxCell id="dts-19" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=3;" value="" vertex="1">
-          <mxGeometry x="1150" y="425" width="100" height="100" as="geometry" />
+          <mxGeometry height="100" width="100" x="1150" y="425" as="geometry" />
         </mxCell>
         <mxCell id="dts-20" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#FFFFFF;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry x="1169" y="450" width="28" height="28" as="geometry" />
+          <mxGeometry height="28" width="28" x="1169" y="450" as="geometry" />
         </mxCell>
         <mxCell id="dts-21" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#FFFFFF;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry x="1202" y="448" width="28" height="28" as="geometry" />
+          <mxGeometry height="28" width="28" x="1202" y="448" as="geometry" />
         </mxCell>
         <mxCell id="dts-22" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#FFFFFF;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry x="1173" y="476" width="28" height="28" as="geometry" />
+          <mxGeometry height="28" width="28" x="1173" y="476" as="geometry" />
         </mxCell>
         <mxCell id="dts-23" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#FFFFFF;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry x="1201" y="475" width="28" height="28" as="geometry" />
+          <mxGeometry height="28" width="28" x="1201" y="475" as="geometry" />
         </mxCell>
         <mxCell id="dts-24" parent="dts-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#FFFFFF;strokeWidth=2;" value="" vertex="1">
-          <mxGeometry x="1186" y="461" width="28" height="28" as="geometry" />
+          <mxGeometry height="28" width="28" x="1186" y="461" as="geometry" />
         </mxCell>
         <mxCell id="dts-25" parent="dts-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;" value="何度打っても同じ答え" vertex="1">
-          <mxGeometry x="1000" y="660" width="400" height="40" as="geometry" />
+          <mxGeometry height="40" width="400" x="1000" y="660" as="geometry" />
         </mxCell>
         <mxCell id="dts-26" parent="dts-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;数える&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px; color: #666666;&quot;&gt;Issue の件数・PR の行数・文書の字数&lt;/font&gt;" vertex="1">
-          <mxGeometry x="101" y="745" width="440" height="120" as="geometry" />
+          <mxGeometry height="120" width="440" x="101" y="745" as="geometry" />
         </mxCell>
         <mxCell id="dts-27" parent="dts-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;選ぶ&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px; color: #666666;&quot;&gt;変更したパスから、回すレビューを決める&lt;/font&gt;" vertex="1">
-          <mxGeometry x="580" y="745" width="440" height="120" as="geometry" />
+          <mxGeometry height="120" width="440" x="580" y="745" as="geometry" />
         </mxCell>
         <mxCell id="dts-28" parent="dts-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;待つ&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px; color: #666666;&quot;&gt;CI の結果を待ち、落ちたら AI を起こす&lt;/font&gt;" vertex="1">
-          <mxGeometry x="1059" y="745" width="440" height="120" as="geometry" />
+          <mxGeometry height="120" width="440" x="1059" y="745" as="geometry" />
         </mxCell>
         <mxCell id="dts-29" parent="dts-1" style="text;whiteSpace=wrap;html=1;fontSize=35;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;" value="AIに残すのは、解釈が要る仕事だけ" vertex="1">
-          <mxGeometry x="100" y="900" width="1440" height="60" as="geometry" />
+          <mxGeometry height="60" width="1440" x="100" y="900" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="deterministic-steps-sandwich" id="dssPage01">
-    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+  <diagram name="deterministic-steps-sandwich" id="dsaPage01">
+    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
-        <mxCell id="dss-0" />
-        <mxCell id="dss-1" parent="dss-0" />
-        <mxCell id="dss-2" parent="dss-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="確率論より決定論" vertex="1">
-          <mxGeometry x="48" y="13" width="1500" height="100" as="geometry" />
+        <mxCell id="dsa-0" />
+        <mxCell id="dsa-1" parent="dsa-0" />
+        <mxCell id="dsa-2" parent="dsa-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="AIの出力を安定させる" vertex="1">
+          <mxGeometry height="100" width="1500" x="48" y="13" as="geometry" />
         </mxCell>
-        <mxCell id="dss-3" parent="dss-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
-          <mxGeometry x="37" y="18" width="6" height="90" as="geometry" />
+        <mxCell id="dsa-3" parent="dsa-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="90" width="6" x="37" y="18" as="geometry" />
         </mxCell>
-        <mxCell id="dss-4" parent="dss-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="AIの仕事を、スクリプトで挟む" vertex="1">
-          <mxGeometry x="37" y="124" width="1520" height="64" as="geometry" />
+        <mxCell id="dsa-4" parent="dsa-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="サンドイッチ戦略：AIの前後をスクリプトで挟み、ぶれを閉じ込める" vertex="1">
+          <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
         </mxCell>
-        <mxCell id="dss-5" parent="dss-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=30;" value="数字を AI に数えさせると、打つたびにぶれる&lt;br&gt;　→ 数えるのも組み立てるのもスクリプト。AI は間の「考える」だけを受け持つ" vertex="1">
-          <mxGeometry x="61" y="205" width="1480" height="100" as="geometry" />
+        <mxCell id="dsa-5" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=38;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="❌ AIに丸ごと頼む" vertex="1">
+          <mxGeometry height="52" width="600" x="61" y="206" as="geometry" />
         </mxCell>
-        <mxCell id="dss-6" parent="dss-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontColor=#666666;" value="例：開発実績のレポートを作る（/perf-report）" vertex="1">
-          <mxGeometry x="300" y="325" width="820" height="40" as="geometry" />
+        <mxCell id="dsa-6" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="224" width="224" x="1318" y="273" as="geometry" />
         </mxCell>
-        <mxCell id="dss-7" parent="dss-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;① スクリプトが数える&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px;&quot;&gt;Issue の件数・PR の行数・かかった時間&lt;/font&gt;" vertex="1">
-          <mxGeometry x="300" y="375" width="820" height="130" as="geometry" />
+        <mxCell id="dsa-7" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=3;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="145.6" width="145.6" x="1357.2" y="312.2" as="geometry" />
         </mxCell>
-        <mxCell id="dss-8" parent="dss-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=1;" value="毎回同じ" vertex="1">
-          <mxGeometry x="1150" y="375" width="300" height="130" as="geometry" />
+        <mxCell id="dsa-8" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=3;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="67.2" width="67.2" x="1396.4" y="351.4" as="geometry" />
         </mxCell>
-        <mxCell id="dss-9" parent="dss-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;② AI が考える&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px; color: #666666;&quot;&gt;数字を読み、「なぜ」を言葉にする&lt;/font&gt;" vertex="1">
-          <mxGeometry x="300" y="519" width="820" height="130" as="geometry" />
+        <mxCell id="dsa-9" parent="dsa-1" style="shape=stencil(jZTbcoMgEIafxlsHWI7XafoexNiGJgVHzaFvXwwYFDpjbxR+/t0PFmYr2A0n3bUVQacK3ipCMKCaCz/w0j1KmOIg6KFrmzGoN90bfbi0YWUYe3du7+Y4xjzGntrejNMq7CvYNc5aH2ucHSryHrSDbs6fvbvaY5h3eoqeRt/uNu3pEXKhwPhZzmIKP0hRfpKn/HB9u5xfjG2/nLE+3fP3zBjWF1knV6M7b5q+f3v+t9lFOWNcc+2DHUcHqyXEmFkiogYatAcJGlvYyGxDyQZBUyx6YL67TT7QGotsAwiv6ZiXeMFfD2WmE8jwgmzQAZV0LlPiyKKU1GyNl6w4PMNojZd8A8+EeOWNkpRZ4ZVKO4yawsXROc3ZW4Xn3pHfPFfF0QUq+QAFX7Cs9GSLL1HJFwVestQPZnxZeYVz+gZcCVVDBkfZm8MIkmd+CAU6daeZTTP2qkeERrVcy1uEl0JPhP0v);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D32F2F;strokeWidth=5;rotation=0;" value="" vertex="1">
+          <mxGeometry height="130.67" width="1141" x="205" y="254.33" as="geometry" />
         </mxCell>
-        <mxCell id="dss-10" parent="dss-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#D32F2F;" value="ここだけ確率" vertex="1">
-          <mxGeometry x="1150" y="519" width="300" height="130" as="geometry" />
+        <mxCell id="dsa-10" parent="dsa-1" style="shape=stencil(jZTbcoMgEIafxlsHWA56nabvYQxtaFJw1JzevpjFqJCOuRH3Z/k/WJjNYNMdqkZnjBwy+MgYUzSXyo9euaJCWQEoVF2j6x7VS9WaanfSONP1rTvqq9n3wcbYg25NP8zCNoNN7az1a42zXcY+UdtV9fG7dWe7x7iphtXD36+7DFu6oRdBxn0eBQv/M63yQWz55Vo9j0/G6h9nrLd7DA9HnJ+5Dll11fik4fs6573NTtUMy+pzi9k0FFfkY3XvQVLB4sYwFrOUIEl4XtINUCpFSAmxXCUDz6laokU5+QYUlW/hGUT8yeofPpAXfJHwOWe5WOKhzIEv8YKSJR7UCl4o9fQddySjwpfltMNRY8nRJY/YfO3osiDJrXOZHF2RlM9UwlciKj1d4xck5VOa8AsWwSGpe0lj9tqrIyQCR6+dzjye4CIBT01pJMeHXrQG7E/zubgzeAk7IWz/AA==);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D32F2F;strokeWidth=5;rotation=0;" value="" vertex="1">
+          <mxGeometry height="71.67" width="1283" x="205" y="313.33" as="geometry" />
         </mxCell>
-        <mxCell id="dss-11" parent="dss-1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;③ スクリプトが組み立てる&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px;&quot;&gt;ひな形に埋めて、HTML 1枚にする&lt;/font&gt;" vertex="1">
-          <mxGeometry x="300" y="663" width="820" height="130" as="geometry" />
+        <mxCell id="dsa-11" parent="dsa-1" style="shape=stencil(lZTddoMgDMefxlsPEEC97rr3oJatrJ141H7s7YcNisLO3G7UhOT/gxCTwa4/qVZnjJwyeMkYkzIH7t7Oc0cPpRVFh+pbXQ/ovanOqMNF40o/dPas7+Y4eBnTnHRnhnEV9hnsats0LtfYps/YK/oOqj6/d/baHNFu1Zg9fn3a27ilB2oRZHwtLS/hPkKWM2LJN9vppX0xjf6wpnFyz9dTEdcXqmNUrVoXND5/jvnbZkHkslim1dcOo6kvrshL8CneBeEGHgxdYhHlXVyEKEBXJXyIt6HaggPPaRHRIzSVKRsStDvomk030EBSNFmTOWe5WIMZm2RnsqBkTWZbpxZFMeuGks+6U8mrKmxwOneR4CWP8Bw28LIkyZXzKuEXJOUv/s2JX4io8HKr40qS8qVYw0tXeogbDqJuo/9tt6oM9ful2Snl0bVzntQ9DKW58PHBV7MBB9RyLR4NzoWjEPbf);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D32F2F;strokeWidth=5;rotation=0;" value="" vertex="1">
+          <mxGeometry height="66.34" width="1191" x="205" y="349.33" as="geometry" />
         </mxCell>
-        <mxCell id="dss-12" parent="dss-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=1;" value="毎回同じ" vertex="1">
-          <mxGeometry x="1150" y="663" width="300" height="130" as="geometry" />
+        <mxCell id="dsa-12" parent="dsa-1" style="shape=stencil(jZTbcoMgEIafxlsHWA56nSbvQQxtaFJw1JzevhhQETpjb9T92f0/ZJktYNefZasKgs4FfBSE1FBy7t5OeXgFE157Qfatagav3mWn5fGq/Eo/dPaiHvo0BBttzqrTw7gK+wJ2jTXG1Wpr+oIcvHaUzeWrszdz8nErx+rx68fexy09vRfyjFccBQv3sVS5ILX8tJ2K46s26ttq4+zer7ejX49cx6xGti5pfP6d87/NElwCxGXNrfPZOBwuKysIJUEiIX4SH7MoJUiEzk16QugbCykhhk0y0BKLNRqqNRrznM3qyXhmE0jgfAsOKIdzWIwDi1JSsjWesuzXGUZrPIUNPBNi9g0Sxcmp1/Wyw0mDjM1pyhYbbF6hrOUpXKAcjtZgwZIzZxvcCuVcjJYfCpiKLP2d0Jwldw0nbFFvXTbk6DxpeDRq5gtH5l5O+8mv2zKQXvOGEv5qLvjhFK+lY8FJfgzC/hc=);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D32F2F;strokeWidth=5;rotation=0;" value="" vertex="1">
+          <mxGeometry height="93.66" width="1269" x="205" y="363.67" as="geometry" />
         </mxCell>
-        <mxCell id="dss-13" parent="dss-1" style="text;whiteSpace=wrap;html=1;fontSize=35;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;" value="数字は機械に、言葉はAIに" vertex="1">
-          <mxGeometry x="100" y="840" width="1440" height="60" as="geometry" />
+        <mxCell id="dsa-13" parent="dsa-1" style="shape=stencil(nZTbcoMgEIafxluHM3KdJu9BDG1oUnDUHPr2xYAo0LEzvRH332U/djlUeDecZacqBM4VfqsQErRm3I1OeXgFQhAEOXSqHb16l72Wx6vynmHs7UU99GkMabQ5q16PkxfvK7xrrTFurrZmqNDBa0fZXj56ezMnb3dymj39fdn7tKSnzwU843tthRTuZ5nljDzlu+3V2r5qoz6tNi7da3hl9P5V1imqlZ0Lmr6/x/xjse2t95EwNJbWDQ7hQcKx+U/kFboKChJEIQTPWxb8wUZok4pJDXmGRSkUspJKWUpFOMOyzWIxKLGMpFhCUE1TKuFLRwKHQpCCCdsCU85jUjhzaoyzNguxLC8uJwUzkoHpZsWsAcX+xiYGBAcllpOiZE6zXjebW9yAktyIouaGsqjNcIGWsPl4wQwuyBZc8OUQz/DVoxKPGOD0T/Ty9ER2Unhy/f0btPblt99J/rXD+x8=);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D32F2F;strokeWidth=5;rotation=0;" value="" vertex="1">
+          <mxGeometry height="95.67" width="1107" x="205" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-14" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#FFFFFF;strokeWidth=2;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1332" y="245" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-15" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#FFFFFF;strokeWidth=2;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1474" y="309" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-16" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#FFFFFF;strokeWidth=2;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1382" y="381" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-17" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#FFFFFF;strokeWidth=2;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1460" y="441" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-18" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#FFFFFF;strokeWidth=2;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1298" y="463" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-19" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;strokeWidth=3;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="191" y="371" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-20" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="同じ依頼を&lt;br&gt;5回" vertex="1">
+          <mxGeometry height="80" width="150" x="42" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-21" parent="dsa-1" style="shape=stencil(rVTRcoMgEPwa3hGQ2Oc0+Q+qpDKh4IBp0n59QKwKkYzT1ge8O45dbncGgPe2ZR0HCLYAvwKECgjd6vJrkjPb8boPxZO48SaUbW/0mV9F048AQrXciN7v4gPA+1or5Q4KrSxAx1B7Y/X53eiLakI+hMbDI3gLMCPrV5Sld0rvzExtxTcP1WqojYwuSElP2vAoF1JO/WGsWkttHG74D6gA4ePwLdH90a29S8HcRLNwZNnVMV/20Yf+5LMsZawLjg5JofKtPo70mCnClaY9LqXo7AKJlBFSgRM3EjNSZaZkxWa0Os8PNI2hCV2xGcFHdfOjYBzxkeqXozwAl7v/Ac4ZT2Kh6EveePqs9ZnxOe4CRYAlzHMnrZT8lbuqNnMnrdu5XZA+Bq4UHkZ8uAM=);fillColor=#000000;strokeColor=none;html=1;rotation=0;" value="" vertex="1">
+          <mxGeometry height="130" width="130" x="715" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-22" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=0;fontColor=#444444;spacing=0;rotation=0;" value="読む資料が毎回ちがう" vertex="1">
+          <mxGeometry height="40" width="380" x="257" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-23" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=0;fontColor=#444444;spacing=0;rotation=0;" value="確かめずに、そのまま出る" vertex="1">
+          <mxGeometry height="40" width="380" x="923" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-24" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=38;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="✅ スクリプトで挟む" vertex="1">
+          <mxGeometry height="52" width="600" x="61" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-25" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="224" width="224" x="1318" y="694" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-26" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=3;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="145.6" width="145.6" x="1357.2" y="733.2" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-27" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=3;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="67.2" width="67.2" x="1396.4" y="772.4" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-28" parent="dsa-1" style="rounded=0;arcSize=0;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry height="284" width="536" x="512" y="664" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-29" parent="dsa-1" style="shape=stencil(nVFRDsIgDD0N/xOiF5jzHh2iw00ggJve3nZdHFlMTPwA+vpeHy0IVacOghGy6oQ6Cil3uBBNjPbqwBhSMDpzcoRooR0MMylH35vJnvPiYF1nos3EqkaoWnvnsNZ6l4Q8ca4F3V+jf7gz4wBUTdHdj9TNk70qvuNVosUCg7UKwdby4qMp8WCduXnr0G4+ZkfmC1dSaQgoov275o9myXYVfl7151z8uCW3HQtT/IOqeQM=);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=6;rotation=0;" value="" vertex="1">
+          <mxGeometry height="1" width="536" x="512" y="664" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-30" parent="dsa-1" style="shape=stencil(nVFRDsIgDD0N/xOiF5jzHh2iw00ggJve3nZdHFlMTPwA+vpeHy0IVacOghGy6oQ6Cil3uBBNjPbqwBhSMDpzcoRooR0MMylH35vJnvPiYF1nos3EqkaoWnvnsNZ6l4Q8ca4F3V+jf7gz4wBUTdHdj9TNk70qvuNVosUCg7UKwdby4qMp8WCduXnr0G4+ZkfmC1dSaQgoov275o9myXYVfl7151z8uCW3HQtT/IOqeQM=);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=6;rotation=0;" value="" vertex="1">
+          <mxGeometry height="1" width="536" x="512" y="948" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-31" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#D32F2F;spacing=0;rotation=0;" value="ぶれるのは、この中だけ" vertex="1">
+          <mxGeometry height="44" width="456" x="552" y="894" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-32" parent="dsa-1" style="shape=stencil(lVLLDsIgEPwarg2wVevZx38gokUrNLS+/l5wqZamafQCzM7szAYgsGpKUSvCaUlgTTjnzC8e3hECLBCLplayxeJNOC12lUKmaZ09q7vet9FCm1I53QYWNgRW0hrje7U1DeFbrO2EPB+dvZo94lqE7nC62FsY54FeFDOefRQt/OHb5cHQ8mCd6uNKG3Wy2ni79/Z2RL7nGlRS1F4U1nHNb8PGm4w98upQypBlecbi1T67UoH4wRHPaTaLiq4SBYCw6OiIYTKQLj92LJm3y2N0EAdpHMsX/+QVyzQN0jSgswxgMvDz+UYDk/fHT9jnhs/vS/jVYfMC);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=4;rotation=0;" value="" vertex="1">
+          <mxGeometry height="21" width="337" x="205" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-33" parent="dsa-1" style="shape=stencil(lVLLksIgEPwarilgfOXs6n8g4gZ1IUXiI38vOBNMUmu5ewl090w3kGGwbipVGyZ5xeCLSSl4MY9LJG5IACwRq6Y2ukXyqoJVu7NBpWmDP5mb3bdkYl1lgm2TChsGa+2di73Wu4bJLXI7pU/fwV/cHnGtUnfa/fhrOtAdvThmdENEFnHz6opgannwwQzx2Tpz9NZFu+fydER94JqqtKpjUfr+XvO3w+a3pC59CVgsSJ8Vgh63I6pEeJcIF/lvdMQAFQDCVS8TFh8SeZkNxejIfaLgk8DeMUeK2fJ/matynPhy7O/E5wXAh9g8h29iR8OAEznUprMQKZx82DwA);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=4;rotation=0;" value="" vertex="1">
+          <mxGeometry height="10.5" width="337" x="205" y="795.5" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-34" parent="dsa-1" style="shape=stencil(nVJdE4IgEPw1vDrA9WHPVv8DiZIscNCs/n3QkWnjONWDyN7u7TJwBLK6EJUinBYE1oRz5j+ProgAlohFXSnZYLEVTov8pJCpG2dLddW7JjpoUyinm8DChkAmrTG+V1tTE77FWi5keXD2YnaIKxG6w+5s23CaG3pRzLj3UbTwm3eXB5+We+tUH5+0UUerjbd7/p6OyPdcg0qKyovCOq7547Dy4lDJ4i3PEhZv9s4G3TeOcEGTeRTwoQAQpi8avsmjq85uPI/R6Tg2W/6Sl64m04DOE4DJwG70RgMHr48j2Oc+H9+XcM5h8wA=);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=4;rotation=0;" value="" vertex="1">
+          <mxGeometry height="1" width="337" x="205" y="806" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-35" parent="dsa-1" style="shape=stencil(nVLLDsIgEPwarg2w1srZx38gosUHNLQ++veCS2vbGBO9ADM7O0NgCSzrUlaacFoSWBHOGc3ysAXijgRAgVjWlVYNkjfpjdyeNVbqxruTvptdk0yMLbU3TazCmsBSOWtDr3G2JnyD3Faq08G7q90hrmTsjqeLu8ULPdCLYkY7RMkiHN5dAUwt987rIT4bq4/O2GD32l6OWB+4RpWSVRDF9bPmj8uqq0clSw89y1h62bajuqd/cCTm/We0iSl6CSCx6AQJi6+ZVPSGbPrfXSijk0wxTmSz4pfIhRgHinEa0DwD+BrYT+DHwNEQ4CQOa9MZCBROPKyf);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=4;rotation=0;" value="" vertex="1">
+          <mxGeometry height="10.5" width="337" x="205" y="806" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-36" parent="dsa-1" style="shape=stencil(nZLdjsIgEIWfhtuGYfyp1/68ByK7ZVVoaNX69oIzdtvGmOzeAN+c4RzSjsB1U+naCiUrgRuhlIK0JLwRIi6JdVNb01LxqqPT+5MlpWljONqbO7Rs4Xxlo2uziluBaxO8T3dd8I1QO6rttTl+x3DxB+Ja59v5dA7X/JyOvCRl3IfEFunweyvB1PIrRDvkk/P2Jzif7J7b05H0gWvuMrpOTXl93/OPx5pLpE4gEWYF8Je9cwkJO0W4kMWcG7gCzB0Sly+dGcqPiXLVG8L4X78iQU4Ty3EizJZ/iixX48Dej/1RzgvEz5n9BL7PHE0BjeJQmw5BKtHA4/YB);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=4;rotation=0;" value="" vertex="1">
+          <mxGeometry height="21" width="337" x="205" y="806" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-37" parent="dsa-1" style="shape=stencil(jZPdcoMgEIWfhltHWFBznSbvQQytNCk4aBL79oUs/oXW6Q1yzi77LThLYN81slWE5Q2BN8JYlfvFywdKXkYtu1bVPZp36bQ8XRVGut7Zi3rocx9LaNMop/sQhQOBfW2N8We1NR1hR/ROsr58OHszZ9StDKfD7sveQzsD1or076WKJfxmPuXFa8l369RSX7VRn1YbX+75eVbE+KJqyKpl65PC+nvO/5qtVt3WN4epFKOUZ7SM+dEqIQNAa2BoiWLOihbnWRGtASJJxJSo+TaZQlbBGg0iQVMoJtDIFnnCpiWs4YJtwVm+m0gjXKT3ZoWYexzh6cUhf4HzagsOPE8endMEDkWVvPr4byfyrliT6ea1OUvfnK+pXJTJe7M1dBrGEfr3POBQLmOv4+AtHH04/AA=);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D32F2F;strokeWidth=5;rotation=0;" value="" vertex="1">
+          <mxGeometry height="80" width="470" x="542" y="708" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-38" parent="dsa-1" style="shape=stencil(jZTbcoMgEIafxltGdgHNdZq+BzG00qTgqDn07YtZPAQ7Y2+E/ffw4eKa4b6rdWMyyOsM3zIAIVmJYQ3KPSqFIlt3jal6Em+6tfp4MeTp+tafzd2e+ljFutq0th+8eMhwX3nnQq71rsvgnbSjrs6frb+6E9mNHrKH3be/DSd6UK2cGD9LK5YImzkrGGnJD9+apX2xznx560K55/KsSP5F1SGq0k0IGp5/x/zvsHMzY1p1bSmaUwAXjBcxJUpCMBUb/gCSpJqjoiQghiDZpYz+aGO5ReY4XfSIRrlCc1RMJWwomXyl8wJf8aA28JDvGCZ4kIwneFDz5zjiESZp5GOe8rdeH0W+6jyIufDIUsWq9XnC3qmEvYEWC86IXjdeKFg1PlzqFIbJcI701Sf3MiM0qEtfOiJBoj8CHn4B);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D32F2F;strokeWidth=5;rotation=0;" value="" vertex="1">
+          <mxGeometry height="45.83" width="476" x="542" y="751.17" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-39" parent="dsa-1" style="shape=stencil(jZRLcoMwDIZPw5axJWNgnab3cIjbuEltBkhCb18TmYehM3QD/vX6hEAkeGgvqtYJsEuCbwkACn/x8klS5JK0amtddWR8qMao002Tp+0ad9VPc+5CCWMvujHd4MVjgofKWetzjbNtAu9kO6nq+tm4uz2TrtWQPZy+3WNop6dajBg/SxVK+MOc5cW65Idr9FLfjNVfzlhf7nV7VST/ouoQVanaBw3Xv2P+12yeIi6zqntDwZz8XKQ8DxmjiacyzLsHMmVyjoL4FfVIusiCP2jEPTLHtMAYjbBBc5SpXLHlHBVoPMcVfocOrBwjJjqLySCzucFgK2MsshWW73FRsO3A881To8y3E2dTxxO/lDEfyh2+ALGZOhRz4cASEjZT5zyGT1s5wtffWrQbtKBL33o1vIl+A3j8BQ==);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D32F2F;strokeWidth=5;rotation=0;" value="" vertex="1">
+          <mxGeometry height="34" width="476" x="542" y="798.67" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-40" parent="dsa-1" style="shape=stencil(jZTdloIgEMefxlsOzCDWdVvvQcZubC141MrefrGRVNxz3Bth/vPxw5Exw11z1pXJgJ8z/MgAFLI8LEF4kCALRbZuKlO2JN51bfXxasjTtLW/mIc9tUMR686mtm3vxX2Gu9I7F3Ktd00GB9KOurx81f7mTmRXus/udz/+3h+oo1qcGM+pNZQImzErGGnJT1+bqX21znx760K51/KqSP5J1T6q1FUI6p9/x/zvsJKzDU7TyltN0YIChGSiGFIGCSVDyuEdkJSrMQpmnA7J3Ayf7DnYYo0rMEaMYKbUnCtQMZWAJcTrEdmiwDk8X6MD377fMdKVYCLBg8rHQ0J6OyMeeYovVvAYPkva9RwWeFTFou3AxyZF/lYlvV/jS5CL5ot8DpcKFq3HYk5+D2YkL67bbD5oSKe+dDyCRD8D3P8C);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D32F2F;strokeWidth=5;rotation=0;" value="" vertex="1">
+          <mxGeometry height="63.5" width="476" x="542" y="774.17" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-41" parent="dsa-1" style="shape=stencil(nZPBdoMgEEW/hq1HGESzTpP/IIZWmhQ8ahL798UMqIHWRTfoezPMheEMgX3fyFYRljcE3ghjBbjFyQdKXgrUsm9VPaB5l52Wp6vCSD909qIe+jz4Eto0qtPDFIUDgX1tjXF7tTU9YUf0TrK+fHT2Zs6oWzntnv6+7H06zoi1cmR8r5Uv4X6WXU7EJd9tp9b6qo36tNq4cs/PsyLGV1WnrFq2Lmlaf8/5x2HrW4eZFIOUZ7T06d6qUI7MP4RYMrzF/duM4HcUPu41rzaRFLIKXpnhtQOUgshERAWYrQCmJbySYfOyLN9lEJGZmK0AZ6JYDhi8FA55BGdiCw48T1rNqgQOokz7vUoL8J2Ies634JzxpOewW64UQIIlbS8T9jyLgf33OOBMrmPxNDgLJx8OPw==);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D32F2F;strokeWidth=5;rotation=0;" value="" vertex="1">
+          <mxGeometry height="53" width="476" x="542" y="824" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-42" parent="dsa-1" style="shape=stencil(jZPdcsIgEIWfhlsm7GIyubb2PTDShmohQ6LGtxdcooHpdLwhnP05HzAbhtuxV4NmUPUMPxiA5BjWoK+ksW1Iq3HQ3UTBi/JG7U+aMuPk3VFfzWFKHsb22pspZnHHcNs5a0OvcXZk8EmxveqO396d7YH0oGJ33P26SzzPTF4VMW5rlSzC5tUVRGn55bxe65Ox+scZG+wen4cj5VeusapTQyiK6981bx42PWVq6s6eakV6WcHr9LY3kXdUM1BAyPpVBBlkxlTSLlR8CwuIHLHk1jkXYMM3OVZwiTkZ6oIMXPxLbuXTdAnxpsnJ2Eguihsjbwv0cyoXtMwvnY0Gzec6V05GCNFvgLs7);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=4;rotation=0;" value="" vertex="1">
+          <mxGeometry height="4.3" width="397" x="1018" y="787.7" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-43" parent="dsa-1" style="shape=stencil(jVPLcsMgDPwaroxBsVOf0+Q/CKE1TQoe7Lz+viLCMWaamVyAlVa7kkdmsBk61Rsmq47BJ5NyzVs8EV8Jr+SasBp6o0cKXlSwan8ylBnG4I/mag9j0rCuM8GOMQtbBhvtncNa693A5I5ie6WP38Gf3YFwr2J1fP36S+znRloVedxzlCTwMVchKCW/fDA5Pllnfrx1KPe4HoqUz1QjS6seSfH8n/Nes01eos+BmIKSIHiTvuxd5PzqJgmKVTNTUqzmH3ViQWK1kym84SoBOEBhy0W9dMZBeL00fq7F5Cub0jcxXjm37VNTTMO0S19AjigmFnN3UGzk5Px6KWgz81y5ExiiHwC2fw==);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=4;rotation=0;" value="" vertex="1">
+          <mxGeometry height="7.9" width="427" x="1018" y="791" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-44" parent="dsa-1" style="shape=stencil(lZPdcoMgEIWfhltGWKvJdZq+ByG00qTgoPl7+y5ZjEI709QLYXfPno/BlcFm6FRvmKw6Bq9MSsFFiwsmLpSoBVCsht7okZJnFazaHQ1VhjH4g7nY/ZhMrOtMsGOswpbBRnvnsNd6NzD5Rrmd0oeP4E9uT3GvYnfcfflzPNCVvCpi3JZRssDN3IVBafnug1nGR+vMp7cO7e7L3ZHqC9eo0qpHUXz/rnnysNNdpi59CiQWVAfBm3TZN1G0VFeZPkjdzCr5QwVJtZ7Q8BxbAnCAv+D48BUU8Jwsm/+S1+2DM5OhzsmwavlLDhY5+DGYE1gU4Gw8aEaXtXI6MEX/Amy/AQ==);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=4;rotation=0;" value="" vertex="1">
+          <mxGeometry height="1.17" width="413" x="1018" y="805.83" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-45" parent="dsa-1" style="shape=stencil(jVPLcsMgDPwaroyREruc0/Q/iENrmhQ82Hn9fcGC2ngynVwMWq12kUZmuBs61WsGVcfwnQFIXjXhCMCNAJRvFKuh1+1I4FV5ow5nTZlh9O6kb+Y4JhFjO+3NGLO4Z7hrnbWh1jg7MPgg7KDa05d3F3ukuFexOt5+3DU+6E5aFXk8llGSCJe5KgRryU/n9TI+G6u/nbFBbjomRcovVCOrVX0gxe9zzmuPhTzLVNVePJFFGq3gdRr2Q6xKqjsQIjb1zILMiuHEwsSS2Rpf8wZEjliaCy6hNAfYziwoeszOUK+cBRf/O8vNk7ZxUzpjsy1tG56R7Py3mdlZrnou9oOWdJlbr0eA6GfA/S8=);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=4;rotation=0;" value="" vertex="1">
+          <mxGeometry height="9.07" width="398" x="1018" y="812.93" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-46" parent="dsa-1" style="shape=stencil(jVLbdoMgEPwaXjmyazU+p+l/EEIrTQoeNIn5+0BWK9jLyQsyO7Mzy3EZbvtWdppB0TJ8ZQAlx3AGfJ0wbAjLvtNqoOJFeiP3J01MP3h31FdzGCYPY1vtzRBZ3DHcKmdt6DXO9gzeqLaX6vjh3dkeCHcydsfbl7vEeUbyKijjlqLJIlyWrgDWlu/O6xSfjNWfzthg9/g8HIlPXKNKyS6I4vm75rlhy7RFnT0pBZEoeFVPcpHqixEIirJaJLD6OyNOombOxCdCAZEj5qnI6zw3PGMRzTW+qfNgqFbBwOHf6Kb58WDBXzDPLosiDw6jrIK/F3IO/nsnaDFTbr0SoUT7j7s7);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=4;rotation=0;" value="" vertex="1">
+          <mxGeometry height="4.3" width="428" x="1018" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-47" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#FFFFFF;strokeWidth=2;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1401" y="778" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-48" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#FFFFFF;strokeWidth=2;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1431" y="777" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-49" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#FFFFFF;strokeWidth=2;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1417" y="793" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-50" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#FFFFFF;strokeWidth=2;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1402" y="808" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-51" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#FFFFFF;strokeWidth=2;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1432" y="806" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-52" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;strokeWidth=3;fontSize=26;fontStyle=1;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="191" y="792" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-53" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="同じ依頼を&lt;br&gt;5回" vertex="1">
+          <mxGeometry height="80" width="150" x="42" y="766" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-54" parent="dsa-1" style="rounded=1;arcSize=60;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=10;fillColor=#D4D2CD;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry height="324" width="190" x="352" y="644" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-55" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=56;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="前" vertex="1">
+          <mxGeometry height="70" width="190" x="352" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-56" parent="dsa-1" style="shape=stencil(pVbLdoMgEP0atxzkoWGdNv9hDWlorHjUNmm/vipJYCAqOXWhDN55zzAkdNsdi0YmBB8T+pIQkmI8vAf67NFF18iyN5sHdZF7s931rT7Js9r3VwGqPspW9eNf+prQbanremBUuu4SsjN7b0V5em/1V7039LRsR/EEX4yYq9YfQPk2+TYXbdmpX2l2N9PeVeOw8JUedCsBrarqjq9ULT+0qgeh02eSaMCO1BFVFs0AGt+PMSZApa50O+Km74RMCN1Nj4sejYjFNsUY83H1qb+lDR0jiFMQvlQgkfqGOwwUCRhvgVg2j+cZSp/C54jlzxiUcSQEYCAUMTbPkDNEM6ghR5jMM2wIEhuogaNsSUOGONRAGcILPmwwwtAHm5eHDAIjziDDPS+RDDYxkSbZzEQ6bTMTGVabmcjEWRGRpWGNjCw+G4bY6r4HOrZ9VhiCBl0xyZZapNO2mCPDatslMnG2ISNLw7Z8ZPHdz5TI6g7wK+0TGrTSoKHLK0dAGNSVQyZM28oxFhZGcFCWle6kOwft2AATb2lO4elxpc7PqRArq0o1nesm7McbeZ3utyweAbl70uT/jVb3VjMYZm833EXNDWAK/WMLRegdTWyhRT2psP2hARxWHV/oMq/eIBRUi4mJ+8+/QQ1b5jZJX/8A);fillColor=#000000;strokeColor=none;html=1;" value="" vertex="1">
+          <mxGeometry height="130" width="130" x="382" y="741" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-57" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=32;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="スクリプト" vertex="1">
+          <mxGeometry height="56" width="190" x="352" y="884" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-58" parent="dsa-1" style="rounded=1;arcSize=60;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=10;fillColor=#D4D2CD;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;rotation=0;" value="" vertex="1">
+          <mxGeometry height="324" width="190" x="1018" y="644" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-59" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=56;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="後" vertex="1">
+          <mxGeometry height="70" width="190" x="1018" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-60" parent="dsa-1" style="shape=stencil(pVbLdoMgEP0atxzkoWGdNv9hDWlorHjUNmm/vipJYCAqOXWhDN55zzAkdNsdi0YmBB8T+pIQkmI8vAf67NFF18iyN5sHdZF7s931rT7Js9r3VwGqPspW9eNf+prQbanremBUuu4SsjN7b0V5em/1V7039LRsR/EEX4yYq9YfQPk2+TYXbdmpX2l2N9PeVeOw8JUedCsBrarqjq9ULT+0qgeh02eSaMCO1BFVFs0AGt+PMSZApa50O+Km74RMCN1Nj4sejYjFNsUY83H1qb+lDR0jiFMQvlQgkfqGOwwUCRhvgVg2j+cZSp/C54jlzxiUcSQEYCAUMTbPkDNEM6ghR5jMM2wIEhuogaNsSUOGONRAGcILPmwwwtAHm5eHDAIjziDDPS+RDDYxkSbZzEQ6bTMTGVabmcjEWRGRpWGNjCw+G4bY6r4HOrZ9VhiCBl0xyZZapNO2mCPDatslMnG2ISNLw7Z8ZPHdz5TI6g7wK+0TGrTSoKHLK0dAGNSVQyZM28oxFhZGcFCWle6kOwft2AATb2lO4elxpc7PqRArq0o1nesm7McbeZ3utyweAbl70uT/jVb3VjMYZm833EXNDWAK/WMLRegdTWyhRT2psP2hARxWHV/oMq/eIBRUi4mJ+8+/QQ1b5jZJX/8A);fillColor=#000000;strokeColor=none;html=1;" value="" vertex="1">
+          <mxGeometry height="130" width="130" x="1048" y="741" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-61" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=32;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="スクリプト" vertex="1">
+          <mxGeometry height="56" width="190" x="1018" y="884" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-62" parent="dsa-1" style="shape=stencil(rVTRcoMgEPwa3hGQ2Oc0+Q+qpDKh4IBp0n59QKwKkYzT1ge8O45dbncGgPe2ZR0HCLYAvwKECgjd6vJrkjPb8boPxZO48SaUbW/0mV9F048AQrXciN7v4gPA+1or5Q4KrSxAx1B7Y/X53eiLakI+hMbDI3gLMCPrV5Sld0rvzExtxTcP1WqojYwuSElP2vAoF1JO/WGsWkttHG74D6gA4ePwLdH90a29S8HcRLNwZNnVMV/20Yf+5LMsZawLjg5JofKtPo70mCnClaY9LqXo7AKJlBFSgRM3EjNSZaZkxWa0Os8PNI2hCV2xGcFHdfOjYBzxkeqXozwAl7v/Ac4ZT2Kh6EveePqs9ZnxOe4CRYAlzHMnrZT8lbuqNnMnrdu5XZA+Bq4UHkZ8uAM=);fillColor=#000000;strokeColor=none;html=1;rotation=0;" value="" vertex="1">
+          <mxGeometry height="130" width="130" x="715" y="741" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-63" parent="dsa-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D32F2F;strokeColor=#FFFFFF;strokeWidth=3;fontSize=24;fontStyle=1;fontColor=#FFFFFF;" value="✕" vertex="1">
+          <mxGeometry height="38" width="38" x="995" y="689" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-64" parent="dsa-1" style="shape=stencil(dVLLDoMgEPwarkZAE3u29j8QaaVaMOCrf19wSURjL8DMzozrAqKlbdkgEElbRO+IkKxIcO52xyzA4PyWFAQoZgfBR+BnZiSrewEVOxrdiUU2YwiSqhVGjr5KK0RLrpVyXqmVReQBXM149zJ6Ug3ggXm3P3307JtaISuFb3xjFCLcYXc5cI58aiNi3Esl3loqF7dtWyLUo1Sv4mxwIr9ea/41G88rdExIbOSTAT0OBpztBnz445UApHhXBCrAlR5HRM/XeDUnuKy4dh6To+Bh0OoH);html=1;whiteSpace=wrap;fillColor=none;strokeColor=#D32F2F;strokeWidth=5;rotation=0;dashed=1;dashPattern=3 3;" value="" vertex="1">
+          <mxGeometry height="48.15" width="159.82" x="828.18" y="672" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-65" parent="dsa-1" style="shape=stencil(jVLREoIgEPwaXh0Ds3o2+w9ETJKAAdP6+8Bzkhyb6YXj9naX4wCRwrXUcITTFpEzwhjvk9wHD4wzgJPsAAh1hrMe4IFaQSvJoeJ6qzs+irqfbYRquRV9qJISkYJppbxWaOUQvgBWUdZdrX6oGnJDgzrs7noILT3BK4UzXnE2W/jNovLJ2rLRlse5FIrftFDebgqTI9Qj18Bi1HhSWLc5/zX7mWbkvHCzJD39vts3N3qGmbzDSX6MBUxqx7dH0wgp48p6Lh6Cf0DKNw==);html=1;whiteSpace=wrap;fillColor=#D32F2F;strokeColor=none;strokeWidth=1;rotation=0;" value="" vertex="1">
+          <mxGeometry height="25.6" width="22.47" x="820" y="706.4" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-66" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#D32F2F;spacing=0;rotation=0;" value="外れは差し戻す" vertex="1">
+          <mxGeometry height="40" width="220" x="590" y="678" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-67" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=34;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="読む資料を揃える" vertex="1">
+          <mxGeometry height="46" width="400" x="247" y="984" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-68" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=25;fontStyle=0;fontColor=#444444;spacing=0;rotation=0;" value="集める・選ぶ・切り出す" vertex="1">
+          <mxGeometry height="38" width="440" x="227" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-69" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=34;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="結果を確かめる" vertex="1">
+          <mxGeometry height="46" width="400" x="913" y="984" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-70" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=25;fontStyle=0;fontColor=#444444;spacing=0;rotation=0;" value="形式の検査・抜けの確認・テスト" vertex="1">
+          <mxGeometry height="38" width="440" x="893" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-71" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=30;fontStyle=1;fontColor=#D32F2F;spacing=0;rotation=0;" value="毎回ばらばら" vertex="1">
+          <mxGeometry height="44" width="240" x="1310" y="503" as="geometry" />
+        </mxCell>
+        <mxCell id="dsa-72" parent="dsa-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=34;fontStyle=1;fontColor=#000000;spacing=0;rotation=0;" value="毎回そろう" vertex="1">
+          <mxGeometry height="46" width="240" x="1310" y="984" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
