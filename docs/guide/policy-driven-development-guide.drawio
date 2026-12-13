@@ -1238,25 +1238,73 @@
   <diagram name="summary" id="1-xFaONdxzACpJ9X3IU4">
     <mxGraphModel dx="1607" dy="1205" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
-        <mxCell id="BL01StOJjvSbYqQzYMc2-0" />
-        <mxCell id="BL01StOJjvSbYqQzYMc2-1" parent="BL01StOJjvSbYqQzYMc2-0" />
-        <mxCell id="BL01StOJjvSbYqQzYMc2-2" parent="BL01StOJjvSbYqQzYMc2-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="レビューを制して、AI駆動開発を制するための３箇条" vertex="1">
+        <mxCell id="sumA-0" />
+        <mxCell id="sumA-1" parent="sumA-0" />
+        <mxCell id="sumA-2" parent="sumA-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="90" width="6" x="37" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="sumA-3" parent="sumA-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="まとめ：負担の3要素を小さくする" vertex="1">
+          <mxGeometry height="100" width="1372" x="48" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="sumA-4" parent="sumA-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="3つの対策が、レビューの負担を決める3つの要素を1つずつ小さくする" vertex="1">
           <mxGeometry height="64" width="1383" x="37" y="124" as="geometry" />
         </mxCell>
-        <mxCell id="BL01StOJjvSbYqQzYMc2-3" connectable="0" parent="BL01StOJjvSbYqQzYMc2-1" style="group" value="" vertex="1">
-          <mxGeometry height="100" width="1383" x="37" y="13" as="geometry" />
+        <mxCell id="sumA-5" parent="sumA-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);align=left;verticalAlign=middle;fontSize=40;" value="レビューの負担 ＝" vertex="1">
+          <mxGeometry height="60" width="600" x="78" y="235" as="geometry" />
         </mxCell>
-        <mxCell id="BL01StOJjvSbYqQzYMc2-4" parent="BL01StOJjvSbYqQzYMc2-3" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="まとめ：レビュー問題対策の答え" vertex="1">
-          <mxGeometry height="100" width="1371.8949969116738" x="11.105003088326129" as="geometry" />
+        <mxCell id="sumA-6" parent="sumA-1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontSize=40;" value="&lt;b&gt;①指摘の多さ&lt;/b&gt;" vertex="1">
+          <mxGeometry height="120" width="380" x="78" y="310" as="geometry" />
         </mxCell>
-        <mxCell id="BL01StOJjvSbYqQzYMc2-5" parent="BL01StOJjvSbYqQzYMc2-3" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
-          <mxGeometry height="90" width="5.979617047560223" y="5" as="geometry" />
+        <mxCell id="sumA-7" parent="sumA-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);align=center;verticalAlign=middle;fontSize=60;" value="×" vertex="1">
+          <mxGeometry height="120" width="80" x="458" y="310" as="geometry" />
         </mxCell>
-        <mxCell id="mVm5g3d-zvHR4soUjLgo-0" parent="BL01StOJjvSbYqQzYMc2-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);fontSize=50;" value="&lt;div&gt;&lt;span&gt;&lt;b&gt;1. 正解を決める&lt;br&gt;&lt;br&gt;2. 小さく回す&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span&gt;&lt;b&gt;&lt;br&gt;3. 全部は見ない&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="345" width="974" x="248.05" y="480" as="geometry" />
+        <mxCell id="sumA-8" edge="1" parent="sumA-1" style="endArrow=block;endFill=1;html=1;strokeWidth=8;endSize=4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="268" y="445" as="sourcePoint" />
+            <mxPoint x="268" y="545" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="K82cSUuHUUcZHev_D3UC-0" parent="BL01StOJjvSbYqQzYMc2-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);fontSize=50;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="84" width="974" x="303" y="1098" as="geometry" />
+        <mxCell id="sumA-9" parent="sumA-1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#000000;strokeColor=#000000;strokeWidth=2;fontColor=#FFFFFF;fontSize=40;" value="&lt;b&gt;AIに正解を示す&lt;/b&gt;" vertex="1">
+          <mxGeometry height="190" width="380" x="78" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="sumA-10" parent="sumA-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);align=center;verticalAlign=top;fontSize=28;" value="ポリシー・サンプル・&lt;br&gt;ガードレールで示す" vertex="1">
+          <mxGeometry height="100" width="380" x="78" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="sumA-11" parent="sumA-1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontSize=40;" value="&lt;b&gt;②PR1件の大きさ&lt;/b&gt;" vertex="1">
+          <mxGeometry height="120" width="380" x="538" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="sumA-12" parent="sumA-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);align=center;verticalAlign=middle;fontSize=60;" value="×" vertex="1">
+          <mxGeometry height="120" width="80" x="918" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="sumA-13" edge="1" parent="sumA-1" style="endArrow=block;endFill=1;html=1;strokeWidth=8;endSize=4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="728" y="445" as="sourcePoint" />
+            <mxPoint x="728" y="545" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sumA-14" parent="sumA-1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#000000;strokeColor=#000000;strokeWidth=2;fontColor=#FFFFFF;fontSize=40;" value="&lt;b&gt;PRのサイズを&lt;br&gt;小さくする&lt;/b&gt;" vertex="1">
+          <mxGeometry height="190" width="380" x="538" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="sumA-15" parent="sumA-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);align=center;verticalAlign=top;fontSize=28;" value="1件200行以下。&lt;br&gt;超えそうならIssueを分割" vertex="1">
+          <mxGeometry height="100" width="380" x="538" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="sumA-16" parent="sumA-1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontSize=40;" value="&lt;b&gt;③PRの件数&lt;/b&gt;" vertex="1">
+          <mxGeometry height="120" width="380" x="998" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="sumA-17" edge="1" parent="sumA-1" style="endArrow=block;endFill=1;html=1;strokeWidth=8;endSize=4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1188" y="445" as="sourcePoint" />
+            <mxPoint x="1188" y="545" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sumA-18" parent="sumA-1" style="whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#000000;strokeColor=#000000;strokeWidth=2;fontColor=#FFFFFF;fontSize=40;" value="&lt;b&gt;重要な変更だけ&lt;br&gt;人間レビューする&lt;/b&gt;" vertex="1">
+          <mxGeometry height="190" width="380" x="998" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="sumA-19" parent="sumA-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);align=center;verticalAlign=top;fontSize=28;" value="人間に届く件数を絞る。&lt;br&gt;ほかはauto-merge" vertex="1">
+          <mxGeometry height="100" width="380" x="998" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="sumA-20" parent="sumA-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);align=center;verticalAlign=middle;fontSize=54;" value="&lt;b&gt;レビューを制するものが、AI駆動開発を制する&lt;/b&gt;" vertex="1">
+          <mxGeometry height="90" width="1383" x="37" y="950" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
