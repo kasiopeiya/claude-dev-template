@@ -1,6 +1,6 @@
 ---
 name: issue-check
-description: broken-window ラベルの open Issue を「やる価値があるか」「対応方針がポリシーに合っているか」で判定し、タイトル・本文・ラベルを直す。大きすぎる Issue は sub-issue に割る。着手する前に打つ。「issue-check」「issueを検査して」と指示されたとき。
+description: broken-window ラベルの open Issue を「やる価値があるか」「対応方針がポリシーに合っているか」で判定し、タイトル・本文・ラベルを直す。着手する前に打つ。「issue-check」「issueを検査して」と指示されたとき。
 argument-hint: '[件数 or #Issue番号（省略可・複数可）]'
 allowed-tools: Task, Skill, Bash, Read, Edit, Write
 ---
