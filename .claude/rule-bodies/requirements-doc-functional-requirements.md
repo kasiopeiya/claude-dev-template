@@ -28,7 +28,7 @@ AIエージェントが、要件定義書の機能要件（システム化機能
 #### システム化機能一覧
 
 - システムが担う機能（capability）を列挙する。
-- 列：`機能ID` / `機能名` / `説明` / `優先度`。**`対象業務` と `優先度の理由`（[requirements-doc-non-functional-and-acceptance.md](requirements-doc-non-functional-and-acceptance.md)の「優先順位」節）は列に持たず、詳細トグルに書く**（requirements-doc-policy.md「表は幅で潰さない」）。`対象業務` を列から外す理由は[requirements-doc-table-notation.md](requirements-doc-table-notation.md)の「追跡列は本文型に選ばない」が持つ。
+- 列：`機能ID` / `機能名` / `説明` / `優先度`。**`対象業務` と `優先度の理由`（[requirements-doc-non-functional-and-acceptance.md](requirements-doc-non-functional-and-acceptance.md)の「優先順位」節）は列に持たず、詳細トグルに書く**（requirements-doc-policy.md「表は幅で潰さない」）。
 - `説明` は、機能が何をするかを、業務一覧の `概要` と同じ粒度の一文で書く（例：`有効期限を過ぎたポイントを残高から外す`）。条件・値・事後条件・例外・製品名・実現方式は書かない。それらは機能仕様が持つ（requirements-doc-policy.md「それでも許さない重複」）。
 - `機能ID` は機能仕様・受入基準から参照される識別子なので、他の列で代用しない。
 - ユーザーが直接使う機能に加え、**直接は使わないが業務維持に必要な基盤機能（データ連携など）も含める**。
