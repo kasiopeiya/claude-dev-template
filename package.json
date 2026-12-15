@@ -33,6 +33,8 @@
     "prune-merged-branches-and-worktrees": "node scripts/prune-merged-branches-and-worktrees.mjs",
     "count-claude-sessions-in-worktree": "node scripts/count-claude-sessions-in-worktree.mjs",
     "export-standalone-html": "node scripts/export-standalone-html.mjs",
+    "md-to-html": "node scripts/md-to-html.mjs",
+    "capture-html-screenshots": "node scripts/capture-html-screenshots.mjs",
     "export-drawio-page": "node scripts/export-drawio-page.mjs",
     "embed-drawio-stencils": "node scripts/embed-drawio-stencils.mjs",
     "list-uncovered-branches": "node scripts/list-uncovered-branches.mjs",
@@ -50,6 +52,7 @@
     "eslint-plugin-sonarjs": "^4.1.0",
     "globals": "^17.7.0",
     "knip": "^6.26.0",
+    "markdown-it": "^15.1.0",
     "prettier": "^3.4.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.63.0"
