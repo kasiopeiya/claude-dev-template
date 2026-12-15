@@ -12,10 +12,12 @@
 // - 出力には、このスクリプトが書いた印（generator の meta）と、元の Markdown の印（source の meta）を入れる。
 //   印の無い HTML は、人が別の手段で作ったものとみなして上書きしない。元の Markdown の印が違う HTML も上書きしない。
 //   既定の出力先は名前だけで決まるので、別のフォルダの同じ名前の文書（README.md など）が同じ出力先と文書ごとの .css を指し、
-//   黙って上書きしたり、別の文書の手直しを当てたりしうるためである。元の Markdown の印は絶対パスのハッシュにする。
-//   絶対パスをそのまま書くと、配った先に書き手のユーザー名やフォルダの構成が漏れる。
-// - ローカルの画像は data URI で埋め込む。見つからない画像・種類の分からない画像があるか、埋め込んだ後もローカルを指す参照
-//   （<img> の src・srcset、<source> の srcset）が残れば、何も書かずに終了コード 1 で終える。
+//   黙って上書きしたり、別の文書の手直しを当てたりしうるためである。
+//   元の Markdown の印は、リポジトリの .git の場所と、リポジトリの中でのパスから作る。絶対パスから作ると、
+//   同じ文書を別の worktree から変換し直したときに、別の文書とみなして拒んでしまう。
+//   ハッシュにするのは、配った先に書き手のユーザー名やフォルダの構成を漏らさないためである。
+// - ローカルの画像は data URI で埋め込む。見つからない画像・種類の分からない画像・ローカルの画像を指す srcset が
+//   1つでもあれば、何も書かずに終了コード 1 で終える。
 //   壊れた1枚を書くと、配った先で崩れて初めて気づくことになるため。
 //   前回の出力は、変換を始める前に消す。残すと、直した Markdown と食い違う古い1枚を、それと知らずに配りうる。
 // - 中身の決まらない文字列（本文・画像・mermaid.min.js）で置き換えるときは、関数で渡すか連結する。
@@ -56,14 +58,13 @@ const IMAGE_MIME_TYPES = new Map([
   ['.svg', 'image/svg+xml'],
   ['.webp', 'image/webp']
 ])
-// <img> の src 属性。値は " と ' で囲んだものと、囲まないものを受ける
-const IMAGE_SOURCE_PATTERN = /(<img\b[^>]*?\ssrc\s*=\s*)(?:(["'])(.*?)\2|([^\s"'>]+))/gis
-// 埋め込んだ後に、ローカルを指す参照が残っていないかを調べるタグと属性
-const IMAGE_REFERENCE_TAG_PATTERN = /<(?:img|source)\b[^>]*>/gi
-const IMAGE_REFERENCE_ATTRIBUTE_PATTERN =
-  /\s(src|srcset)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/gi
-// スキーム（data:・https: など）か `//` で始まる参照は、ローカルのファイルではない
-const NON_LOCAL_REFERENCE_PATTERN = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i
+// 画像を参照するタグの全体。属性の値の中の `>`（例：alt="a > b"）では終わらせない
+const IMAGE_TAG_PATTERN = /<(?:img|source)\b(?:"[^"]*"|'[^']*'|[^"'>])*>/gi
+// タグの中の、値のある属性1つ。値は " と ' で囲んだものと、囲まないものを受ける。
+// src だけを探さずに属性を順に読むのは、alt の文の中の `src=foo.png` を属性と取り違えないためである
+const TAG_ATTRIBUTE_PATTERN = /([^\s"'<>/=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g
+// ローカルのファイルでない参照。ほかのスキーム（file: など）は、配った先で開けないのでローカルとみなす
+const NON_LOCAL_REFERENCE_PATTERN = /^(?:https?:|data:|\/\/)/i
 // 図は、見えているものだけを描き、閉じたトグルの中の図はトグルを開いたときに描く。
 // 隠れたまま描くと大きさを測れず、mermaid 12.4.1 では状態遷移図がトグルの外の図に重なって描かれた
 const MERMAID_INITIALIZE_SCRIPT = `
@@ -167,10 +168,34 @@ function readMarkdown(markdownPath) {
 
 /**
  * @param {string} markdownPath Markdown の絶対パス
- * @returns {string} 元の Markdown の印（絶対パスのハッシュ）
+ * @returns {string} 元の Markdown の印。同じ文書なら、どの worktree から変換しても同じになる
  */
 function buildSourceId(markdownPath) {
-  return createHash('sha256').update(markdownPath).digest('hex').slice(0, SOURCE_ID_LENGTH)
+  return createHash('sha256')
+    .update(describeSourceLocation(markdownPath))
+    .digest('hex')
+    .slice(0, SOURCE_ID_LENGTH)
+}
+
+/**
+ * @param {string} markdownPath Markdown の絶対パス
+ * @returns {string} 文書の居場所。リポジトリの中なら、worktree が共有する .git の場所とリポジトリの中でのパス、外なら絶対パス
+ */
+function describeSourceLocation(markdownPath) {
+  try {
+    const repositoryLocation = runCommand('git', [
+      '-C',
+      path.dirname(markdownPath),
+      'rev-parse',
+      '--path-format=absolute',
+      '--git-common-dir',
+      '--show-prefix'
+    ])
+    return `${repositoryLocation}\n${path.basename(markdownPath)}`
+  } catch {
+    // git リポジトリの外にある文書（worktree が無いので、絶対パスで見分けられる）
+    return markdownPath
+  }
 }
 
 /**
@@ -198,68 +223,78 @@ function removePreviousOutput({ htmlPath, sourceId }) {
 }
 
 /**
- * 本文の <img> のうち、ローカルのファイルを指すものを data URI に置き換える。
+ * 本文の <img>・<source> のうち、ローカルのファイルを指す src を data URI に置き換える。
  *
  * @param {string} bodyHtml 本文の HTML
  * @param {string} markdownDirectoryPath 画像の相対パスの基準にする、Markdown のあるフォルダ
  * @returns {string} 画像を埋め込んだ本文の HTML
- * @throws {BusinessError} 画像が見つからないとき・種類が分からないとき・埋め込んだ後もローカルを指す参照が残ったとき
+ * @throws {BusinessError} 画像が見つからないとき・種類が分からないとき・srcset がローカルの画像を指すとき
  */
 function embedLocalImages(bodyHtml, markdownDirectoryPath) {
   const unembeddableImageDescriptions = []
-  const embeddedBodyHtml = bodyHtml.replace(
-    IMAGE_SOURCE_PATTERN,
+  const embeddedBodyHtml = bodyHtml.replace(IMAGE_TAG_PATTERN, (tagText) =>
     // 引数の並びは String.prototype.replace が決めている（一致した全体の後に、グループが順に続く）
-    (wholeMatch, ...capturedGroups) => {
-      const [attributePrefix, , quotedImageSource, unquotedImageSource] = capturedGroups
-      const imageSource = quotedImageSource ?? unquotedImageSource
-      if (NON_LOCAL_REFERENCE_PATTERN.test(imageSource)) {
+    tagText.replace(TAG_ATTRIBUTE_PATTERN, (wholeMatch, ...capturedGroups) => {
+      const [attributeName, doubleQuotedText, singleQuotedText, unquotedText] = capturedGroups
+      const attributeText = doubleQuotedText ?? singleQuotedText ?? unquotedText
+      if (!pointsToLocalImage(attributeName, attributeText)) {
         return wholeMatch
       }
-      const imagePath = path.resolve(markdownDirectoryPath, decodeImageSource(imageSource))
-      const mimeType = IMAGE_MIME_TYPES.get(path.extname(imagePath).toLowerCase())
-      if (mimeType === undefined || !existsSync(imagePath)) {
-        const reason = mimeType === undefined ? '種類が分からない' : '見つからない'
-        unembeddableImageDescriptions.push(`${imageSource}（${reason}）`)
+      const { imageDataUri, unembeddableReason } =
+        attributeName.toLowerCase() === 'src'
+          ? readImageAsDataUri(attributeText, markdownDirectoryPath)
+          : { unembeddableReason: 'srcset は埋め込めない。src に書く' }
+      if (imageDataUri === undefined) {
+        unembeddableImageDescriptions.push(`${attributeText}（${unembeddableReason}）`)
         return wholeMatch
       }
-      const encodedImage = readFileSync(imagePath).toString('base64')
-      return `${attributePrefix}"data:${mimeType};base64,${encodedImage}"`
-    }
+      return `${attributeName}="${imageDataUri}"`
+    })
   )
   if (unembeddableImageDescriptions.length > 0) {
     throw new BusinessError(
       `埋め込めない画像があります: ${unembeddableImageDescriptions.join('、')}`
     )
   }
-  // 見つからない画像を先に止めてから調べる。先に調べると、同じ画像を2回挙げることになる
-  const remainingLocalReferences = findLocalImageReferences(embeddedBodyHtml)
-  if (remainingLocalReferences.length > 0) {
-    throw new BusinessError(
-      `埋め込めない書き方の画像があります（srcset など）: ${remainingLocalReferences.join('、')}`
-    )
-  }
   return embeddedBodyHtml
 }
 
 /**
- * <img> の src・srcset と <source> の srcset から、ローカルのファイルを指す参照を拾う。
- * srcset は data URI を含まない前提で、カンマで候補に分ける（data URI の中にはカンマがある）。
- *
- * @param {string} bodyHtml 画像を埋め込んだ後の本文の HTML
- * @returns {string[]} ローカルのファイルを指す参照
+ * @param {string} attributeName タグの属性の名前
+ * @param {string} attributeText 属性の値。src なら参照1つ、srcset なら「参照 倍率」をカンマで並べたもの
+ * @returns {boolean} 属性が src か srcset で、ローカルのファイルを指していれば true
  */
-function findLocalImageReferences(bodyHtml) {
-  return [...bodyHtml.matchAll(IMAGE_REFERENCE_TAG_PATTERN)]
-    .flatMap(([tagText]) => [...tagText.matchAll(IMAGE_REFERENCE_ATTRIBUTE_PATTERN)])
-    .flatMap(([, attributeName, doubleQuoted, singleQuoted, unquoted]) => {
-      const attributeValue = (doubleQuoted ?? singleQuoted ?? unquoted).trim()
-      if (attributeName.toLowerCase() === 'src' || attributeValue.startsWith('data:')) {
-        return [attributeValue]
-      }
-      return attributeValue.split(',').map((candidate) => candidate.trim().split(/\s+/)[0])
-    })
-    .filter((imageReference) => !NON_LOCAL_REFERENCE_PATTERN.test(imageReference))
+function pointsToLocalImage(attributeName, attributeText) {
+  switch (attributeName.toLowerCase()) {
+    case 'src':
+      return !NON_LOCAL_REFERENCE_PATTERN.test(attributeText.trim())
+    case 'srcset':
+      // カンマの直後に空白があるところだけで分ける。data URI の中のカンマの後には空白が無い
+      return attributeText
+        .split(/,\s+/)
+        .some((candidate) => !NON_LOCAL_REFERENCE_PATTERN.test(candidate.trim()))
+    default:
+      return false
+  }
+}
+
+/**
+ * @param {string} imageSource src に書かれた参照
+ * @param {string} markdownDirectoryPath 画像の相対パスの基準にする、Markdown のあるフォルダ
+ * @returns {{ imageDataUri?: string, unembeddableReason?: string }} 画像の data URI。埋め込めなければ、その理由
+ */
+function readImageAsDataUri(imageSource, markdownDirectoryPath) {
+  const imagePath = path.resolve(markdownDirectoryPath, decodeImageSource(imageSource.trim()))
+  const mimeType = IMAGE_MIME_TYPES.get(path.extname(imagePath).toLowerCase())
+  if (mimeType === undefined) {
+    return { unembeddableReason: '種類が分からない' }
+  }
+  if (!existsSync(imagePath)) {
+    return { unembeddableReason: '見つからない' }
+  }
+  return {
+    imageDataUri: `data:${mimeType};base64,${readFileSync(imagePath).toString('base64')}`
+  }
 }
 
 /**

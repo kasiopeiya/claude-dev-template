@@ -156,6 +156,10 @@ function addHeadingIds(state) {
       .toLowerCase()
       .replace(HEADING_ID_REMOVED_CHARACTERS_PATTERN, '')
       .replaceAll(' ', '-')
+    // 画像だけの見出しなど。空の id は HTML として不正で、リンク先にもならない
+    if (baseHeadingId === '') {
+      return
+    }
     let headingId = baseHeadingId
     while (occurrenceCounts.has(headingId)) {
       occurrenceCounts.set(baseHeadingId, occurrenceCounts.get(baseHeadingId) + 1)

@@ -53,8 +53,10 @@ export async function loadMermaidBundle(cacheDirectoryPath) {
  */
 async function download() {
   let response
+  let downloadedBytes
   try {
     response = await fetch(MERMAID_URL, { signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) })
+    downloadedBytes = Buffer.from(await response.arrayBuffer())
   } catch (error) {
     throw new TechnicalError(
       `mermaid を取れません（${MERMAID_URL}）。初回だけネットにつながっている必要があります`,
@@ -66,7 +68,7 @@ async function download() {
       `mermaid を取れません（${MERMAID_URL} が ${response.status} を返しました）`
     )
   }
-  return Buffer.from(await response.arrayBuffer())
+  return downloadedBytes
 }
 
 /**
