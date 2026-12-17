@@ -2865,6 +2865,107 @@
       </root>
     </mxGraphModel>
   </diagram>
+  <diagram name="origin-search-skill" id="orsPage01">
+    <mxGraphModel dx="1600" dy="1200" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+      <root>
+        <mxCell id="ors-0" />
+        <mxCell id="ors-1" parent="ors-0" />
+        <mxCell id="ors-2" parent="ors-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="一次資料で調べさせる仕組み" vertex="1">
+          <mxGeometry height="100" width="1500" x="48" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-3" parent="ors-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="90" width="6" x="37" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-4" parent="ors-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="一次資料を調査させ、確度の高い情報を出させる" vertex="1">
+          <mxGeometry height="64" width="1520" x="37" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-5" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=38;fontStyle=1;fontColor=#000000;spacing=0;" value="❌ ふつうに聞く" vertex="1">
+          <mxGeometry height="56" width="720" x="47" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-6" parent="ors-1" style="rounded=1;arcSize=20;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#999999;strokeWidth=4;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" value="" vertex="1">
+          <mxGeometry height="500" width="730" x="37" y="272" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-7" parent="ors-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D4D2CD;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="61" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-8" parent="ors-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D4D2CD;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="91" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-9" parent="ors-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D4D2CD;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="121" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-10" parent="ors-1" style="rounded=1;arcSize=12;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#EEEDEA;fontSize=28;fontStyle=0;fontColor=#000000;align=left;verticalAlign=middle;spacingLeft=16;" value="&amp;gt; ファイルサイズの上限は？&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;値上げの予定は？" vertex="1">
+          <mxGeometry height="104" width="682" x="61" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-11" parent="ors-1" style="shape=stencil(rVTRcoMgEPwa3hGQ2Oc0+Q+qpDKh4IBp0n59QKwKkYzT1ge8O45dbncGgPe2ZR0HCLYAvwKECgjd6vJrkjPb8boPxZO48SaUbW/0mV9F048AQrXciN7v4gPA+1or5Q4KrSxAx1B7Y/X53eiLakI+hMbDI3gLMCPrV5Sld0rvzExtxTcP1WqojYwuSElP2vAoF1JO/WGsWkttHG74D6gA4ePwLdH90a29S8HcRLNwZNnVMV/20Yf+5LMsZawLjg5JofKtPo70mCnClaY9LqXo7AKJlBFSgRM3EjNSZaZkxWa0Os8PNI2hCV2xGcFHdfOjYBzxkeqXozwAl7v/Ac4ZT2Kh6EveePqs9ZnxOe4CRYAlzHMnrZT8lbuqNnMnrdu5XZA+Bq4UHkZ8uAM=);fillColor=#000000;strokeColor=none;html=1;" value="" vertex="1">
+          <mxGeometry height="76" width="76" x="67" y="472" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-12" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=44;fontStyle=1;fontColor=#D32F2F;spacing=0;" value="10MBです" vertex="1">
+          <mxGeometry height="60" width="590" x="167" y="458" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-13" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#666666;spacing=0;" value="個人のブログによると" vertex="1">
+          <mxGeometry height="44" width="590" x="167" y="518" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-14" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=38;fontStyle=1;fontColor=#D32F2F;spacing=0;" value="来月、値上げされます" vertex="1">
+          <mxGeometry height="60" width="590" x="167" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-15" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#666666;spacing=0;" value="まとめ記事によると" vertex="1">
+          <mxGeometry height="44" width="590" x="167" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-16" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=34;fontStyle=1;fontColor=#D32F2F;spacing=0;" value="記事の間違いが、そのまま答えになる" vertex="1">
+          <mxGeometry height="54" width="730" x="37" y="788" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-17" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=38;fontStyle=1;fontColor=#000000;spacing=0;" value="✅ /origin-search で聞く" vertex="1">
+          <mxGeometry height="56" width="720" x="837" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-18" parent="ors-1" style="rounded=1;arcSize=20;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=4;fillColor=#FFFFFF;fontSize=28;fontStyle=1;fontColor=#000000;align=center;verticalAlign=middle;" value="" vertex="1">
+          <mxGeometry height="500" width="730" x="827" y="272" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-19" parent="ors-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D4D2CD;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="851" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-20" parent="ors-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D4D2CD;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="881" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-21" parent="ors-1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D4D2CD;strokeColor=none;" value="" vertex="1">
+          <mxGeometry height="18" width="18" x="911" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-22" parent="ors-1" style="rounded=1;arcSize=12;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=none;strokeWidth=3;fillColor=#EEEDEA;fontSize=28;fontStyle=0;fontColor=#000000;align=left;verticalAlign=middle;spacingLeft=16;" value="&amp;gt; &lt;b&gt;/origin-search&lt;/b&gt; ファイルサイズの上限は？&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;値上げの予定は？" vertex="1">
+          <mxGeometry height="104" width="682" x="851" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-23" parent="ors-1" style="shape=stencil(rVTRcoMgEPwa3hGQ2Oc0+Q+qpDKh4IBp0n59QKwKkYzT1ge8O45dbncGgPe2ZR0HCLYAvwKECgjd6vJrkjPb8boPxZO48SaUbW/0mV9F048AQrXciN7v4gPA+1or5Q4KrSxAx1B7Y/X53eiLakI+hMbDI3gLMCPrV5Sld0rvzExtxTcP1WqojYwuSElP2vAoF1JO/WGsWkttHG74D6gA4ePwLdH90a29S8HcRLNwZNnVMV/20Yf+5LMsZawLjg5JofKtPo70mCnClaY9LqXo7AKJlBFSgRM3EjNSZaZkxWa0Os8PNI2hCV2xGcFHdfOjYBzxkeqXozwAl7v/Ac4ZT2Kh6EveePqs9ZnxOe4CRYAlzHMnrZT8lbuqNnMnrdu5XZA+Bq4UHkZ8uAM=);fillColor=#000000;strokeColor=none;html=1;" value="" vertex="1">
+          <mxGeometry height="76" width="76" x="857" y="472" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-24" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=44;fontStyle=1;fontColor=#000000;spacing=0;" value="25MBです" vertex="1">
+          <mxGeometry height="60" width="590" x="957" y="458" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-25" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#000000;spacing=0;" value="出典：&lt;u&gt;公式ドキュメントの URL&lt;/u&gt;" vertex="1">
+          <mxGeometry height="44" width="590" x="957" y="518" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-26" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=38;fontStyle=1;fontColor=#000000;spacing=0;" value="確認できませんでした" vertex="1">
+          <mxGeometry height="60" width="590" x="957" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-27" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#000000;spacing=0;" value="公式サイトに記載なし" vertex="1">
+          <mxGeometry height="44" width="590" x="957" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-28" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=34;fontStyle=1;fontColor=#000000;spacing=0;" value="一次資料で確かめたことだけが返る" vertex="1">
+          <mxGeometry height="54" width="730" x="827" y="788" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-29" parent="ors-1" style="rounded=1;arcSize=12;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontSize=28;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="使うとき" vertex="1">
+          <mxGeometry height="60" width="250" x="61" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-30" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#000000;spacing=0;" value="外部サービスの仕様や制約など、間違えると後戻りが大きいことを調べるとき" vertex="1">
+          <mxGeometry height="60" width="1222" x="335" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-31" parent="ors-1" style="rounded=1;arcSize=12;absoluteArcSize=1;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;fillColor=#000000;fontSize=28;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;" value="一次資料とは" vertex="1">
+          <mxGeometry height="60" width="250" x="61" y="974" as="geometry" />
+        </mxCell>
+        <mxCell id="ors-32" parent="ors-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=28;fontStyle=0;fontColor=#000000;spacing=0;" value="当事者が書いた資料（公式ドキュメント・仕様書・ソースコード・リリースノート）" vertex="1">
+          <mxGeometry height="60" width="1222" x="335" y="974" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
   <diagram name="model-selection" id="kR11drmSfGu0LYj4nM40">
     <mxGraphModel dx="1555" dy="1221" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
