@@ -37,7 +37,7 @@
 
 ## 影響範囲（コードベース）
 
-<変更が及ぶモジュール・主要コンポーネント。`/check-plan` で網羅性を確認する対象。関係が複雑なら図を検討（描き方は documentation-policy「Mermaid か draw.io かは、読む人と図種で決める」で決める。Plan ファイルは Mermaid になる）。>
+<変更が及ぶモジュール・主要コンポーネント。`/check-plan` で網羅性を確認する対象。関係が複雑なら図を検討（`/design-doc-mermaid` を使用。Plan ファイルには `.drawio.svg` を埋め込めないので、Mermaid で描く）。>
 
 ## タスク一覧（必須）
 
