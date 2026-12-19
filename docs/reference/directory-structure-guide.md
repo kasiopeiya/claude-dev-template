@@ -34,4 +34,4 @@
 
 ## 関連
 
-- [architecture-selection-guide](architecture-selection-guide.md)：アーキテクチャスタイル選定（構成はスタイルに従う面がある）
+- [architecture-selection-guide](architecture-selection-guide.md)：配置のトポロジーとコードの内部構造の選定（構成は選んだ構造に従う面がある）
