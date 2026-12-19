@@ -27,7 +27,7 @@ AWS/IaC で構築したインフラを変更・レビューする開発者／AI 
 
 ### 全体インフラ構成図
 
-![全体インフラ構成図](img/infra-architecture.drawio.svg)
+![利用者は CloudFront だけを通り、画面は S3、API は Lambda に分かれる。Lambda はデータを S3 に置き、SaaS の呼び先は dev だけスタブになる](img/infra-architecture.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
