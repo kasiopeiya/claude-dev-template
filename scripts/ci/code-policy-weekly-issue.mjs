@@ -127,11 +127,9 @@ function buildWeeklyIssueBody(targetFiles) {
     .map((command) => `| 1   | 定期チェックの実行 | \`${command}\` |`)
     .join('\n')
 
-  const body = `## この変更が必要な理由
+  const body = `## 目的
 
-Policy・Rule（\`docs/policy/*.md\`・\`.claude/rules/*.md\`）を変えたときに違反になった既存コードは、コードに差分が出ないのでレビューに掛からない。
-このIssueは、週1回そのギャップを埋めるために自動起票された定期チェックである。
-放置すると、Policy を改善するほど「Policy に反した手本」がコードベースに残り、AI がそれを写して劣化が加速する。
+- Policy・Rule を変えた後も、既存コードが AI の写す手本として Policy に沿ったまま保たれる
 
 ## 対応方針
 
@@ -140,6 +138,12 @@ Policy・Rule（\`docs/policy/*.md\`・\`.claude/rules/*.md\`）を変えたと�
 **根拠**：このIssueは定期チェックとして自動起票されたものであり、対応方針は起票時点で固定されている。
 
 **却下した案**：なし（自動起票のため、この Issue 自体に案の比較は無い）。
+
+## この変更が必要な理由
+
+Policy・Rule（\`docs/policy/*.md\`・\`.claude/rules/*.md\`）を変えたときに違反になった既存コードは、コードに差分が出ないのでレビューに掛からない。
+このIssueは、週1回そのギャップを埋めるために自動起票された定期チェックである。
+放置すると、Policy を改善するほど「Policy に反した手本」がコードベースに残り、AI がそれを写して劣化が加速する。
 
 ## タスク一覧
 
