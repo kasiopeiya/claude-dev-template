@@ -10,7 +10,7 @@
   - [開発フロー](#開発フロー)
   - [CIからマージ可否判定まで：pipeline.yml](#ciからマージ可否判定までpipelineyml)
   - [AIによるレビューチェック処理と自動マージ: pr-ai-triage.yml](#aiによるレビューチェック処理と自動マージ-pr-ai-triageyml)
-  - [マージ後からデプロイ: dev-deploy.yml](#マージ後からデプロイ-dev-deployyml)
+  - [マージ後からデプロイ: deploy-dev.yml](#マージ後からデプロイ-deploy-devyml)
 - [前提と制約](#前提と制約)
   - [技術的制約](#技術的制約)
   - [組織の制約](#組織の制約)
@@ -35,7 +35,7 @@
 
 - トランクベースによる高速開発のためmain + 短命なtopicブランチのシンプルな構成
 
-![開発の CI/CD フロー](./img/dev-cicd-flow.drawio.svg)
+![開発フロー：topic ブランチへの push から pipeline.yml と pr-ai-triage.yml を経て main にマージし、deploy-dev.yml が dev へ反映する](img/dev-cicd-flow.drawio.svg)
 
 ### CIからマージ可否判定まで：pipeline.yml
 
@@ -63,7 +63,7 @@
 
 </details>
 
-### マージ後からデプロイ: dev-deploy.yml
+### マージ後からデプロイ: deploy-dev.yml
 
 - mainマージ後に自動でデプロイ -> 結合テスト実行
 - デプロイやテストが失敗したら自動でIssueを起票
