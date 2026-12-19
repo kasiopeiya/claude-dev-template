@@ -46,6 +46,9 @@ AIエージェントが、Markdown 文書を書く・レビューし、リンク
 > [!IMPORTANT]
 > **（AI・必須）** Mermaid 図は、書き起こす前に `/design-doc-mermaid` スキルを呼んで作る。
 
+> [!IMPORTANT]
+> **（AI・必須）** Mermaid と draw.io のどちらで描くかは documentation-policy「Mermaid か draw.io かは、読む人と図種で決める」で決め、draw.io に決まったら [drawio-diagram.md](../rule-bodies/drawio-diagram.md) を読んで描く。
+
 ## Admonition（callout）の先頭に「宛先・強制力」ラベルを置く
 
 `[!IMPORTANT]` / `[!TIP]` などの callout は、人間向けの強調とAIへの行動指示が混ざりやすい。**行動を促す callout は、本文の先頭を `**（宛先・強制力）**` で始め、誰がどの強さで従うべきかを一目で示す。**

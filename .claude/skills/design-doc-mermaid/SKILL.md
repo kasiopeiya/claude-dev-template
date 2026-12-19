@@ -1,11 +1,13 @@
 ---
 name: design-doc-mermaid
-description: Create Mermaid diagrams from text or source code, choosing the diagram type by the shape of the information. Use for "create a diagram", "generate mermaid", "code to diagram", 「図を描く」「図にする」「アーキテクチャ図」。
+description: Draw a diagram in Mermaid once documentation-policy has chosen Mermaid over draw.io for it, picking the type by the shape of the information. Use for "generate mermaid", 「Mermaid で描く」。
 ---
 
 # Mermaid Architect - Hierarchical Diagram and Documentation Skill
 
 Mermaid diagram and documentation system with specialized guides and code-to-diagram capabilities.
+
+This skill draws diagrams that `docs/policy/documentation-policy.md` (「Mermaid か draw.io かは、読む人と図種で決める」) assigns to Mermaid. It does not decide between Mermaid and draw.io.
 
 ## Decision Tree
 
