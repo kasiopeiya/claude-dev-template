@@ -36,7 +36,7 @@
 - トランクベースによる高速開発のためmain + 短命なtopicブランチのシンプルな構成
 - GitHub Actionsの詳細は以降のmermaid図で示す
 
-![img](./img/dev-cicd-flow.drawio.svg)
+![開発の CI/CD フロー](./img/dev-cicd-flow.drawio.svg)
 
 ### CIからマージ可否判定まで：pipeline.yml
 
