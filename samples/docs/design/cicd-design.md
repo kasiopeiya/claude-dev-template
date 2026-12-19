@@ -53,7 +53,7 @@
 - 人間レビューが必要なPRのサイズを判定し、結果をコメントする（スクリプト。NG でもマージは止めない）
 - 人間レビューが必要なPRには、レビュー用の Issue を1件起票する。PR が閉じたら、別ワークフロー `close-human-review-issue.yml` がその Issue を閉じる
 
-![AIによるレビューチェックと自動マージの流れ：pr-triage ジョブが付けた needs-human-review で auto-merge ジョブが人間レビューか自動マージかを分ける](img/cicd-pr-ai-triage.drawio.svg)
+![AIによるレビューチェックと自動マージの流れ：スクリプトと AI のどちらか一方が needs-human-review を貼れば人間レビューへ、どちらも貼らなければ自動マージへ進む](img/cicd-pr-ai-triage.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
