@@ -137,7 +137,7 @@ L2 は続いて **「業務要件の品質検証（BABOK チェックリスト�
 ### 3-2. 図の妥当性
 
 - **関係ルールの ER 図は、線の端の記号を本文と見比べる**（L2）: 関係（多重度）を定める `定義づけ` のルールに ER 図があるときは、線の端の記号が本文の多重度と食い違っていないかも見る。
-- **draw.io の図は XML を読む**: 本文が `![…](….drawio.svg)` で埋め込んだ図を Read し、`content` 属性の XML（ラベルは `value`、線種は `style` の `dashed=1` など）を、Mermaid の図と同じ観点で見る。`content` 属性の `<diagram>` に `<mxGraphModel` が読めないとき（圧縮された文字列が入っている、または `content` 属性が無い）は、中身を見られないので違反として挙げる。Rule `requirements-doc.md` が、人間の描く図を非圧縮の `.drawio.svg` と定めている。
+- **draw.io の図は XML を読む**: 本文が `![…](….drawio.svg)` で埋め込んだ図を Read し、`content` 属性の XML（ラベルは `value`、線種は `style` の `dashed=1` など）を、Mermaid の図と同じ観点で見る。`content` 属性の `<diagram>` に `<mxGraphModel` が読めないとき（圧縮された文字列が入っている、または `content` 属性が無い）は、中身を見られないので違反として挙げる。Rule 本体 `.claude/rule-bodies/drawio-diagram.md` が、draw.io の図を非圧縮の `.drawio.svg` と定めている。修正案は、同 Rule の「直す」手順（XML を下書きの `.drawio` に取り出し、直して書き出し直す）で書く。
 - **黒箱厳守・論理レベル**: エコシステムマップ・機能要件の図が内部構造・製品名・技術名・処理フロー・コンポーネント間シーケンス・画面遷移まで踏み込んでいないか（判定基準は `requirements-doc-business-requirements.md` の「エコシステムマップ」節と `requirements-doc-functional-requirements.md` の「機能要件」節、requirements-doc-review-policy.md のレビューチェックリストの「業務フロー図（描く場合）」行が正典）。
 
 ---
