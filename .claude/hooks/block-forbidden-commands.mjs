@@ -15,6 +15,7 @@
 //   導入中とみなさない（fail-open）。判定の失敗で、元のフォルダの `npm install` まで止めないため。
 
 import { readFileSync, statSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, isAbsolute, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -77,6 +78,7 @@ function main() {
     process.cwd()
   const violation = detectForbiddenCommand(command, {
     projectDir,
+    tempDir: tmpdir(),
     readDefaultBranchName: () => readOriginDefaultBranchName(projectDir),
     readBodyFile: (path) => readBodyFile(path, input?.cwd),
     isDependencyInstalling: () => isDependencyInstalling(projectDir)
