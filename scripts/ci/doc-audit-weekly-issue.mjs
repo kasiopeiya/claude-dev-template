@@ -80,6 +80,7 @@ const WEEKLY_ISSUE_TITLE_WITH_SLIM_CHECK = `${WEEKLY_ISSUE_TITLE_WITHOUT_SLIM_CH
  *   （各節が「載せるか」で分岐せず、渡された文言をそのまま並べるだけにするため）。節ごとの文言を1か所に集め、
  *   減量チェックの仕様が変わったときに直す場所を `buildSlimCheck` だけにする
  * @property {string} title Issue の題
+ * @property {string} purposeNote 「目的」に足す箇条書きの行（先頭は改行）
  * @property {string} reasonNote 「この変更が必要な理由」の末尾に足す文（先頭は改行）
  * @property {string} approachNote 「対応方針」の採る案に続けて書く文
  * @property {string} taskLine 「タスク一覧」に足す行（先頭は改行）
@@ -93,6 +94,7 @@ const WEEKLY_ISSUE_TITLE_WITH_SLIM_CHECK = `${WEEKLY_ISSUE_TITLE_WITHOUT_SLIM_CH
 /** @type {SlimCheck} */
 const NO_SLIM_CHECK = {
   title: WEEKLY_ISSUE_TITLE_WITHOUT_SLIM_CHECK,
+  purposeNote: '',
   reasonNote: '',
   approachNote: '',
   taskLine: '',
@@ -330,6 +332,7 @@ function buildSlimCheck(slimTargets) {
   const targetPathsLabel = slimTargets.map((path) => `\`${path}\``).join('・')
   return {
     title: WEEKLY_ISSUE_TITLE_WITH_SLIM_CHECK,
+    purposeNote: '\n- 毎回全文が読まれる文書が太らず、AI が毎回読む量が増えない',
     reasonNote: `
 あわせて、毎回全文が読まれる文書のうち ${targetPathsLabel} が今回の対象に含まれるため、その減量チェックも載せている。
 これらは文字数がそのまま毎回のコンテキスト消費になり、上限内なら足されるばかりで、後から削る仕組みが他に無い。`,
@@ -359,8 +362,9 @@ function renderWeeklyIssue(headSha, scope) {
   return {
     title: slimCheck.title,
     body: [
-      renderReasonSection(slimCheck),
+      renderPurposeSection(slimCheck),
       renderApproachSection({ docConsistencyCommand, slimCheck }),
+      renderReasonSection(slimCheck),
       renderTaskSection({ docConsistencyCommand, slimCheck }),
       renderCompletionSection(slimCheck),
       renderCurrentStateSection({ headSha, scope, slimCheck }),
@@ -368,6 +372,16 @@ function renderWeeklyIssue(headSha, scope) {
       renderBlockerSection()
     ].join('\n\n')
   }
+}
+
+/**
+ * @param {SlimCheck} slimCheck 減量チェックの文言
+ * @returns {string} 「目的」の節
+ */
+function renderPurposeSection(slimCheck) {
+  return `## 目的
+
+- 文書をまたぐ重複・矛盾が週1回見つかり、AI が劣化した文書を手本にして広げずに済む${slimCheck.purposeNote}`
 }
 
 /**
