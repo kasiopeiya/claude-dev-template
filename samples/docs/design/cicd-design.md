@@ -68,7 +68,7 @@
 - mainマージ後に自動でデプロイ -> 結合テスト実行
 - デプロイやテストが失敗したら自動でIssueを起票
 
-![マージ後からデプロイまでの流れ：dev へ deploy し、結合テストを流す](img/cicd-dev-deploy.drawio.svg)
+![マージ後からデプロイまでの流れ：cdk-deploy が dev へ deploy し、integration-test が結合テストを流す。失敗は report-failure が Issue にし、直す PR が main に入るともう一度 deploy される](img/cicd-dev-deploy.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
