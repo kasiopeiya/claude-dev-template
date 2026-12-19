@@ -1,6 +1,6 @@
 ---
 name: design-doc-mermaid
-description: Create Mermaid diagrams from text or source code, choosing the diagram type by the shape of the information. Use for "create a diagram", "generate mermaid", "code to diagram", 「図を描く」「図にする」「アーキテクチャ図」。
+description: Draw a diagram in Mermaid once documentation-policy has chosen Mermaid over draw.io for it, picking the type by the shape of the information. Use for "generate mermaid", 「Mermaid で描く」。
 ---
 
 # Mermaid Architect - Hierarchical Diagram and Documentation Skill
@@ -33,6 +33,10 @@ Once you have decided to draw, **read `references/diagram-type-selection.md` and
 - **A matching row is not a licence**: Some types have narrow limits (`architecture-beta` cannot label edges at all). Check the row's conditions before committing
 
 GitHub renders all 26 Mermaid diagram types (verified by rendering probe), so availability is never a reason to fall back to `flowchart`. Expressiveness is a separate question: when the chosen type cannot carry the information, `graph` with a stated reason is the correct answer, not a failure.
+
+### Tool Gate: Mermaid or draw.io (run after the type gate)
+
+This skill draws only the diagrams that Mermaid is chosen for. With the type in hand, apply `docs/policy/documentation-policy.md` (「Mermaid か draw.io かは、読む人と図種で決める」). If it says draw.io, stop using this skill and follow `.claude/rule-bodies/drawio-diagram.md` instead.
 
 ## Available Guides and Resources
 

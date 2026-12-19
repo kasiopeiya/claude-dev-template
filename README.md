@@ -17,6 +17,7 @@ AI が主体で開発を進めるためのリポジトリテンプレート。�
 - **Claude Code**：開発は Claude Code のセッションで進める。GitHub Actions からも Claude を呼ぶので、Claude サブスクリプションの OAuth トークンか Amazon Bedrock が要る
 - **Node.js 24**：スクリプト・hook・静的解析が Node.js で動く
 - **TypeScript と AWS CDK**：コーディング規約・静的解析・参照実装が、TypeScript のアプリと AWS CDK のインフラを前提にしている
+- **draw.io デスクトップ版**：AI が文書の図を `.drawio.svg` に書き出し、画像にして確かめるのに使う。無いと、図を描く作業が止まる。[配布ページ](https://github.com/jgraph/drawio-desktop/releases)から入れる
 - **GitHub のプラン**：private リポジトリは、GitHub Free プランだとデフォルトブランチのルールセットを作れず、CI が落ちた PR のマージを止められない。public にするか、有料プランを使う
 
 ## セットアップ

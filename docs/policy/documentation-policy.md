@@ -273,6 +273,22 @@ DRYは1文書内だけでなく**文書間でも守る**。AIは他文書の存�
 - 分岐（`alt`・`opt`・`loop` など）の入れ子が3段以上ある（シーケンス図のように、分岐を入れ子にできる図種が対象）
 - 起きる時点や契機が別々の流れを、1枚につないでいる（図種を問わない。例：送信依頼の受付・通知メールの送信・配信結果の通知を1枚につなぐ）
 
+### Mermaid か draw.io かは、読む人と図種で決める
+
+人間が画面で読む文書の図は、draw.io を既定にする。箱と線を自由に置けるので、配置で関係を見せる図の出来が Mermaid と段違いだからである。Mermaid は、専用の記法がある図種（シーケンス図・git グラフなど）で積極的に使う。
+
+図種を [diagram-type-selection.md](../../.claude/skills/design-doc-mermaid/references/diagram-type-selection.md) の選択表で情報の形から選んだら、次の問いを上から当て、最初に当たった答えで描く。
+
+1. 人間が描き方を指定した → 指定どおりに描く
+2. 図を置くのが Issue 本文か Plan ファイル → Mermaid。`.drawio.svg` はリポジトリに置くファイルで、ここには埋め込めない
+3. 人間が画面で読む文書（[documentation-policy-for-humans.md](documentation-policy-for-humans.md) の `applies-to` に当たるパス）でない → Mermaid。AI は draw.io を XML の文字として読むので、Mermaid より流れを追いにくい
+4. 図種が `flowchart`（`graph`）・`architecture-beta`・`block-beta`・C4（`C4Context`）のどれか → draw.io。ほかの図種 → Mermaid
+
+4 の一覧は閉じている。選択表に図種が増えても、一覧に無いものは Mermaid になる。
+
+> [!IMPORTANT]
+> **（AI・必須）** draw.io に決まったら、描く前に [drawio-diagram.md](../../.claude/rule-bodies/drawio-diagram.md) を読んで従う。Mermaid に決まったら `/design-doc-mermaid` で描く。
+
 ## 文章の書き方
 
 ### 見出しとトピックセンテンスに全てを注ぐ
