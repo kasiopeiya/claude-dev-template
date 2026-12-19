@@ -36,7 +36,7 @@ GitHub renders all 26 Mermaid diagram types (verified by rendering probe), so av
 
 ### Tool Gate: Mermaid or draw.io (run after the type gate)
 
-This skill draws only the diagrams that Mermaid is chosen for. With the type in hand, apply `docs/policy/documentation-policy.md` (「Mermaid か draw.io かは、読む人と図種で決める」). If it says draw.io, stop using this skill and follow `.claude/rule-bodies/drawio-diagram.md` instead.
+With the type in hand, apply `docs/policy/documentation-policy.md` (「Mermaid か draw.io かは、読む人と図種で決める」). If it says draw.io, stop using this skill and follow `.claude/rule-bodies/drawio-diagram.md` instead.
 
 ## Available Guides and Resources
 
