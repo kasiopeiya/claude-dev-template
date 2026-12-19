@@ -35,39 +35,7 @@ AWS リソースを CDK で構築・変更する開発者／AI が、IaC の管�
 
 **ドリフト**とは、CloudFormation スタックが持つ定義と、実際にプロビジョニングされた設定の乖離である。
 
-```mermaid
-graph TB
-    Dev([👤 開発者 / AI])
-    CDK[📦 CDK コード]
-    CI[🤖 GitHub Actions]
-    CFN[🗂️ CloudFormation スタック]
-    Managed[✅ CDK 管理リソース]
-    Manual[🔧 手動作成リソース]
-    Console[🖥️ マネジメントコンソール<br/>ReadOnly 権限]
-    Drift[⚠️ ドリフト<br/>スタックの定義と実体が乖離]
-    Regress[💥 次のデプロイで設定が巻き戻り障害]
-
-    Dev -->|コードを変更| CDK
-    CDK --> CI
-    CI -->|cdk deploy| CFN
-    CFN -->|作成・更新| Managed
-    Dev -->|手動で更新する| Manual
-    Dev -->|閲覧のみ| Console
-    Console -->|参照| Managed
-    Dev -.->|❌ 手動で変更| Managed
-    Managed -.-> Drift
-    Drift -.-> Regress
-
-    classDef actor fill:#E6E6FA,stroke:#333,stroke-width:2px,color:darkblue
-    classDef ok fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-    classDef tool fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef ng fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-
-    class Dev actor
-    class CDK,CI,CFN,Console tool
-    class Managed,Manual ok
-    class Drift,Regress ng
-```
+![CDK コードから GitHub Actions と CloudFormation を経てリソースを変える正規の経路と、手で変えるとドリフトが起き次のデプロイで巻き戻る経路](img/iac-drift.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
@@ -95,19 +63,7 @@ graph TB
 
 BaseStack はそれぞれの環境で共通のリソースとステートフルなリソースを、AppStack はアプリケーション実行のメインリソース（ステートレスなもののみ）を持つ。
 
-```mermaid
-graph LR
-    App["⚙️ AppStack<br/>ステートレス"]
-    Base["🗄️ BaseStack<br/>ステートフル・環境共通"]
-
-    App -->|"クロススタック参照<br/>（Export / ImportValue）"| Base
-
-    classDef stateless fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-    classDef stateful fill:#E6E6FA,stroke:#00008B,stroke-width:4px,color:darkblue
-
-    class App stateless
-    class Base stateful
-```
+![AppStack が BaseStack をクロススタック参照する依存の向き](img/iac-stack-relation.drawio.svg)
 
 依存の向きは AppStack → BaseStack の一方向である。BaseStack が公開した L2 オブジェクトを StackBuilder が AppStack へ props で渡し、CloudFormation 上はクロススタック参照（Export / ImportValue）になる。この向きがデプロイと削除の順序も決める——作るときは BaseStack が先、消すときは AppStack が先。
 
@@ -120,35 +76,7 @@ graph LR
 
 ### 環境差分の実装設計
 
-```mermaid
-graph TB
-    subgraph P["📄 parameter.ts — 環境ごとに変わる値だけを置く"]
-        DevP[devParameter]
-        StgP[stgParameter]
-        PrdP[prdParameter]
-    end
-    subgraph B["🏗️ stackBuilder.ts — 環境ごとに変わる振る舞いを置く"]
-        DevB[DevStackBuilder]
-        StgB[StgStackBuilder]
-        PrdB[PrdStackBuilder]
-    end
-    Stacks[📦 BaseStack / AppStack<br/>環境の条件分岐を持たない]
-
-    DevP --> DevB
-    StgP --> StgB
-    PrdP --> PrdB
-    DevB -->|設定を渡す| Stacks
-    StgB -->|設定を渡す| Stacks
-    PrdB -->|"設定を渡す ＋ addAlarms() を呼ぶ"| Stacks
-
-    classDef param fill:#FFE4B5,stroke:#333,stroke-width:2px,color:black
-    classDef builder fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef stack fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-
-    class DevP,StgP,PrdP param
-    class DevB,StgB,PrdB builder
-    class Stacks stack
-```
+![環境ごとの parameter が StackBuilder に渡り、StackBuilder が Stack に設定を渡す流れ](img/iac-env-diff.drawio.svg)
 
 値の差分は `parameter.ts` に、振る舞いの差分は Builder が呼ぶ Stack の public メソッドに置く。判断軸そのものは cdk-design-policy が持つ。
 
