@@ -27,7 +27,7 @@ AWS/IaC で構築したインフラを変更・レビューする開発者／AI 
 
 ### 全体インフラ構成図
 
-![全体インフラ構成図](./img/infra-architecture.drawio.svg)
+![全体インフラ構成図](img/infra-architecture.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
@@ -55,42 +55,7 @@ AWS/IaC で構築したインフラを変更・レビューする開発者／AI 
 
 VPC は作らない。エンドユーザーはすべてCloudFront経由でアクセスさせる。
 
-```mermaid
-graph LR
-    User([👤 エンドユーザー])
-    SaaS[☁️ 外部 SaaS]
-
-    subgraph AWS["AWS アカウント"]
-        subgraph Open["🌐 インターネットに公開する唯一の入口"]
-            CF[📡 CloudFront]
-        end
-        subgraph Closed["🔐 CloudFront からのみ到達可能"]
-            S3[(📦 S3<br/>フロントエンド配信)]
-            FURL[🚪 Lambda Function URL]
-        end
-        Lambda[⚙️ Lambda<br/>バックエンド処理]
-        Stub[⚙️ SaaS スタブ Lambda<br/>dev のみ]
-    end
-
-    User -->|HTTPS| CF
-    CF -->|静的ファイル| S3
-    CF -->|API リクエスト| FURL
-    FURL --> Lambda
-    Lambda -->|stg / prd| SaaS
-    Lambda -->|dev| Stub
-    User -. ❌ 直接アクセス不可 .-> S3
-    User -. ❌ 直接アクセス不可 .-> FURL
-
-    classDef actor fill:#E6E6FA,stroke:#333,stroke-width:2px,color:darkblue
-    classDef open fill:#87CEEB,stroke:#00008B,stroke-width:4px,color:darkblue
-    classDef closed fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-    classDef external fill:#FFE4B5,stroke:#333,stroke-width:2px,color:black
-
-    class User actor
-    class CF open
-    class S3,FURL,Lambda,Stub closed
-    class SaaS external
-```
+![エンドユーザーは CloudFront だけを通り、S3 と Lambda Function URL には直接届かないネットワーク構成](img/infra-network.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
@@ -114,41 +79,7 @@ graph LR
 
 何を監視項目にし、どこにしきい値を置くかの考え方は [monitoring-policy](../../../docs/policy/monitoring-policy.md) が持つ。本書は全体像だけを示す。
 
-```mermaid
-graph LR
-    subgraph Src["監視対象"]
-        CF[📡 CloudFront]
-        Lambda[⚙️ Lambda]
-    end
-    subgraph Collect["収集"]
-        AccessLog[(📦 S3<br/>アクセスログ)]
-        Logs[📝 CloudWatch Logs<br/>アプリケーションログ]
-        Metrics[📊 CloudWatch メトリクス]
-        Trace[🔍 X-Ray トレース]
-    end
-    Alarm[🚨 CloudWatch アラーム<br/>prd のみ]
-    Topic[📨 SNS Topic<br/>BaseStack]
-    Ops([👤 運用担当])
-
-    CF --> AccessLog
-    CF --> Metrics
-    Lambda --> Logs
-    Lambda --> Metrics
-    Lambda --> Trace
-    Metrics --> Alarm
-    Alarm -->|しきい値超過| Topic
-    Topic -->|通知| Ops
-
-    classDef target fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef store fill:#E6E6FA,stroke:#333,stroke-width:2px,color:darkblue
-    classDef alert fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    classDef actor fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-
-    class CF,Lambda target
-    class AccessLog,Logs,Metrics,Trace store
-    class Alarm,Topic alert
-    class Ops actor
-```
+![CloudFront と Lambda のログ・メトリクス・トレースを集め、prd のアラームが SNS で運用担当に通知する流れ](img/infra-monitoring.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
