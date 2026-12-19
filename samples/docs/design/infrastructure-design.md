@@ -27,7 +27,7 @@ AWS/IaC で構築したインフラを変更・レビューする開発者／AI 
 
 ### 全体インフラ構成図
 
-![](./img/infra-architecture.png)
+![](./img/infra-architecture.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
