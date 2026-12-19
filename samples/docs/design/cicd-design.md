@@ -68,7 +68,7 @@
 - mainマージ後に自動でデプロイ -> 結合テスト実行
 - デプロイやテストが失敗したら自動でIssueを起票
 
-![マージ後からデプロイまでの流れ：app/ か infra/ が変わったら直列化グループの中で dev へ deploy し、結合テストを流す](img/cicd-dev-deploy.drawio.svg)
+![マージ後からデプロイまでの流れ：dev へ deploy し、結合テストを流す](img/cicd-dev-deploy.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
@@ -144,4 +144,4 @@ job を個別に required 登録すると、検査を増やしたときに登録
 
 dev は1環境しかない。main への連続 push と dev の削除が並行すると CloudFormation スタックが壊れる。直列化はグループ名の一致だけで成立する。
 
-![dev を触るジョブの直列化：同じ concurrency group を通るジョブだけが1つずつ dev に触れる](img/cicd-dev-serialization.drawio.svg)
+![dev を触るジョブの直列化](img/cicd-dev-serialization.drawio.svg)
