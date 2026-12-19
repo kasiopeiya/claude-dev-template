@@ -148,7 +148,7 @@ Rule が求める `/premise-check` は調査に時間がかかるので、どの
 
 各項目の粒度・密度は [samples/docs/requirements.md](../../../samples/docs/requirements.md) と [samples/docs/requirements-detail.md](../../../samples/docs/requirements-detail.md)（会員ポイント管理システムの記述サンプル）を手本にする。
 
-機能要件の図は表を書き終えてから `/design-doc-mermaid` で起こす。**表が書けたことをもって完了としない**——要件定義書はメンテナンス性より理解しやすさを優先すると決めており（requirements-doc-policy）、表だけの機能要件はレビューで違反になる。
+機能要件の図は表を書き終えてから起こす。描き方は [documentation-policy.md](../../../docs/policy/documentation-policy.md)「Mermaid か draw.io かは、読む人と図種で決める」で決める（要件定義書は人間が読む文書なので、図種しだいで draw.io になる）。**表が書けたことをもって完了としない**——要件定義書はメンテナンス性より理解しやすさを優先すると決めており（requirements-doc-policy）、表だけの機能要件はレビューで違反になる。
 
 本文は常に「現在の仕様」だけを言い切り、過程・経緯を残さない（documentation-policy）。制約を再判定した理由など**要件そのものに紐づく根拠**だけは「制約と前提」の判定理由に残す。
 

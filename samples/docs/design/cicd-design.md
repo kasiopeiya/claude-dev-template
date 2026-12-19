@@ -35,7 +35,7 @@
 
 - トランクベースによる高速開発のためmain + 短命なtopicブランチのシンプルな構成
 
-![img](./img/dev-cicd-flow.png)
+![開発の CI/CD フロー](./img/dev-cicd-flow.drawio.svg)
 
 ### CIからマージ可否判定まで：pipeline.yml
 

@@ -36,7 +36,7 @@ user-invocable: false
 次の2つは `/quick-issue` のとおりにし、読み替えない。
 
 - 「人間の作業を別 Issue に切り出す」に当たれば2件にする
-- 図が要る条件に当たれば `/design-doc-mermaid` を呼ぶ
+- 図が要る条件に当たれば、`/quick-issue` の「図」の規定どおりに描く
 
 ## 返すもの
 
