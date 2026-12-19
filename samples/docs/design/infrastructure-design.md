@@ -79,7 +79,7 @@ AWS/IaC で構築したインフラを変更・レビューする開発者／AI 
 
 何を監視項目にし、どこにしきい値を置くかの考え方は [monitoring-policy](../../../docs/policy/monitoring-policy.md) が持つ。本書は全体像だけを示す。
 
-![CloudFront と Lambda のログ・メトリクス・トレースを集め、prd のアラームが SNS で運用担当に通知する流れ](img/infra-monitoring.drawio.svg)
+![CloudFront と Lambda のメトリクス・ログ・トレースはどの環境でも集め、メトリクスのアラームで運用担当に知らせるのは prd だけ。鳴ったら運用担当がログ・トレースで原因を辿る](img/infra-monitoring.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
