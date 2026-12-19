@@ -43,7 +43,7 @@
 - 検査が１つでも失敗したらCI失敗判定
 - `cdk-diff`を実行し、デプロイ前にリソース差分を確認する
 
-![CIからマージ可否判定までの流れ：push から検査ジョブを経て cicd-gate がマージ可否を決める](img/cicd-pipeline.drawio.svg)
+![CIからマージ可否判定までの流れ：push で常時実行のジョブと、detect-changes が変更パスで選んだジョブが走り、結果はすべて cicd-gate に集まってマージ可否が決まる。cdk-diff だけはゲートに繋がない](img/cicd-pipeline.drawio.svg)
 
 ### AIによるレビューチェック処理と自動マージ: pr-ai-triage.yml
 

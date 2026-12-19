@@ -27,7 +27,7 @@ AWS/IaC で構築したインフラを変更・レビューする開発者／AI 
 
 ### 全体インフラ構成図
 
-![全体インフラ構成図](img/infra-architecture.drawio.svg)
+![利用者は CloudFront だけを通り、画面は S3、API は Lambda に分かれる。Lambda はデータを S3 に置き、SaaS の呼び先は dev だけスタブになる](img/infra-architecture.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
@@ -53,14 +53,14 @@ AWS/IaC で構築したインフラを変更・レビューする開発者／AI 
 
 ### ネットワーク構成図
 
-VPC は作らない。エンドユーザーはすべてCloudFront経由でアクセスさせる。
+エンドユーザーはすべてCloudFront経由でアクセスさせる。
 
 ![エンドユーザーは CloudFront だけを通り、S3 と Lambda Function URL には直接届かないネットワーク構成](img/infra-network.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
 
-- 外部に公開するのは CloudFront だけにして、S3 と Function URL には CloudFront からのみ到達させる。入口が1つなら、アクセス制御・ログ・WAF をそこに集約できる。
+- 入口を1つに絞ると、アクセス制御・ログ・WAF をそこに集約できる。
 
 </details>
 
