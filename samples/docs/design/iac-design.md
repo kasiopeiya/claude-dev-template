@@ -88,11 +88,12 @@ graph TB
 
 [cdk-design-policy](../../../docs/policy/cdk-design-policy.md) に従い、ステートフルとステートレスでスタックを分ける。
 
-- **BaseStack（ステートフル）**：消すと、失うと困るものが再デプロイでは戻らないリソースと、環境で共通のリソースを置く。例：SNS トピック（購読の登録を持つ）
-- **AppStack（ステートレス）**：いつ消しても再デプロイで戻るリソースを置く。例：Lambda、一時データだけを置く S3 バケット
-- **依存の向き**：AppStack → BaseStack の一方向に限る
+- **ステートフル**：消すと、失うと困るものが再デプロイでは戻らないリソース。例：SNS トピック（購読の登録を持つ）
+- **ステートレス**：いつ消しても再デプロイで戻るリソース。例：Lambda、一時データだけを置く S3 バケット
 
 ### スタック関係図
+
+BaseStack はそれぞれの環境で共通のリソースとステートフルなリソースを、AppStack はアプリケーション実行のメインリソース（ステートレスなもののみ）を持つ。
 
 ```mermaid
 graph LR
@@ -108,7 +109,7 @@ graph LR
     class Base stateful
 ```
 
-参照は、BaseStack が公開した L2 オブジェクトを StackBuilder が AppStack へ props で渡す形で行い、CloudFormation 上はクロススタック参照（Export / ImportValue）になる。この向きがデプロイと削除の順序も決める——作るときは BaseStack が先、消すときは AppStack が先。
+依存の向きは AppStack → BaseStack の一方向である。BaseStack が公開した L2 オブジェクトを StackBuilder が AppStack へ props で渡し、CloudFormation 上はクロススタック参照（Export / ImportValue）になる。この向きがデプロイと削除の順序も決める——作るときは BaseStack が先、消すときは AppStack が先。
 
 <details>
 <summary>設計意図</summary>
