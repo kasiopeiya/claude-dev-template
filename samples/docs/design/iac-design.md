@@ -10,6 +10,7 @@ AWS リソースを CDK で構築・変更する開発者／AI が、IaC の管�
 - [IaC 管理方針](#iac-管理方針)
   - [手動作成リソース一覧](#手動作成リソース一覧)
 - [スタック設計](#スタック設計)
+  - [スタック分割方針](#スタック分割方針)
   - [スタック関係図](#スタック関係図)
   - [環境差分の実装設計](#環境差分の実装設計)
 - [前提と制約](#前提と制約)
@@ -83,6 +84,13 @@ graph TB
 
 ## スタック設計
 
+### スタック分割方針
+
+[cdk-design-policy](../../../docs/policy/cdk-design-policy.md) に従い、ステートフルとステートレスでスタックを分ける。
+
+- **ステートフル**：消すと、失うと困るものが再デプロイでは戻らないリソース。例：SNS トピック（購読の登録を持つ）
+- **ステートレス**：いつ消しても再デプロイで戻るリソース。例：Lambda、一時データだけを置く S3 バケット
+
 ### スタック関係図
 
 BaseStack はそれぞれの環境で共通のリソースとステートフルなリソースを、AppStack はアプリケーション実行のメインリソース（ステートレスなもののみ）を持つ。
@@ -142,7 +150,7 @@ graph TB
     class Stacks stack
 ```
 
-値の差分は `parameter.ts` に、振る舞いの差分は Builder が呼ぶ Stack の public メソッドに置く。判断軸そのものは [cdk-design-policy](../../../docs/policy/cdk-design-policy.md) が持つ。
+値の差分は `parameter.ts` に、振る舞いの差分は Builder が呼ぶ Stack の public メソッドに置く。判断軸そのものは cdk-design-policy が持つ。
 
 <details>
 <summary>設計意図</summary>
