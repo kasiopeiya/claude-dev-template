@@ -35,7 +35,7 @@ AWS リソースを CDK で構築・変更する開発者／AI が、IaC の管�
 
 **ドリフト**とは、CloudFormation スタックが持つ定義と、実際にプロビジョニングされた設定の乖離である。
 
-![CDK コードから GitHub Actions と CloudFormation を経てリソースを変える正規の経路と、手で変えるとドリフトが起き次のデプロイで巻き戻る経路](img/iac-drift.drawio.svg)
+![CDK が持つリソースへの入口は CDK コードから GitHub Actions と CloudFormation を通る1本だけで、マネジメントコンソールからは変えられず、手で作る Secrets Manager だけが区画の外にある](img/iac-drift.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
