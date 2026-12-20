@@ -104,7 +104,7 @@ AIエージェントが、要件定義書（`docs/requirements.md` と `docs/req
 全項目に共通するルール：
 
 - Mermaid と draw.io のどちらで描くかは、描く人を問わず [documentation-policy.md](../../docs/policy/documentation-policy.md)「Mermaid か draw.io かは、読む人と図種で決める」で決める（要件定義書は人間が画面で読む文書に当たる）。
-  - draw.io の図は [drawio-diagram.md](drawio-diagram.md) に従って描く・直す。本文には `![…](requirements-img/名前.drawio.svg)` で埋め込む。
+  - draw.io の図は [drawio-diagram.md](../rules/drawio-diagram.md) に従って描く・直す。本文には `![…](requirements-img/名前.drawio.svg)` で埋め込む。
   - Mermaid の図は `/design-doc-mermaid` で描く（自前で Mermaid を書き起こさない）。
 - チケット番号は、GitHub Issue なら `#123`、ほかのチケット管理ツールなら `[キー](URL)` で書く。要件 ID（`F-03`・`BR-08`）と見分けるためである。どこに書いてよいか、いつ消すかは requirements-doc-policy.md「未決事項は節を置かず、チケットで追う」が定め、書き方と決着は次の「未決の行のチケット番号」が定める。仕分け台帳も同じ書き方を使う。
 - 1つの語には1つの意味だけを持たせる。用語・入出力情報の名前・区分値・動詞のどれでも、同じ語を別々の物や別の主体の行為に使わない。例：❌ `通知メール`（本システムが受信者に送るメール）と `配信結果の通知`（配信サービスが本システムに返す知らせ）→ ✅ `メール` と `配信結果の通知`。`残高・履歴` と `残高照会要求` のように、同じ語が同じ物を指すなら当たらない。どうしても同じ語を使うなら、用語定義に2つの違いを書く。
