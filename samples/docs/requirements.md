@@ -531,69 +531,9 @@ erDiagram
 
 ### アクター×機能図
 
-```mermaid
-flowchart LR
-    subgraph TRIGGER["起動アクター（システムに要求を出す）"]
-        t_ecpos["🏬 EC / POS"]
-        t_member["👤 会員"]
-        t_staff["👤 店舗スタッフ"]
-        t_ops["👤 運用担当"]
-        t_sched["⏰ スケジューラ"]
-        t_mail["📨 メール配信サービス"]
-        t_cs["👤 CS 部門"]
-    end
+アクターごとに、どの機能を起動し、どの機能の結果を受け取るかを1枚で示す。
 
-    subgraph SYS["📦 会員ポイント管理システム"]
-        f1["F-01 ポイント付与"]
-        f2["F-02 ポイント利用"]
-        f4["F-04 残高・履歴照会"]
-        f5["F-05 手動ポイント調整"]
-        f3["F-03 失効処理"]
-        f6["F-06 失効予告通知"]
-    end
-
-    subgraph BENEFIT["受益アクター（結果を受け取る）"]
-        b_member["👤 会員"]
-        b_staff["👤 店舗スタッフ"]
-        b_ops["👤 運用担当"]
-        b_cs["👤 CS 部門"]
-    end
-
-    t_ecpos ==> f1
-    t_staff ==> f1
-    t_ecpos ==> f2
-    t_staff ==> f2
-    t_member ==> f4
-    t_staff ==> f4
-    t_staff ==> f5
-    t_ops ==> f5
-    t_ops ==> f3
-    t_sched ==> f3
-    t_sched ==> f6
-    t_mail ==> f6
-    t_cs ==> f4
-
-    f1 --> b_member
-    f2 --> b_member
-    f4 --> b_member
-    f4 --> b_staff
-    f4 --> b_cs
-    f5 --> b_member
-    f5 --> b_staff
-    f5 --> b_ops
-    f3 --> b_member
-    f3 --> b_ops
-    f6 --> b_member
-
-    classDef human fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef ext fill:#FFF3B0,stroke:#333,stroke-width:2px,color:#333
-    classDef func fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-    class t_member,t_staff,t_ops,t_cs,b_member,b_staff,b_ops,b_cs human
-    class t_ecpos,t_sched,t_mail ext
-    class f1,f2,f3,f4,f5,f6 func
-```
-
-**凡例：** 🟦 青＝人のアクター ／ 🟨 黄＝外部システム・自動起動 ／ 🟩 緑＝本システムの機能。太線＝起動（システムに要求を出す）、細線＝受益（結果を受け取る）。
+![アクター×機能図](requirements-img/actor-function.drawio.svg)
 
 ## 非機能要件
 
