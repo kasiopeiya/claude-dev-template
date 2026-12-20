@@ -3,7 +3,8 @@
 //   起点は計算せず、毎週 app/ 配下のコード全体を対象にする（samples/ は対象外）。
 //   ラベルの作成から起票まで自分で行い、呼び出し側の GitHub Actions
 //   （.github/workflows/code-policy-weekly.yml）にはこのファイルを1回呼ぶことだけを残す。
-//   設計判断の理由は scripts/auto-programmer/README.md「週次スクリプトが Issue を供給する」を参照。
+//   差分に絞らないのは、対象が小さいうちは、絞る仕組みを保守するより毎週全体を見る方が安いため。
+//   docs 用の週次 Issue と分けるのは、一方が open のまま残ると、もう一方まで起票されなくなるため。
 //
 // 使い方:
 //   node scripts/ci/code-policy-weekly-issue.mjs   起票したら、その URL を標準出力に返す。
@@ -40,7 +41,8 @@ const REVIEW_TARGET_SUFFIXES = ['.ts', '.tsx', '.test.mjs']
 // REVIEW_TARGET_SUFFIXES の .ts と重なるため、除外を後段で効かせる
 const REVIEW_EXCLUDED_SUFFIXES = ['.config.ts', '.config.js']
 
-// 週次 Issue で実行を依頼するレンズ（理由は scripts/auto-programmer/README.md 参照）
+// 週次 Issue で実行を依頼するレンズ。残りのレンズ（バグ探しなど）は、Policy を変えていない週にも
+// 前の週と同じ指摘を繰り返しやすいので頼まない
 const REVIEW_LENSES = ['決まりどおりか', '設計の形']
 
 const RESULT_COMMENT_HEADING = '## 実行結果'
@@ -125,11 +127,9 @@ function buildWeeklyIssueBody(targetFiles) {
     .map((command) => `| 1   | 定期チェックの実行 | \`${command}\` |`)
     .join('\n')
 
-  const body = `## この変更が必要な理由
+  const body = `## 目的
 
-Policy・Rule（\`docs/policy/*.md\`・\`.claude/rules/*.md\`）を変えたときに違反になった既存コードは、コードに差分が出ないのでレビューに掛からない。
-このIssueは、週1回そのギャップを埋めるために自動起票された定期チェックである。
-放置すると、Policy を改善するほど「Policy に反した手本」がコードベースに残り、AI がそれを写して劣化が加速する。
+- Policy・Rule を変えた後も、既存コードが AI の写す手本として Policy に沿ったまま保たれる
 
 ## 対応方針
 
@@ -138,6 +138,12 @@ Policy・Rule（\`docs/policy/*.md\`・\`.claude/rules/*.md\`）を変えたと�
 **根拠**：このIssueは定期チェックとして自動起票されたものであり、対応方針は起票時点で固定されている。
 
 **却下した案**：なし（自動起票のため、この Issue 自体に案の比較は無い）。
+
+## この変更が必要な理由
+
+Policy・Rule（\`docs/policy/*.md\`・\`.claude/rules/*.md\`）を変えたときに違反になった既存コードは、コードに差分が出ないのでレビューに掛からない。
+このIssueは、週1回そのギャップを埋めるために自動起票された定期チェックである。
+放置すると、Policy を改善するほど「Policy に反した手本」がコードベースに残り、AI がそれを写して劣化が加速する。
 
 ## タスク一覧
 
@@ -169,10 +175,10 @@ ${implementationFlowRows}
 `
 
   // 対象ファイルが増えて上限を超えるときは、起票せず失敗させる
-  // （冒頭の README の「起点を計算せず、毎週 app/ 全体を対象にする」が引き受けた制約。超えたら起点を差分計算に切り替える判断材料にする）
+  // （毎週全体を対象にすることが引き受けた制約。超えたら、対象を差分に絞る判断材料にする）
   if (body.length > GITHUB_ISSUE_BODY_MAX_LENGTH) {
     throw new TechnicalError(
-      `週次 Issue 本文が ${body.length} 文字で GitHub の上限 ${GITHUB_ISSUE_BODY_MAX_LENGTH} を超える（対象 ${targetFiles.length} ファイル）。scripts/auto-programmer/README.md「週次スクリプトが Issue を供給する」の対象範囲（起点を計算せず全体を対象にする）を見直す`
+      `週次 Issue 本文が ${body.length} 文字で GitHub の上限 ${GITHUB_ISSUE_BODY_MAX_LENGTH} を超える（対象 ${targetFiles.length} ファイル）。app/ 全体を対象にする決まりを見直す`
     )
   }
   return body

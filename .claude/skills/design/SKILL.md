@@ -14,7 +14,7 @@ Issue番号: $ARGUMENTS
 ## 実行手順
 
 1. **Phase 0（Issue読み込み）**: `gh issue view $ARGUMENTS --json number,title,body,labels` でIssue情報を取得し、以降のPhaseで参照できるよう保持する
-2. **Phase 1**: `update-design` スキルを Skill ツールで Issue番号 `$ARGUMENTS` を渡して起動し、設計書更新をこの場（インライン）で実行する。設計書を新規に書き起こす場合は、書き始める前に `samples/docs/design/` を Read する（構成・図の粒度・表の書きぶりの手本）。`samples/` 自体は変更しない
+2. **Phase 1**: `update-design` スキルを Skill ツールで Issue番号 `$ARGUMENTS` を渡して起動し、設計書更新をこの場（インライン）で実行する
 3. **Phase 2**: Phase 1 完了後、`doc-review` スキルを Skill ツールで起動し、完了を待つ。引数には次を渡すこと
    - Phase 1 で更新された設計書のパス（レビュー対象）
    - Phase 0 で取得したIssue情報（番号・タイトル・スコープ）と、「このIssueの意図に基づいて設計書が更新されている」こと
@@ -31,9 +31,9 @@ Phase 3 では、Phase 2 のレビュー結果をもとに、再度 `update-desi
 
 - Phase 2 の出力（レビュー結果）をそのまま含める
 - Phase 0 で取得したIssue情報を含める
-- **「Issueの意図に反する修正は行わないこと。レビュー指摘がIssueの計画と矛盾する場合は、Issueの意図を優先し、該当指摘はスキップすること」** という指示を明記する。**ただしスキップする指摘が Critical のときは、スキップする前にその1件を `.claude/skills/quick-issue/SKILL.md` の書式で `gh issue create` により起票する。ラベルは [issue-policy](../../../docs/policy/issue-policy.md) に従う**（ai-review-gate-policy が定める残してよい例外の1つ。起票せずに直さず残すことは禁止）。起票の前後は `.claude/skills/link-root-issue/SKILL.md` を Read して従う。段番号は、起票前に「ルートを決める」段で決めたグループから数える。起票した Issue 番号は、指摘の観点名・引用とあわせて「スキップ一覧」として保持する
+- **「Issueの意図に反する修正は行わないこと。レビュー指摘がIssueの計画と矛盾する場合は、Issueの意図を優先し、該当指摘はスキップすること」** という指示を明記する。**ただしスキップする指摘は、重大度にかかわらず、スキップする前に1件ずつ `/quick-issue` を Skill ツールで呼んで起票する**（ai-review-gate-policy が定める残してよい例外の1つ。起票せずに直さず残すことは禁止）。起票した Issue 番号は、指摘の観点名・引用とあわせて「スキップ一覧」として保持する
 - 再レビューは、修正後 Phase 2 へ戻り `doc-review` を再起動する。スキップ一覧も渡さない。同じ指摘が再度出たら、新しく Issue を作らず、スキップ一覧の既存の Issue 番号のまま数える。同じ指摘かどうかは、スキップ一覧の観点名・引用と突き合わせ、ai-review-gate-policy の「再レビューで同じ指摘が出たら、既存の Issue 番号で数える」で決める
-- この Skill の残してよい例外は、`needs-human-decision` に回した食い違いと、上でスキップして Issue 化した Critical
+- この Skill の残してよい例外は、`needs-human-decision` に回した食い違いと、上でスキップして Issue 化した指摘
 - 次へ進む先は完了。完了時、最終報告に「スキップ一覧」（Issue 番号・観点名・引用・指摘の概要）を含める
 
 ## エラーハンドリング

@@ -4,7 +4,7 @@
 //   数える・選ぶ・起票するのは、この Issue を処理するローカルの AI である（会話記録は端末にしか無いため）。
 //   ラベルの作成から起票まで自分で行い、呼び出し側の GitHub Actions
 //   （.github/workflows/halve-doc-weekly.yml）にはこのファイルを1回呼ぶことだけを残す。
-//   設計判断の理由は scripts/auto-programmer/README.md「週次スクリプトが Issue を供給する」を参照。
+//   docs 用の週次 Issue に相乗りしないのは、文書が変わらない週は起票されず、週1回を保てないため。
 //
 // 使い方:
 //   node scripts/ci/halve-doc-weekly-issue.mjs   起票したら、その URL を標準出力に返す。
@@ -53,11 +53,9 @@ function main() {
  * @returns {string} Issue 本文
  */
 function buildWeeklyIssueBody() {
-  return `## この変更が必要な理由
+  return `## 目的
 
-ハーネス部品（Skill・SubAgent・Rule・Policy の Markdown）は、足されることはあっても削られにくい。記述が太るほど、AI が毎回読む量が増え、性能が落ちる。
-このIssueは、毎週1つずつ削る対象を選ぶために自動起票された定期チェックである。
-放置すると、頼まれない週は対象が選ばれず、ハーネスの記載量が減らない。
+- AI が毎回読むハーネス部品の記述が毎週少しずつ減り、読む量が増えて性能が落ちるのを防げる
 
 ## 対応方針
 
@@ -67,11 +65,17 @@ function buildWeeklyIssueBody() {
 
 **却下した案**：なし（自動起票のため、この Issue 自体に案の比較は無い）。
 
+## この変更が必要な理由
+
+ハーネス部品（Skill・SubAgent・Rule・Policy の Markdown）は、足されることはあっても削られにくい。記述が太るほど、AI が毎回読む量が増え、性能が落ちる。
+このIssueは、毎週1つずつ削る対象を選ぶために自動起票された定期チェックである。
+放置すると、頼まれない週は対象が選ばれず、ハーネスの記載量が減らない。
+
 ## タスク一覧
 
-- [ ] \`npm run --silent rank-harness-docs\` を打つ（\`/halve-doc\` 用の Issue がある文書を外した、正味の字数の上位10が出る。読み込み回数は、出ていれば参考にする）
+- [ ] \`npm run --silent rank-harness-docs\` を打つ（\`/halve-doc\` 用の Issue がある文書を外した、正味の字数の上位10が出る。ただし、Issue を閉じた後に太った文書は、\`復帰\` の印付きで出る。条件は出力の見出しにある。読み込み回数は、出ていれば参考にする）
 - [ ] 候補の見出しと本文の一部を読み、削れそうな1つを選ぶ。候補を全文読まない。SubAgent を起動しない
-- [ ] 選んだ文書の \`/halve-doc\` 用 Issue を、下の「起票する Issue の要素」どおりに \`/quick-issue\` で起票する
+- [ ] 選んだ文書の \`/halve-doc\` 用 Issue を、下の「起票する Issue の要素」どおりに \`/quick-issue\` で起票する。\`復帰\` の付いた文書は、行に出ている前回の Issue を重複と数えずに起票する
 - [ ] 実行結果を \`${RESULT_COMMENT_HEADING}\` から始まるコメントとして残す（順位・選んだ文書・選んだ理由・起票した Issue の番号）
 - [ ] この Issue を閉じる（リポジトリに差分が出ない作業である）
 

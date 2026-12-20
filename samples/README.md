@@ -15,7 +15,7 @@
 | `docs` | 要件定義書（`requirements.md` と `requirements-detail.md`）と仕分け台帳（`requirements-triage.md`） | 要件定義書の各項目の粒度・密度、台帳の1行の粒度と `行き先` の書き方 |
 | `docs/design` | 設計書（`cicd-design.md`・`infrastructure-design.md`・`iac-design.md`） | 設計書の構成と図の粒度 |
 | `docs/adr` | ADR | ADR のフル版／軽量版の書き分け |
-| `slides` | drawio のスライド（`slide-sample.drawio`） | 1ページの文字量、図の型、帯とアイコンの `style` |
+| `slides` | drawio のスライド（`slide-sample.drawio`）と、そのページごとの PNG | 1ページの文字量、色・字の大きさ・帯、役者（AI・人）のアイコン |
 
 テストの手本も同じ場所にある。`app/backend/test/` はアーキテクチャテスト（レイヤー境界・循環依存・凝集度）、`infra/test/` は CDK のスナップショットテストと fine-grained assertions。
 
@@ -39,7 +39,7 @@
 
 現在 `app/`・`infra/` は空で、CI の `ci-app`・`ci-cdk`・`cdk-deploy` はその間スキップされ続ける。実装を置くと自動で動き出す。
 
-スライドの見本は写さない。`docs/guide/` のスライドを描く前に開いて、1ページの文字量と図の型を掴む。流用してよいのは帯とアイコンの `style` だけである。
+スライドの見本は写さない。`docs/guide/` のスライドを描く前に、ページごとの PNG を見て、1ページの文字量と混み具合を掴む。PNG を置くのは、drawio は Read では XML の文字にしかならず、絵として見られないためである。人間の指示で見本の drawio を直したら、同じページの PNG も `npm run --silent export-drawio-page` で書き出し直す（ずれると、AI が古い見本を絵で見ることになる）。流用してよいのは、色・字の大きさ・帯と、役者（AI・人・スクリプト）のアイコンだけである（スクリプトのアイコンは見本に無いので、`.claude/rules/slide-writing.md` の例のとおりに描く）。
 
 ## 検査の扱い
 

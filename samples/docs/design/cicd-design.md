@@ -10,7 +10,7 @@
   - [開発フロー](#開発フロー)
   - [CIからマージ可否判定まで：pipeline.yml](#ciからマージ可否判定までpipelineyml)
   - [AIによるレビューチェック処理と自動マージ: pr-ai-triage.yml](#aiによるレビューチェック処理と自動マージ-pr-ai-triageyml)
-  - [マージ後からデプロイ: dev-deploy.yml](#マージ後からデプロイ-dev-deployyml)
+  - [マージ後からデプロイ: deploy-dev.yml](#マージ後からデプロイ-deploy-devyml)
 - [前提と制約](#前提と制約)
   - [技術的制約](#技術的制約)
   - [組織の制約](#組織の制約)
@@ -34,9 +34,8 @@
 ### 開発フロー
 
 - トランクベースによる高速開発のためmain + 短命なtopicブランチのシンプルな構成
-- GitHub Actionsの詳細は以降のmermaid図で示す
 
-![img](./img/dev-cicd-flow.png)
+![開発フロー：topic ブランチへの push から pipeline.yml と pr-ai-triage.yml を経て main にマージし、deploy-dev.yml が dev へ反映する](img/dev-cicd-flow.drawio.svg)
 
 ### CIからマージ可否判定まで：pipeline.yml
 
@@ -44,39 +43,7 @@
 - 検査が１つでも失敗したらCI失敗判定
 - `cdk-diff`を実行し、デプロイ前にリソース差分を確認する
 
-```mermaid
-flowchart LR
-    Push([⚡ topic ブランチへ push])
-    PR["📝 create-pull-request<br/>PR を自動生成"]
-    Detect["🔍 detect-changes<br/>変更種別を判定<br/>docs のみ / アプリ / CDK"]
-    Always["✓ 常時実行の検査<br/>ci-format / ci-hooks / ci-links<br/>ci-claude-md / ci-rules<br/>ci-descriptions / ci-workflows"]
-    Common["✓ ci-common<br/>全体を舐める検査<br/>docs のみなら skip"]
-    App["✓ ci-app<br/>app/ 変更時のみ"]
-    Cdk["✓ ci-cdk<br/>infra/ 変更時のみ"]
-    Diff["🔍 cdk-diff<br/>ジョブサマリへ出すだけ<br/>TODO(#31)"]
-    Gate["🛡️ cicd-gate<br/>未実行を成功とみなさない"]
-    Merge([🎯 マージ可否<br/>★唯一の required check])
-
-    Push --> PR --> Gate
-    Push --> Always --> Gate
-    Push --> Detect
-    Detect --> Common --> Gate
-    Detect --> App --> Gate
-    Detect --> Cdk --> Gate
-    Detect --> Gate
-    Detect -. ゲートに繋がない .-> Diff
-    Gate --> Merge
-
-    classDef startEnd fill:#E6E6FA,stroke:#333,stroke-width:2px,color:darkblue
-    classDef process fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-    classDef gate fill:#87CEEB,stroke:#00008B,stroke-width:4px,color:darkblue
-    classDef hollow fill:#FFE4B5,stroke:#DC143C,stroke-width:2px,stroke-dasharray: 5 5,color:black
-
-    class Push,Merge startEnd
-    class PR,Detect,Always,Common,App,Cdk process
-    class Diff hollow
-    class Gate gate
-```
+![CIからマージ可否判定までの流れ：push で常時実行のジョブと、detect-changes が変更パスで選んだジョブが走り、結果はすべて cicd-gate に集まってマージ可否が決まる。cdk-diff だけはゲートに繋がない](img/cicd-pipeline.drawio.svg)
 
 ### AIによるレビューチェック処理と自動マージ: pr-ai-triage.yml
 
@@ -86,53 +53,7 @@ flowchart LR
 - 人間レビューが必要なPRのサイズを判定し、結果をコメントする（スクリプト。NG でもマージは止めない）
 - 人間レビューが必要なPRには、レビュー用の Issue を1件起票する。PR が閉じたら、別ワークフロー `close-human-review-issue.yml` がその Issue を閉じる
 
-```mermaid
-flowchart LR
-    Start([🎯 cicd-gate 成功<br/>＝pipeline 完了])
-
-    subgraph Triage["🤖 pr-triage ジョブ（merge 権限なし）"]
-        Det["⓪ パス判定（決定論）<br/>pr-review-policy でパスだけで方針が決まる行に当たれば、<br/>種類ラベルと needs-human-review を付与"]
-        Ai["① AI advisory<br/>pr-label"]
-        Chk["② サイズ判定（決定論）<br/>needs-human-review が付いていれば<br/>scripts/ci/pr-check.mjs を実行しコメント"]
-        Iss["③ Issue 起票（決定論）<br/>needs-human-review が付いていれば<br/>PR 番号だけの Issue を1件"]
-        Det --> Ai --> Chk --> Iss
-    end
-
-    Label{{"🏷️ needs-human-review<br/>マージ可否を決める"}}
-    Triage2{{"🏷️ needs-manual-triage<br/>レビュー要否を自動判定できなかった<br/>needs-human-reviewをつける"}}
-
-    subgraph AutoJob["🔀 auto-merge ジョブ（merge 権限あり）"]
-        Judge{付いている?}
-    end
-
-    Human([👤 人間レビュー])
-    Merged([✅ auto-merge を有効化<br/>gate 成功後に GitHub がマージ])
-
-    Start --> Det
-    Triage ==> AutoJob
-    Det -. 付与 .-> Label
-    Ai -. 付与 .-> Label
-    Ai -. レビュー要否を判定できない .-> Triage2
-    Label -. 判定材料 .-> Judge
-    Label -. 実行の条件 .-> Chk
-    Label -. 起票の条件 .-> Iss
-    Judge -->|Yes| Human
-    Judge -->|No| Merged
-
-    classDef startEnd fill:#E6E6FA,stroke:#333,stroke-width:2px,color:darkblue
-    classDef process fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef advisory fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#7f4f00
-    classDef state fill:#D8BFD8,stroke:#4B0082,stroke-width:4px,color:#2b0047
-    classDef substate fill:#EFE0F5,stroke:#4B0082,stroke-width:2px,stroke-dasharray: 4 4,color:#2b0047
-
-    class Start,Human,Merged startEnd
-    class Det,Chk,Iss process
-    class Ai advisory
-    class Judge decision
-    class Label state
-    class Triage2 substate
-```
+![AIによるレビューチェックと自動マージの流れ：スクリプトと AI のどちらか一方が needs-human-review を貼れば人間レビューへ、どちらも貼らなければ自動マージへ進む](img/cicd-pr-ai-triage.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
@@ -142,37 +63,12 @@ flowchart LR
 
 </details>
 
-### マージ後からデプロイ: dev-deploy.yml
+### マージ後からデプロイ: deploy-dev.yml
 
 - mainマージ後に自動でデプロイ -> 結合テスト実行
 - デプロイやテストが失敗したら自動でIssueを起票
 
-```mermaid
-flowchart LR
-    Merged([🎯 main へマージ]) --> PathCheck{変わったのは?}
-    PathCheck -->|app/ または infra/| Deploy
-    PathCheck -->|それ以外| Skip([⏭️ 何もしない])
-
-    subgraph Serial["🔒 直列化グループ cdk-deploy-dev（dev は1環境）"]
-        direction TB
-        Deploy["🚀 dev 環境へ deploy"]
-    end
-
-    Deploy --> IT["🧪 結合テスト"]
-    IT --> Done([✅ dev = main の姿])
-    Deploy -. 失敗 .-> Issue
-    IT -. 失敗 .-> Issue["📌 GitHub Issue を自動起票<br/>破損に持ち主を作る"]
-
-    classDef startEnd fill:#E6E6FA,stroke:#333,stroke-width:2px,color:darkblue
-    classDef process fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef hollow fill:#FFE4B5,stroke:#DC143C,stroke-width:2px,stroke-dasharray: 5 5,color:black
-
-    class Merged,Skip,Done startEnd
-    class Issue process
-    class PathCheck decision
-    class Deploy,IT hollow
-```
+![マージ後からデプロイまでの流れ：cdk-deploy が dev へ deploy し、integration-test が結合テストを流す。失敗は report-failure が Issue にし、直す PR が main に入るともう一度 deploy される](img/cicd-dev-deploy.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
@@ -248,31 +144,4 @@ job を個別に required 登録すると、検査を増やしたときに登録
 
 dev は1環境しかない。main への連続 push と dev の削除が並行すると CloudFormation スタックが壊れる。直列化はグループ名の一致だけで成立する。
 
-```mermaid
-flowchart LR
-    Deploy["🚀 deploy-dev.yml<br/>cdk-deploy"]
-    Destroy["🗑️ dev-destroy.yml<br/>destroy"]
-    Stray["⚠️ dev に触るのに<br/>別名を付けたジョブ"]
-
-    Lock{{"🔒 concurrency group<br/>cdk-deploy-dev"}}
-    Dev[("☁️ dev 環境<br/>スタックは1つだけ")]
-    Broken(["💥 CloudFormation スタック破損"])
-
-    Deploy --> Lock
-    Destroy --> Lock
-    Lock -->|1つずつ順番に通す| Dev
-    Stray -. グループ名が違えば素通り .-> Dev
-    Dev -. 並行して触られる .-> Broken
-
-    classDef process fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-    classDef gate fill:#87CEEB,stroke:#00008B,stroke-width:4px,color:darkblue
-    classDef resource fill:#E6E6FA,stroke:#333,stroke-width:2px,color:darkblue
-    classDef danger fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    classDef hollow fill:#FFE4B5,stroke:#DC143C,stroke-width:2px,stroke-dasharray: 5 5,color:black
-
-    class Deploy,Destroy process
-    class Lock gate
-    class Dev resource
-    class Broken danger
-    class Stray hollow
-```
+![dev を触るジョブの直列化](img/cicd-dev-serialization.drawio.svg)

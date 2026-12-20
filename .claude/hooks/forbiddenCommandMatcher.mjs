@@ -19,7 +19,15 @@
 //   AI が取り返しのつかない操作を「うっかり」実行するのを止めるガードレールである。
 // - 外部状態は持たない。プロジェクトルート（削除先がプロジェクト外かの判定に要る）、デフォルト
 //   ブランチ名を引く関数（ブランチ削除のときだけ呼ぶ）、`--body-file` が指すファイルを読む関数
-//   （本文の空上書きの判定に要る）は、引数で受け取る。
+//   （本文の空上書きの判定に要る）、作業ツリーが依存を導入中かを返す関数（git の問い合わせを伴うので、
+//   npm の導入のコマンドのときだけ呼ぶ。Issue #2454）は、引数で受け取る。OS の一時ディレクトリ
+//   （`os.tmpdir()` の値）も同じく引数で受け取る。中で引くと、判定が実行環境に依存する。
+// - 再帰削除は、一時ディレクトリ（`/tmp`・`/private/tmp`・OS の一時ディレクトリ）の配下だけを、
+//   プロジェクトの外でも通す（Issue #2636。#397 の「`/tmp` 配下も例外にしない」を人間が覆した）。
+//   AI が作った一時ファイルを片付けられないと、ゴミが溜まり続けるため。配下は OS が掃除する前提の
+//   場所で、消えても取り返しがつく。許す場所は固定の一覧で機械的に判定し、「捨ててよい場所か」を
+//   AI の判断に任せない。根そのもの・根の中身を丸ごと指すグロブ（`/tmp/*`）は止め続ける。ほかの
+//   プロセスの一時ファイルまで消えるため。
 
 import { detectEmptyGhBodyOverwrite } from './emptyGhBodyOverwriteMatcher.mjs'
 import {
@@ -212,13 +220,26 @@ const RULE_GROUPS = [
     ]
   },
   {
+    category: '依存の導入の重複',
+    why: '導入中の npm ci と同じ node_modules に2本目の導入が重なり、手で打った導入は成功の印も書かない',
+    rules: [
+      {
+        label: '導入中の固定の worktree での npm ci・npm install',
+        command: 'npm',
+        detect: isInstallDuringDependencyInstall,
+        advice:
+          '導入の終了通知を待つ。人間に実行を頼む必要も無い。導入が終われば、ターン末ゲートも npm script も動く'
+      }
+    ]
+  },
+  {
     category: 'ゲートの迂回',
     why: 'このガードレール自体を無効化する',
     rules: [
       { label: '権限確認を飛ばすエージェント CLI の起動', detect: isAgentBypassInvocation },
       {
         label: 'auto-programmer の起動',
-        why: '権限確認を飛ばした claude を起動するツールで、起動してよいのは人間だけである（scripts/auto-programmer/README.md「使う前に済ませておくこと」）',
+        why: '権限確認を飛ばした claude を起動するツールで、起動してよいのは人間だけである（scripts/auto-programmer/README.md「起動する」）',
         detect: isAutoProgrammerInvocation
       },
       {
@@ -241,19 +262,31 @@ const FORBIDDEN_COMMANDS = RULE_GROUPS.flatMap(({ category, why, rules }) =>
  * @param {string} command bashコマンド文字列
  * @param {{
  *   projectDir?: string,
+ *   tempDir?: string,
  *   readDefaultBranchName?: () => string | undefined,
- *   readBodyFile?: (path: string) => string | undefined
+ *   readBodyFile?: (path: string) => string | undefined,
+ *   isDependencyInstalling?: () => boolean
  * }} [options]
  *   `projectDir` はプロジェクトルートの絶対パス（削除先がプロジェクト外かの判定に使う。既定は実行時の作業ディレクトリ）。
+ *   `tempDir` は OS の一時ディレクトリの絶対パス（`os.tmpdir()` の値）。`/tmp`・`/private/tmp` に加え、
+ *   この配下の再帰削除も通す。省略したときは `/tmp`・`/private/tmp` だけを通す。
  *   `readDefaultBranchName` はデフォルトブランチ名を返す関数で、ブランチ削除のときだけ呼ぶ。
  *   省略したとき・undefined を返すときは、`main`・`master` だけを守る。
  *   `readBodyFile` は `--body-file` が指すファイルの中身を返す関数で、読めないときは undefined を返す。
- *   省略したときは、ファイルの中身による本文の空上書きを判定しない
+ *   省略したときは、ファイルの中身による本文の空上書きを判定しない。
+ *   `isDependencyInstalling` は作業ツリーが固定の worktree で依存を導入中なら true を返す関数で、
+ *   `npm ci`・`npm install`・`npm i` のときだけ呼ぶ。省略したときは、導入の重複を判定しない
  * @returns {string | null} 該当したルールの説明。該当しなければ null
  */
 export function detectForbiddenCommand(
   command,
-  { projectDir = process.cwd(), readDefaultBranchName, readBodyFile } = {}
+  {
+    projectDir = process.cwd(),
+    tempDir,
+    readDefaultBranchName,
+    readBodyFile,
+    isDependencyInstalling
+  } = {}
 ) {
   if (typeof command !== 'string' || command.trim() === '') return null
 
@@ -266,7 +299,12 @@ export function detectForbiddenCommand(
   const stages = splitStatements(commandText).flatMap(splitPipeStages)
 
   for (const stage of stages) {
-    const violation = detectInStage(stage, { projectDir, readDefaultBranchName })
+    const violation = detectInStage(stage, {
+      projectDir,
+      tempDir,
+      readDefaultBranchName,
+      isDependencyInstalling
+    })
     if (violation) return violation
   }
 
@@ -381,6 +419,36 @@ function isAgentBypassInvocation(tokens) {
   return findFlagValue(tokens, '--permission-mode') === 'bypassPermissions'
 }
 
+// 依存を導入する npm のサブコマンドと、npm が受け付けるその別名（`npm help ci`・`npm help install` の aliases）
+const NPM_INSTALL_SUBCOMMANDS = new Set([
+  'ci',
+  'clean-install',
+  'ic',
+  'install-clean',
+  'isntall-clean',
+  'install',
+  'i',
+  'add',
+  'in',
+  'ins',
+  'inst',
+  'insta',
+  'instal',
+  'isnt',
+  'isnta',
+  'isntal',
+  'isntall'
+])
+
+function isInstallDuringDependencyInstall(tokens, { isDependencyInstalling }) {
+  // `npm --silent ci` のようにフラグが挟まっても、最初の非フラグがサブコマンド
+  const subcommand = tokens.slice(1).find((token) => !token.startsWith('-'))
+  if (subcommand === undefined || !NPM_INSTALL_SUBCOMMANDS.has(stripQuotes(subcommand))) {
+    return false
+  }
+  return isDependencyInstalling?.() === true
+}
+
 // npm のスクリプト名と、それが実行する本体。どちらの経路で打っても同じ起動になる
 const AUTO_PROGRAMMER_SCRIPT = 'auto-programmer'
 const AUTO_PROGRAMMER_ENTRY = 'scripts/auto-programmer/index.mjs'
@@ -460,14 +528,41 @@ const WHOLE_DIRECTORY_TARGETS = ['.', './', '*', './*', '..']
 // Windows のドライブ始まり。`C:x`（ドライブ内の相対パス）も作業ディレクトリ基準ではないので絶対パス側に数える
 const DRIVE_PREFIX = /^[a-z]:/
 
+// 環境に依らず、再帰削除を配下に限って通す一時ディレクトリ。`/private/tmp` は mac の `/tmp` の実体
+const FIXED_TEMP_ROOTS = ['/tmp', '/private/tmp']
+// グロブの記号と `.` だけの名前（`*`・`.*`・`?`）は、根の中身を丸ごと指しうるので名前に数えない
+const NAME_CHARACTER = /[^*?[\].]/
+
+/** 再帰削除を配下に限って通す一時ディレクトリを、比べられる形にそろえて返す。 */
+function toComparableTempRoots(tempDir) {
+  const roots = typeof tempDir === 'string' ? [...FIXED_TEMP_ROOTS, tempDir] : FIXED_TEMP_ROOTS
+  // 末尾の `/` を落とすと空になる根（`/` そのもの）は捨てる。残すと、すべての絶対パスが配下になる
+  return roots.map((root) => toComparablePath(root).replace(/\/+$/, '')).filter(Boolean)
+}
+
+/**
+ * 削除先が、一時ディレクトリの根の配下にある名前付きの場所かを判定する。
+ * 根そのもの（`/tmp`・`/tmp/.`）と、根の中身を丸ごと指すグロブ（`/tmp/*`）は配下に数えない。
+ */
+function isUnderTempRoot(path, comparableTempRoots) {
+  return comparableTempRoots.some((root) => {
+    if (!path.startsWith(`${root}/`)) return false
+    const firstSegment = path
+      .slice(root.length + 1)
+      .split('/')
+      .find((segment) => segment !== '' && segment !== '.')
+    return firstSegment !== undefined && NAME_CHARACTER.test(firstSegment)
+  })
+}
+
 /**
  * 再帰削除のときだけ危険とみなす削除先かを判定する。
- * プロジェクト内の相対パスだけを安全側に残し、それ以外（ホーム配下・プロジェクト外・.git）は危険とみなす。
+ * プロジェクト内の相対パスと、一時ディレクトリの配下を安全側に残し、それ以外（ホーム配下・プロジェクト外・.git）は危険とみなす。
  *
  * @param {string} path 比較用に正規化済みの削除先
- * @param {string} comparableProjectDir 比較用に正規化済みのプロジェクトルート
+ * @param {{ comparableProjectDir: string, comparableTempRoots: string[] }} roots 比較用に正規化済みのプロジェクトルートと一時ディレクトリの根
  */
-function isDangerousRecursiveTarget(path, comparableProjectDir) {
+function isDangerousRecursiveTarget(path, { comparableProjectDir, comparableTempRoots }) {
   const segments = path.split('/')
   if (WHOLE_DIRECTORY_TARGETS.includes(path)) return true
   if (segments.includes('.git') || segments.includes('..')) return true
@@ -475,6 +570,7 @@ function isDangerousRecursiveTarget(path, comparableProjectDir) {
 
   const isWindows = process.platform === 'win32'
   if (!path.startsWith('/') && !(isWindows && DRIVE_PREFIX.test(path))) return false
+  if (isUnderTempRoot(path, comparableTempRoots)) return false
   return path === comparableProjectDir || !path.startsWith(`${comparableProjectDir}/`)
 }
 
@@ -482,7 +578,7 @@ function isDangerousRecursiveTarget(path, comparableProjectDir) {
  * 削除先が「消えても取り返しがつく場所」でないかを判定する。
  * ルートとホームそのものは再帰フラグの有無を問わず止める。
  */
-function isDangerousRemoveTarget(target, { recursive, projectDir }) {
+function isDangerousRemoveTarget(target, { recursive, projectDir, tempDir }) {
   const comparableTarget = toComparablePath(target)
   const path = comparableTarget.length > 1 ? comparableTarget.replace(/\/+$/, '') : comparableTarget
   const isDriveRoot = process.platform === 'win32' && /^[a-z]:(\/\*?)?$/.test(path)
@@ -491,17 +587,20 @@ function isDangerousRemoveTarget(target, { recursive, projectDir }) {
   if (HOME_ALIASES.includes(path)) return true
   if (!recursive) return false
 
-  return isDangerousRecursiveTarget(path, toComparablePath(projectDir).replace(/\/+$/, ''))
+  return isDangerousRecursiveTarget(path, {
+    comparableProjectDir: toComparablePath(projectDir).replace(/\/+$/, ''),
+    comparableTempRoots: toComparableTempRoots(tempDir)
+  })
 }
 
-function hasDangerousRemoveTarget(tokens, { projectDir }) {
+function hasDangerousRemoveTarget(tokens, { projectDir, tempDir }) {
   const flags = tokens.filter((token) => token.startsWith('-'))
   const recursive =
     flags.includes('--recursive') ||
     shortFlagLetters(flags).some((letter) => letter.toLowerCase() === 'r')
 
   return nonFlagArguments(tokens).some((target) =>
-    isDangerousRemoveTarget(target, { recursive, projectDir })
+    isDangerousRemoveTarget(target, { recursive, projectDir, tempDir })
   )
 }
 
@@ -546,9 +645,12 @@ function describeViolation(rule, detail) {
 }
 
 /** コマンド1段分を全ルールに掛け、最初に該当したルールの説明を返す。該当しなければ null。 */
-function detectInStage(stage, { projectDir, readDefaultBranchName }) {
+function detectInStage(
+  stage,
+  { projectDir, tempDir, readDefaultBranchName, isDependencyInstalling }
+) {
   const tokens = normalizeCommandStart(tokenize(stage))
-  const context = { stage, projectDir, readDefaultBranchName }
+  const context = { stage, projectDir, tempDir, readDefaultBranchName, isDependencyInstalling }
 
   for (const rule of FORBIDDEN_COMMANDS) {
     if (rule.detectWholeCommand) continue

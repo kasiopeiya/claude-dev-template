@@ -742,7 +742,7 @@ function readDashboardPort() {
   const port = config.dashboard?.port
   if (port === undefined) {
     throw new TechnicalError(
-      'config.mjs に dashboard.port がありません。scripts/auto-programmer/README.md の「設定値」を見て足してください'
+      'config.mjs に dashboard.port がありません。待ち受けるポートの番号を dashboard: { port: <番号> } の形で足してください'
     )
   }
   if (!Number.isInteger(port)) {

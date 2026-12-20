@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // 責務: 起票を取りやめた人間の指摘を、この端末のログに1行ずつ足すことと、照合に使う過去の人間の指摘
 //   （`human-correction` の Issue とログの行）を1件1行で出すことのみを担う。
-//   `/quick-issue`「人間の指摘を過去の指摘と照合する」が、照合するときに `past` を、取りやめるときに `add` を打つ。
+//   `/quick-issue`「人間の指摘を過去の指摘と照合する」と、起票の入口 `/broken-window-issue` が、
+//   照合するときに `past` を、取りやめるときに `add` を打つ。
 //
 // 設計意図（WHY）:
 // - 置き場は Claude Code の設定ディレクトリ（既定は ~/.claude）の下の `human-correction/<リポジトリ名>.log` にする。

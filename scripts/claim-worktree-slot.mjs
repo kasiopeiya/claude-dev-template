@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// 責務: 固定の worktree（使い回す追加の作業フォルダ）のうち、空いている一番小さい番号を取り、作業ブランチと依存を揃えて、
-//   パスを出す。番号は、1〜4番（まだ無い番号は取るときに作る）と、すでにある5番以降。空いている番号が無ければ、番号を作り足さず、
-//   専用の終了コードで止める。作業ブランチをほかの場所が使っていれば、止まる。
+// 責務: 固定の worktree（使い回す追加の作業フォルダ）のうち、空いている一番小さい番号を取り、作業ブランチを揃えて、
+//   すぐパスを出す。依存は入れない（install-worktree-dependencies.mjs が入れる）。番号は、1〜4番（まだ無い番号は
+//   取るときに作る）と、すでにある5番以降。空いている番号が無ければ、番号を作り足さず、専用の終了コードで止める。
+//   作業ブランチをほかの場所が使っていれば、止まる。
 //
 // 使い方:
 //   npm run -s claim-worktree-slot -- <ブランチ名>
-//   取れた worktree の絶対パスを、標準出力に1行で返す（経過と npm の出力は標準エラーに出す）。
+//   取れた worktree の絶対パスを、標準出力に1行で返す（経過は標準エラーに出す）。
 //   Claude Code の Bash から打つ（環境変数 CLAUDE_PID が要る）。gh も要る（引き方は githubDefaultBranch.mjs）。
 //   1〜4番のうちまだ無い番号は、origin/<デフォルトブランチ> の detached HEAD で作って取る。5番以降は作らない。
 //   終了コード 3（NO_FREE_SLOT_EXIT_CODE）で終わるのは、固定の worktree の外から打って、どの番号も取れなかったとき。
@@ -15,7 +16,8 @@
 //   固定の worktree でない場所（元のフォルダ・フォルダが消えて git の登録だけが残った場所など）。
 //   終了コード 1 で終わるのは、そのほかの取れなかったときと、そのほかの失敗のとき。
 //   - 取れなかったとき：固定の worktree の中から打って、その番号が使えない（番号ごとのブランチと空かない理由を標準エラーに出す）
-//   - そのほかの失敗：環境変数や引数の誤り・git や gh の失敗・取った後のブランチの切り替えや npm ci の失敗
+//   - そのほかの失敗：環境変数や引数の誤り・git や gh の失敗・取った後のブランチの切り替えの失敗・
+//     依存の導入中の番号で、別のブランチへ切り替えようとしたとき
 //   ブランチは origin/<デフォルトブランチ> の最新から作る。同名のローカルブランチがあれば、そのまま切り替える。
 //   origin にだけあれば、それを追跡するブランチを作る。デフォルトブランチの名前は指定できない。
 //   指定のブランチを持つ固定の worktree があれば、番号の大小によらず、その番号だけを確かめて取る。未コミットの変更が
@@ -25,7 +27,8 @@
 //   切り替える。指定のブランチを別の番号が持っていれば止める。
 //
 // 設計意図（WHY）:
-// - 空きの判定・ブランチの切り替え・依存の導入を手順の文章で守らせないよう、スクリプトにする
+// - 空きの判定・ブランチの切り替えを手順の文章で守らせないよう、スクリプトにする
+// - 依存は入れない。導入は install-worktree-dependencies.mjs が担う（分けた理由は同ファイルの冒頭）
 // - 番号のロックを先に排他で取ってから、空きを確かめる。判定してから取ると、その隙間に2つのセッションが同じ番号を取りうる
 // - 取れた番号のロックは外さない。持ち主を CLAUDE_PID（Claude Code のプロセス番号）にして、このスクリプトが終わった後も、
 //   セッションが生きている間は取られたままにする
@@ -79,12 +82,11 @@
 //   2811631）。元のフォルダが持っていれば切り替えが失敗し、持っていない間に固定の worktree が持つと、元のフォルダが戻れなくなる
 // - 同じ理由で、ブランチを持つ固定の worktree があれば、その番号だけを確かめる。小さい番号を取ると切り替えが失敗し、
 //   ロックが残るので、打ち直しても同じ番号で失敗し続ける
-// - ブランチと依存は、番号を取り切った後に揃える。ブランチや npm ci の失敗を番号の失敗として次へ進むと、同じ失敗を
+// - 依存の導入中は、別のブランチへ切り替えない。走っている npm ci が切り替え前のロックファイルで入れ、印は切り替えの後に
+//   書かれるので、切り替え後のロックファイルより新しい印が残り、古い依存のまま入れ直されなくなる。同じブランチなら切り替えないので止めない
+// - ブランチは、番号を取り切った後に揃える。ブランチの失敗を番号の失敗として次へ進むと、同じ失敗を
 //   番号の数だけ繰り返し、まだ無い番号を次々に作る。失敗してもロックは残り、打ち直すと条件を満たす限り同じ番号を使う
-// - npm ci は、`npm run` が渡す npm_execpath（npm 本体のパス）を node で起動する。Windows の `npm` は `.cmd` でシェルなしに
-//   起動できないので、`npm` の名前で起動すると scripts/auto-programmer/windowsShimFallback.mjs に頼ることになる
 
-import { spawnSync } from 'node:child_process'
 import { existsSync, realpathSync } from 'node:fs'
 import { basename, dirname, join, relative } from 'node:path'
 
@@ -97,15 +99,16 @@ import {
   resolveClaudeConfigDirectory
 } from './liveClaudeSessions.mjs'
 import { isCoveredByMergedPullRequest } from './mergedPullRequestCoverage.mjs'
-import { installOutdatedDependencies } from './npmDependencyInstall.mjs'
 import { releaseLockFile, tryAcquireNamedLockFile } from './pidLockFile.mjs'
 import { runCommand } from './runCommand.mjs'
 import {
   buildWorktreeSlot,
+  DEPENDENCY_INSTALL_STATE,
   findSlotContainingDirectory,
   FIXED_SLOT_COUNT,
   listWorktreeSlots,
   NO_FREE_SLOT_EXIT_CODE,
+  readDependencyInstallState,
   resolveRealPathIfPossible,
   resolveWorktreeSlotLockDirectory,
   WORK_BRANCH_HELD_EXIT_CODE
@@ -115,8 +118,6 @@ import {
 const INVALID_BRANCH_NAME_EXIT_CODE = 128
 // `git worktree list --porcelain` で、worktree のパスを書く行の頭
 const WORKTREE_PATH_LINE_PREFIX = 'worktree '
-// 成功した npm ci の印のファイル名。変えると、既存の固定の worktree が次の実行で依存をすべて入れ直す
-const INSTALL_STAMP_FILE_NAME = '.claim-worktree-slot-installed'
 
 /**
  * @typedef {object} ClaimContext どの番号を確かめるときにも使う値
@@ -152,22 +153,21 @@ const WORK_BRANCH_HELD_STOP_NOTE =
   '同じブランチは2か所で開けないので、別の番号を取っても元のフォルダへ移っても作業できません。止まります'
 
 /**
- * CLI として実行したときの本体。固定の worktree を取り、作業ブランチと依存を揃えて、パスを出力する。
+ * CLI として実行したときの本体。固定の worktree を取り、作業ブランチを揃えて、パスを出力する。
  *
  * @returns {void}
  * @throws {WorkBranchHeldError} 作業ブランチを、別のセッションが作業中の番号・確かめる途中で失敗した番号・固定の worktree でない場所が
  *   持っているとき（CLI は終了コード 2 で終わる）
  * @throws {NoFreeSlotError} 外から打ち、どの番号も取れないとき（CLI は終了コード 3 で終わる）
- * @throws {BusinessError} CLAUDE_PID か npm_execpath が無いとき・ブランチ名の指定が不正なとき・中に居る場合に、別の番号が
- *   ブランチを持つとき・確かめた番号がどれも使用中のとき
+ * @throws {BusinessError} CLAUDE_PID が無いとき・ブランチ名の指定が不正なとき・中に居る場合に、別の番号が
+ *   ブランチを持つとき・確かめた番号がどれも使用中のとき・取った番号で依存の導入中に、別のブランチへ切り替えようとしたとき
  * @throws {TechnicalError} git や gh が失敗したとき・自分の作業ディレクトリを確かめられないとき・中に居る場合に、
- *   番号が取れず、確かめるか作るのに失敗したとき・npm ci が失敗したとき
- * @throws {Error} セッションの置き場や会話ログのファイルを読めなかったとき
+ *   番号が取れず、確かめるか作るのに失敗したとき
+ * @throws {Error} セッションの置き場や会話ログのファイルを読めなかったとき・導入の状態を確かめられなかったとき
  */
 function runCli() {
   // 引数と環境変数の誤りは、番号のロックを取る前に止める
   const sessionProcessId = parseSessionProcessId(process.env.CLAUDE_PID)
-  const npmCliPath = parseNpmCliPath(process.env.npm_execpath)
   const branchName = parseBranchName(process.argv.slice(2))
   const originUrl = runGit(['remote', 'get-url', 'origin'])
   const defaultBranchName = readDefaultBranchName(originUrl)
@@ -189,8 +189,8 @@ function runCli() {
     ownOccupiedSlotPath: ownOccupiedSlot?.slotPath
   })
   noticeLines.forEach((noticeLine) => console.error(noticeLine))
+  rejectBranchSwitchDuringInstall({ slotPath, branchName })
   switchToWorkBranch({ slotPath, branchName, defaultBranchName })
-  installSlotDependencies({ slotPath, npmCliPath })
   console.log(slotPath)
 }
 
@@ -209,22 +209,6 @@ function parseSessionProcessId(rawSessionProcessId) {
     )
   }
   return sessionProcessId
-}
-
-/**
- * 環境変数 npm_execpath の値を、npm 本体のパスとして読む。
- *
- * @param {string | undefined} rawNpmCliPath 環境変数の値
- * @returns {string} npm 本体のパス
- * @throws {BusinessError} 値が無いとき
- */
-function parseNpmCliPath(rawNpmCliPath) {
-  if (!rawNpmCliPath) {
-    throw new BusinessError(
-      '環境変数 npm_execpath がありません。`npm run -s claim-worktree-slot -- <ブランチ名>` で打ってください'
-    )
-  }
-  return rawNpmCliPath
 }
 
 /**
@@ -622,6 +606,24 @@ function fetchOriginBranch(branchName) {
 }
 
 /**
+ * 依存の導入中の worktree で、別のブランチへ切り替えようとしていたら止める。
+ *
+ * @param {{ slotPath: string, branchName: string }} params
+ *   slotPath: 取った worktree / branchName: 作業ブランチ名
+ * @returns {void}
+ * @throws {BusinessError} 導入中で、作業ブランチに乗っていないとき
+ * @throws {TechnicalError} git が失敗したとき
+ * @throws {Error} 導入の状態を確かめられなかったとき
+ */
+function rejectBranchSwitchDuringInstall({ slotPath, branchName }) {
+  if (isSlotOnBranch(slotPath, branchName)) return
+  if (readDependencyInstallState(slotPath) !== DEPENDENCY_INSTALL_STATE.INSTALLING) return
+  throw new BusinessError(
+    `${slotPath} に依存を入れている途中です。導入コマンドの終了の通知を待ってから、打ち直してください`
+  )
+}
+
+/**
  * 取った worktree を作業ブランチに乗せる。同名のローカルブランチがあれば切り替える。origin にだけあれば、
  * それを追跡するブランチを作る。どちらにも無ければ、origin/<デフォルトブランチ> の最新から作る。
  *
@@ -649,48 +651,6 @@ function switchToWorkBranch({ slotPath, branchName, defaultBranchName }) {
     branchName,
     `refs/remotes/origin/${startBranchName}`
   ])
-}
-
-/**
- * 取った worktree の依存のうち、入っていないか古いものを入れる。
- *
- * @param {{ slotPath: string, npmCliPath: string }} params
- *   slotPath: 取った worktree / npmCliPath: npm 本体のパス
- * @returns {void}
- * @throws {TechnicalError} git ls-files か npm ci が失敗したとき・npm ci を起動できないとき
- */
-function installSlotDependencies({ slotPath, npmCliPath }) {
-  installOutdatedDependencies(slotPath, {
-    installStampFileName: INSTALL_STAMP_FILE_NAME,
-    runNpmCi: (packageDirectory) => runNpmCi({ packageDirectory, npmCliPath }),
-    onInstallStart: (relativePackageDirectory) =>
-      console.error(`依存を入れます: ${join(slotPath, relativePackageDirectory)}`),
-    onInstalled: (relativePackageDirectory, elapsedMs) =>
-      console.error(
-        `依存を入れました: ${relativePackageDirectory}（${Math.round(elapsedMs / 1000)}秒）`
-      )
-  })
-}
-
-/**
- * 1つのディレクトリで `npm ci` を実行し、その出力を標準エラーへ流す。
- *
- * @param {{ packageDirectory: string, npmCliPath: string }} params
- *   packageDirectory: ロックファイルを持つディレクトリ（絶対パス） / npmCliPath: npm 本体のパス
- * @returns {{ exitCode: number | null }} `npm ci` の終了コード。シグナルで終わったときは null
- * @throws {TechnicalError} `npm ci` を起動できないとき
- */
-function runNpmCi({ packageDirectory, npmCliPath }) {
-  // `npm run -s` の loglevel=silent は子の npm に引き継がれ、失敗の原因まで消えるので、上書きする。
-  // 出力は取り込まない。spawnSync は maxBuffer を超えると子を止め、長い npm ci の経過も見えなくなる
-  const { status, error } = spawnSync(
-    process.execPath,
-    [npmCliPath, 'ci', '--loglevel=notice'],
-    // 子の標準出力も標準エラー（2）へ向ける。このスクリプトの標準出力はパスの1行だけにする
-    { cwd: packageDirectory, stdio: ['ignore', 2, 2] }
-  )
-  if (error) throw new TechnicalError('npm ci を起動できません', { cause: error })
-  return { exitCode: status }
 }
 
 /**

@@ -20,6 +20,7 @@ hook:
       '.claude/agents/issue-auditor-agent/*.md',
       '.claude/skills/quick-issue/**/*.md',
       '.claude/skills/broken-window-issue/**/*.md',
+      '.claude/skills/file-broken-window-issue/**/*.md',
       '.claude/skills/link-root-issue/**/*.md',
       'docs/project-context/issue-destinations.md',
       '.claude/skills/to-issues/**/*.md',
@@ -43,15 +44,14 @@ hook:
       '.claude/skills/actions-review/**/*.md',
       '.claude/skills/requirements-review/**/*.md',
       '.claude/skills/elicit-requirements/SKILL.md',
-      'docs/policy/review-subagent-lens-policy.md',
-      'docs/guide/development-flow.md',
-      'docs/guide/new-development-guide.md'
+      '.claude/skills/seed-issues/**/*.md',
+      'docs/policy/review-subagent-lens-policy.md'
     ]
 ---
 
 # Issue ポリシー（起票時のラベル・階層・ルート）
 
-AIエージェントが、Issue を起票する・Issue の親を決める・ラベルや Issue の親子の規則を説明する文書を書くときに参照する。Issue のラベル・ボード Status・階層の立場は、このポリシーと [issue-lifecycle-policy](issue-lifecycle-policy.md) の2本だけが持ち、同じ規定を両方に書かない。起票で使う規定（付けるラベルと条件・階層・ルート）はこちらが、起票した後に使う規定（ラベルの移し先・`needs-human-check`・ボードの Status・`tracking-issue` を重ねる理由）は issue-lifecycle-policy が持つ。Skill・SubAgent・Policy は条件の文を書き写さず、条件の名前（例：「不可逆・外部に出る」）とこのポリシーの節名で参照する。
+AIエージェントが、Issue を起票する・Issue の親を決める・ラベルや Issue の親子の規則を説明する文書を書くときに参照する。Issue のラベル・ボード Status・階層の立場は、このポリシーと [issue-lifecycle-policy](issue-lifecycle-policy.md) の2本だけが持ち、同じ規定を両方に書かない。起票で使う規定（付けるラベルと条件・階層・ルート）はこちらが、起票した後に使う規定（ラベルの移し先・`needs-human-check`・ボードの Status・`tracking-issue` を重ねる理由・セッションのモデルの選び方）は issue-lifecycle-policy が持つ。Skill・SubAgent・Policy は条件の文を書き写さず、条件の名前（例：「不可逆・外部に出る」）とこのポリシーの節名で参照する。
 
 置き場が Skill やガイドに散ると、変えるたびにどこを直せば全体が変わるのか分からなくなり、直し漏れで判断が食い違う（#996）。一方、起票は Issue を作るたびに走り、そのたびにこのポリシーを全文で読む。起票で使わない規定まで読ませないために、使う時点で2本に分けた（#2211）。#996 が防いだのは Skill やガイドへの散らばりで、2本のポリシーに重ならず分けることはその理由を崩さない。階層の立場は #1055 の決定どおり、このポリシーに残す。
 
@@ -115,7 +115,7 @@ PR に付く `needs-human-review` などのラベルの意味は `pr-review-poli
 
 ## `opus` を付ける条件
 
-`opus` の無い Issue は既定のモデルで回す。印は1つで足りるので、`sonnet`・`haiku` のラベルは作らない。人間はこのラベルを見て、セッションのモデルを選ぶ（選び方は [development-flow](../guide/development-flow.md)「フェーズごとにどのモデルで回すか」）。
+`opus` の無い Issue は既定のモデルで回す。印は1つで足りるので、`sonnet`・`haiku` のラベルは作らない。人間はこのラベルを見て、セッションのモデルを選ぶ（選び方は issue-lifecycle-policy「フェーズごとにどのモデルで回すか」）。
 
 次のどれかに当たる Issue に付ける。
 
@@ -149,7 +149,7 @@ PR に付く `needs-human-review` などのラベルの意味は `pr-review-poli
 - **比較に実測が要り、その手段が今ない**：性能・コストのトレードオフ
 - **恒久的に保守が要る資産を新設する**：新規スクリプト・hook・CI ジョブ・外部依存の追加
 - **書くべき設計書がまだ無い**：内容の書き先のどれにも当たらない。書き先の一覧と、上から当てる手順は、`/quick-issue` の `destination-rules` が持つ
-- **着手前に仕様を詰める対話が要る**：`/grill-me` で詰めてから sub-issue に割る親Issue（新規開発ガイドの起点Issue）
+- **着手前に仕様を詰める対話が要る**：`/grill-me` で詰めてから sub-issue に割る親Issue（`/seed-issues` が作る起点Issue）
 - **割り方が決まらない**：見込み行数が MUST の線（[pr-review-policy](pr-review-policy.md)「見積もりで割る線」）以上で、割らない例外に当たらず、単体で検証できる片に割れない Issue。割らずに実装すると最終防衛ラインを超えやすく、割り方を人間が決める方が、大きい PR を読むより安い
 - **理由の書かれた過去の決定を覆すかを決める**：対応方針が、理由の書かれた過去の決定を本文で触れずに覆す Issue のうち、`/issue-check` が理由の前提は崩れたと示せず、決定を守る案にも差し替えなかったもの。決定が定めた値や結果を変えず、書き方だけを変える直しは、覆すに当たらない。AI が覆すと、理由を持って決めたことが誰にも向き合われないまま捨てられる。見分け方（手順）は、`/issue-check` の規約照合レンズの当て方（`.claude/skills/issue-check/references/lens-policy.md`）の「過去の決定との整合の当て方」が持つ
 - **外部依存の制約を受けて、計画や対応方針を見直すかを決める**：`/issue-check` が、本文にまだ示していない外部の製品・サービスの制約のうち、対応方針を確実に実行できなくするものを、一次資料で見つけた Issue。確実かどうかの見分け方（手順）は、`/issue-check` の「外部依存の前提の報告を判定に変える」が持つ
@@ -249,7 +249,7 @@ Issue は GitHub のネイティブ sub-issue で階層にする。sub-issue の
 次の優先順位で、最初に決まったものを使う。
 
 1. **分解元の Issue があるなら、それが親である。** スライス Issue（`/to-issues` 産）は起点 Issue の子にする。起点 Issue が無いまま `/to-issues` が2件以上を割ったときは、まとめ用の親 Issue を作ってスライス Issue の親にする（作り方は `/to-issues` が持つ）
-2. **起点 Issue は、種別でルートが決まる**（新規開発ガイド「起票する起点Issue」の種別表）
+2. **起点 Issue は、種別でルートが決まる**（`/seed-issues`「起点Issueの種別」の表）
 3. **分解元の無い Issue——まとめ用の親 Issue、起点 Issue が無い1件だけのスライス Issue、単発 Issue（`/quick-issue` 産）——は、起票先ファイルの条件でルートを決める**
 
 2と3で決まったルートへの紐付けは、`/link-root-issue` が行う。
