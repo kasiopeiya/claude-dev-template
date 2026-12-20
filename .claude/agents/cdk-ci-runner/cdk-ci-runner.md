@@ -81,9 +81,7 @@ cd infra && npm test
 
 ### Phase 6: cdk synth 実行
 
-```bash
-cd infra && npx cdk synth
-```
+[cdk-synth](../../rule-bodies/cdk-synth.md) を Read し、`<CDKディレクトリ>` を `infra` にしてそのコマンドを打つ。
 
 失敗時 → `{PHASE_NAME}`: `cdk synth`、エラーメッセージと修正方法（依存関係確認、import 文確認など）を案内して終了。
 
