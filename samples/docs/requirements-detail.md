@@ -563,58 +563,14 @@ flowchart TD
 <details>
 <summary>F-04（残高・履歴照会）— 受付の判定と照会の結果</summary>
 
-```mermaid
-flowchart TD
-    start(["残高照会要求を受信"]) --> who{"送り手は?"}
-    who -->|会員| self{"会員番号が本人確認の結果と同じ?"}
-    who -->|社内利用者| role{"役割が店舗スタッフか CS 部門?"}
-    self -->|違う| deny(["受付拒否"])
-    role -->|ほかの役割| deny
-    self -->|同じ| found{"会員番号の会員がいる?"}
-    role -->|店舗スタッフか CS 部門| found
-    found -->|いない| none(["該当なし"])
-    found -->|いる| ok(["残高・ポイント履歴・失効予定ポイントを返す"])
-
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class who,self,role,found decision
-    class ok,none result
-    class deny error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝受け付けた結果 ／ 🟥 桃＝受け付けない結果。
+![照会者ごとに受付を確かめ、合流して会員番号を探す図](requirements-img/activity-f04-inquiry.drawio.svg)
 
 </details>
 
 <details>
-<summary>F-05（手動ポイント調整）— 承認の判定と付与／減算の結果</summary>
+<summary>F-05（手動ポイント調整）— 申請と承認の判定と、反映・不受理の結果</summary>
 
-```mermaid
-flowchart TD
-    start(["手動調整申請を受信"]) --> applicant{"申請者の役割が店舗スタッフか運用担当?"}
-    applicant -->|ほかの役割| refuse(["申請を受け付けない"])
-    applicant -->|店舗スタッフか運用担当| approval{"手動調整承認を受けた?"}
-    approval -->|受けていない| hold(["調整に反映せず、申請は承認前のまま"])
-    approval -->|受けた| target{"承認が指す申請は受け付け済みで、まだ承認を受けていない?"}
-    target -->|違う| ignore(["承認を受け付けない"])
-    target -->|そのとおり| same{"承認者が運用担当で、申請者と別の人?"}
-    same -->|違う| hold
-    same -->|そのとおり| sign{"調整ポイントの符号は?"}
-    sign -->|プラス| plus(["手動調整付与のロットとポイント履歴・監査証跡ができ、結果は反映"])
-    sign -->|マイナス| neg{"減算後の残高がマイナスになる?"}
-    neg -->|なる| reject(["結果は不受理、監査証跡は不受理で残る"])
-    neg -->|ならない| minus(["期限の近いロットから減算され、調整減算のポイント履歴・監査証跡ができ、結果は反映"])
-
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class applicant,approval,target,same,sign,neg decision
-    class plus,minus result
-    class refuse,hold,ignore,reject error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝調整に反映した結果 ／ 🟥 桃＝調整に反映しない結果。
+![申請を承認待ちに残し、承認の判定を通ると反映か不受理に分かれる図](requirements-img/activity-f05-adjust.drawio.svg)
 
 </details>
 
