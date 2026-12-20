@@ -540,6 +540,8 @@ options: [
 
 「はい」選択時: Phase 3に戻り、実装を修正
 
+ステップ 5-3・5-4 の修正の上限は、ステップ 4-4 の「エラーハンドリング」と同じ。
+
 ### Phase 6: 結果報告と Next Actions
 
 #### ステップ 6-1: レポートの出力
@@ -553,4 +555,4 @@ options: [
 ## 参照
 
 - [references/report-format.md](references/report-format.md) — 完了レポートの出力フォーマット
-- [references/error-handling-and-constraints.md](references/error-handling-and-constraints.md) — エラーハンドリング一覧・制約事項・循環参照の回避
+- [references/error-handling-and-constraints.md](references/error-handling-and-constraints.md) — 制約事項・循環参照の回避・スナップショット更新のタイミング

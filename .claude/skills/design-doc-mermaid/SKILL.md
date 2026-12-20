@@ -1,11 +1,13 @@
 ---
 name: design-doc-mermaid
-description: Create Mermaid diagrams from text or source code, choosing the diagram type by the shape of the information. Use for "create a diagram", "generate mermaid", "code to diagram", 「図を描く」「図にする」「アーキテクチャ図」。
+description: Draw a diagram in Mermaid once documentation-policy has chosen Mermaid over draw.io for it, picking the type by the shape of the information. Use for "generate mermaid", 「Mermaid で描く」。
 ---
 
 # Mermaid Architect - Hierarchical Diagram and Documentation Skill
 
 Mermaid diagram and documentation system with specialized guides and code-to-diagram capabilities.
+
+This skill draws diagrams that `docs/policy/documentation-policy.md` (「Mermaid か draw.io かは、読む人と図種で決める」) assigns to Mermaid. It does not decide between Mermaid and draw.io.
 
 ## Decision Tree
 
@@ -85,19 +87,21 @@ These four cover the most common shapes in depth. They are **not** the full set 
 
 | Script | Use For | Load When |
 | --- | --- | --- |
-| `extract_mermaid.py` | Extract diagrams from Markdown, validate syntax, replace with images | "extract diagrams", "validate mermaid", "find all diagrams" |
+| `extract_mermaid.py` | Extract diagrams from Markdown, validate syntax | "extract diagrams", "validate mermaid", "find all diagrams" |
 | `mermaid_to_image.py` | Convert .mmd to PNG/SVG, batch conversion, custom themes | "convert to image", "render diagram", "create PNG" |
 | `resilient_diagram.py` | Full workflow: save .mmd, generate image, validate, error recovery | "generate diagram", "create diagram with validation", "resilient diagram" |
 
 ## Resilient Workflow
 
-Use this workflow for every diagram: it ensures validation, error recovery, and consistent file organization.
+Use this workflow for every diagram.
 
 **Full Guide:** `references/guides/resilient-workflow.md`
 
 ### Key Principle
 
 Add a diagram to markdown only after it passes validation, so broken diagrams never reach the documentation.
+
+**Write the diagram in the document body as a ` ```mermaid ` block — never as an image file referenced from the document.** GitHub renders the block directly. The `.mmd` and `.png` files below exist only to check the rendering: put them outside the repository (`<スクラッチパッド>` = the session's scratch folder) and never commit them.
 
 **When you edit an existing Markdown file, validation covers every diagram in that file — not just the one you touched.** An edit can break a block you were not looking at, so the unit of validation must match the unit of change (the file). Examples that are broken on purpose belong in a `text` fence, never a `mermaid` one — otherwise they fail this check and render as errors on GitHub.
 
@@ -111,12 +115,11 @@ python scripts/resilient_diagram.py \
     --diagram-num 1 \
     --title "process_flow" \
     --format png \
+    --output-dir <スクラッチパッド> \
     --json
 ```
 
-**Output:** Both `.mmd` and `.png` files in `./diagrams/` directory.
-
-**Example:** `./diagrams/api_design_01_sequence_auth_flow.png`
+**Output:** Both `.mmd` and `.png` files in `<スクラッチパッド>` (always pass `--output-dir`; the default `./diagrams` is inside the repository).
 
 ### Error Recovery Priority
 
@@ -131,12 +134,12 @@ If the script is unavailable:
 
 1. **Identify diagram type** from first line (flowchart, sequence, etc.)
 2. **Load reference guide** from `references/guides/diagrams/`
-3. **Save to** `./diagrams/<markdown_file>_<num>_<type>_<title>.mmd`
+3. **Save to** `<スクラッチパッド>/<markdown_file>_<num>_<type>_<title>.mmd`
 4. **Validate:** `mmdc -i file.mmd -o file.png -b white`（mmdc が無ければ `npx -y @mermaid-js/mermaid-cli` に置き換える）。既存 Markdown を編集した場合は `python scripts/extract_mermaid.py <編集したファイル> --validate` でファイル内の全図をまとめて検証する（失敗があれば非ゼロ終了で報告される）
 5. **On error:** Search `references/guides/troubleshooting.md` for matching error
 6. **If not found:** Use search tools in priority order above
 7. **Check the rendering:** 生成した PNG を Read ツールで開いて目視する（構文が通っても読めない崩れは目で見ないと分からない）
-8. **Add reference:** `![Description](./diagrams/filename.png)`
+8. **Add to the document:** 同じコードを文書の本文に ` ```mermaid ` ブロックで書く
 
 ## Unicode Semantic Symbols
 

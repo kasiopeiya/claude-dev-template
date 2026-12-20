@@ -36,6 +36,7 @@
     "md-to-html": "node scripts/md-to-html.mjs",
     "capture-html-screenshots": "node scripts/capture-html-screenshots.mjs",
     "export-drawio-page": "node scripts/export-drawio-page.mjs",
+    "export-drawio-svg": "node scripts/export-drawio-svg.mjs",
     "embed-drawio-stencils": "node scripts/embed-drawio-stencils.mjs",
     "list-uncovered-branches": "node scripts/list-uncovered-branches.mjs",
     "rank-harness-docs": "node scripts/rank-harness-docs.mjs",

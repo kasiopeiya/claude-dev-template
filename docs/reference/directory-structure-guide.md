@@ -20,7 +20,7 @@
 | レイヤー型（package by layer） | 技術レイヤー（`controllers/` `services/` `models/` …） | ごく小規模・短命・FW 規定にそのまま乗る | 1機能の変更が全フォルダに散る／ドメインを語らない／成長で破綻 |
 | 機能・ドメイン型（package by feature） | ドメイン／機能（`billing/` `user/` …、各内に層を持つ） | 機能が増える・将来分割したい・チーム並行開発 | 横断の共有物の置き場に規律が要る |
 | 混成（bounded context ＋ 内部レイヤー） | 上位は境界づけられたコンテキスト、内側に層 | モジュラモノリス・中〜大規模 | 境界を引く設計の前提が要る |
-| ポート&アダプタ型 | `domain/ application/ adapters(in/out)/` | 差し替え可能性を構造で強制したい | 小規模には過剰になりうる（必要になるまで作らない） |
+| ポート&アダプタ型 | `domain/ application/ adapters(in/out)/` | コードの内部構造に Ports & Adapters を採る（architecture-selection-guide の既定） | 上位を役割で切るのでドメインを語らない（機能・ドメイン型の各フォルダの内側に置けば補える） |
 
 ## 選定基準——「先を見越す」とは何を見るか
 
@@ -34,4 +34,4 @@
 
 ## 関連
 
-- [architecture-selection-guide](architecture-selection-guide.md)：アーキテクチャスタイル選定（構成はスタイルに従う面がある）
+- [architecture-selection-guide](architecture-selection-guide.md)：配置のトポロジーとコードの内部構造の選定（構成は選んだ構造に従う面がある）

@@ -128,51 +128,7 @@ EC と POS が付ける識別子をそのまま借りる（本システムは採
 
 本システムが受け取る情報と出す情報を、送り手・受け手・属性まで並べる。扱う情報を属性まで決め、値の決まりやルールの抜けを見つけるためにある。
 
-```mermaid
-flowchart LR
-    subgraph IN["システムへの入力"]
-      i1["IO-01 購入確定イベント<br/>送り手：EC/POS"]
-      i2["IO-02 ポイント利用要求<br/>送り手：POS/EC"]
-      i6["IO-06 手動調整申請<br/>送り手：店舗スタッフ/運用担当"]
-      i7["IO-07 残高照会要求<br/>送り手：会員/店舗スタッフ/CS 部門"]
-      i15["IO-15 失効予告メールの配信結果<br/>送り手：メール配信サービス"]
-      i16["IO-16 手動調整承認<br/>送り手：運用担当"]
-      i17["IO-17 失効処理の結果確認<br/>送り手：運用担当"]
-      i21["IO-21 会員の本人確認の結果<br/>送り手：EC"]
-      i22["IO-22 運用担当・店舗スタッフ・CS 部門の認証結果<br/>送り手：社内 IdP"]
-    end
-    sys["📦 会員ポイント<br/>管理システム"]
-    subgraph OUT["システムからの出力"]
-      o3["IO-03 付与/利用結果<br/>受け手：POS/EC"]
-      o4["IO-04 残高・履歴<br/>受け手：会員/店舗スタッフ/CS 部門"]
-      o5["IO-05 失効予告の配信依頼<br/>受け手：メール配信サービス"]
-      o14["IO-14 手動調整の監査証跡<br/>受け手：運用担当"]
-      o18["IO-18 失効処理の実行結果<br/>受け手：運用担当"]
-      o19["IO-19 承認待ちの手動調整申請<br/>受け手：運用担当"]
-      o20["IO-20 手動調整の結果<br/>受け手：店舗スタッフ/運用担当"]
-    end
-    i1 --> sys
-    i2 --> sys
-    i6 --> sys
-    i7 --> sys
-    i15 --> sys
-    i16 --> sys
-    i17 --> sys
-    i21 --> sys
-    i22 --> sys
-    sys --> o3
-    sys --> o4
-    sys --> o5
-    sys --> o14
-    sys --> o18
-    sys --> o19
-    sys --> o20
-
-    classDef internal fill:#90EE90,stroke:#333,stroke-width:3px,color:darkgreen
-    classDef io fill:#FFF3B0,stroke:#333,stroke-width:1px,color:#333
-    class sys internal
-    class i1,i2,i6,i7,i15,i16,i17,i21,i22,o3,o4,o5,o14,o18,o19,o20 io
-```
+![入出力情報の流れ：業務ごとに、入力（左）と出力（右）をやり取りの順に並べた図](requirements-img/io-flow.drawio.svg)
 
 | ID | 情報名 | 入出力区分 | 送り手 | 受け手 | 利用業務 |
 | --- | --- | --- | --- | --- | --- |
@@ -547,213 +503,44 @@ flowchart LR
 
 機能ごとに、受け取る情報・従うルール・出す情報を1枚で示す。機能・情報・ルールの繋がりを、ID を目で追わずに掴むためにある。
 
-```mermaid
-flowchart LR
-    subgraph IN["入力"]
-        io1["IO-01 購入確定イベント"]
-        io2["IO-02 ポイント利用要求"]
-        io7["IO-07 残高照会要求"]
-        io6["IO-06 手動調整申請"]
-        io16["IO-16 手動調整承認"]
-        io17["IO-17 失効処理の結果確認"]
-        io15["IO-15 失効予告メールの配信結果"]
-        io21["IO-21 会員の本人確認の結果"]
-        io22["IO-22 運用担当・店舗スタッフ・CS 部門の認証結果"]
-    end
-
-    subgraph FUNC["機能（適用ルール）"]
-        f1["F-01 ポイント付与<br/>BR-01 BR-02 BR-03 BR-07 BR-09 BR-10 BR-12"]
-        f2["F-02 ポイント利用<br/>BR-04 BR-05 BR-10 BR-15"]
-        f4["F-04 残高・履歴照会<br/>BR-10 BR-14"]
-        f5["F-05 手動ポイント調整<br/>BR-06 BR-09 BR-10 BR-11 BR-12 BR-16 BR-18"]
-        f3["F-03 失効処理<br/>BR-03 BR-10 BR-12 BR-17"]
-        f6["F-06 失効予告通知<br/>BR-08 BR-13 BR-14"]
-    end
-
-    subgraph OUT["出力"]
-        io3["IO-03 付与/利用結果"]
-        io4["IO-04 残高・履歴"]
-        io5["IO-05 失効予告の配信依頼"]
-        io14["IO-14 手動調整の監査証跡"]
-        io18["IO-18 失効処理の実行結果"]
-        io19["IO-19 承認待ちの手動調整申請"]
-        io20["IO-20 手動調整の結果"]
-    end
-
-    io1 --> f1 --> io3
-    io2 --> f2 --> io3
-    io7 --> f4 --> io4
-    io6 --> f5 --> io20
-    f5 --> io19
-    io16 --> f5
-    io17 --> f3
-    f5 --> io14
-    f3 --> io18
-    f6 --> io5
-    io15 --> f6
-    io21 --> f1
-    io21 --> f2
-    io21 --> f4
-    io22 --> f3
-    io22 --> f4
-    io22 --> f5
-
-    classDef io fill:#FFF3B0,stroke:#333,stroke-width:1px,color:#333
-    classDef func fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-    class io1,io2,io6,io7,io15,io16,io17,io21,io22,io3,io4,io5,io14,io18,io19,io20 io
-    class f1,f2,f3,f4,f5,f6 func
-```
-
-**凡例：** 🟩 緑＝機能（下段にビジネスルール（BR）の ID を併記） ／ 🟨 黄＝入出力情報。矢印は情報の流れを表す。
+![機能×入出力×ルール図](requirements-img/function-io-rule.drawio.svg)
 
 ### 機能ごとのアクティビティ図
 
 <details>
 <summary>F-01（ポイント付与）— 受付の判定と付与の結果</summary>
 
-```mermaid
-flowchart TD
-    start(["購入確定イベントを受信"]) --> valid{"会員番号の形式が正しい?"}
-    valid -->|正しくない| reject(["付与せず拒否"])
-    valid -->|正しい| auth{"EC からのイベントで、会員番号が本人確認の結果と違う?"}
-    auth -->|違う| reject
-    auth -->|同じ、または POS からのイベント| dup{"同じ購入確定IDを受信済み?"}
-    dup -->|受信済み| ack(["付与せず受領済み"])
-    dup -->|初回| zero{"付与ポイントが1以上?"}
-    zero -->|0| none(["ロットを発行せず付与ポイント0"])
-    zero -->|1以上| granted(["ロットとポイント履歴ができ、付与結果と残高を返す"])
-
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class valid,auth,dup,zero decision
-    class ack,none,granted result
-    class reject error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝受け付けた結果 ／ 🟥 桃＝受け付けない結果。
+![受付の判定を、優先する順に上から並べた図](requirements-img/activity-f01-grant.drawio.svg)
 
 </details>
 
 <details>
 <summary>F-02（ポイント利用）— 受付の判定と引き当ての結果</summary>
 
-```mermaid
-flowchart TD
-    start(["利用要求を受信"]) --> auth{"EC からの要求で、会員番号が本人確認の結果と違う?"}
-    auth -->|違う| deny(["引き当てせず拒否"])
-    auth -->|同じ、または POS からの要求| dup{"同じ利用要求IDを受信済み?"}
-    dup -->|受信済み| ack(["引き当てせず受領済み"])
-    dup -->|初回| enough{"残高が利用希望ポイント数以上?"}
-    enough -->|不足| reject(["引き当てせず拒否"])
-    enough -->|足りる| used(["期限の近いロットから引き当てられ、ポイント履歴ができ、利用結果と残高を返す"])
-
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class auth,dup,enough decision
-    class ack,used result
-    class deny,reject error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝受け付けた結果 ／ 🟥 桃＝受け付けない結果。
+![受付の判定を、優先する順に上から並べた図](requirements-img/activity-f02-use.drawio.svg)
 
 </details>
 
 <details>
 <summary>F-03（失効処理）— 失効の実行と結果確認の受付</summary>
 
-```mermaid
-flowchart TD
-    start(["日次起動"]) --> fail{"失効できなかったロットがある?"}
-    fail -->|ない| done(["対象ロットを失効し、ポイント履歴ができ、実行結果を返す"])
-    fail -->|ある| part(["ほかのロットを失効し、失効できなかった数を実行結果に残す"])
+![失効の実行で、ロットが失効した／できなかったに分かれ、どの場合も実行結果が運用担当に届く図](requirements-img/activity-f03-expire.drawio.svg)
 
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class fail decision
-    class done result
-    class part error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝すべて失効した結果 ／ 🟥 桃＝一部を失効できなかった結果。
-
-```mermaid
-flowchart TD
-    start(["結果確認を受信"]) --> role{"送り手の役割が運用担当?"}
-    role -->|運用担当| target{"確認した実行日の実行結果があり、まだ結果確認を受けていない?"}
-    role -->|ほかの役割| norec(["記録しない"])
-    target -->|そのとおり| rec(["確認者・確認日時・確認した実行日を記録する"])
-    target -->|違う| norec
-
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class role,target decision
-    class rec result
-    class norec error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝受け付けた結果 ／ 🟥 桃＝受け付けない結果。
+![結果確認の3つの判定を縦に並べ、どれか1つでも外れたら記録しない結果へ抜ける図](requirements-img/activity-f03-check.drawio.svg)
 
 </details>
 
 <details>
 <summary>F-04（残高・履歴照会）— 受付の判定と照会の結果</summary>
 
-```mermaid
-flowchart TD
-    start(["残高照会要求を受信"]) --> who{"送り手は?"}
-    who -->|会員| self{"会員番号が本人確認の結果と同じ?"}
-    who -->|社内利用者| role{"役割が店舗スタッフか CS 部門?"}
-    self -->|違う| deny(["受付拒否"])
-    role -->|ほかの役割| deny
-    self -->|同じ| found{"会員番号の会員がいる?"}
-    role -->|店舗スタッフか CS 部門| found
-    found -->|いない| none(["該当なし"])
-    found -->|いる| ok(["残高・ポイント履歴・失効予定ポイントを返す"])
-
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class who,self,role,found decision
-    class ok,none result
-    class deny error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝受け付けた結果 ／ 🟥 桃＝受け付けない結果。
+![照会者ごとに受付を確かめ、合流して会員番号を探す図](requirements-img/activity-f04-inquiry.drawio.svg)
 
 </details>
 
 <details>
-<summary>F-05（手動ポイント調整）— 承認の判定と付与／減算の結果</summary>
+<summary>F-05（手動ポイント調整）— 申請と承認の判定と、反映・不受理の結果</summary>
 
-```mermaid
-flowchart TD
-    start(["手動調整申請を受信"]) --> applicant{"申請者の役割が店舗スタッフか運用担当?"}
-    applicant -->|ほかの役割| refuse(["申請を受け付けない"])
-    applicant -->|店舗スタッフか運用担当| approval{"手動調整承認を受けた?"}
-    approval -->|受けていない| hold(["調整に反映せず、申請は承認前のまま"])
-    approval -->|受けた| target{"承認が指す申請は受け付け済みで、まだ承認を受けていない?"}
-    target -->|違う| ignore(["承認を受け付けない"])
-    target -->|そのとおり| same{"承認者が運用担当で、申請者と別の人?"}
-    same -->|違う| hold
-    same -->|そのとおり| sign{"調整ポイントの符号は?"}
-    sign -->|プラス| plus(["手動調整付与のロットとポイント履歴・監査証跡ができ、結果は反映"])
-    sign -->|マイナス| neg{"減算後の残高がマイナスになる?"}
-    neg -->|なる| reject(["結果は不受理、監査証跡は不受理で残る"])
-    neg -->|ならない| minus(["期限の近いロットから減算され、調整減算のポイント履歴・監査証跡ができ、結果は反映"])
-
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class applicant,approval,target,same,sign,neg decision
-    class plus,minus result
-    class refuse,hold,ignore,reject error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝調整に反映した結果 ／ 🟥 桃＝調整に反映しない結果。
+![申請を承認待ちに残し、承認の判定を通ると反映か不受理に分かれる図](requirements-img/activity-f05-adjust.drawio.svg)
 
 </details>
 
