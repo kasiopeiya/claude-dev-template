@@ -510,52 +510,14 @@ EC と POS が付ける識別子をそのまま借りる（本システムは採
 <details>
 <summary>F-01（ポイント付与）— 受付の判定と付与の結果</summary>
 
-```mermaid
-flowchart TD
-    start(["購入確定イベントを受信"]) --> valid{"会員番号の形式が正しい?"}
-    valid -->|正しくない| reject(["付与せず拒否"])
-    valid -->|正しい| auth{"EC からのイベントで、会員番号が本人確認の結果と違う?"}
-    auth -->|違う| reject
-    auth -->|同じ、または POS からのイベント| dup{"同じ購入確定IDを受信済み?"}
-    dup -->|受信済み| ack(["付与せず受領済み"])
-    dup -->|初回| zero{"付与ポイントが1以上?"}
-    zero -->|0| none(["ロットを発行せず付与ポイント0"])
-    zero -->|1以上| granted(["ロットとポイント履歴ができ、付与結果と残高を返す"])
-
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class valid,auth,dup,zero decision
-    class ack,none,granted result
-    class reject error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝受け付けた結果 ／ 🟥 桃＝受け付けない結果。
+![受付の判定を、優先する順に上から並べた図](requirements-img/activity-f01-grant.drawio.svg)
 
 </details>
 
 <details>
 <summary>F-02（ポイント利用）— 受付の判定と引き当ての結果</summary>
 
-```mermaid
-flowchart TD
-    start(["利用要求を受信"]) --> auth{"EC からの要求で、会員番号が本人確認の結果と違う?"}
-    auth -->|違う| deny(["引き当てせず拒否"])
-    auth -->|同じ、または POS からの要求| dup{"同じ利用要求IDを受信済み?"}
-    dup -->|受信済み| ack(["引き当てせず受領済み"])
-    dup -->|初回| enough{"残高が利用希望ポイント数以上?"}
-    enough -->|不足| reject(["引き当てせず拒否"])
-    enough -->|足りる| used(["期限の近いロットから引き当てられ、ポイント履歴ができ、利用結果と残高を返す"])
-
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class auth,dup,enough decision
-    class ack,used result
-    class deny,reject error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝受け付けた結果 ／ 🟥 桃＝受け付けない結果。
+![受付の判定を、優先する順に上から並べた図](requirements-img/activity-f02-use.drawio.svg)
 
 </details>
 
