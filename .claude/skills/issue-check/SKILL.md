@@ -66,7 +66,7 @@ gh issue view <番号> --json labels,createdAt --jq '(any(.labels[]; .name == "b
 観点「外部依存の前提」は、`issue-auditor-agent` のレンズではなく `premise-checker-agent` が担当します。**`issue:checked` が無い Issue（初回の検査）のうち、本文に新しい技術要素があるものにだけ**、その Issue のレンズと同じメッセージで Task 起動します。それ以外の Issue では起動せず、この観点は非該当とします（コメントも残しません）。
 
 - **`issue:checked` の有無**：Phase 1 で取った時点のラベルで決めます。Phase 3 で貼るラベルは、この実行の判定に使いません。`#` 付きで指定した Issue は一覧に載るとは限らないので、`gh issue view <番号> --json labels` で引きます
-- **新しい技術要素**：Issue 本文に名前が出た外部の製品・サービス・ツールのうち、`docs/adr/`・`docs/design/`・各 `package.json`・`README.md`・`.claude/` 配下（追跡されたファイル）のどこにも同じ名前が出てこないもの。npm などのライブラリと社内システムの名前は取り出さない。すでに使っている製品の機能・変数・コマンド・設定項目の名前（例：`github.ref_name`）も取り出さない
+- **新しい技術要素**：Issue 本文に名前が出た外部の製品・サービス・ツールのうち、下の手順2の照合で新しいと決まったもの。npm などのライブラリと社内システムの名前は取り出さない。すでに使っている製品の機能・変数・コマンド・設定項目の名前（例：`github.ref_name`）も取り出さない
 
 名前の取り出しと照合は、`premise-checker-agent` を起動する前に、**この Skill 本体が行います。** 取り出しは AI が行い、新しいかどうかは次の照合だけで決めます。文脈から「重要そうか」を判断しません。
 
@@ -76,10 +76,19 @@ gh issue view <番号> --json labels,createdAt --jq '(any(.labels[]; .name == "b
    gh issue view <番号> --json body --jq .body > <スクラッチパッド>/premise-<番号>.md
    ```
 
-2. 名前ごとに、大文字小文字を区別しない文字列検索で照合する。どこにもヒットしなければ新しい
+2. 名前ごとに、次の3つの形を大文字小文字を区別しない文字列検索で照合する。どれか1つでもヒットすれば新しくなく、どれもヒットしなければ新しい。同じ製品でも、提供元の付け方や末尾の語で書き方が変わるからである
+
+   | 形 | 作り方 | 例 |
+   | --- | --- | --- |
+   | ① | 名前そのまま | `Amazon DynamoDB` |
+   | ② | 先頭の提供元（`Amazon `・`AWS `）を除く | `Amazon DynamoDB` → `DynamoDB` |
+   | ③ | 末尾の `CLI`・`SDK`・`コンソール` を除く | `AWS CLI` → `AWS` |
+   - 除く語が無い形は作らない。除いた結果が空か、`CLI`・`SDK`・`コンソール` だけになる形も作らない（`AWS CLI` の②は `CLI` になるので作らない）
+   - ①は部分一致、②③は単語単位（`-w`）で照合する。②③は短く、別の単語の中（`AWS` なら `raws`）でもヒットして、新しい名前を見逃すからである
 
    ```bash
-   git grep -liF -- "<名前>" -- docs/adr docs/design 'package.json' '*/package.json' README.md .claude
+   git grep -liF -- "<①の名前>" -- docs/adr docs/design 'package.json' '*/package.json' README.md .claude
+   git grep -liwF -- "<②または③の名前>" -- docs/adr docs/design 'package.json' '*/package.json' README.md .claude
    ```
 
 3. 新しい名前が1つでもあれば、1. のファイルの絶対パスだけを `premise-checker-agent` に渡す。Issue の経緯や「ここを見てほしい」という注文は渡さない
