@@ -157,7 +157,7 @@ hook:
 
 顧客レビューの扱い：
 
-- 顧客の指摘で要件定義書の値を直し、技術案メモがあるなら、次の `/requirements-review` の前に `/feasibility-check` で照合する
+- 顧客の指摘で要件定義書の値を直し、技術案メモがあるなら、次の `/requirements-review` の前に `/premise-check`（`--values` に要件定義書）で制約を調べてから、`/feasibility-check` で照合する。手順は Rule `requirements-tech-candidates.md` が定める
 - 直したら引数無しの `/requirements-review` を打ち直し、凍結可なら再び顧客レビューに回す
 - 顧客レビューの最中に新しく出た未決の Issue は、真の凍結までに閉じる
 - 2つのファイルは同時に真の凍結を迎え、凍結判定も両方をまとめて判定する。片方だけを凍結しない
