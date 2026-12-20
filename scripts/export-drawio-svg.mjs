@@ -12,12 +12,16 @@
 // - CLI の出力は、一時ディレクトリに書かせてから出力先へ写す。CLI を呼ぶ部品は書き出す前に出力先を消すので、
 //   入力と出力に同じ `.drawio.svg` を渡すと、入力が消えて元の図を失う。
 //   また CLI は出力の拡張子から形式を決め、`.drawio` を形式として知らないので、取り出しは一時ディレクトリの `.xml` に書かせる。
+// - 書き出した SVG の `<image>` が `data:` 以外を参照していたら、出力先へ写さずに止める。draw.io の同梱画像（style の
+//   `image=img/lib/...`）は `file:///Applications/draw.io.app/...` のような書き出した PC の中のパスになり、GitHub では
+//   壊れた画像になる。PNG の確認では手元の draw.io が描くので見えない（Issue #2672）。外部 URL も GitHub の画像表示で
+//   読まれない見込みなので、`data:` 以外はすべて止める。`<a>` の `href` と `<use>` の同じファイル内の参照は画像ではないので見ない。
 //
 // 使い方:
 //   npm run --silent export-drawio-svg -- <.drawio か .drawio.svg のパス> <出力先の .drawio.svg のパス>  # 書き出す
 //   npm run --silent export-drawio-svg -- <.drawio.svg のパス> <取り出し先の .drawio のパス>             # XML を取り出す
 
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
@@ -28,6 +32,10 @@ import { BusinessError } from './lib/errors.mjs'
 const NPM_SCRIPT_NAME = 'export-drawio-svg'
 const DRAWIO_EXTENSION = '.drawio'
 const DRAWIO_SVG_EXTENSION = '.drawio.svg'
+// `<image ...>` の開始タグと、その中の `href`・`xlink:href` 属性。引用符の中の `>` ではタグを閉じない。
+// 埋め込んだ XML（`content` 属性）の中の `&lt;image` は当たらない
+const IMAGE_TAG_PATTERN = /<image\b(?:[^>"']|"[^"]*"|'[^']*')*>/g
+const IMAGE_HREF_ATTRIBUTE_PATTERN = /(?:^|\s)(?:xlink:)?href\s*=\s*(?:"([^"]*)"|'([^']*)')/g
 const USAGE_MESSAGE =
   '入力と出力のパスの2つを渡してください（書き出す例: npm run --silent export-drawio-svg -- /tmp/draft.drawio docs/design/img/overview.drawio.svg。取り出す例: npm run --silent export-drawio-svg -- docs/design/img/overview.drawio.svg /tmp/draft.drawio）'
 
@@ -44,7 +52,7 @@ try {
  *
  * @param {string[]} commandLineArguments `node scripts/export-drawio-svg.mjs` の後ろに渡された引数
  * @returns {string} 終わったときに表示する文（何をして、どこに書いたか）
- * @throws {BusinessError} 引数が不正なとき・入力が無いとき・デスクトップ版が無いとき
+ * @throws {BusinessError} 引数が不正なとき・入力が無いとき・デスクトップ版が無いとき・書き出した SVG の画像が他の PC で読めないとき
  * @throws {TechnicalError} CLI が終了コード 0 で終わったのに出力が無いとき
  */
 function exportOrExtractDrawio(commandLineArguments) {
@@ -107,6 +115,7 @@ function parseArguments(commandLineArguments) {
  *
  * @param {{ drawioExecutablePath: string, inputPath: string, drawioSvgPath: string }} params
  *   inputPath は `.drawio` か `.drawio.svg`、drawioSvgPath は書き出す先
+ * @throws {BusinessError} 書き出した SVG の `<image>` が `data:` 以外を参照しているとき（出力先には触らない）
  * @throws {TechnicalError} CLI が終了コード 0 で終わったのに出力が無いとき
  */
 function exportDrawioSvg({ drawioExecutablePath, inputPath, drawioSvgPath }) {
@@ -115,8 +124,32 @@ function exportDrawioSvg({ drawioExecutablePath, inputPath, drawioSvgPath }) {
     inputPath,
     outputPath: drawioSvgPath,
     cliOutputFormat: 'svg',
-    exportOptions: ['--embed-diagram', '--uncompressed', '--theme', 'light']
+    exportOptions: ['--embed-diagram', '--uncompressed', '--theme', 'light'],
+    verifyTemporaryOutput: assertImagesAreEmbedded
   })
+}
+
+/**
+ * 書き出した SVG の `<image>` が、どれも `data:` の画像を参照しているかを確かめる。
+ *
+ * @param {string} svgPath 書き出した SVG のパス
+ * @throws {BusinessError} `data:` で始まらない参照があるとき。最初の1つの値と直し方を示す
+ */
+function assertImagesAreEmbedded(svgPath) {
+  const svgText = readFileSync(svgPath, 'utf8')
+  const imageReferences = [...svgText.matchAll(IMAGE_TAG_PATTERN)].flatMap(([imageTag]) =>
+    [...imageTag.matchAll(IMAGE_HREF_ATTRIBUTE_PATTERN)].map(
+      (hrefMatch) => hrefMatch[1] ?? hrefMatch[2]
+    )
+  )
+  const unembeddedImageReference = imageReferences.find(
+    (imageReference) => !imageReference.trimStart().toLowerCase().startsWith('data:')
+  )
+  if (unembeddedImageReference !== undefined) {
+    throw new BusinessError(
+      `画像の参照（${unembeddedImageReference}）は、書き出した PC の外で読めません。画像を data URI にして、style の \`image=data:image/svg+xml,<base64>;\` に書いてください（同梱画像は draw.io.app の \`app.asar\` の中にあります）`
+    )
+  }
 }
 
 /**
@@ -137,9 +170,11 @@ function extractDrawioXml({ drawioExecutablePath, drawioSvgPath, extractedDrawio
 }
 
 /**
- * CLI に一時ディレクトリへ書かせ、できたファイルを出力先へ写す。失敗したときは出力先に触らない。
+ * CLI に一時ディレクトリへ書かせ、できたファイルを確かめてから出力先へ写す。失敗したときは出力先に触らない。
  *
- * @param {{ drawioExecutablePath: string, inputPath: string, outputPath: string, cliOutputFormat: 'svg' | 'xml', exportOptions: string[] }} params
+ * @param {{ drawioExecutablePath: string, inputPath: string, outputPath: string, cliOutputFormat: 'svg' | 'xml', exportOptions: string[], verifyTemporaryOutput?: (temporaryOutputPath: string) => void }} params
+ *   verifyTemporaryOutput は、写す前に一時ファイルを確かめ、使えなければ例外を投げる関数
+ * @throws {BusinessError} verifyTemporaryOutput が投げたとき
  * @throws {TechnicalError} CLI が終了コード 0 で終わったのに出力が無いとき
  */
 function runDrawioExportThroughTemporaryFile({
@@ -147,7 +182,8 @@ function runDrawioExportThroughTemporaryFile({
   inputPath,
   outputPath,
   cliOutputFormat,
-  exportOptions
+  exportOptions,
+  verifyTemporaryOutput = () => {}
 }) {
   const temporaryDirectoryPath = mkdtempSync(path.join(os.tmpdir(), `${NPM_SCRIPT_NAME}-`))
   try {
@@ -158,6 +194,7 @@ function runDrawioExportThroughTemporaryFile({
       outputPath: temporaryOutputPath,
       exportOptions
     })
+    verifyTemporaryOutput(temporaryOutputPath)
     mkdirSync(path.dirname(outputPath), { recursive: true })
     copyFileSync(temporaryOutputPath, outputPath)
   } finally {
