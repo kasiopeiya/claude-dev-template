@@ -76,9 +76,18 @@ BaseStack はそれぞれの環境で共通のリソースとステートフル�
 
 ### 環境差分の実装設計
 
-![環境ごとの parameter が StackBuilder に渡り、StackBuilder が Stack に設定を渡す流れ](img/iac-env-diff.drawio.svg)
+![dev・stg・prd の Builder がそれぞれの parameter を受け取り、共通の BaseStack・AppStack クラスから環境ごとのスタックを作る。prd の Builder だけ addAlarms() を呼ぶ](img/iac-env-wiring.drawio.svg)
+
+<details>
+<summary>設計意図</summary>
+
+- Builder を環境ごとに分けるのは、dev だけで使うスタックのように作るものが環境で変わっても、その環境の Builder だけを直せば済むため。
+
+</details>
 
 値の差分は `parameter.ts` に、振る舞いの差分は Builder が呼ぶ Stack の public メソッドに置く。判断軸そのものは cdk-design-policy が持つ。
+
+![dev・stg・prd を列にした表。環境ごとの parameter と、prd だけ addAlarms() でアラームを作ることが環境で違い、BaseStack・AppStack のコードは3環境で同じ](img/iac-env-diff.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
