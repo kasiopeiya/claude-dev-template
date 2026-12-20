@@ -503,64 +503,7 @@ EC と POS が付ける識別子をそのまま借りる（本システムは採
 
 機能ごとに、受け取る情報・従うルール・出す情報を1枚で示す。機能・情報・ルールの繋がりを、ID を目で追わずに掴むためにある。
 
-```mermaid
-flowchart LR
-    subgraph IN["入力"]
-        io1["IO-01 購入確定イベント"]
-        io2["IO-02 ポイント利用要求"]
-        io7["IO-07 残高照会要求"]
-        io6["IO-06 手動調整申請"]
-        io16["IO-16 手動調整承認"]
-        io17["IO-17 失効処理の結果確認"]
-        io15["IO-15 失効予告メールの配信結果"]
-        io21["IO-21 会員の本人確認の結果"]
-        io22["IO-22 運用担当・店舗スタッフ・CS 部門の認証結果"]
-    end
-
-    subgraph FUNC["機能（適用ルール）"]
-        f1["F-01 ポイント付与<br/>BR-01 BR-02 BR-03 BR-07 BR-09 BR-10 BR-12"]
-        f2["F-02 ポイント利用<br/>BR-04 BR-05 BR-10 BR-15"]
-        f4["F-04 残高・履歴照会<br/>BR-10 BR-14"]
-        f5["F-05 手動ポイント調整<br/>BR-06 BR-09 BR-10 BR-11 BR-12 BR-16 BR-18"]
-        f3["F-03 失効処理<br/>BR-03 BR-10 BR-12 BR-17"]
-        f6["F-06 失効予告通知<br/>BR-08 BR-13 BR-14"]
-    end
-
-    subgraph OUT["出力"]
-        io3["IO-03 付与/利用結果"]
-        io4["IO-04 残高・履歴"]
-        io5["IO-05 失効予告の配信依頼"]
-        io14["IO-14 手動調整の監査証跡"]
-        io18["IO-18 失効処理の実行結果"]
-        io19["IO-19 承認待ちの手動調整申請"]
-        io20["IO-20 手動調整の結果"]
-    end
-
-    io1 --> f1 --> io3
-    io2 --> f2 --> io3
-    io7 --> f4 --> io4
-    io6 --> f5 --> io20
-    f5 --> io19
-    io16 --> f5
-    io17 --> f3
-    f5 --> io14
-    f3 --> io18
-    f6 --> io5
-    io15 --> f6
-    io21 --> f1
-    io21 --> f2
-    io21 --> f4
-    io22 --> f3
-    io22 --> f4
-    io22 --> f5
-
-    classDef io fill:#FFF3B0,stroke:#333,stroke-width:1px,color:#333
-    classDef func fill:#90EE90,stroke:#333,stroke-width:2px,color:darkgreen
-    class io1,io2,io6,io7,io15,io16,io17,io21,io22,io3,io4,io5,io14,io18,io19,io20 io
-    class f1,f2,f3,f4,f5,f6 func
-```
-
-**凡例：** 🟩 緑＝機能（下段にビジネスルール（BR）の ID を併記） ／ 🟨 黄＝入出力情報。矢印は情報の流れを表す。
+![機能×入出力×ルール図](requirements-img/function-io-rule.drawio.svg)
 
 ### 機能ごとのアクティビティ図
 
