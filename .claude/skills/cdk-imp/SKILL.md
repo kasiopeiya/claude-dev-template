@@ -455,11 +455,7 @@ options: [
 
 #### ステップ 5-1: cdk synth の実行
 
-Bash ツールでCloudFormationテンプレート合成:
-
-```bash
-cd <CDKディレクトリ> && npx cdk synth
-```
+[cdk-synth](../../rule-bodies/cdk-synth.md) を Read し、そのコマンドを Bash ツールで打って CloudFormation テンプレートを合成する。
 
 **成功判定**: 終了コード 0
 
