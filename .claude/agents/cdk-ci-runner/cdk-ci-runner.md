@@ -50,11 +50,13 @@ npm run format:check
 
 ### Phase 3: ESLint チェック（CDK）
 
+ルートで実行する（ルートの `eslint .` が `infra/` も対象にする）。
+
 ```bash
-cd infra && npm run lint
+npm run lint
 ```
 
-失敗時 → `{PHASE_NAME}`: `ESLint (CDK)`、エラー箇所（ファイル名:行番号、ルール名）と `npm run lint:fix` を案内して終了。
+失敗時 → `{PHASE_NAME}`: `ESLint (CDK)`、エラー箇所（ファイル名:行番号、ルール名）と、ルートで `npm run lint:fix` を打つよう案内して終了。
 
 ### Phase 4: TypeScript ビルド（CDK）
 
