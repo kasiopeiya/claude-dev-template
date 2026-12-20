@@ -161,15 +161,51 @@ jobs:
       # （ポリシーは複数プロジェクトで共通に使うので、ファイル名を書かない）。
       # 静的解析の設定は、触った行がすべてコメントか空行なら対象外。AI でなく機械で見分ける（AI が見誤るとルールを消す変更も素通りするため）。
       # コメント扱いは、//・/*・*・*/ で始まる行（.prettierignore では # で始まる行）と空行だけ。設定とコメントが同じ行にあれば対象にする。
+      # .github/ の YAML は、変更前（merge-base）と変更後（head）の版から yq でコメントを全部消して書き直し、2つが一致すれば対象外。
+      # 行頭の # で見分けないのは、run: | や prompt: | の文字列の中の「# 見出し」まで消して、指示の書き換えを見逃すため。
+      # 書き直した YAML は文字列の中身をそのまま残すので、文字列の中の行は # で始まっても空行でも中身に数える（コメントにしない）。
+      # アンカー・エイリアス・マージキーは展開しない。展開すると、同じ設定をマージキーで書き換えた版も一致と判定し、
+      # GitHub Actions がマージキーを読めなければ壊れた workflow が素通りするため。
+      # 対象外にするのは、中身だけを変えたファイル（status が modified）だけ。改名・追加・削除、YAML 以外、scripts/ci/、
+      # 取得や解析に失敗したときは、これまでどおり対象にする。
       - name: Label cicd changes for human review
         if: steps.pr.outputs.number != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR: ${{ steps.pr.outputs.number }}
+          REPO: ${{ github.repository }}
         run: |
           names=$(gh pr diff "$PR" --name-only)
           lint_re='^(eslint\.config\.mjs|tsconfig\.json|\.prettierrc\.js|\.prettierignore|knip\.jsonc)$|^(eslint-rules|scripts/prettier)/'
-          if grep -qE '^(\.github/|scripts/ci/)' <<< "$names"; then
+          cicd_re='^(\.github/|scripts/ci/)'
+
+          # .github/・scripts/ci/ に触れたファイルが、すべて .github/ の YAML のコメント・空行・インデントだけの変更なら 0。
+          # それ以外は、判定できないときも 1。
+          only_yaml_comments_changed() {
+            local files base_ref head base status path prev old new seen=0
+            files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" \
+              --jq '.[] | [.status, .filename, (.previous_filename // "")] | @tsv') || return 1
+            base_ref=$(gh pr view "$PR" --json baseRefName --jq .baseRefName) || return 1
+            head=$(gh pr view "$PR" --json headRefOid --jq .headRefOid) || return 1
+            # gh pr diff と同じ基点（merge-base）の版と比べる。
+            base=$(gh api "repos/$REPO/compare/$base_ref...$head" --jq .merge_base_commit.sha) || return 1
+            [ -n "$base" ] && [ -n "$head" ] || return 1
+            while IFS=$'\t' read -r status path prev; do
+              grep -qE "$cicd_re" <<< "$path"$'\n'"$prev" || continue
+              seen=$((seen + 1))
+              [ "$status" = modified ] || return 1
+              # パスを API の URL に埋めるので、使える文字を許可リストで縛る。
+              [[ "$path" =~ ^\.github/[A-Za-z0-9._/-]+\.ya?ml$ ]] || return 1
+              old=$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/$path?ref=$base" |
+                yq '... comments = ""' -) || return 1
+              new=$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/$path?ref=$head" |
+                yq '... comments = ""' -) || return 1
+              [ "$old" = "$new" ] || return 1
+            done <<< "$files"
+            [ "$seen" -gt 0 ]
+          }
+
+          if grep -qE "$cicd_re" <<< "$names" && ! only_yaml_comments_changed; then
             echo "cicd path touched"
           elif grep -qE "$lint_re" <<< "$names"; then
             # 差分を取れなければ（大きすぎる PR など）、人間レビューへ寄せる側に倒す。
@@ -212,7 +248,7 @@ jobs:
             fi
             echo "static analysis config changed"
           else
-            echo "no cicd path touched; skipping"
+            echo "no cicd path touched, or only comments in .github/ YAML changed; skipping"
             exit 0
           fi
           # ラベルが未作成のリポジトリでも動くよう、無ければ作る（既存なら何もしない）。
