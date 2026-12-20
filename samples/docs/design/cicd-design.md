@@ -112,9 +112,9 @@ PR がゲートを通るまでに何を検査しているかの一覧。個々�
 | 常時実行 | `ci-rules` | Rule 文字数 | 常に（Rule だけを直す PR でも上限を破りうる） | `.claude/rules/*.md` の文字数が上限内か |
 | 常時実行 | `ci-descriptions` | description 文字数 | 常に（Skill・agent だけを直す PR でも上限を破りうる） | Skill・agent の description の合計と1件の文字数が上限内か |
 | 常時実行 | `ci-workflows` | workflow 検査 | 常に（workflow だけを直す PR でも決まりを破りうる） | Action の SHA 固定・最上位の `permissions`・`run:` への式の直接埋め込み |
-| 全体 | `ci-common` | コーディング規約（ESLint） | `docs/` と直下 `*.md` **以外**に変更あり | 規約違反・import の秩序・バグを生みやすい書き方 |
-| 全体 | `ci-common` | 未使用検出（knip） | `docs/` と直下 `*.md` **以外**に変更あり | 使われていない export・ファイル・依存パッケージ |
-| 全体 | `ci-common` | 依存の脆弱性 | `docs/` と直下 `*.md` **以外**に変更あり | npm 依存を全階層舐め、high 以上の脆弱性で落とす |
+| 常時実行 | `ci-audit` | 依存の脆弱性 | 常に | npm 依存を全階層舐め、high 以上の脆弱性で落とす |
+| 全体 | `ci-common` | コーディング規約（ESLint） | 文書・図・画像**以外**に変更あり | 規約違反・import の秩序・バグを生みやすい書き方 |
+| 全体 | `ci-common` | 未使用検出（knip） | 文書・図・画像**以外**に変更あり | 使われていない export・ファイル・依存パッケージ |
 | アプリ | `ci-app` | 型検査（tsc） | `app/` に変更あり | アプリの型エラー |
 | アプリ | `ci-app` | 単体テスト（vitest） | `app/` に変更あり | アプリの単体テストと、アーキテクチャ規約テスト（レイヤ依存・循環依存・凝集度） |
 | CDK | `ci-cdk` | スナップショット（vitest） | `infra/` に変更あり | 合成した CloudFormation テンプレート全体の意図しない差分 |

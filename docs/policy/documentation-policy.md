@@ -285,7 +285,7 @@ DRYは1文書内だけでなく**文書間でも守る**。AIは他文書の存�
 4. 図種が `flowchart`（`graph`）・`architecture-beta`・`block-beta`・C4（`C4Context`）のどれか → draw.io。ほかの図種 → Mermaid
 
 > [!IMPORTANT]
-> **（AI・必須）** draw.io に決まったら、描く前に [drawio-diagram.md](../../.claude/rule-bodies/drawio-diagram.md) を読んで従う。Mermaid に決まったら `/design-doc-mermaid` で描く。
+> **（AI・必須）** draw.io に決まったら、描く前に [drawio-diagram.md](../../.claude/rules/drawio-diagram.md) を読んで従う。Mermaid に決まったら `/design-doc-mermaid` で描く。
 
 ## 文章の書き方
 

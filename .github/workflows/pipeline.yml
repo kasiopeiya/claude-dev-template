@@ -6,7 +6,7 @@ name: pipeline
 run-name: pipeline (${{ github.ref_name }})
 
 # git-commit Skill「ブランチ命名規則」の7プレフィックスのみを対象にし、ブランチ命名規約を仕組みで強制する。
-# 代償として、これ以外のブランチは checks が1つも走らず無言でマージ不可になる（cicd-design「既知の制約」）。
+# 代償として、これ以外のブランチは checks が1つも走らず無言でマージ不可になる。
 # workflow レベルの paths フィルタは使わない。ワークフローごとスキップされると required check が
 # pending のまま残り、PR が永久にマージできなくなるため（job レベルの skip とは挙動が違う）。
 on:
@@ -89,10 +89,13 @@ jobs:
           echo "changed files:"
           echo "$changed"
 
+          # docs と見なすものを許可リストで列挙する。知らない種類のファイル（knip.jsonc・tsconfig.json
+          # などの設定を含む）は「docs ではない」に倒れ、検査が飛ぶのは列挙したものだけになる。
+          # 逆に「コードの拡張子を除く」で書くと、設定ファイルを入れ忘れたとき ESLint と knip が静かに飛ぶ（cicd-design）。
           if [ -z "$changed" ]; then
             # 判定材料が無いときは検査を省かない側へ倒す
             docs_only=false
-          elif grep -qvE '^(docs/|[^/]*\.md$)' <<< "$changed"; then
+          elif grep -qvE '^docs/|\.(md|svg|png|jpg|jpeg|gif|drawio)$' <<< "$changed"; then
             docs_only=false
           else
             docs_only=true
@@ -128,6 +131,7 @@ jobs:
 
   # policy hook（.claude/hooks/policy-loader.mjs）の回帰検査。docs/policy の frontmatter だけを
   # 直す PR でも、hook を壊す変更なら検査が要る。
+  # テストが外部依存を使わないため npm ci も要らない。
   ci-hooks:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -139,10 +143,7 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: package-lock.json
 
-      - run: npm ci
       - run: npm run test:hooks
 
   # Markdown の相対リンク切れ検査。検査スクリプトが外部依存を使わないため npm ci も要らない。
@@ -258,8 +259,24 @@ jobs:
       # 未使用のexport・未使用のファイル・未使用の依存パッケージなどを検出
       - run: npm run knip
 
-      # 3階層の npm 依存を舐めて high 以上で落とす。どこを検査するか・どこで落とすか・
-      # 上流に修正版が無く手元で直せないものをどう扱うかは scripts/ci/audit-dependencies.mjs にある。
+  # 3階層の npm 依存を舐めて high 以上で落とす。どこを検査するか・どこで落とすか・
+  # 上流に修正版が無く手元で直せないものをどう扱うかは scripts/ci/audit-dependencies.mjs にある。
+  # docs_only でも条件付きにしない。結果は差分ではなく、時間とともに増える脆弱性情報で変わり、
+  # npm 依存を定期検査する経路もほかに無い（dependabot.yml の対象は github-actions だけ）。
+  # 条件付きにすると cicd-gate が skipped を通すため、赤くならずに抜ける（cicd-design）。
+  # npm audit は lock ファイルだけで動くため npm ci は要らない。
+  ci-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+
       - run: npm run check:audit
 
   # app 固有の検査。ルールが app/backend に閉じているため条件実行できる（ci-common との違い）。
@@ -317,7 +334,7 @@ jobs:
   # deploy はマージ後（deploy-dev.yml）が担う。ここは read-only なので dev を奪わず、
   # 直列化の待ちも作らない（concurrency を付けないのはこのため）。
   # cicd-gate には繋がない——実環境への疎通をマージ可否に持ち込むと AWS 側の一時障害で
-  # マージが止まる。diff は判断材料であって合否ではない（cicd-design「重要なポイント」）。
+  # マージが止まる。diff は判断材料であって合否ではない（cicd-design「マージ可否は `cicd-gate` 1つだけで決める」）。
   # app 変更でも走らせるのは、アプリを CDK が deploy する構成では app の変更も差分に出るため。
   cdk-diff:
     needs: detect-changes
@@ -384,6 +401,7 @@ jobs:
         ci-descriptions,
         ci-workflows,
         ci-common,
+        ci-audit,
         ci-app,
         ci-cdk
       ]
