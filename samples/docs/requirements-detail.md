@@ -524,39 +524,9 @@ EC と POS が付ける識別子をそのまま借りる（本システムは採
 <details>
 <summary>F-03（失効処理）— 失効の実行と結果確認の受付</summary>
 
-```mermaid
-flowchart TD
-    start(["日次起動"]) --> fail{"失効できなかったロットがある?"}
-    fail -->|ない| done(["対象ロットを失効し、ポイント履歴ができ、実行結果を返す"])
-    fail -->|ある| part(["ほかのロットを失効し、失効できなかった数を実行結果に残す"])
+![失効の実行で、ロットが失効した／できなかったに分かれ、どの場合も実行結果が運用担当に届く図](requirements-img/activity-f03-expire.drawio.svg)
 
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class fail decision
-    class done result
-    class part error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝すべて失効した結果 ／ 🟥 桃＝一部を失効できなかった結果。
-
-```mermaid
-flowchart TD
-    start(["結果確認を受信"]) --> role{"送り手の役割が運用担当?"}
-    role -->|運用担当| target{"確認した実行日の実行結果があり、まだ結果確認を受けていない?"}
-    role -->|ほかの役割| norec(["記録しない"])
-    target -->|そのとおり| rec(["確認者・確認日時・確認した実行日を記録する"])
-    target -->|違う| norec
-
-    classDef decision fill:#FFD700,stroke:#333,stroke-width:2px,color:black
-    classDef result fill:#87CEEB,stroke:#333,stroke-width:2px,color:darkblue
-    classDef error fill:#FFB6C1,stroke:#DC143C,stroke-width:2px,color:black
-    class role,target decision
-    class rec result
-    class norec error
-```
-
-**凡例：** 🟨 金＝結果が分かれる判定 ／ 🟦 青＝受け付けた結果 ／ 🟥 桃＝受け付けない結果。
+![結果確認の3つの判定を縦に並べ、どれか1つでも外れたら記録しない結果へ抜ける図](requirements-img/activity-f03-check.drawio.svg)
 
 </details>
 
