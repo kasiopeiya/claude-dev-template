@@ -114,15 +114,15 @@ Write the Mermaid diagram code following the patterns in the loaded reference gu
 
 ### Step 3: Save Files
 
-Save the .mmd source file and generate the image file before adding the diagram to markdown.
+Save the .mmd source file and generate the image file before adding the diagram to markdown. These files exist only to check the rendering.
 
-**Output Directory:** `./diagrams/` (relative to markdown file location)
+**Output Directory:** `<スクラッチパッド>` — the session's scratch folder, outside the repository.
 
 **Generated Files:**
 
 ```
-./diagrams/<base_filename>.mmd    # Mermaid source code
-./diagrams/<base_filename>.png    # Rendered image (or .svg)
+<スクラッチパッド>/<base_filename>.mmd    # Mermaid source code
+<スクラッチパッド>/<base_filename>.png    # Rendered image for the check (or .svg)
 ```
 
 ### Step 4: Validate with mmdc
@@ -177,19 +177,7 @@ Step 4 で作った PNG を **Read ツールで開いて目視する**。
 
 ### Step 5: Add to Markdown
 
-**Only after successful validation**, add the image reference to the markdown file:
-
-```markdown
-![Diagram Description](./diagrams/filename.png)
-```
-
-Optionally include a link to the source:
-
-```markdown
-![Diagram Description](./diagrams/filename.png)
-
-[View Mermaid source](./diagrams/filename.mmd)
-```
+**Only after successful validation**, write the same code into the markdown file as a ` ```mermaid ` block. GitHub renders it directly, so do not reference the PNG as an image.
 
 ### Step 6: Validate the Whole File
 
@@ -241,8 +229,8 @@ It extracts every mermaid block in the file, renders each one, and exits non-zer
 **Output files:**
 
 ```
-./diagrams/api_design_doc_01_sequence_user_authenticatio.mmd
-./diagrams/api_design_doc_01_sequence_user_authenticatio.png
+<スクラッチパッド>/api_design_doc_01_sequence_user_authenticatio.mmd
+<スクラッチパッド>/api_design_doc_01_sequence_user_authenticatio.png
 ```
 
 ---
@@ -260,7 +248,8 @@ python scripts/resilient_diagram.py \
     --markdown-file design_doc \
     --diagram-num 1 \
     --title "overview" \
-    --format png
+    --format png \
+    --output-dir <スクラッチパッド>
 
 # With JSON output (recommended for programmatic use)
 python scripts/resilient_diagram.py \
@@ -268,8 +257,11 @@ python scripts/resilient_diagram.py \
     --markdown-file api \
     --diagram-num 2 \
     --title "auth_flow" \
+    --output-dir <スクラッチパッド> \
     --json
 ```
+
+Always pass `--output-dir` outside the repository: the default `./diagrams` is inside it.
 
 ### CLI Options
 
@@ -292,8 +284,8 @@ When using `--json`, the script returns structured data:
 ```json
 {
   "success": true,
-  "mmd_path": "./diagrams/api_01_sequence_auth_flow.mmd",
-  "image_path": "./diagrams/api_01_sequence_auth_flow.png",
+  "mmd_path": "<スクラッチパッド>/api_01_sequence_auth_flow.mmd",
+  "image_path": "<スクラッチパッド>/api_01_sequence_auth_flow.png",
   "diagram_type": "sequence",
   "error_message": null,
   "troubleshooting_matches": [],
@@ -307,7 +299,7 @@ When using `--json`, the script returns structured data:
 ```json
 {
   "success": false,
-  "mmd_path": "./diagrams/api_01_flowchart_process.mmd",
+  "mmd_path": "<スクラッチパッド>/api_01_flowchart_process.mmd",
   "image_path": null,
   "diagram_type": "flowchart",
   "error_message": "Parse error on line 2: reserved word 'end'",
@@ -501,7 +493,7 @@ Architecture: architecture-diagrams.md
 ### Step 3: Create Output Directory
 
 ```bash
-mkdir -p ./diagrams/
+mkdir -p <スクラッチパッド>
 ```
 
 ### Step 4: Save .mmd File
@@ -513,7 +505,7 @@ Create the file with naming convention:
 FILENAME="<markdown>_<num>_<type>_<title>.mmd"
 
 # Save content
-cat > "./diagrams/${FILENAME}" << 'EOF'
+cat > "<スクラッチパッド>/${FILENAME}" << 'EOF'
 flowchart TD
     A[Start] --> B[Process]
     B --> C[End]
@@ -523,7 +515,7 @@ EOF
 ### Step 5: Validate and Render
 
 ```bash
-mmdc -i "./diagrams/${FILENAME}" -o "./diagrams/${FILENAME%.mmd}.png" -b white
+mmdc -i "<スクラッチパッド>/${FILENAME}" -o "<スクラッチパッド>/${FILENAME%.mmd}.png" -b white
 ```
 
 Check exit code:
@@ -550,11 +542,7 @@ If no match found:
 
 ### Step 7: Add to Markdown
 
-Only after validation succeeds:
-
-```markdown
-![Description](./diagrams/filename.png)
-```
+Only after validation succeeds, write the same code into the document as a ` ```mermaid ` block.
 
 ---
 
@@ -581,15 +569,19 @@ Only after validation succeeds:
        A-->>U: JWT token
    ```
 4. **Save files:**
-   - `./diagrams/auth_doc_01_sequence_user_login.mmd`
-   - `./diagrams/auth_doc_01_sequence_user_login.png`
+   - `<スクラッチパッド>/auth_doc_01_sequence_user_login.mmd`
+   - `<スクラッチパッド>/auth_doc_01_sequence_user_login.png`
 5. **Validate:** `mmdc -i ... -o ...` → Success
 6. **Add to markdown:**
-   ```markdown
+   ````markdown
    ## Login Flow
 
-   ![User Login Sequence](./diagrams/auth_doc_01_sequence_user_login.png)
+   ```mermaid
+   sequenceDiagram
+       participant U as User
+       ...
    ```
+   ````
 
 ### Example 2: Handling Validation Error
 
@@ -635,21 +627,21 @@ flowchart TD
 
 ### Workflow Summary
 
-```
+````
 1. IDENTIFY → Detect diagram type, load reference guide
 2. GENERATE → Write Mermaid code using guide patterns
-3. SAVE     → Create ./diagrams/<name>.mmd
+3. SAVE     → Create <スクラッチパッド>/<name>.mmd
 4. VALIDATE → Run mmdc, check exit code
 5. RECOVER  → If failed: troubleshooting.md → search tools
 6. LOOK     → View the rendered image; check for overlapping labels
-7. ADD      → Only after validation: ![](./diagrams/name.png)
-```
+7. ADD      → Only after validation: write a ```mermaid block in the document
+````
 
 ### File Naming
 
 ```
-./diagrams/<markdown>_<num>_<type>_<title>.mmd
-./diagrams/<markdown>_<num>_<type>_<title>.png
+<スクラッチパッド>/<markdown>_<num>_<type>_<title>.mmd
+<スクラッチパッド>/<markdown>_<num>_<type>_<title>.png
 ```
 
 ### Search Priority
