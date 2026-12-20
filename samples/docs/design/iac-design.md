@@ -35,7 +35,7 @@ AWS リソースを CDK で構築・変更する開発者／AI が、IaC の管�
 
 **ドリフト**とは、CloudFormation スタックが持つ定義と、実際にプロビジョニングされた設定の乖離である。
 
-![CDK コードから GitHub Actions と CloudFormation を経てリソースを変える正規の経路と、手で変えるとドリフトが起き次のデプロイで巻き戻る経路](img/iac-drift.drawio.svg)
+![CDK が持つリソースへの入口は CDK コードから GitHub Actions と CloudFormation を通る1本だけで、マネジメントコンソールからは変えられず、手で作る Secrets Manager だけが区画の外にある](img/iac-drift.drawio.svg)
 
 <details>
 <summary>設計意図</summary>
@@ -63,7 +63,7 @@ AWS リソースを CDK で構築・変更する開発者／AI が、IaC の管�
 
 BaseStack はそれぞれの環境で共通のリソースとステートフルなリソースを、AppStack はアプリケーション実行のメインリソース（ステートレスなもののみ）を持つ。
 
-![AppStack が BaseStack をクロススタック参照する依存の向き](img/iac-stack-relation.drawio.svg)
+![土台の BaseStack の上に AppStack が載る図](img/iac-stack-relation.drawio.svg)
 
 依存の向きは AppStack → BaseStack の一方向である。BaseStack が公開した L2 オブジェクトを StackBuilder が AppStack へ props で渡し、CloudFormation 上はクロススタック参照（Export / ImportValue）になる。この向きがデプロイと削除の順序も決める——作るときは BaseStack が先、消すときは AppStack が先。
 
