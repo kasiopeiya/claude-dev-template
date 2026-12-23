@@ -167,7 +167,7 @@ gh issue edit <まとめ用の親の番号> --add-label tracking-issue
 <issue-template>
 ## 目的
 
-`/quick-issue` の同名の節と同じ（1〜3行で、誰の何が良くなるか）。Plan の「背景・目的」のうち、このスライスが届ける分を書く。
+`/quick-issue` の同名の節と同じ。Plan の「背景・目的」のうち、このスライスが届ける分を書く。
 
 ## 対応方針
 
