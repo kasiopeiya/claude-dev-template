@@ -34,6 +34,7 @@
     "count-claude-sessions-in-worktree": "node scripts/count-claude-sessions-in-worktree.mjs",
     "export-standalone-html": "node scripts/export-standalone-html.mjs",
     "md-to-html": "node scripts/md-to-html.mjs",
+    "api-spec-to-html": "node scripts/api-spec-to-html.mjs",
     "capture-html-screenshots": "node scripts/capture-html-screenshots.mjs",
     "export-drawio-page": "node scripts/export-drawio-page.mjs",
     "export-drawio-svg": "node scripts/export-drawio-svg.mjs",
@@ -46,6 +47,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@redocly/cli": "^2.98.0",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@types/node": "^24.19.2",
     "eslint": "^10.8.0",
