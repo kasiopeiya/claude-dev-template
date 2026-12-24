@@ -1,6 +1,7 @@
 ---
 paths:
   - 'docs/design/interface-specification/*.yaml'
+  - 'samples/docs/design/interface-specification/*.yaml'
 ---
 
 # インターフェース仕様の YAML の書き方
