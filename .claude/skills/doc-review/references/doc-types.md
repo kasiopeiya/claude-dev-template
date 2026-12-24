@@ -21,7 +21,7 @@
 - `.claude/skills/`：GUIDELINE
 - `.claude/agents/`：GUIDELINE
 
-**例外**：`docs/design/interface-specification.md` は DESIGN として扱わず GENERAL とする。契約の網羅を書く納品用の仕様書であり（`docs/policy/design-doc-policy.md` の例外規定）、設計書特有の観点は対象外になる。
+**例外**：`docs/design/interface-specification/*.yaml` と `docs/design/interface-specification.md` は GENERAL とする。前者は納品用の契約の本体、後者はそのリンクと補足だけの文書であり（`docs/policy/design-doc-policy.md` の例外規定）、設計書特有の観点は対象外になる。
 
 **2. `docs/` 直下の個別ファイル**：
 
