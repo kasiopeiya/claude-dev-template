@@ -14,6 +14,7 @@
 | `infra` | S3 イベント通知の CDK スタック（BaseStack / AppStack / Construct / Lambda） | スタック分割、環境差分の出し方、Construct の粒度、cdk-nag の抑制の書き方 |
 | `docs` | 要件定義書（`requirements.md` と `requirements-detail.md`）と仕分け台帳（`requirements-triage.md`） | 要件定義書の各項目の粒度・密度、台帳の1行の粒度と `行き先` の書き方 |
 | `docs/design` | 設計書（`cicd-design.md`・`infrastructure-design.md`・`iac-design.md`） | 設計書の構成と図の粒度 |
+| `docs/design/interface-specification.md` | 外部に公開する API の仕様書。入出力・エラーは `interface-specification/point-api.yaml` にある | YAML と markdown の書き分け、入出力・エラーを書く粒度 |
 | `docs/adr` | ADR | ADR のフル版／軽量版の書き分け |
 | `slides` | drawio のスライド（`slide-sample.drawio`）と、そのページごとの PNG | 1ページの文字量、色・字の大きさ・帯、役者（AI・人）のアイコン |
 

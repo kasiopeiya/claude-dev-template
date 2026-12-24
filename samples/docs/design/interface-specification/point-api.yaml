@@ -1,0 +1,275 @@
+openapi: 3.1.0
+info:
+  title: ポイント API
+  version: 1.0.0
+  description: |
+    EC サイトと POS（店舗のレジ）が、購入の確定を伝えてポイントを付け、会員のポイントを支払いに使うための API。
+
+    - 金額はすべて税抜の円、日時はすべて日本時間で送る
+    - 応答を受け取れなかったときと 500 が返ったときは、同じ ID のまま再送する。同じ ID を2回受けても、ポイントの付与・利用は1回しか行わない
+servers:
+  - url: https://point-api.example.com
+security:
+  - clientCertificate: []
+
+paths:
+  /purchase-confirmations:
+    post:
+      operationId: confirmPurchase
+      summary: 購入の確定を受けて、ポイントを付ける
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseConfirmation'
+            examples:
+              fromEc:
+                summary: EC での購入
+                value:
+                  memberNumber: '0012345678'
+                  purchaseConfirmationId: E202604010000000001A
+                  purchaseAmount: 3500
+                  giftCertificateAmount: 0
+                  shippingFee: 500
+                  pointRedemptionAmount: 300
+                  purchasedAt: '2026-04-01T10:15:30'
+                  identityVerification:
+                    memberNumber: '0012345678'
+              fromPos:
+                summary: 店舗での購入
+                value:
+                  memberNumber: '0012345678'
+                  purchaseConfirmationId: P202604010000000001A
+                  purchaseAmount: 1200
+                  giftCertificateAmount: 0
+                  shippingFee: 0
+                  pointRedemptionAmount: 0
+                  purchasedAt: '2026-04-01T18:05:00'
+      responses:
+        '200':
+          description: |
+            受け付けた。結果は `result` で見分ける。
+
+            - `付与`：ポイントを付けた。付与ポイントが 0 のこともある
+            - `受領済み`：同じ `purchaseConfirmationId` を受信済みなので、付けていない
+            - `拒否`：会員番号の形式が違う（400 にはしない）か、`identityVerification` の会員番号と食い違うので、付けていない。`受領済み` にも当たるときは `拒否` を返す
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PointResult'
+              examples:
+                granted:
+                  summary: 付与
+                  value: { result: 付与, grantedPoints: 27, redeemedPoints: 0, balance: 1227 }
+                alreadyReceived:
+                  summary: 受領済み
+                  value: { result: 受領済み, grantedPoints: 0, redeemedPoints: 0, balance: 1227 }
+                rejected:
+                  summary: 拒否
+                  value: { result: 拒否, grantedPoints: 0, redeemedPoints: 0 }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /point-redemptions:
+    post:
+      operationId: redeemPoints
+      summary: ポイントを支払いに使う
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PointRedemption'
+            example:
+              memberNumber: '0012345678'
+              redemptionRequestId: E202604010000000002B
+              requestedPoints: 300
+              identityVerification:
+                memberNumber: '0012345678'
+      responses:
+        '200':
+          description: |
+            受け付けた。結果は `result` で見分ける。
+
+            - `利用`：希望した数のポイントを使った
+            - `受領済み`：同じ `redemptionRequestId` を受信済みなので、使っていない。残高が足りないときも、`拒否` でなく `受領済み` を返す
+            - `拒否`：残高が足りないか、会員番号が `identityVerification` の会員番号と食い違うので、使っていない。食い違うときは、`受領済み` にも当たっていても `拒否` を返す
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PointResult'
+              examples:
+                redeemed:
+                  summary: 利用
+                  value: { result: 利用, grantedPoints: 0, redeemedPoints: 300, balance: 900 }
+                alreadyReceived:
+                  summary: 受領済み
+                  value: { result: 受領済み, grantedPoints: 0, redeemedPoints: 0, balance: 900 }
+                rejected:
+                  summary: 拒否
+                  value: { result: 拒否, grantedPoints: 0, redeemedPoints: 0 }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  securitySchemes:
+    clientCertificate:
+      type: mutualTLS
+      description: 通信の両側が証明書を見せ合い、送り手が正規の相手であることを確かめる
+
+  responses:
+    BadRequest:
+      description: 必須の項目が欠けているか、値が制約に合わない。何も処理していないので、要求を直して送り直す
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: memberNumber は必須です
+    InternalServerError:
+      description: 本システムの障害で処理できなかった
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            message: 処理できませんでした。時間をおいて再送してください
+
+  schemas:
+    # IO-01 購入確定イベント
+    PurchaseConfirmation:
+      type: object
+      required:
+        - memberNumber
+        - purchaseConfirmationId
+        - purchaseAmount
+        - giftCertificateAmount
+        - shippingFee
+        - pointRedemptionAmount
+        - purchasedAt
+      properties:
+        memberNumber:
+          $ref: '#/components/schemas/MemberNumber'
+        purchaseConfirmationId: # AC-23
+          type: string
+          pattern: '^[EP][0-9A-Za-z]{19}$'
+          description: 購入確定ID。呼び出し側が発番し、先頭を EC は `E`、POS は `P` にする
+        purchaseAmount: # AC-02
+          $ref: '#/components/schemas/TaxExcludedYen'
+          description: 購入の税抜金額。送料を含む
+        giftCertificateAmount: # AC-24
+          $ref: '#/components/schemas/TaxExcludedYen'
+          description: ギフト券額。無ければ 0。送料・ポイント利用充当額との合計が `purchaseAmount` 以下になることは、呼び出し側が保証する
+        shippingFee: # AC-25
+          $ref: '#/components/schemas/TaxExcludedYen'
+          description: 送料。無ければ 0
+        pointRedemptionAmount: # AC-26
+          $ref: '#/components/schemas/TaxExcludedYen'
+          description: ポイント利用充当額。無ければ 0
+        purchasedAt: # AC-03
+          type: string
+          pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$'
+          description: 購入日時（`YYYY-MM-DDThh:mm:ss`）。本システムが受信した時点より後の日時は 400 になる
+        identityVerification:
+          $ref: '#/components/schemas/IdentityVerification'
+      # if と else の title は、HTML で場合を切り替えるタブの名前になる
+      if:
+        title: EC からの要求
+        properties:
+          purchaseConfirmationId:
+            pattern: '^E'
+      then:
+        required: [identityVerification]
+      else:
+        title: POS からの要求
+
+    # IO-02 ポイント利用要求
+    PointRedemption:
+      type: object
+      required: [memberNumber, redemptionRequestId, requestedPoints]
+      properties:
+        memberNumber:
+          $ref: '#/components/schemas/MemberNumber'
+        redemptionRequestId: # AC-29
+          type: string
+          pattern: '^[EP][0-9A-Za-z]{19}$'
+          description: 利用要求ID。呼び出し側が発番し、先頭を EC は `E`、POS は `P` にする
+        requestedPoints:
+          type: integer
+          minimum: 1
+          description: 利用希望ポイント数
+        identityVerification:
+          $ref: '#/components/schemas/IdentityVerification'
+      if:
+        title: EC からの要求
+        properties:
+          redemptionRequestId:
+            pattern: '^E'
+      then:
+        required: [identityVerification]
+      else:
+        title: POS からの要求
+
+    # IO-21 会員の本人確認の結果
+    IdentityVerification:
+      type: object
+      description: EC が会員の本人確認をした結果。EC からの要求では必須で、POS からの要求には付けない
+      required: [memberNumber]
+      properties:
+        memberNumber:
+          $ref: '#/components/schemas/MemberNumber'
+
+    # IO-03 付与/利用結果
+    PointResult:
+      type: object
+      required: [result, grantedPoints, redeemedPoints]
+      properties:
+        result: # AC-37
+          type: string
+          enum: [付与, 利用, 受領済み, 拒否]
+          description: 付与/利用結果の区分
+        grantedPoints: # AC-05
+          type: integer
+          minimum: 0
+          description: 付与ポイント。`result` が `付与` 以外では 0
+        redeemedPoints: # AC-22
+          type: integer
+          minimum: 0
+          description: 利用ポイント。`result` が `利用` 以外では 0
+        balance:
+          type: integer
+          minimum: 0
+          description: 付与・利用後の残高。`result` が `拒否` 以外なら必ず返す
+      if:
+        title: 拒否以外
+        properties:
+          result:
+            enum: [付与, 利用, 受領済み]
+      then:
+        required: [balance]
+      else:
+        title: 拒否
+
+    # AC-01
+    MemberNumber:
+      type: string
+      pattern: '^[0-9]{10}$'
+      description: 会員番号。先頭の 0 を落とさず、10桁の文字列で送る
+
+    TaxExcludedYen:
+      type: integer
+      minimum: 0
+      maximum: 999999999
+
+    Error:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          description: 起きたことの説明。500 では、本システムの内部の詳細を含めない
