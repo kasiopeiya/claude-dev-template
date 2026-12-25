@@ -1,4 +1,4 @@
-<mxfile host="Electron" pages="28">
+<mxfile host="Electron" pages="26">
   <diagram name="title" id="MYjO8o9uRFVMOAysGkLM">
     <mxGraphModel dx="1928" dy="1446" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
@@ -1300,28 +1300,8 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="detail-and-flexibility" id="XQtGb8TMb1v1kUNridee">
-    <mxGraphModel dx="3234" dy="1225" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
-      <root>
-        <mxCell id="NuvZ8LGL3FLZwyBENb5o-0" />
-        <mxCell id="NuvZ8LGL3FLZwyBENb5o-1" parent="NuvZ8LGL3FLZwyBENb5o-0" />
-        <mxCell id="NuvZ8LGL3FLZwyBENb5o-2" parent="NuvZ8LGL3FLZwyBENb5o-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
-          <mxGeometry height="90" width="6.6" x="37" y="18" as="geometry" />
-        </mxCell>
-        <mxCell id="NuvZ8LGL3FLZwyBENb5o-3" parent="NuvZ8LGL3FLZwyBENb5o-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="詳細に書けば良いというわけではない" vertex="1">
-          <mxGeometry height="100" width="1512.75" x="49.25" y="13" as="geometry" />
-        </mxCell>
-        <mxCell id="NuvZ8LGL3FLZwyBENb5o-4" parent="NuvZ8LGL3FLZwyBENb5o-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="決めすぎもダメ、決めなさすぎもダメ" vertex="1">
-          <mxGeometry height="64" width="1383" x="37" y="124" as="geometry" />
-        </mxCell>
-        <mxCell id="NuvZ8LGL3FLZwyBENb5o-5" parent="NuvZ8LGL3FLZwyBENb5o-1" style="text;whiteSpace=wrap;html=1;fontSize=35;fillColor=none;align=center;verticalAlign=middle;" value="&lt;div&gt;&lt;b&gt;- htmlガイドのfig.3を大きく入れたい&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;- 設計・実装の可能性を減らし柔軟性を失う&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;- 決めすぎのリスクがある&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;- 重要なことは、詳細化するべきところと決めてはいけないものの区別、そして舵取り&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;- Howを書かない&lt;br&gt;&lt;/b&gt;&lt;span style=&quot;font-size: 40px; text-align: left;&quot;&gt;&lt;br&gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: 40px; text-align: left;&quot;&gt;詳細度と柔軟性のバランスを見極める&lt;/span&gt;&lt;b&gt;&lt;/b&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="483" width="1500" x="-21.5" y="370" as="geometry" />
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="detail-and-flexibility-a" id="dtlFlexA01">
-    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+  <diagram name="detail-and-flexibility" id="dtlFlexA01">
+    <mxGraphModel dx="1580" dy="1185" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="dfA-0" />
         <mxCell id="dfA-1" parent="dfA-0" />
@@ -1353,10 +1333,10 @@
           <mxGeometry height="526" width="1456" x="6" y="60" as="geometry" />
         </mxCell>
         <mxCell id="dfA-10" parent="dfA-15" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=36;fontStyle=0;fontColor=#000000;spacing=0;" value="設計・実装の&lt;b&gt;柔軟性&lt;/b&gt;" vertex="1">
-          <mxGeometry height="56" width="560" x="0" y="0" as="geometry" />
+          <mxGeometry height="56" width="560" as="geometry" />
         </mxCell>
         <mxCell id="dfA-11" parent="dfA-15" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontSize=36;fontStyle=0;fontColor=#000000;spacing=0;" value="AI が&lt;b&gt;自動で回せる&lt;/b&gt;度合い" vertex="1">
-          <mxGeometry height="56" width="560" x="908" y="0" as="geometry" />
+          <mxGeometry height="56" width="560" x="908" as="geometry" />
         </mxCell>
         <mxCell id="dfA-12" parent="dfA-15" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=48;fontStyle=1;fontColor=#FFFFFF;spacing=0;" value="最適&lt;br&gt;ゾーン" vertex="1">
           <mxGeometry height="124" width="262.08" x="602.96" y="244" as="geometry" />
@@ -1374,13 +1354,13 @@
           <mxGeometry height="96" width="96" x="142" y="44" as="geometry" />
         </mxCell>
         <mxCell id="dfA-17" parent="dfA-21" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=46;fontStyle=1;fontColor=#000000;spacing=0;" value="決めなさすぎ" vertex="1">
-          <mxGeometry height="58" width="380" x="0" y="154" as="geometry" />
+          <mxGeometry height="58" width="380" y="154" as="geometry" />
         </mxCell>
         <mxCell id="dfA-18" parent="dfA-21" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=29;fontStyle=0;fontColor=#555555;spacing=0;" value="AI が推測で埋める" vertex="1">
-          <mxGeometry height="44" width="380" x="0" y="214" as="geometry" />
+          <mxGeometry height="44" width="380" y="214" as="geometry" />
         </mxCell>
         <mxCell id="dfA-19" parent="dfA-21" style="shape=stencil(fZTdcoMgEIWfhntY0PE+Td6DGlJpqThoEvP25ccqyxi9QJY94HdgkfDT2MlBEaBPwj8IQC1848NuCZsUynFQ7ZTGHtJp+WlUyoyTsz/qqa/TMkX3nXJ6Cll+Jvx0s059OXvvryk2ulffVvd+bnzFSSkfFrxsqlYOXhTafc1NG9NaY11QxXfUEeCX+OTaHNOb3XBFrhpkGA69X/sIuzInEaPJ7CuFtCTdlJV4r2zvLi3Kls39X5XlYjoDPooX5KR05kWaI8ZdqhpTCTjEEhhLNAUXxVwVYLCqAKvgPRjUCOxIii0shbmrZHCwaOm2MLuaAXQm6xk02CvFVsUBPy4hdlgZRWEIzFTUBcVIrGDCHzJ2VGvkO1vFh9uUbkmeL2+vH0p/DH7+Aw==);html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=4;" value="" vertex="1">
-          <mxGeometry height="68" width="64" x="244" y="0" as="geometry" />
+          <mxGeometry height="68" width="64" x="244" as="geometry" />
         </mxCell>
         <mxCell id="dfA-20" parent="dfA-21" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=40;fontStyle=1;fontColor=#000000;spacing=0;" value="?" vertex="1">
           <mxGeometry height="50" width="64" x="244" y="2" as="geometry" />
@@ -1389,19 +1369,19 @@
           <mxGeometry height="214" width="380" x="1134" y="396" as="geometry" />
         </mxCell>
         <mxCell id="dfA-22" parent="dfA-25" style="shape=stencil(nVTZcsMgDPwa3m3k6z1N/oM6pKalxgPO0X59OTwxImTqlgdA0gpLyxoCOzOwiRNaXAm8EErLorCztYfEZmbi/RycF6YFe5U8RMys1Qe/iuO85Ihx4FrMLgp7AruT0vxNq/N4DLYUI39XYrS5fvFJIe4OPKyonk0W5OY85iSk7JVU2qH86nGEQuFHjPXJ2vVAi1vALa19IetXInRvxDcP3i6t5m4EVvLFHfyIU2MObQkrl22Mmphzu92nuvC1D6hQI1WX8vgUCk0M7c86HFsm4MUuF/tGg900S5wmcUjikPsaLuyOzfVgN2vvgasNGnikOaMBmnDXIhXUFIkAuowGSiQzJIK/6JNLKSYTMVLVqLIaV1am8vyXEh/LeKrEaosSa/xLNSgJX3gCbeutF2436YtiXeEdg/0P);html=1;whiteSpace=wrap;fillColor=#000000;strokeColor=none;strokeWidth=0;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="142" y="0" as="geometry" />
+          <mxGeometry height="96" width="96" x="142" as="geometry" />
         </mxCell>
         <mxCell id="dfA-23" parent="dfA-25" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=46;fontStyle=1;fontColor=#000000;spacing=0;" value="決めすぎ" vertex="1">
-          <mxGeometry height="58" width="380" x="0" y="110" as="geometry" />
+          <mxGeometry height="58" width="380" y="110" as="geometry" />
         </mxCell>
         <mxCell id="dfA-24" parent="dfA-25" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=29;fontStyle=0;fontColor=#555555;spacing=0;" value="設計・実装の選択肢が減る" vertex="1">
-          <mxGeometry height="44" width="380" x="0" y="170" as="geometry" />
+          <mxGeometry height="44" width="380" y="170" as="geometry" />
         </mxCell>
         <mxCell id="dfA-29" parent="dfA-1" style="group;" value="" vertex="1">
           <mxGeometry height="186" width="424" x="60" y="842" as="geometry" />
         </mxCell>
         <mxCell id="dfA-26" parent="dfA-29" style="shape=stencil(lZPbEoIgEEC/hndcqtFnq/8gxaRIHLSsvw9YLyPTNOgD7OXsyu4CYXlX81YQoANhRwKwg51drV6jnqQH1HnXiqJH44sbyS9KoKfrjb6LQZb9GCObWhjZOy87EZZX2oir0c+mRF3JRty0bGys33wQ+l3C80IVvLWQW38zLXf/dNJDv1wVbwQpnuwz1RDmXcgkO0SzkMCKpX9QSKPTsgyi2Xk8I7v/c4aQnUb5Ew47tkILpTsxa1ZY+l5JpfACzH5nKrTSxo3O7z4nAUb9FzPALT0J2S09WbPb6rRCeLOtCd8TO30B);html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;" value="" vertex="1">
-          <mxGeometry height="186" width="424" x="0" y="0" as="geometry" />
+          <mxGeometry height="186" width="424" as="geometry" />
         </mxCell>
         <mxCell id="dfA-27" parent="dfA-29" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#000000;spacing=0;" value="ポイントを付ける" vertex="1">
           <mxGeometry height="36" width="384" x="24" y="32" as="geometry" />
@@ -1413,7 +1393,7 @@
           <mxGeometry height="186" width="424" x="576" y="842" as="geometry" />
         </mxCell>
         <mxCell id="dfA-30" parent="dfA-34" style="shape=stencil(lZNLEoMgDEBPw16D7ejazz2oYqWl4qCt7e0Lxs/IOI5uIJ+XQBIgNG4r1nACXk9oQgACCMxq9Ap1P7yiztqG5x0aP0wLdpMcPW2n1ZP3oujGGFFXXIvOemlKaFwqze9avesCdSlq/lCiNrHDNgSh3ybMFipnjYHsus00zJ5ppZf62Cq+CHp4s99Ug5t3If3oepgFH1ast4NCeDgtjeAwO49nZC87d3DZaZSbsNuxFZpL1fJZM8LS91JIiQ9g9ltTrqTSdnTDPuQkQBMKmaEODPBMT1z2TE/W7Lk6jeC+bGPC/0TTPw==);html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#D32F2F;strokeWidth=5;" value="" vertex="1">
-          <mxGeometry height="186" width="424" x="0" y="0" as="geometry" />
+          <mxGeometry height="186" width="424" as="geometry" />
         </mxCell>
         <mxCell id="dfA-31" parent="dfA-34" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#000000;spacing=0;" value="税抜100円につき1ポイント" vertex="1">
           <mxGeometry height="36" width="384" x="24" y="32" as="geometry" />
@@ -1428,7 +1408,7 @@
           <mxGeometry height="186" width="424" x="1092" y="842" as="geometry" />
         </mxCell>
         <mxCell id="dfA-35" parent="dfA-41" style="shape=stencil(lZPbEoIgEEC/hndcqtFnq/8gxaRIHLSsvw9YLyPTNOgD7OXsyu4CYXlX81YQoANhRwKwg51drV6jnqQH1HnXiqJH44sbyS9KoKfrjb6LQZb9GCObWhjZOy87EZZX2oir0c+mRF3JRty0bGys33wQ+l3C80IVvLWQW38zLXf/dNJDv1wVbwQpnuwz1RDmXcgkO0SzkMCKpX9QSKPTsgyi2Xk8I7v/c4aQnUb5Ew47tkILpTsxa1ZY+l5JpfACzH5nKrTSxo3O7z4nAUb9FzPALT0J2S09WbPb6rRCeLOtCd8TO30B);html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=3;" value="" vertex="1">
-          <mxGeometry height="186" width="424" x="0" y="0" as="geometry" />
+          <mxGeometry height="186" width="424" as="geometry" />
         </mxCell>
         <mxCell id="dfA-36" parent="dfA-41" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#000000;spacing=0;" value="税抜100円につき1ポイント" vertex="1">
           <mxGeometry height="36" width="384" x="24" y="32" as="geometry" />
@@ -1465,28 +1445,8 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="original-purpose" id="S3N6W9z5m4ABjGgb3wOq">
-    <mxGraphModel dx="3234" dy="1225" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
-      <root>
-        <mxCell id="2Qcttl-4CO2BOHulK-rA-0" />
-        <mxCell id="2Qcttl-4CO2BOHulK-rA-1" parent="2Qcttl-4CO2BOHulK-rA-0" />
-        <mxCell id="2Qcttl-4CO2BOHulK-rA-2" parent="2Qcttl-4CO2BOHulK-rA-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
-          <mxGeometry height="90" width="6.6" x="37" y="18" as="geometry" />
-        </mxCell>
-        <mxCell id="2Qcttl-4CO2BOHulK-rA-3" parent="2Qcttl-4CO2BOHulK-rA-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="要件定義は顧客と合意するためにある" vertex="1">
-          <mxGeometry height="100" width="1512.75" x="49.25" y="13" as="geometry" />
-        </mxCell>
-        <mxCell id="2Qcttl-4CO2BOHulK-rA-4" parent="2Qcttl-4CO2BOHulK-rA-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="AIと対話しても顧客理解と合意はできない" vertex="1">
-          <mxGeometry height="64" width="1383" x="37" y="124" as="geometry" />
-        </mxCell>
-        <mxCell id="2Qcttl-4CO2BOHulK-rA-5" parent="2Qcttl-4CO2BOHulK-rA-1" style="text;whiteSpace=wrap;html=1;fontSize=35;fillColor=none;align=center;verticalAlign=middle;" value="&lt;div&gt;&lt;b&gt;- AIで要件定義書を作ることはできるが、理解や合意はできない&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;- AIを使っていかに要件定義書を書き上げるかに執着してしまいそうになるが、あくまで要件定義書もAIもただの合意のための手段であることを忘れてはいけない&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;- AIで楽しちゃいけないということ&lt;/b&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="483" width="1500" x="-21.5" y="370" as="geometry" />
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="customer-agreement-a" id="cusAgreeDirA01">
-    <mxGraphModel dx="1555" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+  <diagram name="customer-agreement" id="cusAgreeDirA01">
+    <mxGraphModel dx="1580" dy="1185" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="cagA-0" />
         <mxCell id="cagA-1" parent="cagA-0" />
@@ -1605,7 +1565,7 @@
     </mxGraphModel>
   </diagram>
   <diagram name="slice3" id="lghubhQf4-bfQnS9Erdy">
-    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
+    <mxGraphModel dx="1580" dy="1185" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="slc3-0" />
         <mxCell id="slc3-1" parent="slc3-0" />
