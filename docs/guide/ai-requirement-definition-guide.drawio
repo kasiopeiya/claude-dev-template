@@ -1,4 +1,4 @@
-<mxfile host="Electron" pages="38">
+<mxfile host="Electron" pages="37">
   <diagram name="title" id="MYjO8o9uRFVMOAysGkLM">
     <mxGraphModel dx="1928" dy="1446" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
@@ -2127,27 +2127,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="write-what-not-how" id="R11KraBbF1PM83JnBYKP">
-    <mxGraphModel dx="3234" dy="1225" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
-      <root>
-        <mxCell id="Td2qZY09MVNeqEw5CH2h-0" />
-        <mxCell id="Td2qZY09MVNeqEw5CH2h-1" parent="Td2qZY09MVNeqEw5CH2h-0" />
-        <mxCell id="Td2qZY09MVNeqEw5CH2h-2" parent="Td2qZY09MVNeqEw5CH2h-1" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
-          <mxGeometry height="90" width="6.6" x="37" y="18" as="geometry" />
-        </mxCell>
-        <mxCell id="Td2qZY09MVNeqEw5CH2h-3" parent="Td2qZY09MVNeqEw5CH2h-1" style="text;whiteSpace=wrap;html=1;fontSize=75;" value="Whatをかけ、Howを書くな" vertex="1">
-          <mxGeometry height="100" width="1512.75" x="49.25" y="13" as="geometry" />
-        </mxCell>
-        <mxCell id="Td2qZY09MVNeqEw5CH2h-4" parent="Td2qZY09MVNeqEw5CH2h-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="書くべきなのはWhat（仕様）であり、How（設計）は書かない" vertex="1">
-          <mxGeometry height="64" width="1383" x="37" y="124" as="geometry" />
-        </mxCell>
-        <mxCell id="Td2qZY09MVNeqEw5CH2h-5" parent="Td2qZY09MVNeqEw5CH2h-1" style="text;whiteSpace=wrap;html=1;fontSize=35;fillColor=none;align=center;verticalAlign=middle;" value="&lt;b&gt;- AIに限らず、要件定義書にテーブル設計や画面設計を入れてしまうケースがあるが、これは本来要件定義で決めるべきことではない&lt;br&gt;&lt;/b&gt;&lt;div&gt;&lt;b&gt;- Howまで踏み込んで決めると、設計・実装の段階で問題があっても変えられない（書籍クリーンアーキテクチャの決定を遅らせるの話が念頭にある）&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;- AIはより詳細に書こうとする傾向があるので、書きすぎを防ぐ仕組みが重要（このハーネスでやっている取り組みをかく）&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;&lt;br&gt;&lt;/b&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="483" width="1500" x="-21.5" y="370" as="geometry" />
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
-  <diagram name="write-what-not-how-a" id="wwCutA01">
+  <diagram name="write-what-not-how" id="wwCutA01">
     <mxGraphModel dx="1580" dy="1185" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="wwA-0" />
@@ -2239,7 +2219,7 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram name="stop-writing-how-b" id="shPenB01">
+  <diagram name="stop-writing-how" id="shPenB01">
     <mxGraphModel dx="1580" dy="1185" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" background="light-dark(#F5F5F5,#121212)" math="0" shadow="0">
       <root>
         <mxCell id="shB-0" />
