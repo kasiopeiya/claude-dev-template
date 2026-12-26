@@ -19,7 +19,7 @@ Issue番号: $ARGUMENTS
 4. **Phase 4: CI実行** - `code-ci` スキルを Skill ツールで起動し、完了を待つ
 5. **Phase 5: CI指摘修正** - Phase 4 の結果にエラーがある場合、静的解析・テストエラーを修正する。エラーなしの場合はスキップ
 6. **Phase 6: 設計書整合性チェック** - `validate-design` スキルを Skill ツールで起動し、完了を待つ
-7. **Phase 7: 設計書修正** - Phase 6 の結果に指摘事項がある場合、実装を正として設計書を修正する。指摘なしの場合はスキップ
+7. **Phase 7: 設計書修正** - Phase 6 の結果に指摘事項がある場合、実装のとおりでよいと分かる Issue の文を引用できる指摘だけ、設計書を実装に合わせる。引用できない指摘は、設計書も実装も直さず、`gh issue comment $ARGUMENTS` で Issue に書き残す。指摘なしの場合はスキップ
 8. 各フェーズの出力は、[review-fix-loop](../../rule-bodies/review-fix-loop.md) を Read し、「出力の表示」に従って表示する
 
 ## Phase 1: 実装方式の判定と実行

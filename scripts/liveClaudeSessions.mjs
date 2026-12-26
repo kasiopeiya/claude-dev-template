@@ -12,17 +12,7 @@
 // - 文書の手がかりは、記録の種類ごとに決まった場所からだけ取る。api-request 系の記録は過去の会話とツール定義を丸ごと含むので、
 //   文字列で探すと読んでいない文書まで数える。同じ記録は uuid で1回に絞る（再開・分岐したセッションは履歴を別ファイルへ写す）
 
-import {
-  closeSync,
-  existsSync,
-  fstatSync,
-  openSync,
-  readdirSync,
-  readFileSync,
-  readSync,
-  realpathSync,
-  statSync
-} from 'node:fs'
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { isAbsolute, join, relative, sep } from 'node:path'
 
@@ -30,8 +20,6 @@ import { TechnicalError } from './lib/errors.mjs'
 import { isProcessAlive } from './processLiveness.mjs'
 
 const REGISTRATION_FILE_NAME_PATTERN = /^(\d+)\.json$/
-// 会話ログの末尾から読む量。cwd は各行に入っているので、直近の数行が入れば足りる
-const TRANSCRIPT_TAIL_BYTES = 1024 * 1024
 // 文書の手がかりを持ちうる行の目印。JSON として読む前に、これを含まない行を飛ばして速くする。
 // 会話ログは1行に空白なしの JSON で書かれるので、値の文字列がそのまま現れる
 const DOCUMENT_REFERENCE_LINE_MARKERS = ['"tool_use"', '"nested_memory"', '<command-name>']
@@ -85,7 +73,7 @@ function listLiveSessionRegistrations(configDirectory) {
  *
  * @param {string} configDirectory Claude Code の設定ディレクトリ
  * @returns {{ pid: number, workingDirectory: string }[]} セッションの pid と作業ディレクトリ
- * @throws {TechnicalError} 登録ファイルを読めない・sessionId か cwd が無い・会話ログの末尾に cwd を持つ行が無いとき
+ * @throws {TechnicalError} 登録ファイルを読めない・sessionId か cwd が無い・会話ログに cwd を持つ行が無いとき
  * @throws {Error} 会話ログのディレクトリ・ファイルを読めないとき（fs のエラーをそのまま通す）
  */
 export function readLiveSessions(configDirectory) {
@@ -204,44 +192,25 @@ function parseSessionRegistration(registrationFilePath) {
  * @param {{ projectsDirectory: string, sessionId: string }} params
  *   projectsDirectory: 会話ログを置く `<設定ディレクトリ>/projects` / sessionId: 調べるセッションの ID
  * @returns {string | undefined} 作業ディレクトリ。会話ログがまだ無ければ undefined
- * @throws {TechnicalError} 会話ログの末尾に cwd を持つ行が無いとき
+ * @throws {TechnicalError} 会話ログに cwd を持つ行が無いとき
  */
 function readLastTranscriptWorkingDirectory({ projectsDirectory, sessionId }) {
   const transcriptPath = readdirSync(projectsDirectory)
     .map((projectName) => join(projectsDirectory, projectName, `${sessionId}.jsonl`))
     .find((path) => existsSync(path))
   if (transcriptPath === undefined) return undefined
-  const lines = readFileTail(transcriptPath, TRANSCRIPT_TAIL_BYTES).split('\n').reverse()
+  // cwd の無い大きな行が後ろに続くことがあるので、末尾だけでなく全体を読む
+  const lines = readFileSync(transcriptPath, 'utf8').split('\n').reverse()
   for (const line of lines) {
     let record
     try {
       record = JSON.parse(line)
     } catch {
-      continue // 途中から読んだ先頭の行と、書きかけの行
+      continue // 書きかけの行と、壊れた行
     }
     if (typeof record?.cwd === 'string' && record.cwd !== '') return record.cwd
   }
-  throw new TechnicalError(`会話ログの末尾に cwd がありません: ${transcriptPath}`)
-}
-
-/**
- * ファイルの末尾を読む。
- *
- * @param {string} path 読むファイル
- * @param {number} byteCount 末尾から読むバイト数の上限
- * @returns {string} 読んだ内容。先頭は行の途中から始まりうる
- */
-function readFileTail(path, byteCount) {
-  const fileDescriptor = openSync(path, 'r')
-  try {
-    const { size } = fstatSync(fileDescriptor)
-    const length = Math.min(size, byteCount)
-    const buffer = Buffer.alloc(length)
-    readSync(fileDescriptor, buffer, 0, length, size - length)
-    return buffer.toString('utf8')
-  } finally {
-    closeSync(fileDescriptor)
-  }
+  throw new TechnicalError(`会話ログに cwd がありません: ${transcriptPath}`)
 }
 
 /**
