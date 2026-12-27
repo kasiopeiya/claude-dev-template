@@ -22,8 +22,18 @@ AI が主体で開発を進めるためのリポジトリテンプレート。�
 
 ## セットアップ
 
-1. このリポジトリを clone し、GitHub に作った自分のリポジトリを `origin` にする
-2. `gh auth login` で GitHub にログインする
+1. GitHub に自分の空のリポジトリを作り、このテンプレートの中身だけを1コミット目にして始める。テンプレートのコミット履歴は持ち込まない
+
+   ```bash
+   git clone https://github.com/kasiopeiya/claude-dev-template.git my-project && cd my-project
+   git rev-parse HEAD > .template-version
+   rm -rf .git && git init -b main && git add -A && git commit -m "テンプレートから開始"
+   git remote add origin <自分のリポジトリの URL>
+   ```
+
+   `.template-version` は、取り込んだテンプレートのコミット ID を持つファイルである。テンプレートのどの版から始めたかが分かるように、消さずに残す
+
+2. `gh auth login` で GitHub にログインし、`git push -u origin main` で push する
 3. リポジトリのルートで Claude Code を起動し、`/setup` を実行する
 
 `/setup` が、ラベル・リポジトリ設定・ボード・Claude の認証までを順に進め、人間の手作業が要るところを案内する。
