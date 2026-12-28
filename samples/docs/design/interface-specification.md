@@ -15,12 +15,6 @@
 
 - [ポイント API](interface-specification/point-api.yaml)：EC サイトと POS が、購入の確定を伝えてポイントを付け、会員のポイントを支払いに使う
 
-YAML を HTML で読むときは、次のコマンドを打つと、書き出した HTML のパスが出る。
-
-```bash
-npm run --silent api-spec-to-html -- samples/docs/design/interface-specification/point-api.yaml
-```
-
 ## 補足・注意点
 
 - **クライアント証明書は、接続を始める前に申請が要る**：証明書が無いと、ポイント API のどの操作も呼び出せない
