@@ -13,10 +13,4 @@
 
 ## インターフェース一覧
 
-YAML を HTML で読むときは、次のコマンドを打つと、書き出した HTML のパスが出る。
-
-```bash
-npm run --silent api-spec-to-html -- docs/design/interface-specification/<API の名前>.yaml
-```
-
 ## 補足・注意点
