@@ -619,7 +619,7 @@
         <mxCell id="hm-guard" parent="_53khJosZDCgg9A-00dS-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=24;spacingTop=14;" value="&lt;span style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;ガードレール&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: rgb(77, 77, 77);&quot;&gt;機械が合否を出す検査&lt;br&gt;✅ 全部通らないとマージできない&lt;/span&gt;" vertex="1">
           <mxGeometry height="144" width="440" x="40" y="490" as="geometry" />
         </mxCell>
-        <mxCell id="hm-hooks" parent="_53khJosZDCgg9A-00dS-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=24;spacingTop=14;" value="&lt;span style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;hooks（検問）&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: rgb(77, 77, 77);&quot;&gt;禁止操作の阻止・ターン末ゲート&lt;/span&gt;" vertex="1">
+        <mxCell id="hm-hooks" parent="_53khJosZDCgg9A-00dS-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=24;spacingTop=14;" value="&lt;span style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;hooks（検問）&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: rgb(77, 77, 77);&quot;&gt;禁止した操作を止める&lt;br&gt;検査に落ちたら、AIに直させる&lt;/span&gt;" vertex="1">
           <mxGeometry height="140" width="440" x="40" y="850" as="geometry" />
         </mxCell>
         <mxCell id="hm-skill" parent="_53khJosZDCgg9A-00dS-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=24;spacingTop=14;" value="&lt;span style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;Skill（手順）&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;font color=&quot;#4d4d4d&quot;&gt;&lt;span style=&quot;font-size: 24px;&quot;&gt;作業の手順、プロンプトをまとめたもの&lt;/span&gt;&lt;/font&gt;" vertex="1">
@@ -648,7 +648,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hm-guard2hooks" edge="1" parent="_53khJosZDCgg9A-00dS-1" source="hm-guard" style="html=1;dashed=1;dashPattern=8 8;strokeWidth=3;strokeColor=#000000;endArrow=block;endFill=1;endSize=10;fontSize=26;fontStyle=1;labelBackgroundColor=#F5F5F5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="hm-hooks" value="ターン末にも走らせる">
+        <mxCell id="hm-guard2hooks" edge="1" parent="_53khJosZDCgg9A-00dS-1" source="hm-guard" style="html=1;dashed=1;dashPattern=8 8;strokeWidth=3;strokeColor=#000000;endArrow=block;endFill=1;endSize=10;fontSize=26;fontStyle=1;labelBackgroundColor=#F5F5F5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="hm-hooks" value="AIが作業を終える前にも検査">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="hm-skill2p" edge="1" parent="_53khJosZDCgg9A-00dS-1" source="hm-skill" style="html=1;strokeWidth=3;strokeColor=#000000;endArrow=block;endFill=1;endSize=10;fontSize=26;fontStyle=1;labelBackgroundColor=#F5F5F5;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.85;entryY=0.15;entryDx=0;entryDy=0;" target="hm-policy" value="正典として照合">
