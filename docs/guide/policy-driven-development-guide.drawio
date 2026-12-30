@@ -619,7 +619,7 @@
         <mxCell id="hm-guard" parent="_53khJosZDCgg9A-00dS-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=24;spacingTop=14;" value="&lt;span style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;ガードレール&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: rgb(77, 77, 77);&quot;&gt;機械が合否を出す検査&lt;br&gt;✅ 全部通らないとマージできない&lt;/span&gt;" vertex="1">
           <mxGeometry height="144" width="440" x="40" y="490" as="geometry" />
         </mxCell>
-        <mxCell id="hm-hooks" parent="_53khJosZDCgg9A-00dS-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=24;spacingTop=14;" value="&lt;span style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;hooks（検問）&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: rgb(77, 77, 77);&quot;&gt;注入・阻止・ターン末ゲート&lt;br&gt;ポリシーの注入&lt;br&gt;&lt;/span&gt;" vertex="1">
+        <mxCell id="hm-hooks" parent="_53khJosZDCgg9A-00dS-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=24;spacingTop=14;" value="&lt;span style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;hooks（検問）&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size: 24px; color: rgb(77, 77, 77);&quot;&gt;禁止操作の阻止・ターン末ゲート&lt;/span&gt;" vertex="1">
           <mxGeometry height="140" width="440" x="40" y="850" as="geometry" />
         </mxCell>
         <mxCell id="hm-skill" parent="_53khJosZDCgg9A-00dS-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#B5B3AC;strokeWidth=2;fillColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=24;spacingTop=14;" value="&lt;span style=&quot;font-size: 32px;&quot;&gt;&lt;b&gt;Skill（手順）&lt;/b&gt;&lt;/span&gt;&lt;br&gt;&lt;font color=&quot;#4d4d4d&quot;&gt;&lt;span style=&quot;font-size: 24px;&quot;&gt;作業の手順、プロンプトをまとめたもの&lt;/span&gt;&lt;/font&gt;" vertex="1">
@@ -648,7 +648,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hm-p2hooks" edge="1" parent="_53khJosZDCgg9A-00dS-1" source="hm-policy" style="html=1;dashed=1;dashPattern=8 8;strokeWidth=3;strokeColor=#000000;endArrow=block;endFill=1;endSize=10;fontSize=26;fontStyle=1;labelBackgroundColor=#F5F5F5;exitX=0.15;exitY=0.85;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="hm-hooks" value="読み落としを防ぐ">
+        <mxCell id="hm-guard2hooks" edge="1" parent="_53khJosZDCgg9A-00dS-1" source="hm-guard" style="html=1;dashed=1;dashPattern=8 8;strokeWidth=3;strokeColor=#000000;endArrow=block;endFill=1;endSize=10;fontSize=26;fontStyle=1;labelBackgroundColor=#F5F5F5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="hm-hooks" value="ターン末にも走らせる">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="hm-skill2p" edge="1" parent="_53khJosZDCgg9A-00dS-1" source="hm-skill" style="html=1;strokeWidth=3;strokeColor=#000000;endArrow=block;endFill=1;endSize=10;fontSize=26;fontStyle=1;labelBackgroundColor=#F5F5F5;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=0.85;entryY=0.15;entryDx=0;entryDy=0;" target="hm-policy" value="正典として照合">
@@ -2144,7 +2144,7 @@
       <root>
         <mxCell id="NQGx20-nnEVetz1GQHV8-0" />
         <mxCell id="NQGx20-nnEVetz1GQHV8-1" parent="NQGx20-nnEVetz1GQHV8-0" />
-        <mxCell id="plc1-2" parent="NQGx20-nnEVetz1GQHV8-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="編集の直前に、そのファイルに効くポリシーだけを機械が差し込む" vertex="1">
+        <mxCell id="plc1-2" parent="NQGx20-nnEVetz1GQHV8-1" style="text;whiteSpace=wrap;html=1;fontSize=40;fillColor=#D4D2CD;" value="書き始める前に、その作業に効くポリシーの節だけを読む" vertex="1">
           <mxGeometry height="64" width="1383" x="37" y="124" as="geometry" />
         </mxCell>
         <mxCell id="plc1-3" connectable="0" parent="NQGx20-nnEVetz1GQHV8-1" style="group" value="" vertex="1">
@@ -2156,13 +2156,13 @@
         <mxCell id="plc1-5" parent="plc1-3" style="whiteSpace=wrap;html=1;fillColor=#000000;" value="" vertex="1">
           <mxGeometry height="90" width="5.979617047560223" y="5" as="geometry" />
         </mxCell>
-        <mxCell id="plc1-6" parent="NQGx20-nnEVetz1GQHV8-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);fontSize=30;" value="&lt;span style=&quot;font-size: 30px;&quot;&gt;ポリシーは増え続ける。CLAUDE.md に全部書くと長くなり、AIは読み飛ばす&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-size: 30px;&quot;&gt;　→ 「どれを読むか」をAIの判断に任せず、hook がファイルの種別から機械的に決める&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="plc1-6" parent="NQGx20-nnEVetz1GQHV8-1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;labelBackgroundColor=none;fontColor=light-dark(#000000,#000000);fontSize=30;" value="&lt;span style=&quot;font-size: 30px;&quot;&gt;ポリシーは増え続ける。CLAUDE.md に全部書くと長くなり、AIは読み飛ばす&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-size: 30px;&quot;&gt;　→ 変えるファイルに当たるポリシーだけを、機械が候補に絞る&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="100" width="1480" x="61" y="205" as="geometry" />
         </mxCell>
-        <mxCell id="plc1-7" parent="NQGx20-nnEVetz1GQHV8-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;AI&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;app/foo.ts を編集する直前&lt;/font&gt;" vertex="1">
+        <mxCell id="plc1-7" parent="NQGx20-nnEVetz1GQHV8-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;AI&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;app/foo.ts を変える&lt;br&gt;Issue を作るとき&lt;/font&gt;" vertex="1">
           <mxGeometry height="200" width="340" x="60" y="500" as="geometry" />
         </mxCell>
-        <mxCell id="plc1-8" parent="NQGx20-nnEVetz1GQHV8-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;fillColor=#E6E6E6;" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;policy-loader hook&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px; color: rgb(102, 102, 102);&quot;&gt;（編集の直前に必ず動く）&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;対象パスと各ポリシーの&lt;br&gt;適用範囲を照合する&lt;/font&gt;" vertex="1">
+        <mxCell id="plc1-8" parent="NQGx20-nnEVetz1GQHV8-1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;strokeColor=#000000;strokeWidth=3;align=center;verticalAlign=middle;spacing=12;fillColor=none;fillColor=#E6E6E6;" value="&lt;font style=&quot;font-size: 32px;&quot;&gt;policy-loader コマンド&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 22px; color: rgb(102, 102, 102);&quot;&gt;（Plan・Issue を作るときに打つ）&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size: 24px;&quot;&gt;対象パスと各ポリシーの&lt;br&gt;適用範囲を照合する&lt;/font&gt;" vertex="1">
           <mxGeometry height="300" width="420" x="540" y="450" as="geometry" />
         </mxCell>
         <mxCell id="plc1-10" parent="NQGx20-nnEVetz1GQHV8-1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#666666;align=left;verticalAlign=middle;spacing=8;spacingLeft=16;fontColor=light-dark(#000000,#000000);fillColor=#FFFFFF;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;&lt;b&gt;✓ アーキテクチャポリシー&lt;/b&gt;&lt;br&gt;適用範囲: app/**/*.ts&lt;/font&gt;" vertex="1">
@@ -2174,7 +2174,7 @@
         <mxCell id="plc1-12" parent="NQGx20-nnEVetz1GQHV8-1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#666666;align=left;verticalAlign=middle;spacing=8;spacingLeft=16;fontColor=light-dark(#000000,#000000);fillColor=none;dashed=1;dashPattern=8 8;strokeColor=#999999;fontColor=#666666;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;　ADRポリシー&lt;br&gt;適用範囲: docs/adr/*.md&lt;/font&gt;" vertex="1">
           <mxGeometry height="90" width="420" x="1100" y="690" as="geometry" />
         </mxCell>
-        <mxCell id="plc1-13" parent="NQGx20-nnEVetz1GQHV8-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;align=left;verticalAlign=middle;spacing=10;spacingLeft=16;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;&lt;b&gt;一致したものだけを差し込む&lt;/b&gt;&lt;br&gt;「以下を読み、沿っているか確認してから編集して」&lt;/font&gt;" vertex="1">
+        <mxCell id="plc1-13" parent="NQGx20-nnEVetz1GQHV8-1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;align=left;verticalAlign=middle;spacing=10;spacingLeft=16;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;&lt;b&gt;一致したものの目次だけを返す&lt;/b&gt;&lt;br&gt;「要る節を選んで、Issue に書いて」&lt;/font&gt;" vertex="1">
           <mxGeometry height="100" width="620" x="120" y="800" as="geometry" />
         </mxCell>
         <mxCell id="plc1-14" edge="1" parent="NQGx20-nnEVetz1GQHV8-1" source="plc1-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;endSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="plc1-8" value="">
@@ -2207,7 +2207,7 @@
             <mxPoint x="101.71" y="700" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="plc1-20" parent="NQGx20-nnEVetz1GQHV8-1" style="text;whiteSpace=wrap;html=1;fontSize=35;fillColor=none;align=left;verticalAlign=middle;" value="&lt;b&gt;読むべきポリシーをAIに選ばせない。必要な時に必要なものだけ機械が渡す&lt;/b&gt;" vertex="1">
+        <mxCell id="plc1-20" parent="NQGx20-nnEVetz1GQHV8-1" style="text;whiteSpace=wrap;html=1;fontSize=35;fillColor=none;align=left;verticalAlign=middle;" value="&lt;b&gt;候補は機械が絞り、読む節は AI が選ぶ&lt;/b&gt;" vertex="1">
           <mxGeometry height="127" width="1278" x="171" y="960" as="geometry" />
         </mxCell>
         <mxCell id="ox1o4oPD2wHqud3ZFnhQ-0" parent="NQGx20-nnEVetz1GQHV8-1" style="shape=stencil(rVTRcoMgEPwa3hGQ2Oc0+Q+qpDKh4IBp0n59QKwKkYzT1ge8O45dbncGgPe2ZR0HCLYAvwKECgjd6vJrkjPb8boPxZO48SaUbW/0mV9F048AQrXciN7v4gPA+1or5Q4KrSxAx1B7Y/X53eiLakI+hMbDI3gLMCPrV5Sld0rvzExtxTcP1WqojYwuSElP2vAoF1JO/WGsWkttHG74D6gA4ePwLdH90a29S8HcRLNwZNnVMV/20Yf+5LMsZawLjg5JofKtPo70mCnClaY9LqXo7AKJlBFSgRM3EjNSZaZkxWa0Os8PNI2hCV2xGcFHdfOjYBzxkeqXozwAl7v/Ac4ZT2Kh6EveePqs9ZnxOe4CRYAlzHMnrZT8lbuqNnMnrdu5XZA+Bq4UHkZ8uAM=);sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#000000;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;" value="" vertex="1">
