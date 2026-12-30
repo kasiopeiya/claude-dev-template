@@ -104,13 +104,13 @@ PRレビューは開発のボトルネックになりやすい。レビュー待
 
 #### `applies-to` への具体パスの追記は `policy` の対象外にする
 
-ポリシーの frontmatter には `hook.applies-to` がある（[policy-driven-development-policy](./policy-driven-development-policy.md) が定める）。そのポリシーを編集時に自動で差し込む対象パスの一覧である。ここへ具体パスを足すだけの変更は、判断基準を変えない。足したパスを編集するとき、そのポリシーを読ませるだけだからである。
+ポリシーの frontmatter には `hook.applies-to` がある（[policy-driven-development-policy](./policy-driven-development-policy.md) が定める）。そのポリシーを読ませる対象パスの一覧である。ここへ具体パスを足すだけの変更は、判断基準を変えない。足したパスを変えるとき、そのポリシーを読ませるだけだからである。
 
 次をすべて満たす変更だけを対象外にする。1つでも外れたら、`policy` を付ける。
 
 - **対象のポリシーは、名指しの一覧に限る**：`docs/policy/issue-policy.md`・`docs/policy/issue-lifecycle-policy.md`。`applies-to` を判定表としても使うポリシーは一覧に入れない（足すだけで、文書の種類の判定やレビュー観点が変わるため）
 - **差分は `applies-to` の行だけ**：frontmatter の外を変えない。削除行は、同じパスの末尾カンマの付け外しに限る
-- **足す値は、ワイルドカード（`*` など）を含まない具体パスだけ**：広い glob は長いポリシーを多くの編集に差し込み、違反の修正を促すので、判断に効く
+- **足す値は、ワイルドカード（`*` など）を含まない具体パスだけ**：広い glob は長いポリシーを多くの変更で読ませ、違反の修正を促すので、判断に効く
 
 ### ラベルとレビュイーの経験でレビュー方針を決める
 

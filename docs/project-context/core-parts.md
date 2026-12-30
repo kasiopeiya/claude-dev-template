@@ -11,7 +11,7 @@
 
 | コア部分 | 何が中核か | 主な場所 |
 | --- | --- | --- |
-| Policy の強制読み込み | 判断の基準を編集の直前に必ず読ませる仕組み | `docs/policy/`・`.claude/hooks/policy-loader.mjs` |
+| Policy の読み込み | 判断の基準を、書き始める前に読ませる仕組み | `docs/policy/`・`scripts/policy-loader.mjs`・`.claude/hooks/policyMatcher.mjs` |
 | CI のガードレール | どのジョブがどの検査を呼んで、マージの合否を出すかの構成 | `.github/workflows/pipeline.yml`・`eslint.config.mjs`・`knip.jsonc`・`scripts/ci/check-markdown-links.mjs`・`scripts/ci/check-claude-md-size.mjs`・`scripts/ci/check-rule-size.mjs`・`scripts/ci/check-description-size.mjs`・`scripts/ci/check-workflow-pins-and-permissions.mjs`・`scripts/ci/audit-dependencies.mjs` |
 | 開発フロー | Issue 駆動の進め方と、変更種別ごとにどの Skill を使うか | `CLAUDE.md`「開発フロー」・`docs/guide/development-guide.drawio`・`scripts/select-flow-skills.mjs` |
 | レビューの仕組み | AI レビューのレンズ分割と、レンズごとの subagent | `.claude/skills/code-review/`・`cdk-review/`・`doc-review/`・`arch-review/`、`code-reviewer-agent`・`cdk-reviewer-agent`・`doc-reviewer-agent`・`architecture-reviewer-agent`、`docs/policy/review-subagent-lens-policy.md` |

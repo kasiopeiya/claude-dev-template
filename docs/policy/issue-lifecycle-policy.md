@@ -111,7 +111,7 @@ AIエージェントが、起票した後の Issue のラベルを付け替え�
 
 ## 適用範囲
 
-このポリシーは、frontmatter 冒頭の `hook.applies-to` が指すファイル（起票した後にラベルを付け替えるもの、`needs-human-check` を付け外しするもの、ボードの Status を動かすもの、`tracking-issue` を付けるもの）を編集する前に自動で差し込まれる。
+適用対象は、frontmatter 冒頭の `hook.applies-to` が指すファイル（起票した後にラベルを付け替えるもの、`needs-human-check` を付け外しするもの、ボードの Status を動かすもの、`tracking-issue` を付けるもの）である。
 
 そうしたファイルを新しく作ったら、そのパスを `applies-to` に足す。起票時のラベル・階層・ルートも扱うファイルなら、issue-policy の `applies-to` にも足す。
 
