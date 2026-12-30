@@ -1,7 +1,7 @@
-// 責務: policyMatcher の判定ロジックと、全ポリシーの hook 宣言が「沈黙しない」不変条件を検証する。
+// 責務: policyMatcher の判定ロジックと、全ポリシーの `hook.applies-to` の宣言が「沈黙しない」不変条件を検証する。
 //
-// 実在ファイルには依存しない。hook はパスの実在を確かめず文字列としてマッチするため、
-// 入力は合成パスで足りる。実ファイルに紐づけると、リネーム・削除で hook が正しくても
+// 対象ファイルの実在には依存しない。policyMatcher はパスの実在を確かめず文字列としてマッチするため、
+// 入力は合成パスで足りる。実ファイルに紐づけると、リネーム・削除で判定が正しくても
 // 無関係にテストが壊れる。
 
 import { test, describe } from 'node:test'
@@ -16,12 +16,12 @@ import { parseAppliesTo } from './policyMatcher.mjs'
 const scriptDir = dirname(fileURLToPath(import.meta.url))
 const policyDir = resolve(scriptDir, '../../docs/policy')
 
-// hook を宣言したポリシーが、書式差や applies-to の書き忘れで1件もパースされない状態を
-// 「沈黙」と呼ぶ。hook は存在するのに一切発火しない最悪の壊れ方であり、これを機械的に禁じる。
-// 判定の起点は applies-to ではなく hook そのもの。applies-to を起点にすると、
-// applies-to が丸ごと欠けた hook を「宣言していない」と見なして素通りさせてしまう。
+// frontmatter に hook キーを書いたポリシーが、書式差や applies-to の書き忘れで1件もパースされない状態を
+// 「沈黙」と呼ぶ。宣言はあるのに目次に一切出ない最悪の壊れ方であり、これを機械的に禁じる。
+// 判定の起点は applies-to ではなく hook キーそのもの。applies-to を起点にすると、
+// applies-to が丸ごと欠けた宣言を「宣言していない」と見なして素通りさせてしまう。
 describe('ポリシー宣言の沈黙検知', () => {
-  test('hook を宣言する全ポリシーは1件以上のグロブにパースされる', () => {
+  test('hook キーを持つ全ポリシーは1件以上のグロブにパースされる', () => {
     const declaringPolicies = readdirSync(policyDir)
       .filter((name) => name.endsWith('.md'))
       .map((name) => ({
@@ -34,7 +34,7 @@ describe('ポリシー宣言の沈黙検知', () => {
     for (const { name, frontmatter } of declaringPolicies) {
       assert.ok(
         sut(frontmatter).length >= 1,
-        `${name}: hook を宣言しているのにパース結果が空（hook が沈黙する）`
+        `${name}: hook キーがあるのに applies-to のパース結果が空（どのパスでも目次に出ない）`
       )
     }
   })
@@ -53,7 +53,7 @@ describe('applies-to のパース', () => {
   })
 
   // prettier は printWidth を超えたインライン配列を複数行へ折り返す。
-  // 書き手の意図と無関係に発生する形なので、読めないと hook が黙って止まる。
+  // 書き手の意図と無関係に発生する形なので、読めないとポリシーが黙って目次から消える。
   test('prettier が折り返した複数行インライン配列も同じグロブ配列に読める', () => {
     const wrapped =
       "hook:\n  applies-to:\n    [\n      'app/**/infrastructure/**/*.ts',\n      '**/*table*.ts',\n      '**/*Table*.ts'\n    ]"

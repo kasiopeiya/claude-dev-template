@@ -129,8 +129,8 @@ jobs:
       - run: npm ci
       - run: npm run format:check
 
-  # policy hook（.claude/hooks/policy-loader.mjs）の回帰検査。docs/policy の frontmatter だけを
-  # 直す PR でも、hook を壊す変更なら検査が要る。
+  # hook の判定と、ポリシーの applies-to の読み取り（.claude/hooks/policyMatcher.mjs）の回帰検査。
+  # docs/policy の frontmatter だけを直す PR でも、読み取れない宣言なら検査が要る。
   # テストが外部依存を使わないため npm ci も要らない。
   ci-hooks:
     runs-on: ubuntu-latest

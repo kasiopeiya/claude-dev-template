@@ -106,7 +106,7 @@ PR がゲートを通るまでに何を検査しているかの一覧。個々�
 | 分類 | ジョブ | 検査（ツール） | 実行条件（変更パス） | 何を見るか |
 | --- | --- | --- | --- | --- |
 | 常時実行 | `ci-format` | 整形（prettier） | 常に（`.md` も整形対象） | `.md` を含む全ファイルの整形崩れ |
-| 常時実行 | `ci-hooks` | policy hook（node:test） | 常に（発火対象を `docs/policy/*.md` が宣言する） | ポリシーを読み込む hook が、`applies-to` の宣言どおりに発火するか |
+| 常時実行 | `ci-hooks` | hook の判定（node:test） | 常に（ポリシーの対象パスを `docs/policy/*.md` が宣言する） | ポリシーの `applies-to` を宣言どおりに読めるか、禁止コマンドを見分けられるか |
 | 常時実行 | `ci-links` | リンク切れ | 常に（参照先の移動・改名で壊れる） | Markdown の相対リンクの参照先が実在するか |
 | 常時実行 | `ci-claude-md` | CLAUDE.md 文字数 | 常に（CLAUDE.md 自体が docs と判定される） | CLAUDE.md と `@` import 先の合計が上限内か |
 | 常時実行 | `ci-rules` | Rule 文字数 | 常に（Rule だけを直す PR でも上限を破りうる） | `.claude/rules/*.md` の文字数が上限内か |

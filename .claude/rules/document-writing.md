@@ -16,8 +16,6 @@ paths:
   - 'CLAUDE.md'
   - 'scripts/**/*.md'
   - '.claude/skills/decide-tech-stack/assets/tech-stack-adr-template.md'
-hook:
-  applies-to: ['docs/policy/**/*.md', 'docs/design-hub.md', 'docs/policy-hub.md']
 ---
 
 # 文書の書き方

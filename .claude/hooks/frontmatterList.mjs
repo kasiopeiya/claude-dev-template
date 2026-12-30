@@ -1,8 +1,7 @@
 // 責務: frontmatter から YAML の配列値を読み出すことと、glob を正規表現にすることを担う。
 //
 // 設計意図（WHY）:
-// - Policy の `applies-to` と Rule の `paths` は、キー名が違うだけで書式の解析ロジックは同一。
-//   ここに集約し、policyMatcher.mjs と ruleMatcher.mjs が重複した実装を持たないようにする。
+// - 書式の解析は、どのキーが何を意味するかと別の関心事なので、policyMatcher.mjs から分離してある。
 
 /**
  * glob を行頭〜行末アンカーの正規表現へ変換する。`**` はディレクトリ跨ぎ、`*` は単一階層内。
