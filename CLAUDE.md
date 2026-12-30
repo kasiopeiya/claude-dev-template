@@ -56,6 +56,7 @@
 - **相談の承認は実装の許可ではない**：`/grill-me`・Plan モードを経た作業では、`ExitPlanMode` などの承認を「Issue にしてよい」承認として扱う。同じセッションで実装に進むのは人間が指示したときだけ
 - **着手したら `npm run close-issues`・`npm run prune-merged-branches-and-worktrees`・`npm run move-issue-card -- <Issue番号>` を打つ**：着手とは、Issue 番号だけで対応を頼まれた直後（最初の Skill を起動する前。最初の Skill が読むだけでも、頼まれた時点で作業は始まっている）、実装フローの Skill の起動直前、その場で起票した Issue の編集を始める直前をいう。人間が単体で打つ Issue を読むだけの Skill（`/issue-check`・`/issue-decide`・`/issue-split`・`/issue-deps`）では打たない。失敗しても作業は続ける
 - **（厳守）** Issue の「タスク一覧」を1つずつ進め、完了ごとに `gh issue edit` でチェックを付ける
+- **ポリシーは、書き始める前に要る節だけ読む**：Plan・Issue を作るときは、`npm run --silent policy-loader -- <変えるパス>…` が出す目次から節を選んで読む。実装するときは、Issue の「着手前に読むポリシー」の節を読む。この節を持つ Issue が無いか、書かれた節で足りなければ、同じ目次から選ぶ
 - タスク一覧がポリシーに反していたら従わない。着手前に、どのポリシーのどの規定に反するかを `gh issue comment` で書き、タスクを訂正してから進める
 - **方針が変わった open Issue は、本文と3択ラベルも直す**（古いままだと、AI ができる作業が人間待ちに見える）：対応方針・前提・AI の実行手段が変わると分かったら、コメントの追記で終えず、同じ回で本文の該当する節（タスク一覧・ブロッカーを含む）と3択ラベル（`ai-fixable` など、どれか1つを必ず付けるラベル）を合わせる。前提の変更がまだ届いていなければ、待つものをブロッカー節に書く。ラベルの移し先は issue-lifecycle-policy「ラベルの移し先」に従う
 - **PR を経由する作業では Issue を閉じない**：片付けた Issue はすべて `/pr-body` に渡して `Closes` 行に載せる。push を人間に任せるときは、push 後に `/pr-body <Issue番号>` が要ると伝える。リポジトリに差分が出ない作業だけ、完了時に確認なしで `gh issue close` する。push・close の直前に `git status` で未コミットの変更が無いか確かめ、あればコミットする
