@@ -2,7 +2,7 @@
 
 AI が主体で開発を進めるためのリポジトリテンプレート。このテンプレートを自分のプロジェクトの土台にしようとしている人が、考え方と始め方を掴むために読む。
 
-![ポリシー駆動開発とは：Policy を中心に、Rule・ガードレール・hooks・Skill・SubAgent・CLAUDE.md でハーネスを組む](docs/guide/img/policy-driven-development-guide-pdd.drawio.png)
+![ポリシー駆動開発とは：Policy を中心に、Rule・ガードレール・policy-loader・Skill・SubAgent・CLAUDE.md でハーネスを組む](docs/guide/img/policy-driven-development-guide-pdd.drawio.png)
 
 ## ガイド
 
